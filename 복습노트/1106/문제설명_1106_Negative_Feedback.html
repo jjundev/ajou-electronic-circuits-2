@@ -537,6 +537,32 @@
       .js .layer .circuit figcaption:not(.circuit-state), .circuit-state .circuit-key { display: none; }
       .js .layer .circuit:has(.circuit-state) svg { max-height: min(25dvh, 180px); }
     }
+    /* 같은 자리 회로 전환 위젯 (data-circuit-group) */
+    .circuit-tabs-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s2); }
+    .circuit-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .circuit-tab { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink-2); font: 600 var(--fs-label)/1.3 var(--font); cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .circuit-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-btn); }
+    @media (hover: hover) {
+      .circuit-tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink-2); }
+    }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit-switcher { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit-switcher > .circuit { position: static; margin: 0; padding: 0; border-bottom: 0; }
+      .js .layer .circuit-switcher > .circuit svg { display: block; max-width: 560px; max-height: min(32dvh, 260px); height: auto; margin: 0 auto; }
+    }
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit-switcher > .circuit svg { max-width: 560px; max-height: min(34dvh, 280px); height: auto; }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit-switcher > .circuit svg { max-height: min(28dvh, 210px); }
+      .circuit-tab { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+    }
+    @media print {
+      .circuit-tabs-wrap { display: none; }
+      .circuit-switcher > .circuit { display: block !important; margin: var(--s4) 0; }
+    }
     svg .fig-loc { fill: var(--prof); }
     .layer .loc, .circuit .loc { font-weight: 700; color: var(--prof); }
   </style>
@@ -595,46 +621,7 @@
       <p>회로와 첫 식을 짚고 핵심 계산으로 답을 구해요.</p>
     </div>
 <section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 보조 전류원 Q3가 바이어스의 75%를 대는 바이폴라 캐스코드의 극점</h3><p class="panel-meta">P11.49 · 장말문제 11.49 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1106_Negative_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>회로: Fig 11.91 — 바이폴라 캐스코드 ($Q_1$ 입력, $Q_2$ 캐스코드, 부하 $R_C$). $Q_3$는 $Q_1$ 컬렉터–$Q_2$ 이미터 노드에 연결된 일정 전류원으로 동작하며 $Q_1$ 바이어스 전류의 75%를 공급</li><li>$V_A = \infty$로 가정</li><li>밀러 이론을 이용</li><li>참고 회로 (본문 Fig 11.50(a)): $Q_3$ 같은 보조 전류원이 없는 표준 바이폴라 캐스코드. $V_{in}$이 $R_S$를 거쳐 $Q_1$ 베이스로, $Q_1$ 컬렉터가 $Q_2$ 이미터, $Q_2$ 베이스는 $V_{b1}$, $Q_2$ 컬렉터가 출력이며 부하 $R_L$을 거쳐 $V_{CC}$. 이 구조에서 $A_{v,XY} = -g_{m1}/g_{m2} = -1$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>회로의 극점</li><li>여기서 밀러 효과가 Fig 11.50(a)의 표준 캐스코드 구조보다 더 중요한지 덜 중요한지</li></ul></div><figure><img src=".assets/figures_문제설명_1106_Negative_Feedback/ab0bd728edba620d-fig11-91.png" alt="그림 P11.49"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>In the cascode of Fig. 11.91, $Q_3$ serves as a constant current source, providing 75% of the bias current of $Q_1$. Assuming $V_A = \infty$ and using Miller's theorem, determine the poles of the circuit. Is Miller's effect more or less significant here than in the standard cascode topology of Fig. 11.50(a)?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 235" role="img" aria-label="입력이 R_B를 지나 X에 연결됩니다. X에서 접지로 C_pi1과 r_pi1이 있고, X와 Y 사이에 C_mu1이 떠 있습니다. Y에서 접지로 Q1 제어 전류원과 C_Y0이 있고, Y에서 출력으로 Q2 제어 전류원이 위로 흐릅니다. 출력에서 접지로 R_C와 C_out이 있습니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
-<path class="fig-ink" d="M24 150 H52.0 l4 -6 8 12 8 -12 8 12 8 -12 4 6 H120"/>
-<circle class="fig-dot" cx="24" cy="150" r="3.5" data-node-id="p1-in" data-node-color="red"/>
-<text class="fig-text fig-math" x="24" y="132" text-anchor="middle" data-node-id="p1-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="64" y="130" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">B</tspan></text>
-<circle class="fig-dot" cx="120" cy="150" r="3.5" data-node-id="p1-x" data-node-color="blue"/>
-<text class="fig-text fig-math" x="120" y="132" text-anchor="middle" data-node-id="p1-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M120 150 V178.5 M108 178.5 H132 M108 186.5 H132 M120 186.5 V215"/>
-<path class="fig-ink" d="M110 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="98" y="186" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">π1</tspan></text>
-<circle class="fig-dot" cx="170" cy="150" r="3.5" data-node-id="p1-x" data-node-color="blue"/>
-<path class="fig-ink" d="M170 150 V164.5 l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3 V215"/>
-<path class="fig-ink" d="M160 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="186" y="190" text-anchor="start">r<tspan baseline-shift="sub" font-size="78%">π1</tspan></text>
-<path class="fig-ink" d="M120 150 H185.0 M185.0 138 V162 M195.0 138 V162 M195.0 150 H260"/>
-<text class="fig-text fig-math" x="215" y="124" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">μ1</tspan></text>
-<circle class="fig-dot" cx="260" cy="150" r="3.5" data-node-id="p1-y" data-node-color="red"/>
-<text class="fig-text fig-math" x="270" y="136" text-anchor="start" data-node-id="p1-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-<path class="fig-ink" d="M260 150 V164.5 l18 18 -18 18 -18 -18 18 -18 M260 200.5 V215"/>
-<path class="fig-ink" d="M260 172.5 V192.5 m-5 -5 l5 5 5 -5"/>
-<path class="fig-ink" d="M250 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="288" y="185" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M260 150 H380"/>
-<path class="fig-ink" d="M380 150 V178.5 M368 178.5 H392 M368 186.5 H392 M380 186.5 V215"/>
-<path class="fig-ink" d="M370 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="402" y="186" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">Y0</tspan></text>
-<path class="fig-ink" d="M260 150 V111.0 l18 -18 -18 -18 -18 18 18 18 M260 75.0 V36 H510"/>
-<path class="fig-ink" d="M260 103.0 V83.0 m-5 5 l5 -5 5 5"/>
-<text class="fig-text fig-math" x="288" y="98.0" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m2</tspan>v<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-<circle class="fig-dot" cx="360" cy="36" r="3.5" data-node-id="p1-out" data-node-color="blue"/>
-<path class="fig-ink" d="M360 36 V50.0 l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3 V100"/>
-<path class="fig-ink" d="M350 100 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="376" y="72" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">C</tspan></text>
-<circle class="fig-dot" cx="430" cy="36" r="3.5" data-node-id="p1-out" data-node-color="blue"/>
-<path class="fig-ink" d="M430 36 V64.0 M418 64.0 H442 M418 72.0 H442 M430 72.0 V100"/>
-<path class="fig-ink" d="M420 100 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="452" y="72" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="510" cy="36" r="3.5" data-node-id="p1-out" data-node-color="blue"/>
-<text class="fig-text fig-math" x="510" y="18" text-anchor="middle" data-node-id="p1-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<text class="fig-loc" x="266" y="117" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text><text class="fig-loc" x="130" y="125" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉡</text></svg><figcaption class="circuit-state">바이어스 전압을 AC 접지로 보낸 캐스코드. 내부 노드의 접지 커패시턴스는 그림에서 $C_{Y0}$로 묶었어요.</figcaption></figure>
+<figure class="figure circuit"><svg id="p1-fig-p1-cascode-orig" viewBox="0 0 480 222" role="img" aria-label="PNP 전류원 Q3가 내부 노드 Y에 전류를 공급하는 바이폴라 캐스코드 원 회로(Q1, Q2, Q3, R B, R C)에 내부 기생 커패시터를 직접 덧그린 회로. 입력 노드 X에서 접지로 C 파이1, X와 Y 사이에 브리지 C 뮤1, Y에서 접지로 C Y0, 출력 노드에서 접지로 C out이 연결되어 있다."><path class="fig-ink" d="M166 18H322"/><text class="fig-text fig-math" x="328" y="22">V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text><g data-symbol="res"><path class="fig-ink" d="M286 18V28 L291 30.1667 L281 34.5 L291 38.8333 L281 43.1667 L291 47.5 L281 51.8333 L286 54V64"/></g><text class="fig-text fig-math" x="298" y="45">R<tspan baseline-shift="sub" font-size="78%">C</tspan></text><g data-symbol="npn"><path class="fig-ink" d="M264 92H272 M272 79V105 M272 87L286 78V76 M272 97L286 106V108 M278.5 105.2L284.8 105.2L281.5 99.5"/></g><path class="fig-ink" d="M286 64V76"/><text class="fig-text fig-math" x="298" y="96">Q<tspan baseline-shift="sub" font-size="78%">2</tspan></text><path class="fig-ink" d="M232 92H264"/><circle class="fig-dot" cx="232" cy="92" r="3.5"/><text class="fig-text fig-math" x="224" y="96" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b1</tspan></text><g data-symbol="npn"><path class="fig-ink" d="M264 156H272 M272 143V169 M272 151L286 142V140 M272 161L286 170V172 M278.5 169.2L284.8 169.2L281.5 163.5"/></g><path class="fig-ink" d="M286 108V140"/><path class="fig-ink" d="M286 172V202"/><g data-symbol="gnd"><path class="fig-ink" d="M277 202H295 M280.5 206.5H291.5 M283.8 211H288.2"/></g><text class="fig-text fig-math" x="298" y="160">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text><g data-symbol="pnp"><path class="fig-ink" d="M174 52H182 M182 39V65 M182 47L196 38V36 M182 57L196 66V68 M188.5 39.5L184.5 45.2L191.2 44.8"/></g><path class="fig-ink" d="M196 18V36"/><path class="fig-ink" d="M196 68V122H286"/><text class="fig-text fig-math" x="208" y="56">Q<tspan baseline-shift="sub" font-size="78%">3</tspan></text><path class="fig-ink" d="M144 52H174"/><circle class="fig-dot" cx="144" cy="52" r="3.5"/><text class="fig-text fig-math" x="136" y="56" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b2</tspan></text><g data-symbol="res"><path class="fig-ink" d="M28 156H50 L52.6667 151 L58 161 L63.3333 151 L68.6667 161 L74 151 L79.3333 161 L82 156H104"/></g><text class="fig-text fig-math" x="66" y="140" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">B</tspan></text><path class="fig-ink" d="M104 156H264"/><g data-symbol="cap"><path class="fig-ink" d="M124 156V175.5 M124 182.5V202"/><path class="fig-accent" d="M116 175.5H132 M116 182.5H132"/></g><g data-symbol="gnd"><path class="fig-ink" d="M115 202H133 M118.5 206.5H129.5 M121.8 211H126.2"/></g><text class="fig-text fig-math" x="108" y="183" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">π1</tspan></text><path class="fig-ink" d="M124 156V122H136"/><g data-symbol="cap"><path class="fig-ink" d="M136 122H153.5 M160.5 122H178"/><path class="fig-accent" d="M153.5 114V130 M160.5 114V130"/></g><path class="fig-ink" d="M178 122H196"/><text class="fig-text fig-math" x="157" y="104" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">μ1</tspan></text><path class="fig-ink" d="M286 122H352"/><g data-symbol="cap"><path class="fig-ink" d="M352 122V158.5 M352 165.5V202"/><path class="fig-accent" d="M344 158.5H360 M344 165.5H360"/></g><g data-symbol="gnd"><path class="fig-ink" d="M343 202H361 M346.5 206.5H357.5 M349.8 211H354.2"/></g><text class="fig-text fig-math" x="368" y="166">C<tspan baseline-shift="sub" font-size="78%">Y0</tspan></text><path class="fig-ink" d="M286 64H454"/><g data-symbol="cap"><path class="fig-ink" d="M418 64V95.5 M418 102.5V134"/><path class="fig-accent" d="M410 95.5H426 M410 102.5H426"/></g><g data-symbol="gnd"><path class="fig-ink" d="M409 134H427 M412.5 138.5H423.5 M415.8 143H420.2"/></g><text class="fig-text fig-math" x="434" y="103">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="28" cy="156" r="3.5" data-node="p1-in" data-node-color="red"/><text class="fig-text fig-math" x="28" y="142" text-anchor="middle" data-node="p1-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="124" cy="156" r="3.5" data-node="p1-x" data-node-color="blue"/><text class="fig-text fig-math" x="112" y="142" text-anchor="end" data-node="p1-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text><circle class="fig-dot" cx="196" cy="122" r="3.5" data-node="p1-y" data-node-color="red"/><circle class="fig-dot" cx="286" cy="122" r="3.5" data-node="p1-y" data-node-color="red"/><text class="fig-text fig-math" x="314" y="109" data-node="p1-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">Y</tspan></text><circle class="fig-dot" cx="286" cy="64" r="3.5" data-node="p1-out" data-node-color="blue"/><circle class="fig-dot" cx="454" cy="64" r="3.5" data-node="p1-out" data-node-color="blue"/><text class="fig-text fig-math" x="454" y="50" text-anchor="middle" data-node="p1-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-loc" x="240" y="139" font-size="16" text-anchor="middle">㉠</text><text class="fig-loc" x="214" y="174" font-size="16" text-anchor="middle">㉡</text></svg><figcaption class="circuit-state">바이어스 전압을 AC 접지로 본 원 회로 캐스코드와 내부 기생 커패시터. 내부 노드의 접지 커패시턴스는 그림에서 $C_{Y0}$로 묶었어요.</figcaption></figure>
 <div data-subpart="main"><h4>캐스코드 내부 노드의 이득과 밀러 극점</h4><div data-answer-step="바이어스와 내부 이득"><p><span class="loc">㉠</span> $Q_1$ 전류의 75%를 $Q_3$가 공급해요. 큰 $\beta$에서 $Q_2$의 컬렉터 전류를 이미터 전류로 근사하면 $g_m$도 전류와 같은 비로 나뉘어요.</p>$$I_{C2}\simeq I_{C1}/4$$
 $$g_{m2}\simeq g_{m1}/4$$
 </div><div data-answer-step="밀러 배율"><p><span class="loc">㉡</span> $X$에서 생긴 $Q_1$의 전류가 <span class="loc">㉠</span> $Y$ 전압을 낮춰요. $V_A=\infty$이므로 $Y$의 부하는 $Q_2$ 이미터 쪽의 약 $1/g_{m2}$예요.</p>$$A_{XY}=v_Y/v_X\simeq-g_{m1}/g_{m2}\simeq-4$$
@@ -937,47 +924,8 @@ $$|\omega_{p,\mathrm{out}}|\simeq 1/(R_D C_{\mathrm{out}})$$
 </div>
 <div class="sum" hidden=""><p class="sum-lead">꼬리 노드가 가상 접지이므로 차동 반회로 한쪽에서만 극점을 구해요.</p><p>밀러 분리 뒤 $X$, $Y$, 출력의 저항은 각각 $R_S$, $1/g_{m3}$, $R_D$예요.</p></div>
 </article><article class="topic" id="p4"><h3>P4. 밀러 정리로 구하는 능동 가지 캐스코드와 차동 증폭기의 극점</h3><p class="panel-meta">2023-1_기말-Q1 · 기출 1 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1106_Negative_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Miller's theorem을 사용해 답함</li><li>(1) 전용 (회로 (a)): $\lambda = 0$으로 가정</li><li>(2) 전용 (회로 (b), 차동 증폭기): $\lambda \neq 0$으로 가정</li><li>소자 값과 커패시턴스 값은 주어지지 않음 (답은 기호로)</li><li>(2)의 전달함수는 $V_{out}/V_{in}(s)$로 인쇄돼 있으나, 그림 (b)에는 $V_{in}$이 없고 입력이 $V_{in1}$, $V_{in2}$로 인쇄돼 있음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) 회로 (a)의 pole 주파수들을 각각 구함</li><li>(2) 차동 증폭기 회로 (b)의 pole 주파수들과 전달함수 $V_{out}/V_{in}(s)$를 각각 구함</li></ul></div><figure><img src=".assets/figures_문제설명_1106_Negative_Feedback/6cb6594fd7a728a7-fig-Q1.png" alt="그림 2023-1_기말-Q1"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>다음 증폭기에서 Miller's theorem을 사용하여 질문에 답하시오.</p><p>(1) 회로 (a)의 pole 주파수들을 각각 구하시오. 단, $\lambda = 0$으로 가정한다.</p><p>(2) 차동 증폭기 회로 (b)의 pole 주파수들과 전달함수($V_{out}/V_{in}(s)$)를 각각 구하시오. 단, $\lambda \neq 0$으로 가정한다.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 235" role="img" aria-label="회로 (a)의 고주파 모델입니다. 입력이 R_G를 지나 X에 연결됩니다. X에서 접지로 C_GS1이 있고 X와 A 사이에 C_GD1이 떠 있습니다. A에서 접지로 M1 제어 전류원, M3 제어 전류원, C_A0이 있고, A에서 출력으로 M2 제어 전류원이 위로 흐릅니다. 출력에서 접지로 1/g_m4와 C_out이 있습니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
-<path class="fig-ink" d="M24 150 H52.0 l4 -6 8 12 8 -12 8 12 8 -12 4 6 H120"/>
-<circle class="fig-dot" cx="24" cy="150" r="3.5" data-node-id="p4a-in" data-node-color="red"/>
-<text class="fig-text fig-math" x="24" y="132" text-anchor="middle" data-node-id="p4a-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="64" y="130" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">G</tspan></text>
-<circle class="fig-dot" cx="120" cy="150" r="3.5" data-node-id="p4a-x" data-node-color="blue"/>
-<text class="fig-text fig-math" x="120" y="132" text-anchor="middle" data-node-id="p4a-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M120 150 V178.5 M108 178.5 H132 M108 186.5 H132 M120 186.5 V215"/>
-<path class="fig-ink" d="M110 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="98" y="186" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
-<path class="fig-ink" d="M120 150 H185.0 M185.0 138 V162 M195.0 138 V162 M195.0 150 H260"/>
-<text class="fig-text fig-math" x="215" y="124" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
-<circle class="fig-dot" cx="260" cy="150" r="3.5" data-node-id="p4a-y" data-node-color="red"/>
-<text class="fig-text fig-math" x="270" y="136" text-anchor="start" data-node-id="p4a-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">A</tspan></text>
-<path class="fig-ink" d="M260 150 V164.5 l18 18 -18 18 -18 -18 18 -18 M260 200.5 V215"/>
-<path class="fig-ink" d="M260 172.5 V192.5 m-5 -5 l5 5 5 -5"/>
-<path class="fig-ink" d="M250 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="288" y="185" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M260 150 H470"/>
-<circle class="fig-dot" cx="360" cy="150" r="3.5" data-node-id="p4a-y" data-node-color="red"/>
-<path class="fig-ink" d="M360 150 V164.5 l18 18 -18 18 -18 -18 18 -18 M360 200.5 V215"/>
-<path class="fig-ink" d="M360 172.5 V192.5 m-5 -5 l5 5 5 -5"/>
-<path class="fig-ink" d="M350 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="388" y="185" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m3</tspan>v<tspan baseline-shift="sub" font-size="78%">A</tspan></text>
-<path class="fig-ink" d="M470 150 V178.5 M458 178.5 H482 M458 186.5 H482 M470 186.5 V215"/>
-<path class="fig-ink" d="M460 215 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="492" y="186" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">A0</tspan></text>
-<path class="fig-ink" d="M260 150 V111.0 l18 -18 -18 -18 -18 18 18 18 M260 75.0 V36 H520"/>
-<path class="fig-ink" d="M260 103.0 V83.0 m-5 5 l5 -5 5 5"/>
-<text class="fig-text fig-math" x="288" y="98.0" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m2</tspan>v<tspan baseline-shift="sub" font-size="78%">A</tspan></text>
-<circle class="fig-dot" cx="360" cy="36" r="3.5" data-node-id="p4a-out" data-node-color="blue"/>
-<path class="fig-ink" d="M360 36 V50.0 l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3 V100"/>
-<path class="fig-ink" d="M350 100 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="376" y="72" text-anchor="start">1/g<tspan baseline-shift="sub" font-size="78%">m4</tspan></text>
-<circle class="fig-dot" cx="430" cy="36" r="3.5" data-node-id="p4a-out" data-node-color="blue"/>
-<path class="fig-ink" d="M430 36 V64.0 M418 64.0 H442 M418 72.0 H442 M430 72.0 V100"/>
-<path class="fig-ink" d="M420 100 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="452" y="72" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="520" cy="36" r="3.5" data-node-id="p4a-out" data-node-color="blue"/>
-<text class="fig-text fig-math" x="520" y="18" text-anchor="middle" data-node-id="p4a-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<text class="fig-loc" x="268" y="120" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text></svg><figcaption class="circuit-state">(1) 회로 (a)의 소신호 회로. $C_{A0}$는 밀러 성분을 더하기 전 내부 노드의 접지 커패시턴스예요.</figcaption></figure>
+<figure class="figure circuit" data-circuit-group="p4-ab" data-circuit-state="(a) 캐스코드 + M3"><svg id="p4-fig-p4a-orig" viewBox="0 0 480 228" role="img" aria-label="회로 (a) 원 회로(NMOS M1, M2, M3와 다이오드 연결 PMOS M4, R G)에 내부 기생 커패시터를 직접 덧그린 회로. 입력 노드 X에서 접지로 C GS1, X와 내부 노드 A 사이에 브리지 C GD1, A에서 접지로 C A0, 출력에서 접지로 C out이 연결되어 있다."><path class="fig-ink" d="M164 18H322"/><text class="fig-text fig-math" x="328" y="22">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><g data-symbol="pmos"><path class="fig-ink" d="M262 46H268 M268 34V58 M273 31V61 M273 35H286V30 M273 57H286V62 M281 31.5L275.5 35L281 38.5"/></g><path class="fig-ink" d="M286 18V30"/><path class="fig-ink" d="M286 62V72"/><path class="fig-ink" d="M262 46H248V72H286"/><text class="fig-text fig-math" x="298" y="50">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text><g data-symbol="nmos"><path class="fig-ink" d="M262 100H268 M268 88V112 M273 85V115 M273 89H286V84 M273 111H286V116 M278 107.5L283.5 111L278 114.5"/></g><path class="fig-ink" d="M286 72V84"/><text class="fig-text fig-math" x="298" y="104">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><path class="fig-ink" d="M232 100H262"/><circle class="fig-dot" cx="232" cy="100" r="3.5"/><text class="fig-text fig-math" x="224" y="104" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b1</tspan></text><g data-symbol="nmos"><path class="fig-ink" d="M262 162H268 M268 150V174 M273 147V177 M273 151H286V146 M273 173H286V178 M278 169.5L283.5 173L278 176.5"/></g><path class="fig-ink" d="M286 116V146"/><path class="fig-ink" d="M286 178V208"/><g data-symbol="gnd"><path class="fig-ink" d="M277 208H295 M280.5 212.5H291.5 M283.8 217H288.2"/></g><text class="fig-text fig-math" x="298" y="166">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><g data-symbol="nmos"><path class="fig-ink" d="M172 54H178 M178 42V66 M183 39V69 M183 43H196V38 M183 65H196V70 M188 61.5L193.5 65L188 68.5"/></g><path class="fig-ink" d="M196 18V38"/><path class="fig-ink" d="M196 70V130H286"/><text class="fig-text fig-math" x="208" y="58">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text><path class="fig-ink" d="M142 54H172"/><circle class="fig-dot" cx="142" cy="54" r="3.5"/><text class="fig-text fig-math" x="134" y="58" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b2</tspan></text><g data-symbol="res"><path class="fig-ink" d="M28 162H50 L52.6667 157 L58 167 L63.3333 157 L68.6667 167 L74 157 L79.3333 167 L82 162H104"/></g><text class="fig-text fig-math" x="66" y="146" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">G</tspan></text><path class="fig-ink" d="M104 162H262"/><g data-symbol="cap"><path class="fig-ink" d="M124 162V181.5 M124 188.5V208"/><path class="fig-accent" d="M116 181.5H132 M116 188.5H132"/></g><g data-symbol="gnd"><path class="fig-ink" d="M115 208H133 M118.5 212.5H129.5 M121.8 217H126.2"/></g><text class="fig-text fig-math" x="108" y="189" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text><path class="fig-ink" d="M124 162V130H136"/><g data-symbol="cap"><path class="fig-ink" d="M136 130H153.5 M160.5 130H178"/><path class="fig-accent" d="M153.5 122V138 M160.5 122V138"/></g><path class="fig-ink" d="M178 130H196"/><text class="fig-text fig-math" x="157" y="112" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text><path class="fig-ink" d="M286 130H352"/><g data-symbol="cap"><path class="fig-ink" d="M352 130V165.5 M352 172.5V208"/><path class="fig-accent" d="M344 165.5H360 M344 172.5H360"/></g><g data-symbol="gnd"><path class="fig-ink" d="M343 208H361 M346.5 212.5H357.5 M349.8 217H354.2"/></g><text class="fig-text fig-math" x="368" y="173">C<tspan baseline-shift="sub" font-size="78%">A0</tspan></text><path class="fig-ink" d="M286 72H454"/><g data-symbol="cap"><path class="fig-ink" d="M418 72V102.5 M418 109.5V140"/><path class="fig-accent" d="M410 102.5H426 M410 109.5H426"/></g><g data-symbol="gnd"><path class="fig-ink" d="M409 140H427 M412.5 144.5H423.5 M415.8 149H420.2"/></g><text class="fig-text fig-math" x="434" y="110">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="28" cy="162" r="3.5" data-node="p4a-in" data-node-color="red"/><text class="fig-text fig-math" x="28" y="148" text-anchor="middle" data-node="p4a-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="124" cy="162" r="3.5" data-node="p4a-x" data-node-color="blue"/><text class="fig-text fig-math" x="112" y="148" text-anchor="end" data-node="p4a-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text><circle class="fig-dot" cx="196" cy="130" r="3.5" data-node="p4a-y" data-node-color="red"/><circle class="fig-dot" cx="286" cy="130" r="3.5" data-node="p4a-y" data-node-color="red"/><text class="fig-text fig-math" x="314" y="117" data-node="p4a-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">A</tspan></text><circle class="fig-dot" cx="286" cy="72" r="3.5" data-node="p4a-out" data-node-color="blue"/><circle class="fig-dot" cx="454" cy="72" r="3.5" data-node="p4a-out" data-node-color="blue"/><text class="fig-text fig-math" x="454" y="58" text-anchor="middle" data-node="p4a-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-loc" x="240" y="147" font-size="16" text-anchor="middle">㉠</text></svg><figcaption class="circuit-state">(1) 회로 (a) 원 회로와 내부 기생 커패시터. $C_{A0}$는 밀러 성분을 더하기 전 내부 노드의 접지 커패시턴스예요.</figcaption></figure>
+<figure class="figure circuit" data-circuit-group="p4-ab" data-circuit-state="(b) 차동 반회로"><svg id="p4-svg2-fig-p4b-orig" viewBox="0 0 480 212" role="img" aria-label="회로 (b)의 왼쪽 차동 반회로 원 회로(NMOS M1, M3, PMOS M5, R S)에 내부 기생 커패시터를 직접 덧그린 회로. M1 소스는 차동 가상 접지이고, 입력 노드 X에서 접지로 C GS1, X와 출력 v o1 사이에 브리지 C GD1, 출력에서 접지로 C o0가 연결되어 있다."><path class="fig-ink" d="M164 18H322"/><text class="fig-text fig-math" x="328" y="22">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><g data-symbol="nmos"><path class="fig-ink" d="M262 56H268 M268 44V68 M273 41V71 M273 45H286V40 M273 67H286V72 M278 63.5L283.5 67L278 70.5"/></g><path class="fig-ink" d="M286 18V40"/><path class="fig-ink" d="M262 56H248V18"/><text class="fig-text fig-math" x="298" y="60">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text><g data-symbol="nmos"><path class="fig-ink" d="M262 136H268 M268 124V148 M273 121V151 M273 125H286V120 M273 147H286V152 M278 143.5L283.5 147L278 150.5"/></g><path class="fig-ink" d="M286 72V120"/><path class="fig-ink" d="M286 152V192"/><g data-symbol="gnd"><path class="fig-ink" d="M277 192H295 M280.5 196.5H291.5 M283.8 201H288.2"/></g><text class="fig-text fig-math" x="298" y="140">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><g data-symbol="pmos"><path class="fig-ink" d="M170 56H176 M176 44V68 M181 41V71 M181 45H194V40 M181 67H194V72 M189 41.5L183.5 45L189 48.5"/></g><path class="fig-ink" d="M194 18V40"/><path class="fig-ink" d="M194 72V94H286"/><text class="fig-text fig-math" x="206" y="60">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text><path class="fig-ink" d="M140 56H170"/><circle class="fig-dot" cx="140" cy="56" r="3.5"/><text class="fig-text fig-math" x="132" y="60" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b1</tspan></text><g data-symbol="res"><path class="fig-ink" d="M28 136H50 L52.6667 131 L58 141 L63.3333 131 L68.6667 141 L74 131 L79.3333 141 L82 136H104"/></g><text class="fig-text fig-math" x="66" y="120" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M104 136H262"/><g data-symbol="cap"><path class="fig-ink" d="M124 136V160.5 M124 167.5V192"/><path class="fig-accent" d="M116 160.5H132 M116 167.5H132"/></g><g data-symbol="gnd"><path class="fig-ink" d="M115 192H133 M118.5 196.5H129.5 M121.8 201H126.2"/></g><text class="fig-text fig-math" x="108" y="168" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text><path class="fig-ink" d="M124 136V94H136"/><g data-symbol="cap"><path class="fig-ink" d="M136 94H153.5 M160.5 94H178"/><path class="fig-accent" d="M153.5 86V102 M160.5 86V102"/></g><path class="fig-ink" d="M178 94H194"/><text class="fig-text fig-math" x="157" y="76" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text><path class="fig-ink" d="M286 94H446"/><g data-symbol="cap"><path class="fig-ink" d="M378 94V139.5 M378 146.5V192"/><path class="fig-accent" d="M370 139.5H386 M370 146.5H386"/></g><g data-symbol="gnd"><path class="fig-ink" d="M369 192H387 M372.5 196.5H383.5 M375.8 201H380.2"/></g><text class="fig-text fig-math" x="394" y="147">C<tspan baseline-shift="sub" font-size="78%">o0</tspan></text><circle class="fig-dot" cx="28" cy="136" r="3.5" data-node="p4b-in" data-node-color="red"/><text class="fig-text fig-math" x="28" y="122" text-anchor="middle" data-node="p4b-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in1</tspan></text><circle class="fig-dot" cx="124" cy="136" r="3.5" data-node="p4b-x" data-node-color="blue"/><text class="fig-text fig-math" x="112" y="122" text-anchor="end" data-node="p4b-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text><circle class="fig-dot" cx="194" cy="94" r="3.5" data-node="p4b-out" data-node-color="red"/><circle class="fig-dot" cx="286" cy="94" r="3.5" data-node="p4b-out" data-node-color="red"/><circle class="fig-dot" cx="446" cy="94" r="3.5" data-node="p4b-out" data-node-color="red"/><text class="fig-text fig-math" x="446" y="80" text-anchor="middle" data-node="p4b-out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">o1</tspan></text><text class="fig-loc" x="332" y="80" font-size="16" text-anchor="middle">㉡</text></svg><figcaption class="circuit-state">(2) 회로 (b) 차동 반회로 원 회로와 내부 기생 커패시터. 출력 부하 가지에 $M_3$와 $M_5$의 저항이 들어가고, $C_{o0}$는 밀러 분리 전 출력 접지 커패시턴스예요.</figcaption></figure>
 <div data-subpart="1"><h4>(1) 두 공통 게이트 소스의 병렬 부하</h4><div data-answer-step="Q1 원 회로의 내부 이득"><p><span class="loc">㉠</span> $A$에서 보면 $M_2$와 $M_3$의 소스가 모두 AC 접지 쪽의 경로를 만들어요. $\lambda=0$이고 몸체 효과를 무시하면 두 입력 저항은 병렬이에요.</p>$$R_A=(1/g_{m2})\parallel(1/g_{m3})=1/(g_{m2}+g_{m3})$$
 $$A_{XA}=v_A/v_X=-g_{m1}R_A$$
 </div><div data-answer-step="밀러 분리 전후의 회로"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 181" role="img" aria-label="왼쪽은 X와 A 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 A에 각각 접지로 연결된 밀러 커패시터입니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
@@ -1039,39 +987,6 @@ $$C_{out}=C_{GD2}+C_{DB2}+C_{GS4}+C_{DB4}$$
 $$|\omega_{p,A}|\simeq1/(R_A C_A)$$
 $$|\omega_{p,out}|\simeq g_{m4}/C_{out}$$
 </div></div>
-<figure class="figure circuit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 170" role="img" aria-label="회로 (b)의 왼쪽 반회로 고주파 모델입니다. 입력이 R_S를 지나 X에 연결되고 X에서 접지로 C_GS1이 있습니다. X와 출력 사이에 C_GD1이 떠 있습니다. 출력에서 접지로 왼쪽부터 M1 제어 전류원, r_O1, 부하 저항 R_L 프라임, C_o0이 병렬로 있고 맨 오른쪽이 출력 단자입니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
-<path class="fig-ink" d="M24 60 H52.0 l4 -6 8 12 8 -12 8 12 8 -12 4 6 H120"/>
-<circle class="fig-dot" cx="24" cy="60" r="3.5" data-node-id="p4b-in" data-node-color="red"/>
-<text class="fig-text fig-math" x="24" y="42" text-anchor="middle" data-node-id="p4b-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in1</tspan></text>
-<text class="fig-text fig-math" x="64" y="40" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-<circle class="fig-dot" cx="120" cy="60" r="3.5" data-node-id="p4b-x" data-node-color="blue"/>
-<text class="fig-text fig-math" x="120" y="42" text-anchor="middle" data-node-id="p4b-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M120 60 V101.0 M108 101.0 H132 M108 109.0 H132 M120 109.0 V150"/>
-<path class="fig-ink" d="M110 150 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="98" y="110" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
-<path class="fig-ink" d="M120 60 H185.0 M185.0 48 V72 M195.0 48 V72 M195.0 60 H260"/>
-<text class="fig-text fig-math" x="190" y="34" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
-<circle class="fig-dot" cx="260" cy="60" r="3.5" data-node-id="p4b-out" data-node-color="red"/>
-<path class="fig-ink" d="M260 60 V87.0 l18 18 -18 18 -18 -18 18 -18 M260 123.0 V150"/>
-<path class="fig-ink" d="M260 95.0 V115.0 m-5 -5 l5 5 5 -5"/>
-<path class="fig-ink" d="M250 150 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="232" y="110" text-anchor="end">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-<path class="fig-ink" d="M260 60 H510"/>
-<circle class="fig-dot" cx="320" cy="60" r="3.5" data-node-id="p4b-out" data-node-color="red"/>
-<circle class="fig-dot" cx="390" cy="60" r="3.5" data-node-id="p4b-out" data-node-color="red"/>
-<circle class="fig-dot" cx="460" cy="60" r="3.5" data-node-id="p4b-out" data-node-color="red"/>
-<path class="fig-ink" d="M320 60 V87.0 l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3 V150"/>
-<path class="fig-ink" d="M310 150 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="336" y="112" text-anchor="start">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
-<path class="fig-ink" d="M390 60 V87.0 l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3 V150"/>
-<path class="fig-ink" d="M380 150 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="406" y="112" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">L</tspan>'</text>
-<path class="fig-ink" d="M460 60 V101.0 M448 101.0 H472 M448 109.0 H472 M460 109.0 V150"/>
-<path class="fig-ink" d="M450 150 h20 m-16 5 h12 m-8 5 h4"/>
-<text class="fig-text fig-math" x="482" y="112" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">o0</tspan></text>
-<circle class="fig-dot" cx="510" cy="60" r="3.5" data-node-id="p4b-out" data-node-color="red"/>
-<text class="fig-text fig-math" x="510" y="42" text-anchor="middle" data-node-id="p4b-out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">o1</tspan></text>
-<text class="fig-loc" x="475" y="35" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉡</text></svg><figcaption class="circuit-state">(2) 회로 (b)의 차동 반회로. 출력의 부하 가지에 $M_3$와 $M_5$의 저항이 들어가요.</figcaption></figure>
 <div data-subpart="2"><h4>(2) 유한 출력저항을 보존한 차동 반회로</h4><div data-answer-step="저주파 이득"><p><span class="loc">㉡</span> 순수 차동 입력에서 꼬리 전압은 고정돼요. $M_3$의 게이트와 드레인은 AC 접지이고, $M_5$의 게이트와 소스도 AC 접지예요. 따라서 $M_3$ 소스 저항, $r_{O5}$, $r_{O1}$이 반회로 출력에 병렬로 걸려요.</p>$$R_{out}=(1/g_{m3})\parallel r_{O3}\parallel r_{O5}\parallel r_{O1}$$
 $$A_v=v_{o1}/v_{in1}=-g_{m1}R_{out}$$
 </div><div data-answer-step="밀러 분리 전후의 회로"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 181" role="img" aria-label="왼쪽은 X와 출력 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 출력에 각각 접지로 연결된 밀러 커패시터입니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
@@ -2059,6 +1974,102 @@ $$X_{F,\mathrm{pk}}=K Y_{\mathrm{pk}}=(250/127)\,\mathrm{mV}\approx1.97\,\mathrm
           });
         });
 
+        // ---------- 같은 자리 회로 전환 위젯 (data-circuit-group) ----------
+        const circuitSwitchers = [];
+        document.querySelectorAll('main .layer').forEach((layer) => {
+          const children = Array.from(layer.children);
+          let i = 0;
+          while (i < children.length) {
+            const el = children[i];
+            const group = el.matches('figure.circuit[data-circuit-group]') ? el.dataset.circuitGroup : '';
+            if (!group) { i += 1; continue; }
+            const figs = [el];
+            while (i + figs.length < children.length) {
+              const nxt = children[i + figs.length];
+              if (nxt.matches('figure.circuit[data-circuit-group]') && nxt.dataset.circuitGroup === group) figs.push(nxt);
+              else break;
+            }
+            i += figs.length;
+            if (figs.length < 2) continue;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'circuit-switcher';
+            wrap.dataset.circuitGroup = group;
+            figs[0].before(wrap);
+            const controls = document.createElement('div');
+            controls.className = 'circuit-tabs-wrap';
+            wrap.appendChild(controls);
+            figs.forEach((f) => wrap.appendChild(f));
+
+            const cases = [];
+            const states = [];
+            figs.forEach((f) => {
+              const c = (f.dataset.circuitCase || '').trim();
+              const s = (f.dataset.circuitState || '').trim();
+              if (c && !cases.includes(c)) cases.push(c);
+              if (s && !states.includes(s)) states.push(s);
+            });
+            let curCase = cases[0] || '';
+            let curState = states[0] || '';
+
+            function makeBar(items, label, getVal, setVal) {
+              const bar = document.createElement('div');
+              bar.className = 'circuit-tabs';
+              bar.setAttribute('role', 'tablist');
+              bar.setAttribute('aria-label', label);
+              const btns = items.map((text) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'circuit-tab';
+                b.setAttribute('role', 'tab');
+                b.textContent = text;
+                b.addEventListener('click', () => { setVal(text); apply(); });
+                bar.appendChild(b);
+                return b;
+              });
+              bar.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const at = items.indexOf(getVal());
+                const next = (at + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length;
+                setVal(items[next]);
+                apply();
+                btns[next].focus();
+              });
+              controls.appendChild(bar);
+              return btns;
+            }
+
+            const caseBtns = cases.length > 1 ? makeBar(cases, '회로 선택', () => curCase, (v) => { curCase = v; }) : [];
+            const stateBtns = states.length > 1 ? makeBar(states, '변환 상태 선택', () => curState, (v) => { curState = v; }) : [];
+
+            function apply() {
+              caseBtns.forEach((b, idx) => {
+                const on = cases[idx] === curCase;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              stateBtns.forEach((b, idx) => {
+                const on = states[idx] === curState;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              let shown = false;
+              figs.forEach((f) => {
+                const c = (f.dataset.circuitCase || '').trim();
+                const s = (f.dataset.circuitState || '').trim();
+                const match = (!cases.length || c === curCase) && (!states.length || s === curState);
+                f.hidden = !(match && !shown);
+                if (match && !shown) shown = true;
+              });
+            }
+            function showAll() { figs.forEach((f) => { f.hidden = false; }); }
+            apply();
+            circuitSwitchers.push({ apply, showAll });
+          }
+        });
+
         // ---------- 인쇄: 문제를 모든 문항의 해설 위에 펼친다 ----------
         function mountForPrint() {
           Object.keys(panes).forEach((id) => {
@@ -2068,11 +2079,16 @@ $$X_{F,\mathrm{pk}}=K Y_{\mathrm{pk}}=(250/127)\,\mathrm{mV}\approx1.97\,\mathrm
             panes[id].hidden = false;
             if (origs[id]) { panes[id].appendChild(origs[id]); origs[id].open = true; origs[id].hidden = false; }
           });
+          circuitSwitchers.forEach((sw) => sw.showAll());
+        }
+        function restoreFromPrint() {
+          mountPanes();
+          circuitSwitchers.forEach((sw) => sw.apply());
         }
         const printMq = matchMedia('print');
-        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : mountPanes()));
+        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : restoreFromPrint()));
         window.addEventListener('beforeprint', mountForPrint);
-        window.addEventListener('afterprint', mountPanes);
+        window.addEventListener('afterprint', restoreFromPrint);
 
         tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
         tabList.addEventListener('keydown', (e) => {

@@ -415,13 +415,13 @@ BJT 입력에는 $r_\pi$와 $C_\pi$가 나란히 있지만, $f_T$ 근처의 높�
 
 예를 들어 $\beta=100$이면 $f_T$에서 $C_\pi$의 임피던스가 $r_\pi$의 1/100이라, $r_\pi$로 가는 전류는 약 1/100뿐이어서 MOS 식의 $C_{GS}$ 자리에 $C_\pi$를 넣으면 돼요.
 
-![BJT 트랜싯 주파수 측정 소신호 회로. 왼쪽 입력 전류원 I in이 입력 노드 v pi에 연결되고, 그 노드에서 r pi와 강조된 선의 C pi가 각각 접지로 나란히 내려간다. 오른쪽에는 g m v pi 종속 전류원이 위쪽 도선과 접지 사이에 있고, 위쪽 도선은 맨 오른쪽에서 접지로 단락되며 I out 화살표가 왼쪽을 향한다](figures_1028/fig-ft-bjt.svg)
+![BJT 트랜싯 주파수 측정 원 회로. 왼쪽 입력 전류원 I in이 입력 노드 v 파이로 들어가 베이스–접지 사이에 r 파이와 강조된 C 파이가 병렬로 연결된다. NPN 트랜지스터 Q1의 이미터는 접지이고, 컬렉터는 오른쪽 AC 접지로 단락되어 출력 전류 I out이 흐른다.](figures_1028/fig-ft-bjt.svg)
 
 *출력이 AC 접지라 양 끝 전압이 0인 $r_o$와 작은 $C_\mu$, 양 끝이 접지인 $C_{CS}$는 그림에서 뺐어요.*
 
 **정확히 말하면**
 
-![BJT 트랜싯 주파수 측정 소신호 회로. 왼쪽 I in이 ㉠ 입력 노드 V 파이로 들어가 r 파이와 강조된 C 파이가 접지로 병렬 연결된다. 오른쪽 g m V 파이 전류원의 컬렉터는 ㉡ AC 접지로 단락되어 I out이 흐른다.](figures_1028/fig-circuit-ft-bjt.svg)
+![BJT 트랜싯 주파수 측정 원 회로. 왼쪽 입력 전류원 I in이 ㉠ 입력 노드 V 파이로 들어가 r 파이와 강조된 기생 커패시터 C 파이가 베이스–접지 사이에 병렬로 붙는다. NPN 트랜지스터 Q1의 이미터는 접지이고, 컬렉터는 ㉡ AC 접지로 단락되어 출력 전류 I out이 흐른다.](figures_1028/fig-circuit-ft-bjt.svg)
 
 *㉠ 입력 병렬 $r_\pi\parallel(1/sC_\pi)$ · ㉡ 컬렉터 AC 접지 단락 출력 $I_{out}$ (강의노트 L05 s24·s21)*
 
@@ -758,7 +758,7 @@ $g_mR_L=10$이면 $C_{GD}=80\,\mathrm{fF}$가 입력에서 $11\times80=880\,\mat
 
 **정확히 말하면**
 
-![CS 단 소신호 고주파 모델. ㉠ 플로팅 C GD가 ㉡ 입력 노드 X와 ㉢ 출력 노드 V out 사이에 걸려 있고, 입력에는 R S와 C GS, 출력에는 g m V X, C DB, R L이 병렬이다.](figures_1028/fig-circuit-cs-miller.svg)
+![밀러 근사용 CS 단 원 회로와 기생 커패시터. 입력 V in에서 R S를 거쳐 ㉡ 입력 노드 X(V X)에 C GS가 접지로 붙고, ㉠ 플로팅 C GD가 X와 출력 V out 사이에 걸린다. NMOS M1의 드레인 ㉢ 출력 노드 V out에는 R L(V DD 연결)과 C DB가 붙는다.](figures_1028/fig-circuit-cs-miller.svg)
 
 *㉠ 플로팅 $C_{GD}$ · ㉡ 입력 노드 X($R_S, C_{GS}+C_1$) · ㉢ 출력 노드 $V_{out}$($R_L, C_{DB}+C_2$) (강의노트 L05 s28)*
 
@@ -957,7 +957,7 @@ $R_S=1\,\mathrm{k\Omega}$, $r_\pi=2.6\,\mathrm{k\Omega}$이면 입력 노드 저
 
 **정확히 말하면**
 
-![CE 단 소신호 고주파 모델. ㉠ 베이스 노드 V 파이에 R S와 C 파이, 그리고 MOS에 없는 r 파이가 붙고, ㉡ C 뮤가 출력과 이어진다. ㉢ 출력 노드에는 g m V 파이, C CS, R L이 병렬이다.](figures_1028/fig-circuit-ce-miller.svg)
+![밀러 근사용 CE 단 원 회로와 기생 커패시터. ㉠ 베이스 노드 V 파이에 R S와 병렬 r 파이·C 파이가 붙고, ㉡ 플로팅 C 뮤가 베이스와 출력 컬렉터를 잇는다. NPN Q1의 컬렉터 ㉢ 출력 노드 V out에는 R L(V CC 연결)과 C CS가 붙는다.](figures_1028/fig-circuit-ce-miller.svg)
 
 *㉠ 베이스 노드 $V_\pi$($R_S\parallel r_\pi, C_\pi$) · ㉡ 플로팅 $C_\mu$ · ㉢ 출력 노드 $V_{out}$($R_L, C_{CS}$) (강의노트 L05 s29)*
 
@@ -1505,7 +1505,7 @@ $C_{GD}$가 작아 영점이 매우 높으므로 관심 대역에서는 영향�
 
 **정확히 말하면**
 
-![주극점 근사의 대상 CS 단 모델. ㉠ 입력 노드 X의 R S·C GS와 밀러 결합 C GD, ㉡ 출력 노드 V out의 R L·C DB·C GD가 분모 계수 a와 b를 만든다.](figures_1028/fig-circuit-cs-dominant.svg)
+![주극점 근사의 대상 CS 단 원 회로와 기생 커패시터. ㉠ 입력 노드 X의 R S·C GS와 밀러 결합 C GD(강조색), ㉡ 출력 노드 V out의 R L·C DB(빨간색)·C GD가 분모 계수 a와 b를 만든다.](figures_1028/fig-circuit-cs-dominant.svg)
 
 *㉠ 입력 노드 X($R_S,C_{GS},C_{GD}$) · ㉡ 출력 노드 $V_{out}$($R_L,C_{DB},C_{GD}$) (강의노트 L05 s31·s33)*
 
@@ -1664,7 +1664,7 @@ $\frac{1}{b}$의 분모는 시간 상수 세 개의 합이고, 세 번째 항 $R
 
 **정확히 말하면**
 
-![b의 세 항을 회로 위치와 대응한 CS 단 모델. ㉠ 입력 쪽 R S·C GS·C GD가 앞 두 항(밀러 입력 시간 상수)을 만들고, ㉡ 출력 쪽 R L·C DB·C GD가 세 번째 항을 만든다.](figures_1028/fig-circuit-miller-link.svg)
+![b의 세 항을 회로 위치와 대응한 CS 단 원 회로와 기생 커패시터. ㉠ 입력 쪽 R S·C GS·C GD(강조색)가 앞 두 항(밀러 입력 시간 상수)을 만들고, ㉡ 출력 쪽 R L·C DB(빨간색)·C GD가 세 번째 항을 만든다.](figures_1028/fig-circuit-miller-link.svg)
 
 *㉠ 앞 두 항(입력 쪽 $R_S,C_{GS},C_{GD}$) · ㉡ 세 번째 항(출력 쪽 $R_L,C_{DB},C_{GD}$) (강의노트 L05 s28·s33)*
 
@@ -1797,7 +1797,7 @@ $R_L(C_{GD}+C_{DB})\ll R_S[C_{GS}+(1+g_mR_L)C_{GD}]$일 때만 두 식이 같아
 
 **정확히 말하면**
 
-![세 방법 비교 예제의 CS 단 회로. 왼쪽 V in에 ㉠ R S = 200 옴이 연결되고, ㉡ M1의 소스는 접지, 드레인에 ㉢ R L = 2 킬로옴과 출력 V out이 연결된다.](figures_1028/fig-circuit-cs-compare.svg)
+![세 방법 비교 예제의 CS 단 원 회로와 기생 커패시터. 왼쪽 V in에 ㉠ R S = 200 옴이 연결되고, ㉡ NMOS M1(g m 역수 = 150 옴) 주변에 C GS, C GD, C DB 기생 커패시터가 붙는다. 드레인에는 ㉢ R L = 2 킬로옴과 출력 V out이 연결된다.](figures_1028/fig-circuit-cs-compare.svg)
 
 *㉠ 신호원 저항 $R_S=200\,\Omega$ · ㉡ $M_1$($g_m^{-1}=150\,\Omega$) · ㉢ 부하 $R_L=2\,\mathrm{k\Omega}$·$V_{out}$ (강의노트 L05 s34)*
 

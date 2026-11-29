@@ -537,6 +537,32 @@
       .js .layer .circuit figcaption:not(.circuit-state), .circuit-state .circuit-key { display: none; }
       .js .layer .circuit:has(.circuit-state) svg { max-height: min(25dvh, 180px); }
     }
+    /* 같은 자리 회로 전환 위젯 (data-circuit-group) */
+    .circuit-tabs-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s2); }
+    .circuit-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .circuit-tab { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink-2); font: 600 var(--fs-label)/1.3 var(--font); cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .circuit-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-btn); }
+    @media (hover: hover) {
+      .circuit-tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink-2); }
+    }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit-switcher { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit-switcher > .circuit { position: static; margin: 0; padding: 0; border-bottom: 0; }
+      .js .layer .circuit-switcher > .circuit svg { display: block; max-width: 560px; max-height: min(32dvh, 260px); height: auto; margin: 0 auto; }
+    }
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit-switcher > .circuit svg { max-width: 560px; max-height: min(34dvh, 280px); height: auto; }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit-switcher > .circuit svg { max-height: min(28dvh, 210px); }
+      .circuit-tab { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+    }
+    @media print {
+      .circuit-tabs-wrap { display: none; }
+      .circuit-switcher > .circuit { display: block !important; margin: var(--s4) 0; }
+    }
     svg .fig-loc { fill: var(--prof); }
     .layer .loc, .circuit .loc { font-weight: 700; color: var(--prof); }
   </style>
@@ -614,9 +640,144 @@
 <p class="sum-lead">$R_F$의 출력 쪽 끝은 출력 전압을 읽고, 입력 쪽 끝은 입력 전류원과 한 노드에서 만나요.</p>
 </div>
 </article><article class="topic" id="p2"><h3>P2. 전류 입력 귀환 증폭기 네 개의 감지·반송 방식</h3><p class="panel-meta">P12.20 · 장말문제 12.20 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(d) 각 증폭기의 감지 방식과 반송 방식</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/7f164869d6296646-fig12-87.png" alt="그림 P12.20"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.87.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 -18 540 398" role="img" aria-label="네 회로의 M1과 반송 트랜지스터 M2. (a)는 소스 팔로워, (b)와 (d)는 게이트로 출력을 받는 PMOS, (c)는 소스로 출력을 받는 PMOS예요."><g transform="translate(0 0)"><text class="fig-text fig-math" x="4" y="17">(a)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/><circle class="fig-ink" cx="25" cy="150" r="10"/><path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(270 0)"><text class="fig-text fig-math" x="4" y="17">(b)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/><circle class="fig-ink" cx="25" cy="150" r="10"/><path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(0 190)"><text class="fig-text fig-math" x="4" y="17">(c)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/><circle class="fig-ink" cx="25" cy="150" r="10"/><path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/><path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/><circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/><text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(270 190)"><text class="fig-text fig-math" x="4" y="17">(d)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/><circle class="fig-ink" cx="25" cy="150" r="10"/><path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/><path class="fig-ink" d="M209 99h12 M184 109v10H82"/><text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/><text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><text class="fig-loc" x="160" y="84" font-size="17">㉠</text><text class="fig-loc" x="145" y="235" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">각 회로에서 출력과 입력 노드 $X$ 사이를 잇는 $M_2$의 두 단자를 보세요.</figcaption>
+<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(a)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(a) 회로: 공통 소스 M1과 NMOS 소스 팔로워 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 소스가 입력 노드 X에 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(a)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
+<circle class="fig-ink" cx="25" cy="150" r="10"/>
+<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
+<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="160" y="84" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(a) $M_2$가 NMOS 소스 팔로워로 게이트에서 $v_{out}$을 감지해 소스로 $X$에 반송</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(b)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(b) 회로: 공통 소스 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 드레인이 입력 노드 X에 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(b)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
+<circle class="fig-ink" cx="25" cy="150" r="10"/>
+<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
+<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="160" y="84" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(b) $M_2$가 PMOS로 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(c)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(c) 회로: 공통 소스 M1과 소스 입력 PMOS 반송 트랜지스터 M2. M2의 게이트는 V_b로 고정되고 소스가 출력 v_out에 연결돼 드레인으로 X에 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(c)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
+<circle class="fig-ink" cx="25" cy="150" r="10"/>
+<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
+<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/>
+<path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/>
+<circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/>
+<text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+<text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="145" y="45" font-size="17">㉡</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(c) $M_2$가 바이어스된 게이트의 PMOS로 소스에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(d)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(d) 회로: 공통 게이트 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M1은 소스로 X의 신호를 받고, M2는 게이트로 v_out을 감지해 드레인으로 X에 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(d)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
+<circle class="fig-ink" cx="25" cy="150" r="10"/>
+<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
+<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/>
+<path class="fig-ink" d="M209 99h12 M184 109v10H82"/>
+<text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/>
+<text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="150" y="84" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(d) 순방향 $M_1$이 공통 게이트이고, PMOS $M_2$가 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
 </figure>
 <div data-subpart="main">
 <h4>반송 트랜지스터의 두 단자</h4>
@@ -858,9 +1019,140 @@ $$\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{D1}$$
 <p class="sum-lead">출력이 내려가면 $M_2$가 입력에서 빼는 전류가 줄어 처음의 입력 전압 상승을 강화해요.</p>
 </div>
 </article><article class="topic" id="p8"><h3>P8. R_S 입력 귀환 단 네 개의 귀환 극성</h3><p class="panel-meta">P12.22 · 장말문제 12.22 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><h4>주어진 조건</h4><div data-source-field="conditions"></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(d) 각 단의 귀환 극성 (부귀환인지 정귀환인지)</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/ebf1de46ec9b36dd-fig12-89.png" alt="그림 P12.22"></figure></div><details class="original" data-original-problem="p8"><summary>원문 보기</summary><p>Determine the polarity of feedback in each of the stages illustrated in Fig. 12.89.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 -18 540 398" role="img" aria-label="네 회로의 M1과 반송 트랜지스터 M2. (a)는 소스 팔로워, (b)와 (d)는 게이트로 출력을 받는 PMOS, (c)는 소스로 출력을 받는 PMOS예요."><g transform="translate(0 0)"><text class="fig-text fig-math" x="4" y="17">(a)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/><circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/><text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(270 0)"><text class="fig-text fig-math" x="4" y="17">(b)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/><circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/><text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(0 190)"><text class="fig-text fig-math" x="4" y="17">(c)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/><circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/><text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/><path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/><path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/><path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/><circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/><text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><g transform="translate(270 190)"><text class="fig-text fig-math" x="4" y="17">(d)</text><path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/><circle class="fig-ink" cx="184" cy="37" r="10"/><path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/><text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M82 119v21 M82 160v8"/><circle class="fig-ink" cx="82" cy="150" r="10"/><path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/><circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/><text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/><path class="fig-ink" d="M209 99h12 M184 109v10H82"/><text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/><text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/><path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/><text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/><text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text><circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/></g><text class="fig-loc" x="132" y="135" font-size="17">㉠</text><text class="fig-loc" x="427" y="272" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">같은 입력 저항을 통해 $X$를 조금 올렸을 때의 네 가지 연결</figcaption>
+<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(a)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(a) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, NMOS 소스 팔로워 M2가 v_out에서 X로 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(a)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
+<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
+<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(a) 공통 소스 $M_1$ + NMOS 소스 팔로워 $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(b)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(b) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(b)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
+<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
+<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(b) 공통 소스 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 증가 → 정귀환)</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(c)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(c) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 소스 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(c)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
+<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
+<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
+<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
+<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
+<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/>
+<path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/>
+<circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/>
+<text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+<text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(c) 공통 소스 $M_1$ + 소스 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(d)">
+<svg viewBox="0 0 360 202" role="img" aria-label="(d) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 게이트 M1 소스에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
+<g transform="translate(52 18)">
+<text class="fig-text fig-math" x="4" y="17">(d)</text>
+<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
+<circle class="fig-ink" cx="184" cy="37" r="10"/>
+<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
+<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<path class="fig-ink" d="M82 119v21 M82 160v8"/>
+<circle class="fig-ink" cx="82" cy="150" r="10"/>
+<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
+<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
+<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
+<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
+<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+<path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/>
+<path class="fig-ink" d="M209 99h12 M184 109v10H82"/>
+<text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/>
+<text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
+<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
+<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
+<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
+<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
+<text class="fig-loc" x="157" y="82" font-size="17">㉡</text>
+</g>
+</svg>
+<figcaption class="circuit-state">(d) 공통 게이트 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
 </figure>
 <div data-subpart="main">
 <h4>처음 올린 입력 노드로 돌아오는 변화</h4>
@@ -1677,6 +1969,102 @@ $$\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{D1}$$
           });
         });
 
+        // ---------- 같은 자리 회로 전환 위젯 (data-circuit-group) ----------
+        const circuitSwitchers = [];
+        document.querySelectorAll('main .layer').forEach((layer) => {
+          const children = Array.from(layer.children);
+          let i = 0;
+          while (i < children.length) {
+            const el = children[i];
+            const group = el.matches('figure.circuit[data-circuit-group]') ? el.dataset.circuitGroup : '';
+            if (!group) { i += 1; continue; }
+            const figs = [el];
+            while (i + figs.length < children.length) {
+              const nxt = children[i + figs.length];
+              if (nxt.matches('figure.circuit[data-circuit-group]') && nxt.dataset.circuitGroup === group) figs.push(nxt);
+              else break;
+            }
+            i += figs.length;
+            if (figs.length < 2) continue;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'circuit-switcher';
+            wrap.dataset.circuitGroup = group;
+            figs[0].before(wrap);
+            const controls = document.createElement('div');
+            controls.className = 'circuit-tabs-wrap';
+            wrap.appendChild(controls);
+            figs.forEach((f) => wrap.appendChild(f));
+
+            const cases = [];
+            const states = [];
+            figs.forEach((f) => {
+              const c = (f.dataset.circuitCase || '').trim();
+              const s = (f.dataset.circuitState || '').trim();
+              if (c && !cases.includes(c)) cases.push(c);
+              if (s && !states.includes(s)) states.push(s);
+            });
+            let curCase = cases[0] || '';
+            let curState = states[0] || '';
+
+            function makeBar(items, label, getVal, setVal) {
+              const bar = document.createElement('div');
+              bar.className = 'circuit-tabs';
+              bar.setAttribute('role', 'tablist');
+              bar.setAttribute('aria-label', label);
+              const btns = items.map((text) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'circuit-tab';
+                b.setAttribute('role', 'tab');
+                b.textContent = text;
+                b.addEventListener('click', () => { setVal(text); apply(); });
+                bar.appendChild(b);
+                return b;
+              });
+              bar.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const at = items.indexOf(getVal());
+                const next = (at + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length;
+                setVal(items[next]);
+                apply();
+                btns[next].focus();
+              });
+              controls.appendChild(bar);
+              return btns;
+            }
+
+            const caseBtns = cases.length > 1 ? makeBar(cases, '회로 선택', () => curCase, (v) => { curCase = v; }) : [];
+            const stateBtns = states.length > 1 ? makeBar(states, '변환 상태 선택', () => curState, (v) => { curState = v; }) : [];
+
+            function apply() {
+              caseBtns.forEach((b, idx) => {
+                const on = cases[idx] === curCase;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              stateBtns.forEach((b, idx) => {
+                const on = states[idx] === curState;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              let shown = false;
+              figs.forEach((f) => {
+                const c = (f.dataset.circuitCase || '').trim();
+                const s = (f.dataset.circuitState || '').trim();
+                const match = (!cases.length || c === curCase) && (!states.length || s === curState);
+                f.hidden = !(match && !shown);
+                if (match && !shown) shown = true;
+              });
+            }
+            function showAll() { figs.forEach((f) => { f.hidden = false; }); }
+            apply();
+            circuitSwitchers.push({ apply, showAll });
+          }
+        });
+
         // ---------- 인쇄: 문제를 모든 문항의 해설 위에 펼친다 ----------
         function mountForPrint() {
           Object.keys(panes).forEach((id) => {
@@ -1686,11 +2074,16 @@ $$\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{D1}$$
             panes[id].hidden = false;
             if (origs[id]) { panes[id].appendChild(origs[id]); origs[id].open = true; origs[id].hidden = false; }
           });
+          circuitSwitchers.forEach((sw) => sw.showAll());
+        }
+        function restoreFromPrint() {
+          mountPanes();
+          circuitSwitchers.forEach((sw) => sw.apply());
         }
         const printMq = matchMedia('print');
-        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : mountPanes()));
+        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : restoreFromPrint()));
         window.addEventListener('beforeprint', mountForPrint);
-        window.addEventListener('afterprint', mountPanes);
+        window.addEventListener('afterprint', restoreFromPrint);
 
         tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
         tabList.addEventListener('keydown', (e) => {
