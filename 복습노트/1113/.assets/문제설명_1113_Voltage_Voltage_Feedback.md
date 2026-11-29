@@ -83,9 +83,21 @@ Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.8
 
 </details>
 
-![네 회로의 M1과 반송 트랜지스터 M2. (a)는 소스 팔로워, (b)와 (d)는 게이트로 출력을 받는 PMOS, (c)는 소스로 출력을 받는 PMOS예요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-2.svg)
+![(a) 회로: 공통 소스 M1과 NMOS 소스 팔로워 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 소스가 입력 노드 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-2.svg)
 
-*각 회로에서 출력과 입력 노드 $X$ 사이를 잇는 $M_2$의 두 단자를 보세요.*
+*(a) $M_2$가 NMOS 소스 팔로워로 게이트에서 $v_{out}$을 감지해 소스로 $X$에 반송*
+
+![(b) 회로: 공통 소스 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 드레인이 입력 노드 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-3.svg)
+
+*(b) $M_2$가 PMOS로 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
+
+![(c) 회로: 공통 소스 M1과 소스 입력 PMOS 반송 트랜지스터 M2. M2의 게이트는 V_b로 고정되고 소스가 출력 v_out에 연결돼 드레인으로 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-4.svg)
+
+*(c) $M_2$가 바이어스된 게이트의 PMOS로 소스에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
+
+![(d) 회로: 공통 게이트 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M1은 소스로 X의 신호를 받고, M2는 게이트로 v_out을 감지해 드레인으로 X에 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-5.svg)
+
+*(d) 순방향 $M_1$이 공통 게이트이고, PMOS $M_2$가 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
 
 #### 반송 트랜지스터의 두 단자
 
@@ -172,7 +184,7 @@ $R_1$의 위 단자가 $M_2$의 드레인 대신 $M_1$의 드레인에 연결되
 
 </details>
 
-![연습문제 12.12의 바뀐 회로. 위쪽 V DD 레일에 PMOS M3과 M4의 소스가 붙어 있어요. 두 PMOS 게이트는 가로선으로 이어지고, 그 선에서 내려온 도선이 M3 드레인 노드 V D1에 닿아 M3이 다이오드 연결이에요. M3 드레인 V D1 아래에 NMOS M1이 있고, M1 게이트는 왼쪽 입력 v in에 연결돼요. 오른쪽 열은 M4 드레인이 출력 노드 v out이고, 그 아래에 NMOS M2가 있으며, v out은 오른쪽 출력 단자로만 나가요. M1과 M2의 소스는 아래 가로선에서 만나 꼬리 전류원 I SS를 거쳐 접지로 가요. V D1 노드에서 오른쪽으로 나온 도선이 가운데의 R1 위 단자로 가고, R1 아래 노드 X에서 R2가 접지로 내려가며, X는 오른쪽으로 M2 게이트에 연결돼요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-3.svg)
+![연습문제 12.12의 바뀐 회로. 위쪽 V DD 레일에 PMOS M3과 M4의 소스가 붙어 있어요. 두 PMOS 게이트는 가로선으로 이어지고, 그 선에서 내려온 도선이 M3 드레인 노드 V D1에 닿아 M3이 다이오드 연결이에요. M3 드레인 V D1 아래에 NMOS M1이 있고, M1 게이트는 왼쪽 입력 v in에 연결돼요. 오른쪽 열은 M4 드레인이 출력 노드 v out이고, 그 아래에 NMOS M2가 있으며, v out은 오른쪽 출력 단자로만 나가요. M1과 M2의 소스는 아래 가로선에서 만나 꼬리 전류원 I SS를 거쳐 접지로 가요. V D1 노드에서 오른쪽으로 나온 도선이 가운데의 R1 위 단자로 가고, R1 아래 노드 X에서 R2가 접지로 내려가며, X는 오른쪽으로 M2 게이트에 연결돼요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-6.svg)
 
 *분압기의 위 끝을 왼쪽 드레인으로 옮긴 회로*
 
@@ -264,7 +276,7 @@ $M_2$가 CG 단으로 바뀌었을 때, 다시 말하면 소스가 노드 $A$에
 
 </details>
 
-![V_DD 레일에 R_D1과 R_D2가 매달려 있어요. R_D1 아래 노드 A는 M1 드레인에 붙고, 오른쪽으로 나간 도선이 아래로 돌아 M2 소스에 붙어요. M1 게이트는 왼쪽 입력 v_in에, M1 소스는 아래 도선을 따라 오른쪽 노드 X에 붙어요. M2 게이트는 고정 바이어스 V_b 단자에, M2 드레인은 R_D2 아래 노드에 붙고 그 노드는 오른쪽으로 분배기 위쪽 접속점을 지나 맨 오른쪽 출력 v_out 단자로 이어져요. 분배기는 v_out 접속점에서 R_F1, 노드 X, R_F2를 거쳐 접지로 내려가요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-4.svg)
+![V_DD 레일에 R_D1과 R_D2가 매달려 있어요. R_D1 아래 노드 A는 M1 드레인에 붙고, 오른쪽으로 나간 도선이 아래로 돌아 M2 소스에 붙어요. M1 게이트는 왼쪽 입력 v_in에, M1 소스는 아래 도선을 따라 오른쪽 노드 X에 붙어요. M2 게이트는 고정 바이어스 V_b 단자에, M2 드레인은 R_D2 아래 노드에 붙고 그 노드는 오른쪽으로 분배기 위쪽 접속점을 지나 맨 오른쪽 출력 v_out 단자로 이어져요. 분배기는 v_out 접속점에서 R_F1, 노드 X, R_F2를 거쳐 접지로 내려가요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-7.svg)
 
 *둘째 단의 게이트를 고정하고, 첫째 단 드레인 $A$를 둘째 단 소스에 연결한 회로*
 
@@ -306,7 +318,7 @@ E12.14 · 예제 12.14 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![그림 12.30을 다시 그린 회로. 왼쪽 입력 전류원 I in은 아래가 접지이고 위로 노드 X에 전류를 넣어요. 노드 X는 오른쪽으로 M1 게이트에 연결되고 아래로 M2 드레인에 연결돼요. M1은 소스가 접지이고 드레인이 R D1을 거쳐 V DD에 연결되며, 그 드레인 노드가 오른쪽 출력 V out이에요. V out 도선은 오른쪽에서 갈라져 아래로 내려가 왼쪽으로 꺾여 M2 게이트에 연결돼요. M2는 소스가 접지예요. R D1에는 아래로 흐르는 I D1, X에서 M2 드레인으로는 아래로 흐르는 I D2가 표시돼 있어요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-5.svg)
+![그림 12.30을 다시 그린 회로. 왼쪽 입력 전류원 I in은 아래가 접지이고 위로 노드 X에 전류를 넣어요. 노드 X는 오른쪽으로 M1 게이트에 연결되고 아래로 M2 드레인에 연결돼요. M1은 소스가 접지이고 드레인이 R D1을 거쳐 V DD에 연결되며, 그 드레인 노드가 오른쪽 출력 V out이에요. V out 도선은 오른쪽에서 갈라져 아래로 내려가 왼쪽으로 꺾여 M2 게이트에 연결돼요. M2는 소스가 접지예요. R D1에는 아래로 흐르는 I D1, X에서 M2 드레인으로는 아래로 흐르는 I D2가 표시돼 있어요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-8.svg)
 
 *출력 전압이 $M_2$ 게이트를 구동하고 드레인 전류가 입력 노드에서 빠져나가요.*
 
@@ -344,9 +356,21 @@ Determine the polarity of feedback in each of the stages illustrated in Fig. 12.
 
 </details>
 
-![네 회로의 M1과 반송 트랜지스터 M2. (a)는 소스 팔로워, (b)와 (d)는 게이트로 출력을 받는 PMOS, (c)는 소스로 출력을 받는 PMOS예요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-6.svg)
+![(a) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, NMOS 소스 팔로워 M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-9.svg)
 
-*같은 입력 저항을 통해 $X$를 조금 올렸을 때의 네 가지 연결*
+*(a) 공통 소스 $M_1$ + NMOS 소스 팔로워 $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
+
+![(b) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-10.svg)
+
+*(b) 공통 소스 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 증가 → 정귀환)*
+
+![(c) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 소스 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-11.svg)
+
+*(c) 공통 소스 $M_1$ + 소스 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
+
+![(d) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 게이트 M1 소스에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-12.svg)
+
+*(d) 공통 게이트 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
 
 #### 처음 올린 입력 노드로 돌아오는 변화
 
@@ -396,7 +420,7 @@ Determine the polarity of feedback in the circuits depicted in Figs. 12.85–12.
 
 </details>
 
-![그림 12.85(e)의 차동쌍. M2의 드레인에서 분압기가 출력을 감지해 M2 게이트로 반송한다.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-7.svg)
+![그림 12.85(e)의 차동쌍. M2의 드레인에서 분압기가 출력을 감지해 M2 게이트로 반송한다.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-13.svg)
 
 *그림 12.85(e). 오른쪽 게이트로 되돌아온 전압이 차동쌍의 처음 전류 변화를 키우는지 확인해요.*
 

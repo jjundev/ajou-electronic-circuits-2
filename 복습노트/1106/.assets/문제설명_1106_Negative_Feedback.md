@@ -46,9 +46,9 @@ In the cascode of Fig. 11.91, $Q_3$ serves as a constant current source, providi
 
 </details>
 
-![입력이 R_B를 지나 X에 연결됩니다. X에서 접지로 C_pi1과 r_pi1이 있고, X와 Y 사이에 C_mu1이 떠 있습니다. Y에서 접지로 Q1 제어 전류원과 C_Y0이 있고, Y에서 출력으로 Q2 제어 전류원이 위로 흐릅니다. 출력에서 접지로 R_C와 C_out이 있습니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-1.svg)
+![PNP 전류원 Q3가 내부 노드 Y에 전류를 공급하는 바이폴라 캐스코드 원 회로(Q1, Q2, Q3, R B, R C)에 내부 기생 커패시터를 직접 덧그린 회로. 입력 노드 X에서 접지로 C 파이1, X와 Y 사이에 브리지 C 뮤1, Y에서 접지로 C Y0, 출력 노드에서 접지로 C out이 연결되어 있다.](figures_문제설명_1106_Negative_Feedback/p1-fig-p1-cascode-orig.svg)
 
-*바이어스 전압을 AC 접지로 보낸 캐스코드. 내부 노드의 접지 커패시턴스는 그림에서 $C_{Y0}$로 묶었어요.*
+*바이어스 전압을 AC 접지로 본 원 회로 캐스코드와 내부 기생 커패시터. 내부 노드의 접지 커패시턴스는 그림에서 $C_{Y0}$로 묶었어요.*
 
 #### 캐스코드 내부 노드의 이득과 밀러 극점
 
@@ -68,7 +68,7 @@ $$
 A_{XY}=v_Y/v_X\simeq-g_{m1}/g_{m2}\simeq-4
 $$
 
-![왼쪽은 X와 Y 사이에 떠 있는 C_mu1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-2.svg)
+![왼쪽은 X와 Y 사이에 떠 있는 C_mu1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-1.svg)
 
 *내부 이득 $A_{XY}\simeq-4$를 적용한 밀러 분리.*
 
@@ -86,7 +86,7 @@ $$
 C_{\mathrm{out}}=C_{\mu2}+C_{CS2}
 $$
 
-![입력 X, 중간 Y, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-3.svg)
+![입력 X, 중간 Y, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-2.svg)
 
 *입력원을 영으로 둔 뒤, 각 노드의 전체 커패시턴스와 병렬로 남는 저항이에요.*
 
@@ -163,7 +163,7 @@ $$
 A_{XY}=v_Y/v_X=-g_{m1}/g_{m2}=-2
 $$
 
-![왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-4.svg)
+![왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-3.svg)
 
 *내부 이득 $A_{XY}=-2$를 적용한 밀러 분리.*
 
@@ -177,7 +177,7 @@ $$
 C_Y=C_{DB1}+C_{GS2}+C_{SB2}+1.5C_{GD1}+C_{GD3}+C_{DB3}
 $$
 
-![노드 X와 노드 Y에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 두 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-5.svg)
+![노드 X와 노드 Y에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 두 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-4.svg)
 
 *입력원과 바이어스 전압을 영으로 둔 두 노드의 RC 경로예요.*
 
@@ -234,7 +234,7 @@ $$
 A_{XY}=v_Y/v_X=-g_{m1}/g_{m3}
 $$
 
-![왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-6.svg)
+![왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-5.svg)
 
 *차동 반회로의 $A_{XY}=-g_{m1}/g_{m3}$로 분리한 밀러 성분이에요.*
 
@@ -252,7 +252,7 @@ $$
 C_{\mathrm{out}}=C_{DB3}+C_{GD3}
 $$
 
-![입력 X, 중간 Y, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-7.svg)
+![입력 X, 중간 Y, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-6.svg)
 
 *꼬리 가상 접지를 유지하고 입력원을 영으로 둔 반회로의 세 RC 경로예요.*
 
@@ -309,9 +309,13 @@ $$
 
 </details>
 
-![회로 (a)의 고주파 모델입니다. 입력이 R_G를 지나 X에 연결됩니다. X에서 접지로 C_GS1이 있고 X와 A 사이에 C_GD1이 떠 있습니다. A에서 접지로 M1 제어 전류원, M3 제어 전류원, C_A0이 있고, A에서 출력으로 M2 제어 전류원이 위로 흐릅니다. 출력에서 접지로 1/g_m4와 C_out이 있습니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-8.svg)
+![회로 (a) 원 회로(NMOS M1, M2, M3와 다이오드 연결 PMOS M4, R G)에 내부 기생 커패시터를 직접 덧그린 회로. 입력 노드 X에서 접지로 C GS1, X와 내부 노드 A 사이에 브리지 C GD1, A에서 접지로 C A0, 출력에서 접지로 C out이 연결되어 있다.](figures_문제설명_1106_Negative_Feedback/p4-fig-p4a-orig.svg)
 
-*(1) 회로 (a)의 소신호 회로. $C_{A0}$는 밀러 성분을 더하기 전 내부 노드의 접지 커패시턴스예요.*
+*(1) 회로 (a) 원 회로와 내부 기생 커패시터. $C_{A0}$는 밀러 성분을 더하기 전 내부 노드의 접지 커패시턴스예요.*
+
+![회로 (b)의 왼쪽 차동 반회로 원 회로(NMOS M1, M3, PMOS M5, R S)에 내부 기생 커패시터를 직접 덧그린 회로. M1 소스는 차동 가상 접지이고, 입력 노드 X에서 접지로 C GS1, X와 출력 v o1 사이에 브리지 C GD1, 출력에서 접지로 C o0가 연결되어 있다.](figures_문제설명_1106_Negative_Feedback/p4-svg2-fig-p4b-orig.svg)
+
+*(2) 회로 (b) 차동 반회로 원 회로와 내부 기생 커패시터. 출력 부하 가지에 $M_3$와 $M_5$의 저항이 들어가고, $C_{o0}$는 밀러 분리 전 출력 접지 커패시턴스예요.*
 
 #### (1) 두 공통 게이트 소스의 병렬 부하
 
@@ -325,7 +329,7 @@ $$
 A_{XA}=v_A/v_X=-g_{m1}R_A
 $$
 
-![왼쪽은 X와 A 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 A에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-9.svg)
+![왼쪽은 X와 A 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 A에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-7.svg)
 
 *(1) $A_{XA}=-g_{m1}R_A$이므로 내부 노드 쪽에는 역수 배율이 들어가요.*
 
@@ -343,7 +347,7 @@ $$
 C_{out}=C_{GD2}+C_{DB2}+C_{GS4}+C_{DB4}
 $$
 
-![입력 X, 중간 A, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-10.svg)
+![입력 X, 중간 A, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-8.svg)
 
 *(1) 각 노드의 RC 경로. 가운데 저항은 $R_A=1/(g_{m2}+g_{m3})$예요.*
 
@@ -361,10 +365,6 @@ $$
 |\omega_{p,out}|\simeq g_{m4}/C_{out}
 $$
 
-![회로 (b)의 왼쪽 반회로 고주파 모델입니다. 입력이 R_S를 지나 X에 연결되고 X에서 접지로 C_GS1이 있습니다. X와 출력 사이에 C_GD1이 떠 있습니다. 출력에서 접지로 왼쪽부터 M1 제어 전류원, r_O1, 부하 저항 R_L 프라임, C_o0이 병렬로 있고 맨 오른쪽이 출력 단자입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-11.svg)
-
-*(2) 회로 (b)의 차동 반회로. 출력의 부하 가지에 $M_3$와 $M_5$의 저항이 들어가요.*
-
 #### (2) 유한 출력저항을 보존한 차동 반회로
 
 ㉡ 순수 차동 입력에서 꼬리 전압은 고정돼요. $M_3$의 게이트와 드레인은 AC 접지이고, $M_5$의 게이트와 소스도 AC 접지예요. 따라서 $M_3$ 소스 저항, $r_{O5}$, $r_{O1}$이 반회로 출력에 병렬로 걸려요.
@@ -377,7 +377,7 @@ $$
 A_v=v_{o1}/v_{in1}=-g_{m1}R_{out}
 $$
 
-![왼쪽은 X와 출력 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 출력에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-12.svg)
+![왼쪽은 X와 출력 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 출력에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1106_Negative_Feedback/explain-fig-9.svg)
 
 *(2) 유한한 반회로 출력저항을 포함한 $A_v=-g_{m1}R_{out}$으로 밀러 분리해요.*
 
@@ -391,7 +391,7 @@ $$
 C_{out}=C_{DB1}+(1-1/A_v)C_{GD1}+C_{GD5}+C_{DB5}+C_{GS3}+C_{SB3}
 $$
 
-![입력 X와 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 두 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-13.svg)
+![입력 X와 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 두 개의 자연응답 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-10.svg)
 
 *(2) 차동 반회로에서 입력원을 영으로 둘 때의 두 RC 경로예요.*
 
@@ -562,7 +562,7 @@ Calculate the loop gain of the circuits illustrated in Fig. 12.80. Assume the op
 
 </details>
 
-![회로 (a)의 루프를 끊은 그림. 연산증폭기의 플러스 입력은 접지되어 있고, 출력 노드 N은 열린 단자예요. 노드 M에는 시험 전압원이 접지와의 사이에 걸려 있고, M에서 R1을 거쳐 노드 V1, R2를 거쳐 접지로 이어져요. V1에서 왼쪽을 향한 K 블록을 지나 연산증폭기의 마이너스 입력으로 돌아가요.](figures_문제설명_1106_Negative_Feedback/explain-fig-14.svg)
+![회로 (a)의 루프를 끊은 그림. 연산증폭기의 플러스 입력은 접지되어 있고, 출력 노드 N은 열린 단자예요. 노드 M에는 시험 전압원이 접지와의 사이에 걸려 있고, M에서 R1을 거쳐 노드 V1, R2를 거쳐 접지로 이어져요. V1에서 왼쪽을 향한 K 블록을 지나 연산증폭기의 마이너스 입력으로 돌아가요.](figures_문제설명_1106_Negative_Feedback/explain-fig-11.svg)
 
 *(a)의 개루프 시험 회로. $M$에 넣은 신호가 분배기와 귀환망을 지나 $N$으로 돌아와요.*
 
@@ -629,7 +629,7 @@ Using the results obtained in Problem 12.4, compute the closed-loop gain of the 
 
 </details>
 
-![회로 (d)의 연산증폭기가 M1 게이트를 구동하고 소스 출력이 반전 입력으로 돌아오는 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-15.svg)
+![회로 (d)의 연산증폭기가 M1 게이트를 구동하고 소스 출력이 반전 입력으로 돌아오는 회로](figures_문제설명_1106_Negative_Feedback/explain-fig-12.svg)
 
 *(d)의 폐루프 회로. 소스 팔로워 출력이 $Y$이며 같은 전압이 반전 입력으로 돌아와요.*
 

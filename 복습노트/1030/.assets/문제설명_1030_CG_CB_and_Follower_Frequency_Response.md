@@ -39,9 +39,9 @@ E11.19 · 예제 11.19 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![공통 게이트의 X·Y 소신호 모델](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p1-fig-p1-1.svg)
+![다이오드 접속 PMOS M2 부하를 둔 공통 게이트 NMOS M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 입력 v in이 R S를 거쳐 M1 소스 노드 X로 들어가고, X에서 접지로 C SB1, X에서 M1 게이트 V b로 C GS1이 연결된다. 드레인 출력 노드 Y에는 V b로 향하는 C GD1, V DD로 향하는 M2의 C GS2, 접지로 향하는 C DB1+C DB2가 연결된다.](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p1-fig-p1-1.svg)
 
-*공통 게이트 소신호 모델. 종속 전류는 소스 X에서 드레인 Y로 흘러요.*
+*다이오드 접속 PMOS 부하 CG 원 회로에 내부 기생 커패시터를 덧그린 그림이에요. ($V_b$·$V_{DD}$는 교류 접지)*
 
 ㉠ 입력원을 0으로 두면 X에서 $R_S$와 공통 게이트 입력저항이 병렬이에요. 게이트·벌크는 교류 접지예요.
 
@@ -101,9 +101,9 @@ Determine the transfer function of the circuits shown in Fig. 11.88. Assume $\la
 
 </details>
 
-![공통 게이트의 X·Y 소신호 모델](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p2-fig-p2-1.svg)
+![세 부하 (a)–(c)를 대표하는 공통 게이트 NMOS M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 입력 v in이 R S를 거쳐 소스 노드 X로 들어가고 C SB1(접지)과 C GS1(게이트 V b)이 붙는다. 드레인 노드 Y 위에는 부하 M2(a–c)가 V DD와 연결되고, Y에는 C GD1(V b)과 C DB1+C M2,k(접지)가 붙는다.](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p2-fig-p2-1.svg)
 
-*공통 게이트 소신호 모델. 종속 전류는 소스 X에서 드레인 Y로 흘러요.*
+*공통 게이트 $M_1$ 원 회로에 기생 커패시터를 덧그린 그림이에요. 출력 $Y$ 위 부하 $M_2$가 (a)–(c)의 $R_{L,k}$와 $C_{M2,k}$를 정해요.*
 
 ㉠ $M_1$의 $r_{o1}\to\infty$이고 게이트가 교류 접지라 Y의 부하가 X로 되먹임되지 않아요. 몸체 효과는 생략해요.
 
@@ -190,9 +190,9 @@ E11.23 · 예제 11.23 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![소스 전압을 따라 충전되는 게이트–소스 커패시터](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p3-fig-p3-1.svg)
+![전류원 NMOS M2로 바이어스된 소스 팔로워 NMOS M1 원 회로에 내부 기생 커패시터를 덧그린 회로. 입력 v in이 M1 게이트로 들어가고, 게이트에서 교류 접지 V DD로 C GD1, 게이트에서 M1 소스 노드 v s로 C GS1이 연결된다. M1 소스는 M2 드레인에 이어져 출력 노드 v s를 이루고, M2 게이트는 V b, 소스는 접지다.](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p3-fig-p3-1.svg)
 
-*소스에서 본 두 출력저항을 부하에 포함해요.*
+*전류원 부하 소스 팔로워 원 회로에 $C_{GD1}$과 $C_{GS1}$을 덧그린 그림이에요. ($V_{DD}$·$V_b$는 교류 접지)*
 
 ㉠ 소스에서 $M_1$ 드레인과 $M_2$ 소스가 모두 교류 접지로 이어져 두 출력저항이 병렬이에요.
 
@@ -249,9 +249,9 @@ Consider the source follower shown in Fig. 11.89, where the current source is mi
 
 </details>
 
-![소스 전압을 따라 충전되는 게이트–소스 커패시터](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p4-fig-p4-1.svg)
+![다이오드 접속 NMOS M2 부하를 둔 소스 팔로워 NMOS M1 원 회로에 C GS1만 덧그린 회로. 입력 v in이 M1 게이트로 들어가고, 게이트와 소스 노드 v s 사이에 C GS1이 연결된다. M2는 게이트가 드레인(v s)에 묶인 다이오드 접속이고 소스는 접지다.](figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p4-fig-p4-1.svg)
 
-*소스의 부하에는 다이오드 접속 부하의 컨덕턴스도 들어가요.*
+*다이오드 접속 부하 $M_2$를 둔 소스 팔로워 원 회로에 $C_{GS1}$만 덧그린 그림이에요.*
 
 ㉠ 소스에서 다이오드 접속 $M_2$를 보므로 두 출력저항에 $1/g_{m2}$가 병렬로 붙어요.
 
