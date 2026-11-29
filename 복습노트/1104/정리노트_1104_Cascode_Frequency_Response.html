@@ -303,6 +303,28 @@
     .flow { margin: 0; padding-left: 1.4em; font-size: var(--fs-sub); }
     .flow li { margin: var(--s2) 0; }
 
+    /* 회로는 참조하는 해설 구간 안에서만 고정 */
+    .layer .circuit svg { max-width: 420px; }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit svg { display: block; max-height: min(30dvh, 210px); margin: 0 auto; }
+      .js .layer .circuit figcaption { line-height: 1.4; }
+      /* 회로가 둘인 토픽: 높이를 맞춰 뒤 회로가 앞 회로를 빈틈없이 덮게 한다 */
+      .js .layer:has(> .circuit ~ .circuit) > .circuit svg { height: min(30dvh, 210px); }
+      .js .layer:has(> .circuit ~ .circuit) > .circuit figcaption { min-height: 3.1em; }
+    }
+    /* 넓고 높은 화면에서는 글자가 읽히게 조금 더 크게 */
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit svg { max-width: 560px; max-height: min(27dvh, 300px); }
+      .js .layer:has(> .circuit ~ .circuit) > .circuit svg { height: min(27dvh, 300px); }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit figcaption:not(.circuit-state), .circuit-state .circuit-key { display: none; }
+      .js .layer .circuit:has(.circuit-state) svg { max-height: min(25dvh, 180px); }
+    }
+    svg .fig-loc { fill: var(--prof); }
+    .layer .loc, .circuit .loc { font-weight: 700; color: var(--prof); }
+
     @media (hover: hover) { .solved-btn:hover { background: var(--surface); } }
 
     /* 넓은 화면: 본문 옆에 붙는 패널 */
@@ -356,7 +378,7 @@
     }
   </style>
 </head>
-<body data-screens="article.topic" data-panels="note" data-range="1104" data-guide="1">
+<body data-screens="article.topic" data-panels="note" data-range="1104" data-guide="1" data-circuits="1">
   <header class="topbar">
     <div class="topbar-inner">
       <button class="text-btn panel-toggle" id="toggle-left" type="button" aria-controls="panel-left" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="3" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg><span>목차</span></button>
@@ -459,17 +481,60 @@
     <figure class="figure"><svg id="fig-source-test" viewBox="0 0 480 248" role="img" aria-label="왼쪽 입력은 접지되고 오른쪽 시험 전압이 CGS 가지를 거쳐 입력 저항을 봅니다."><path class="fig-ink" d="M36 66 H62 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l4 -7 H144 V100 M132 100 H156 M132 108 H156 M144 108 V158 H426"/><path class="fig-ink" d="M36 66 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><text class="fig-text fig-math" x="86" y="49" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><text class="fig-text fig-math" x="36" y="49" text-anchor="middle" font-size="14">0 V</text><text class="fig-text fig-math" x="124" y="108" text-anchor="end" font-size="14">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text><circle class="fig-dot" cx="144" cy="66" r="3.6" data-node="g" data-node-color="blue"/><text class="fig-text fig-math" x="144" y="48" text-anchor="middle" font-size="14" data-node="g" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><path class="fig-ink" d="M330 28 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M330 28 H300 V76 M300 108 V158"/><circle class="fig-ink" cx="300" cy="92" r="16"/><path class="fig-ink" d="M300 83 V101 m-5 -5 l5 5 l5 -5"/><text class="fig-text fig-math" x="323" y="98" text-anchor="start" font-size="14">g<tspan baseline-shift="sub" font-size="78%">m</tspan></text><text class="fig-text fig-math" x="344" y="98" text-anchor="start" font-size="14">v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text><circle class="fig-dot" cx="300" cy="158" r="3.6" data-node="x" data-node-color="red"/><circle class="fig-dot" cx="426" cy="158" r="3.6" data-node="x" data-node-color="red"/><text class="fig-text fig-math" x="426" y="140" text-anchor="middle" font-size="14" data-node="x" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">x</tspan> (+)</text><path class="fig-ink" d="M402 158 H359 m7 -5 l-7 5 l7 5"/><text class="fig-text fig-math" x="381" y="178" text-anchor="middle" font-size="14">i<tspan baseline-shift="sub" font-size="78%">x</tspan></text><path class="fig-ink" d="M426 158 V185 M426 211 V221"/><circle class="fig-ink" cx="426" cy="198" r="13"/><path class="fig-ink" d="M426 221 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><text class="fig-text fig-math" x="426" y="197" text-anchor="middle" font-size="14">+</text><text class="fig-text fig-math" x="426" y="209" text-anchor="middle" font-size="14">−</text></svg><figcaption>입력 전압원을 0으로 두고 오른쪽 단자에서 전류가 얼마나 들어가는지 재요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-source-follower-test" viewBox="0 0 330 225" role="img" aria-label="입력을 접지한 소스 팔로워 소신호 회로에서 오른쪽 소스 단자에 시험 전압 v x와 유입 전류 i x를 걸어요.">
+        <path class="fig-ink" d="M24 64H42 M74 64H112 V98 M112 106V146 H294 M228 28H198 V76 M198 104V146 M294 146V168 M294 194V204 M24 64V72 M228 28V36"/>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M15 72h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M219 36h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M285 204h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M42 64l3-5 5 10 5-10 5 10 5-10 5 10 2-5"/>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M103 98h18 m-18 8h18"/>
+        </g>
+        <g data-symbol="ictrl">
+          <circle class="fig-ink" cx="198" cy="90" r="14"/>
+          <path class="fig-ink" d="M198 81v18 m-4-5 4 5 4-5"/>
+        </g>
+        <g data-symbol="vsrc">
+          <circle class="fig-ink" cx="294" cy="181" r="13"/>
+          <path class="fig-ink" d="M291 177h6 m-3-3v6 m-3 7h6"/>
+        </g>
+        <g data-symbol="arrow">
+          <path class="fig-ink" d="M274 146H238 m6-4-6 4 6 4"/>
+        </g>
+        <circle class="fig-dot" cx="112" cy="64" r="3.4" data-node="sf-g" data-node-color="blue"/>
+        <circle class="fig-dot" cx="198" cy="146" r="3.4" data-node="sf-x" data-node-color="red"/>
+        <circle class="fig-dot" cx="294" cy="146" r="3.4" data-node="sf-x" data-node-color="red"/>
+        <text class="fig-text fig-math" x="58" y="46" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="112" y="44" text-anchor="middle" style="font-size:14px" data-node="sf-g" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+        <text class="fig-text fig-math" x="92" y="106" text-anchor="end" style="font-size:14px">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+        <text class="fig-text fig-math" x="136" y="82" text-anchor="middle" style="font-size:13px">+</text>
+        <text class="fig-text fig-math" x="148" y="106" text-anchor="middle" style="font-size:14px">v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+        <text class="fig-text fig-math" x="136" y="132" text-anchor="middle" style="font-size:13px">−</text>
+        <text class="fig-text fig-math" x="220" y="95" text-anchor="start" style="font-size:14px">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+        <text class="fig-text fig-math" x="294" y="126" text-anchor="middle" style="font-size:14px" data-node="sf-x" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">x</tspan> (+)</text>
+        <text class="fig-text fig-math" x="256" y="170" text-anchor="middle" style="font-size:14px">i<tspan baseline-shift="sub" font-size="78%">x</tspan></text>
+        <text class="fig-text fig-loc" x="80" y="88" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="76" y="132" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="256" y="124" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 게이트 노드 $v_g$ · <span class="loc">㉡</span> $C_{GS}$ 가지 · <span class="loc">㉢</span> 소스 시험 단자 $v_x$ (L05 s47)</figcaption>
+    </figure>
     <h4 class="sub">저주파 출력 임피던스와 숫자 예시</h4>
     <p>게이트로 입력을 받고 소스에서 부하를 구동하는 공통 드레인 회로예요. <b>저주파에서 게이트 전류가 거의 없고 $g_m r_o\gg1$이며 몸체효과를 무시하면, 출력에서 본 저항은 $Z_{out}(0)\approx1/g_m$이에요.</b></p>
     <p>예를 들어 $g_m=10\,\mathrm{mS}$이고 시험 전압을 $10\,\mathrm{mV}$만큼 올리면, 저주파에서는 게이트 전압이 고정돼 $v_{gs}$가 $10\,\mathrm{mV}$ 내려가요. 드레인에서 공급하는 소신호 전류가 $100\,\mu\mathrm{A}$ 줄어들어 시험원이 그만큼 보태요. 이때 출력에서 $100\,\Omega$를 봐요.</p>
     <p>$$Z_{out}(0)\approx\frac{10\,\mathrm{mV}}{100\,\mu\mathrm{A}}=100\,\Omega$$</p>
     <h4 class="sub">입력 영점과 $Z_{out}(s)$ 유도</h4>
-    <p>입력 독립 전압원을 단락하고 게이트에는 전단의 출력저항 $R_S$를 남겨요. 드레인 전원은 AC 접지, 이상적 바이어스 전류원은 개방이에요. 드레인에 연결된 $C_{GD}$는 게이트에서 AC 접지로 향하는 가지라 밀러 증폭이 없어요. 이 가지가 $C_{GS}$에 비해 작다고 보고 생략해요. 강의 모델은 이를 비롯해 $C_{GS}$ 외의 기생 커패시턴스와 몸체효과, 유한 $r_o$를 생략해요.</p>
+    <p>입력 독립 전압원을 단락하고 <span class="loc">㉠</span> 게이트에는 전단의 출력저항 $R_S$를 남겨요. 드레인 전원은 AC 접지, 이상적 바이어스 전류원은 개방이에요. 드레인에 연결된 $C_{GD}$는 게이트에서 AC 접지로 향하는 가지라 밀러 증폭이 없어요. 이 가지가 <span class="loc">㉡</span> $C_{GS}$에 비해 작다고 보고 생략해요. 강의 모델은 이를 비롯해 $C_{GS}$ 외의 기생 커패시턴스와 몸체효과, 유한 $r_o$를 생략해요.</p>
     <ol class="steps">
-      <li><p>소스에 시험 전압 $v_x$를 걸고, 시험 전류 $i_x$가 회로 안으로 들어가는 쪽을 양으로 잡아요. 게이트–소스 전압은 $v_{gs}=v_g-v_x$예요.</p></li>
-      <li><p>소스로 들어오는 $i_x$와 드레인에서 오는 제어 전류를 더하면 소스에서 게이트로 흐르는 커패시터 전류가 돼요. 이 방향은 $v_{gs}$의 양의 방향과 반대라서 부호가 붙어요.</p>
+      <li><p><span class="loc">㉢</span> 소스에 시험 전압 $v_x$를 걸고, 시험 전류 $i_x$가 회로 안으로 들어가는 쪽을 양으로 잡아요. 게이트–소스 전압은 $v_{gs}=v_g-v_x$예요.</p></li>
+      <li><p><span class="loc">㉢</span> 소스로 들어오는 $i_x$와 드레인에서 오는 제어 전류를 더하면 소스에서 게이트로 흐르는 <span class="loc">㉡</span> 커패시터 전류가 돼요. 이 방향은 $v_{gs}$의 양의 방향과 반대라서 부호가 붙어요.</p>
         <p>$$i_x+g_m v_{gs}=-sC_{GS}v_{gs}$$</p></li>
-      <li><p>게이트에 도착한 커패시터 전류는 그대로 $R_S$를 통해 접지로 흘러요.</p>
+      <li><p><span class="loc">㉠</span> 게이트에 도착한 커패시터 전류는 그대로 $R_S$를 통해 접지로 흘러요.</p>
         <p>$$\frac{v_g}{R_S}=-sC_{GS}v_{gs}$$</p>
         <p>$$v_x=v_g-v_{gs}=-(1+R_SsC_{GS})v_{gs}$$</p></li>
       <li><p>소스의 식에서 $v_{gs}$를 풀어 대입하면 $v_x$와 $i_x$만 남아요. 출력 임피던스의 정의는 $Z_{out}(s)=v_x/i_x$예요.</p>
@@ -518,15 +583,52 @@
     <figure class="figure"><svg id="fig-buffer-curve" viewBox="0 0 480 180" role="img" aria-label="출력 임피던스가 1/gm에서 RS까지 증가하고 도중에 허용 임피던스 선과 교차합니다."><path class="fig-ink" d="M83 38 L87 32 L91 38 M87 32 V158 H434 m-6 -4 l6 4 l-6 4"/><path class="fig-ink" stroke-dasharray="4 4" d="M87 49 H421"/><path class="fig-danger" stroke-dasharray="5 4" d="M87 97 H421"/><path class="fig-accent" d="M88 134 C135 134 158 133 181 128 C219 120 235 91 261 72 C290 50 324 50 419 50"/><circle class="fig-dot" cx="232" cy="97" r="3.6" data-node="curve" data-node-color="blue"/><text class="fig-text fig-math" x="72" y="26" text-anchor="middle" font-size="14">|Z<tspan baseline-shift="sub" font-size="78%">out</tspan>|</text><text class="fig-text fig-math" x="76" y="54" text-anchor="end" font-size="14">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><text class="fig-text fig-math" x="76" y="139" text-anchor="end" font-size="14">1/g<tspan baseline-shift="sub" font-size="78%">m</tspan></text><text class="fig-text fig-math" x="443" y="161" text-anchor="start" font-size="14">ω</text><text class="fig-text fig-math" x="285" y="117" text-anchor="start" font-size="14">허용 임피던스</text></svg><figcaption>허용 임피던스에 닿는 주파수가 사용 한계예요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-buffer-impedance" viewBox="0 0 330 220" role="img" aria-label="전단 저항 R S와 게이트–소스 커패시터 C GS가 달린 소스 팔로워 M 1의 소스에서 출력 임피던스 Z out을 바라봐요.">
+        <path class="fig-ink" d="M31 102H46 M78 102H176 M116 102V127 M116 134V160 H261 M196 36V90 M196 114V160"/>
+        <g data-symbol="nmos">
+          <g transform="translate(196 102)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+        </g>
+        <g data-symbol="vdd">
+          <path class="fig-ink" d="M184 36h24"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M46 102l3-5 5 10 5-10 5 10 5-10 5 10 2-5"/>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M107 127h18 m-18 7h18"/>
+        </g>
+        <g data-symbol="zarrow">
+          <path class="fig-ink" d="M264 196V178 H234 m6-4-6 4 6 4"/>
+        </g>
+        <circle class="fig-ink" cx="28" cy="102" r="3"/>
+        <circle class="fig-dot" cx="116" cy="102" r="3.4" data-node="buf-g" data-node-color="blue"/>
+        <circle class="fig-dot" cx="196" cy="160" r="3.4" data-node="buf-s" data-node-color="red"/>
+        <circle class="fig-ink" cx="264" cy="160" r="3"/>
+        <text class="fig-text fig-math" x="28" y="82" text-anchor="middle" style="font-size:14px" data-node="buf-g" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="62" y="84" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="96" y="135" text-anchor="end" style="font-size:14px">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+        <text class="fig-text fig-math" x="216" y="41" text-anchor="start" style="font-size:14px">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+        <text class="fig-text fig-math" x="212" y="107" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="268" y="140" text-anchor="middle" style="font-size:14px" data-node="buf-s" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="274" y="198" text-anchor="start" style="font-size:14px">Z<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="62" y="128" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="146" y="136" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="234" y="140" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 전단 저항 $R_S$ · <span class="loc">㉡</span> 게이트–소스 $C_{GS}$ · <span class="loc">㉢</span> 출력 임피던스 $Z_{out}$ (L05 s47)</figcaption>
+    </figure>
     <h4 class="sub">주파수에 따른 $|Z_{out}(j\omega)|$ 증가</h4>
-    <p>부하가 허용하는 전압 오차가 작을수록 출력 임피던스를 더 낮게 유지해야 해요. 예시의 $200\,\Omega$는 전단 저항 $600\,\Omega$의 1/3이에요. 수업의 1/3이나 1/4은 예시이며 허용선은 부하와 목표 오차에 맞춰 정해요.</p>
-    <p><b>축약 모델에서 버퍼를 넣는 목적은 저주파 출력 임피던스 $1/g_m$를 전단 저항 $R_S$보다 낮추는 거예요.</b> 그 조건이 $g_mR_S&gt;1$이에요. $s=j\omega$를 넣으면 크기는 다음처럼 변해요.</p>
+    <p>부하가 허용하는 전압 오차가 작을수록 <span class="loc">㉢</span> 출력 임피던스를 더 낮게 유지해야 해요. 예시의 $200\,\Omega$는 전단 저항 $600\,\Omega$의 1/3이에요. 수업의 1/3이나 1/4은 예시이며 허용선은 부하와 목표 오차에 맞춰 정해요.</p>
+    <p><b>축약 모델에서 버퍼를 넣는 목적은 저주파 출력 임피던스 $1/g_m$를 <span class="loc">㉠</span> 전단 저항 $R_S$보다 낮추는 거예요.</b> 그 조건이 $g_mR_S&gt;1$이에요. $s=j\omega$를 넣으면 크기는 다음처럼 변해요.</p>
     <p>$$|Z_{out}(j\omega)|\approx\frac{\sqrt{1+(\omega R_SC_{GS})^2}}{\sqrt{g_m^2+(\omega C_{GS})^2}}$$</p>
     <h4 class="sub">영점과 극이 꺾임 위치를 정해요</h4>
     <p>분자의 변화가 먼저 시작해 크기가 $1/g_m$에서 $R_S$까지 부드럽게 올라가요. 두 꺾임 위치는 출력에서 바라본 임피던스의 영점과 극이 정해요.</p>
     <p>$$\omega_z=\frac{1}{R_SC_{GS}}$$</p>
     <p>$$\omega_p=\frac{g_m}{C_{GS}}$$</p>
-    <p><b>$g_mR_S&gt;1$이면 $\omega_z\lt\omega_p$예요.</b> 두 식의 단위는 $\mathrm{rad/s}$이고, $C_{GS}$가 작아지면 두 변화가 모두 높은 주파수로 이동해요.</p>
+    <p><b>$g_mR_S&gt;1$이면 $\omega_z\lt\omega_p$예요.</b> 두 식의 단위는 $\mathrm{rad/s}$이고, <span class="loc">㉡</span> $C_{GS}$가 작아지면 두 변화가 모두 높은 주파수로 이동해요.</p>
     <h4 class="sub">인덕터처럼 보이는 이유와 능동 인덕터</h4>
     <p>분모의 켤레를 곱하면 $g_mR_S&gt;1$인 이 모델에서 모든 $\omega&gt;0$에 대해 임피던스의 허수부가 양수예요. 두 극한에서 허수부는 0으로 가고 중간 주파수에서 유도성이 두드러져요.</p>
     <p>$$\operatorname{Im} Z_{out}(j\omega)\approx\frac{\omega C_{GS}(g_mR_S-1)}{g_m^2+(\omega C_{GS})^2}$$</p>
@@ -562,18 +664,67 @@
     <figure class="figure"><svg id="fig-cs-to-follower" viewBox="0 0 480 250" role="img" aria-label="M1의 드레인과 전류원 부하 M2의 드레인이 M3 게이트에 연결되고 M3 소스가 오른쪽 출력입니다."><path class="fig-ink" d="M148 33 H336 M329 27 H343 M336 27 V33 M148 33 V55 H126 M126 80 H148 V124 H313 M148 124 V151 H126 M126 176 H148 V190 M122 50 V86 M126 49 V86 M122 145 V182 M126 145 V182 M60 68 H115 M60 164 H122"/><circle class="fig-ink" cx="118.5" cy="68" r="3.5"/><path class="fig-ink" d="M148 190 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M336 33 V112 H318 M318 139 H336 V157 H418 M313 107 V144 M318 107 V144 M336 157 V181 M336 211 V221"/><circle class="fig-ink" cx="336" cy="196" r="15"/><path class="fig-ink" d="M336 186 V205 m-5 -5 l5 5 l5 -5"/><path class="fig-ink" d="M336 221 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><circle class="fig-dot" cx="336" cy="33" r="3.6" data-node="vdd" data-node-color="red"/><text class="fig-text fig-math" x="355" y="32" text-anchor="start" font-size="14" data-node="vdd" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><text class="fig-text fig-math" x="163" y="72" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="163" y="171" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="349" y="124" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text><circle class="fig-dot" cx="60" cy="68" r="3.6" data-node="bias" data-node-color="red"/><text class="fig-text fig-math" x="60" y="50" text-anchor="middle" font-size="14" data-node="bias" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><circle class="fig-dot" cx="60" cy="164" r="3.6" data-node="in" data-node-color="blue"/><text class="fig-text fig-math" x="60" y="146" text-anchor="middle" font-size="14" data-node="in" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="148" cy="124" r="3.6" data-node="g3" data-node-color="red"/><text class="fig-text fig-math" x="161" y="107" text-anchor="start" font-size="14" data-node="g3" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">g3</tspan></text><circle class="fig-dot" cx="336" cy="157" r="3.6" data-node="out" data-node-color="blue"/><circle class="fig-dot" cx="418" cy="157" r="3.6" data-node="out" data-node-color="blue"/><text class="fig-text fig-math" x="418" y="139" text-anchor="middle" font-size="14" data-node="out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text></svg><figcaption>왼쪽 공통 소스 단에서 전압을 키우고 오른쪽 소스 팔로워에서 부하에 전류를 보내요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-cs-follower-stage" viewBox="0 0 330 235" role="img" aria-label="공통 소스 M 1과 PMOS 전류원 부하 M 2의 공통 드레인이 소스 팔로워 M 3 게이트에 직접 연결되고 M 3 소스에서 출력과 Z out을 봐요.">
+        <path class="fig-ink" d="M136 26H254 M136 26V54 M136 78V136 M136 160V190 M60 66H116 M60 148H116 M136 106H234 M254 26V94 M254 118V168 M254 196V208 M254 146H303"/>
+        <g data-symbol="vdd">
+          <path class="fig-ink" d="M124 26h142"/>
+        </g>
+        <g data-symbol="pmos">
+          <g transform="translate(136 66)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-6 -16L-12 -12L-6 -8"/>
+          </g>
+        </g>
+        <g data-symbol="nmos">
+          <g transform="translate(136 148)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+          <g transform="translate(254 106)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+        </g>
+        <g data-symbol="ibias">
+          <circle class="fig-ink" cx="254" cy="182" r="14"/>
+          <path class="fig-ink" d="M254 173v18 m-4-5 4 5 4-5"/>
+        </g>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M127 190h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M245 208h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <g data-symbol="zarrow">
+          <path class="fig-ink" d="M306 184V168 H278 m6-4-6 4 6 4"/>
+        </g>
+        <circle class="fig-dot" cx="60" cy="66" r="3.4" data-node="csb-vb" data-node-color="red"/>
+        <circle class="fig-dot" cx="60" cy="148" r="3.4" data-node="csb-in" data-node-color="blue"/>
+        <circle class="fig-dot" cx="136" cy="106" r="3.4" data-node="csb-mid" data-node-color="red"/>
+        <circle class="fig-dot" cx="254" cy="146" r="3.4" data-node="csb-out" data-node-color="blue"/>
+        <circle class="fig-ink" cx="306" cy="146" r="3"/>
+        <text class="fig-text fig-math" x="274" y="31" text-anchor="start" style="font-size:14px">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+        <text class="fig-text fig-math" x="60" y="44" text-anchor="middle" style="font-size:14px" data-node="csb-vb" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+        <text class="fig-text fig-math" x="60" y="126" text-anchor="middle" style="font-size:14px" data-node="csb-in" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="150" y="71" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+        <text class="fig-text fig-math" x="150" y="153" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="268" y="111" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+        <text class="fig-text fig-math" x="306" y="126" text-anchor="middle" style="font-size:14px" data-node="csb-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="294" y="204" text-anchor="middle" style="font-size:14px">Z<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="88" y="174" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="186" y="88" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="220" y="148" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 전단 입력 $v_{in}$ · <span class="loc">㉡</span> 공통 드레인($R_S$) · <span class="loc">㉢</span> $M_3$ 소스 출력 $Z_{out}$ (L05 s48)</figcaption>
+    </figure>
     <h4 class="sub">부하 분압 개선 효과</h4>
     <p>전단의 출력저항과 부하가 모두 $1\,\mathrm{k}\Omega$이라면 부하를 전단에 직접 달았을 때 전압은 개방 출력의 절반이에요. <b>후단 팔로워가 전단을 거의 로딩하지 않고 출력저항을 $50\,\Omega$로 줄이면, 같은 부하에 팔로워의 개방 출력 전압 중 $20/21$이 걸려요.</b> 이 분압은 팔로워 자체의 무부하 이득에 따로 곱해요.</p>
     <h4 class="sub">직접 결합의 전단 저항 $R_S$와 $Z_{out}(s)$</h4>
     <ol class="steps">
-      <li><p>$M_1$은 게이트 입력을 드레인 전류로 바꾸고, $M_2$는 고정 바이어스에 연결한 PMOS 전류원 부하예요. 저주파에는 $M_3$ 게이트 전류가 무시할 만큼 작으므로 전단만 떼어 볼 수 있어요. 입력 $v_{in}$을 유지하고 $M_2$ 게이트와 전단 공통 드레인 출력을 AC 접지에 연결해요.</p>
+      <li><p><span class="loc">㉠</span> $M_1$은 게이트 입력을 드레인 전류로 바꾸고, $M_2$는 고정 바이어스에 연결한 PMOS 전류원 부하예요. 저주파에는 $M_3$ 게이트 전류가 무시할 만큼 작으므로 전단만 떼어 볼 수 있어요. 입력 $v_{in}$을 유지하고 $M_2$ 게이트와 <span class="loc">㉡</span> 전단 공통 드레인 출력을 AC 접지에 연결해요.</p>
         <figure class="figure"><svg id="fig-cs-output-short" viewBox="0 0 480 220" role="img" aria-label="입력은 왼쪽 M1 게이트에 유지하고, M2 게이트와 오른쪽 공통 드레인은 교류 접지합니다. 오른쪽 단락에서 공통 드레인으로 전류가 들어갑니다."><path class="fig-ink" d="M274 30 H211 V52 H181 M181 80 H211 V148 H181 M181 176 H211 V191 M177 47 V85 M181 47 V85 M177 144 V181 M181 144 V181"/><path class="fig-ink" d="M80 65 H170 M64 161 H177"/><circle class="fig-ink" cx="173.5" cy="65" r="3.5"/><path class="fig-ink" d="M80 65 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M274 30 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M211 191 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M211 119 H423 V166"/><path class="fig-ink" d="M423 166 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M395 119 H338 m7 -5 l-7 5 l7 5"/><text class="fig-text fig-math" x="80" y="47" text-anchor="middle" font-size="14">v<tspan baseline-shift="sub" font-size="78%">b</tspan> = 0</text><text class="fig-text fig-math" x="228" y="70" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="228" y="168" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><circle class="fig-dot" cx="64" cy="161" r="3.6" data-node="in" data-node-color="blue"/><text class="fig-text fig-math" x="64" y="143" text-anchor="middle" font-size="14" data-node="in" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="211" cy="119" r="3.6" data-node="out1" data-node-color="red"/><circle class="fig-dot" cx="423" cy="119" r="3.6" data-node="out1" data-node-color="red"/><text class="fig-text fig-math" x="423" y="100" text-anchor="middle" font-size="14" data-node="out1" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out,1</tspan> = 0</text><text class="fig-text fig-math" x="368" y="140" text-anchor="middle" font-size="14">i<tspan baseline-shift="sub" font-size="78%">out,sc</tspan></text></svg><figcaption>전단 출력을 교류 접지에 단락하고 오른쪽에서 들어오는 전류를 재요.</figcaption></figure>
         <p>$i_{out,sc}$는 오른쪽 단락선에서 공통 드레인으로 유입되는 전류예요. 두 소자의 $r_o$ 양단이 AC 접지이고 $M_2$의 게이트와 소스도 AC 접지라서, $M_1$이 만드는 전류만 남아요.</p>
         <p>$$G_{m1}=\frac{i_{out,sc}}{v_{in}}\approx g_{m1}$$</p>
         <p>입력 영점에서는 두 드레인에서 전원 또는 접지로 보이는 저항이 병렬이에요. 저주파 팔로워의 게이트 전류는 무시할 수 있어요.</p>
         <p>$$R_S=r_{o1}\parallel r_{o2}$$</p>
         <p>공통 드레인 노드에서 본 전단 이득은 $A_{v1}\approx-G_{m1}R_S\approx-g_{m1}R_S$예요. 출력에 낮은 저항 부하를 바로 연결하면 $R_S$와 병렬이 되어 이득이 줄어요.</p></li>
-      <li><p>슬라이드에서는 공통 드레인 노드가 $M_3$ 게이트에 직접 이어져요. $M_3$의 소스가 출력이고, 드레인 전원은 AC 접지이며 소스의 이상적 바이어스 전류원은 소신호에서 열려요. 따라서 입력 영점에서 $M_3$ 게이트 왼쪽에 남는 저항은 바로 $R_S$예요.</p></li>
+      <li><p>슬라이드에서는 <span class="loc">㉡</span> 공통 드레인 노드가 $M_3$ 게이트에 직접 이어져요. <span class="loc">㉢</span> $M_3$의 소스가 출력이고, 드레인 전원은 AC 접지이며 소스의 이상적 바이어스 전류원은 소신호에서 열려요. 따라서 입력 영점에서 $M_3$ 게이트 왼쪽에 남는 저항은 바로 $R_S$예요.</p></li>
       <li><p>$M_3$의 유한 $r_{o3}$와 몸체효과를 생략하고 커패시턴스는 $C_{GS3}$만 유지하는 모델이에요. 저주파 출력은 $Z_{out}(0)\approx1/g_{m3}$예요. <a href="#s0-source-impedance">소스 팔로워의 출력에 시험원을 연결해요</a>에서 구한 블록에 이 단의 $g_{m3}$와 $C_{GS3}$를 넣으면 주파수에 따른 출력 임피던스를 얻어요.</p>
         <p>$$Z_{out}(s)\approx\frac{1+(r_{o1}\parallel r_{o2})sC_{GS3}}{g_{m3}+sC_{GS3}}$$</p>
         <p><b>이 모델에서 저주파 부하 구동에는 $1/g_{m3}$가 충분히 작아야 해요.</b> 모델의 고주파 극한은 $R_S$예요. $R_S C_{GS3}$가 작으면 임피던스의 첫 꺾임이 더 높은 주파수로 이동해요.</p></li>
@@ -606,14 +757,60 @@
     <figure class="figure"><svg id="fig-emitter-test" viewBox="0 0 480 248" role="img" aria-label="왼쪽 입력은 접지되고 오른쪽 시험 전압이 Cπ와 rπ의 병렬 가지를 거쳐 입력 저항을 봅니다."><path class="fig-ink" d="M36 66 H62 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l4 -7 H144 V100 M132 100 H156 M132 108 H156 M144 108 V158 H426"/><path class="fig-ink" d="M36 66 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><text class="fig-text fig-math" x="86" y="49" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><text class="fig-text fig-math" x="36" y="49" text-anchor="middle" font-size="14">0 V</text><text class="fig-text fig-math" x="124" y="108" text-anchor="end" font-size="14">C<tspan baseline-shift="sub" font-size="78%">π</tspan></text><circle class="fig-dot" cx="144" cy="66" r="3.6" data-node="b" data-node-color="blue"/><text class="fig-text fig-math" x="144" y="48" text-anchor="middle" font-size="14" data-node="b" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">b</tspan></text><path class="fig-ink" d="M144 66 H225 V90 l-7 4 l14 8 l-14 8 l14 8 l-14 8 l14 8 l-7 4 V158"/><circle class="fig-dot" cx="225" cy="158" r="3.6" data-node="x" data-node-color="red"/><text class="fig-text fig-math" x="243" y="112" text-anchor="start" font-size="14">r<tspan baseline-shift="sub" font-size="78%">π</tspan></text><path class="fig-ink" d="M330 28 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M330 28 H300 V76 M300 108 V158"/><circle class="fig-ink" cx="300" cy="92" r="16"/><path class="fig-ink" d="M300 83 V101 m-5 -5 l5 5 l5 -5"/><text class="fig-text fig-math" x="323" y="98" text-anchor="start" font-size="14">g<tspan baseline-shift="sub" font-size="78%">m</tspan></text><text class="fig-text fig-math" x="344" y="98" text-anchor="start" font-size="14">v<tspan baseline-shift="sub" font-size="78%">π</tspan></text><circle class="fig-dot" cx="300" cy="158" r="3.6" data-node="x" data-node-color="red"/><circle class="fig-dot" cx="426" cy="158" r="3.6" data-node="x" data-node-color="red"/><text class="fig-text fig-math" x="426" y="140" text-anchor="middle" font-size="14" data-node="x" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">x</tspan> (+)</text><path class="fig-ink" d="M402 158 H359 m7 -5 l-7 5 l7 5"/><text class="fig-text fig-math" x="381" y="178" text-anchor="middle" font-size="14">i<tspan baseline-shift="sub" font-size="78%">x</tspan></text><path class="fig-ink" d="M426 158 V185 M426 211 V221"/><circle class="fig-ink" cx="426" cy="198" r="13"/><path class="fig-ink" d="M426 221 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><text class="fig-text fig-math" x="426" y="197" text-anchor="middle" font-size="14">+</text><text class="fig-text fig-math" x="426" y="209" text-anchor="middle" font-size="14">−</text></svg><figcaption>입력 전압원을 0으로 두고 오른쪽 단자에서 전류가 얼마나 들어가는지 재요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-emitter-follower-test" viewBox="0 0 330 225" role="img" aria-label="입력을 접지한 이미터 팔로워 소신호 회로에서 베이스와 이미터 사이에 C π와 r π가 병렬로 연결되고 오른쪽 이미터 단자에 시험 전압 v x와 유입 전류 i x를 걸어요.">
+        <path class="fig-ink" d="M22 64H38 M70 64H154 M98 64V100 M98 108V146 H294 M154 64V88 M154 122V146 M242 28H212 V76 M212 104V146 M294 146V168 M294 194V204 M22 64V72 M242 28V36"/>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M13 72h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M233 36h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M285 204h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M38 64l3-5 5 10 5-10 5 10 5-10 5 10 2-5"/>
+          <path class="fig-ink" d="M154 88l-5 3 10 5-10 5 10 5-10 5 10 5-5 6"/>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M89 100h18 m-18 8h18"/>
+        </g>
+        <g data-symbol="ictrl">
+          <circle class="fig-ink" cx="212" cy="90" r="14"/>
+          <path class="fig-ink" d="M212 81v18 m-4-5 4 5 4-5"/>
+        </g>
+        <g data-symbol="vsrc">
+          <circle class="fig-ink" cx="294" cy="181" r="13"/>
+          <path class="fig-ink" d="M291 177h6 m-3-3v6 m-3 7h6"/>
+        </g>
+        <g data-symbol="arrow">
+          <path class="fig-ink" d="M276 146H240 m6-4-6 4 6 4"/>
+        </g>
+        <circle class="fig-dot" cx="98" cy="64" r="3.4" data-node="ef-b" data-node-color="blue"/>
+        <circle class="fig-dot" cx="154" cy="146" r="3.4" data-node="ef-x" data-node-color="red"/>
+        <circle class="fig-dot" cx="212" cy="146" r="3.4" data-node="ef-x" data-node-color="red"/>
+        <circle class="fig-dot" cx="294" cy="146" r="3.4" data-node="ef-x" data-node-color="red"/>
+        <text class="fig-text fig-math" x="54" y="46" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="98" y="44" text-anchor="middle" style="font-size:14px" data-node="ef-b" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+        <text class="fig-text fig-math" x="80" y="109" text-anchor="end" style="font-size:14px">C<tspan baseline-shift="sub" font-size="78%">π</tspan></text>
+        <text class="fig-text fig-math" x="126" y="88" text-anchor="middle" style="font-size:13px">+</text>
+        <text class="fig-text fig-math" x="126" y="109" text-anchor="middle" style="font-size:14px">v<tspan baseline-shift="sub" font-size="78%">π</tspan></text>
+        <text class="fig-text fig-math" x="126" y="132" text-anchor="middle" style="font-size:13px">−</text>
+        <text class="fig-text fig-math" x="172" y="109" text-anchor="start" style="font-size:14px">r<tspan baseline-shift="sub" font-size="78%">π</tspan></text>
+        <text class="fig-text fig-math" x="234" y="95" text-anchor="start" style="font-size:14px">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">π</tspan></text>
+        <text class="fig-text fig-math" x="294" y="126" text-anchor="middle" style="font-size:14px" data-node="ef-x" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">x</tspan> (+)</text>
+        <text class="fig-text fig-math" x="258" y="170" text-anchor="middle" style="font-size:14px">i<tspan baseline-shift="sub" font-size="78%">x</tspan></text>
+        <text class="fig-text fig-loc" x="54" y="88" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="126" y="174" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="258" y="124" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 베이스 노드 $v_b$ · <span class="loc">㉡</span> $C_\pi\parallel r_\pi$ 가지 · <span class="loc">㉢</span> 이미터 시험 단자 $v_x$ (L05 s49)</figcaption>
+    </figure>
     <h4 class="sub">저주파 출력 임피던스와 숫자 예시</h4>
     <p>베이스 입력, 이미터 출력, 컬렉터 AC 접지의 팔로워예요. <b>$r_o$와 $C_\mu$를 생략한 강의 모델에서, 큰 $\beta$일 때 저주파 출력 임피던스는 $Z_{out}(0)\approx1/g_m+R_S/(\beta+1)$이에요.</b></p>
     <p>예를 들어 $\beta=99$이고 다른 값이 같다면, $R_S$에 $10\,\mathrm{k}\Omega$를 더했을 때 이미터에서 보이는 저주파 임피던스는 $100\,\Omega$ 증가해요. 이미터 전류 $100$만큼 중 베이스 쪽 저항을 흐르는 전류는 $1$만큼이기 때문이에요.</p>
     <h4 class="sub">어드미턴스 $Y_{BE}$로 $Z_{out}(s)$ 유도</h4>
     <ol class="steps">
-      <li><p>입력을 영점화하면 베이스 왼쪽에 $R_S$가 남아요. 베이스–이미터 사이에는 $C_\pi$와 $r_\pi$가 같은 두 노드에 연결돼요. 그래서 두 가지의 어드미턴스(임피던스의 역수)를 더해요.</p>
+      <li><p>입력을 영점화하면 <span class="loc">㉠</span> 베이스 왼쪽에 $R_S$가 남아요. <span class="loc">㉡</span> 베이스–이미터 사이에는 $C_\pi$와 $r_\pi$가 같은 두 노드에 연결돼요. 그래서 두 가지의 어드미턴스(임피던스의 역수)를 더해요.</p>
         <p>$$Y_{BE}=sC_\pi+1/r_\pi$$</p></li>
-      <li><p>제어 전압은 $v_\pi=v_b-v_x$예요. 오른쪽에서 들어오는 시험 전류와 컬렉터에서 오는 제어 전류는 이미터에서 베이스로 흘러요.</p>
+      <li><p>제어 전압은 $v_\pi=v_b-v_x$예요. <span class="loc">㉢</span> 오른쪽에서 들어오는 시험 전류와 컬렉터에서 오는 제어 전류는 이미터에서 베이스로 흘러요.</p>
         <p>$$i_x+g_m v_\pi=-Y_{BE}v_\pi$$</p>
         <p>$$\frac{v_b}{R_S}=-Y_{BE}v_\pi$$</p>
         <p>$$v_x=v_b-v_\pi=-(1+R_SY_{BE})v_\pi$$</p></li>
@@ -682,9 +879,56 @@
   </div>
   <div class="layer formal">
     <span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-mos-cascode-miller" viewBox="0 0 330 230" role="img" aria-label="MOS 캐스코드에서 M 1 게이트 X와 M 1 드레인·M 2 소스 접점 Y 사이에 C GD1이 연결되고 M 2 드레인에 R L과 출력이 이어져요.">
+        <path class="fig-ink" d="M168 16V22 M168 50V84 M168 108V162 M168 186V206 M94 96H148 M31 174H44 M76 174H148 M100 174V134 H128 M135 134H168 M168 66H265"/>
+        <g data-symbol="vdd">
+          <path class="fig-ink" d="M156 16h24"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M168 22l5 4-10 4 10 4-10 4 10 4-5 6"/>
+          <path class="fig-ink" d="M44 174l3-5 5 10 5-10 5 10 5-10 5 10 2-5"/>
+        </g>
+        <g data-symbol="nmos">
+          <g transform="translate(168 96)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+          <g transform="translate(168 174)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M128 125v18 m7-18v18"/>
+        </g>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M159 206h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <circle class="fig-ink" cx="28" cy="174" r="3"/>
+        <circle class="fig-dot" cx="94" cy="96" r="3.4" data-node="mc-vb" data-node-color="red"/>
+        <circle class="fig-dot" cx="100" cy="174" r="3.4" data-node="mc-x" data-node-color="blue"/>
+        <circle class="fig-dot" cx="168" cy="134" r="3.4" data-node="mc-y" data-node-color="red"/>
+        <circle class="fig-dot" cx="168" cy="66" r="3.4" data-node="mc-out" data-node-color="blue"/>
+        <circle class="fig-ink" cx="268" cy="66" r="3"/>
+        <text class="fig-text fig-math" x="190" y="21" text-anchor="start" style="font-size:14px">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+        <text class="fig-text fig-math" x="190" y="42" text-anchor="start" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+        <text class="fig-text fig-math" x="94" y="78" text-anchor="middle" style="font-size:14px" data-node="mc-vb" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+        <text class="fig-text fig-math" x="28" y="154" text-anchor="middle" style="font-size:14px">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="60" y="198" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="100" y="198" text-anchor="middle" style="font-size:14px" data-node="mc-x" data-node-color="blue">X</text>
+        <text class="fig-text fig-math" x="132" y="156" text-anchor="middle" style="font-size:12px">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+        <text class="fig-text fig-math" x="186" y="139" text-anchor="start" style="font-size:14px" data-node="mc-y" data-node-color="red">Y</text>
+        <text class="fig-text fig-math" x="184" y="102" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+        <text class="fig-text fig-math" x="184" y="180" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="268" y="46" text-anchor="middle" style="font-size:14px" data-node="mc-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="78" y="152" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="216" y="140" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="220" y="48" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 입력 X · <span class="loc">㉡</span> 내부 노드 Y · <span class="loc">㉢</span> 출력 (L05 s50)</figcaption>
+    </figure>
     <h4 class="sub">예시와 캐스코드 저주파 모델</h4>
     <p>예시에서 단독 공통 소스의 게이트–드레인 커패시터 양단 전압은 21 mV 변해요. 캐스코드의 같은 커패시터 양단 전압은 2 mV만 변해요. <b>입력 변화량 1 mV에 대한 이 비가 입력 쪽 밀러 배율이에요.</b></p>
-    <p>두 회로에 같은 저항 부하 $R_L$를 달아요. 공통 소스(common source, CS)의 $M_1$ 위에 공통 게이트(common gate, CG)인 $M_2$를 쌓으면 캐스코드가 돼요. X는 $M_1$ 게이트, Y는 $M_1$ 드레인과 $M_2$ 소스의 접점, 출력은 $M_2$ 드레인이에요. 위쪽 게이트의 바이어스 전압은 고정이므로 소신호에서는 접지예요.</p>
+    <p>두 회로에 같은 저항 부하 $R_L$를 달아요. 공통 소스(common source, CS)의 $M_1$ 위에 공통 게이트(common gate, CG)인 $M_2$를 쌓으면 캐스코드가 돼요. <span class="loc">㉠</span> X는 $M_1$ 게이트, <span class="loc">㉡</span> Y는 $M_1$ 드레인과 $M_2$ 소스의 접점, <span class="loc">㉢</span> 출력은 $M_2$ 드레인이에요. 위쪽 게이트의 바이어스 전압은 고정이므로 소신호에서는 접지예요.</p>
     <p>기생 커패시터를 열어 저주파 이득을 구해요. MOS 게이트로 전류가 흐르지 않아 $R_S$에 전압 강하가 없고 $v_X\approx v_{in}$이에요. 몸체효과를 무시하고 $g_mr_O\gg1$을 가정해요. 위쪽 소스에서 보는 저항은 $1/g_{m2}\ll r_{O1}$로 두어요. 국소 이득을 구할 때는 $R_L\ll r_{O2}$로 두어 위쪽 CG 소자의 유한 $r_{O2}$가 부하 변화를 Y에 되먹이는 효과도 생략해요.</p>
     <h4 class="sub">전체 이득과 국소 이득 $A_{v,XY}$ 유도</h4>
     <ol class="steps">
@@ -741,8 +985,53 @@
         <p>단독 CS에서는 $M_1$의 드레인이 최종 출력이에요. 따라서 그쪽 입력 밀러 성분은 약 $(1+g_{m1}R_L)C_{GD1}$이에요. <b>$g_{m2}R_L$이 충분히 크면 캐스코드의 입력 커패시턴스가 줄어 같은 $R_S$에서 입력 극이 더 높은 주파수로 이동해요.</b></p>
       </li>
     </ol>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-bjt-cascode-miller" viewBox="0 0 330 230" role="img" aria-label="BJT 캐스코드에서 Q 1 베이스 X와 Q 1 컬렉터·Q 2 이미터 접점 Y 사이에 C μ1이 연결되고 Q 2 컬렉터에 R L과 출력이 이어져요.">
+        <path class="fig-ink" d="M168 16V22 M168 50V84 M168 108V162 M168 186V206 M94 96H148 M31 174H44 M76 174H148 M100 174V134 H128 M135 134H168 M168 66H265"/>
+        <g data-symbol="vcc">
+          <path class="fig-ink" d="M156 16h24"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M168 22l5 4-10 4 10 4-10 4 10 4-5 6"/>
+          <path class="fig-ink" d="M44 174l3-5 5 10 5-10 5 10 5-10 5 10 2-5"/>
+        </g>
+        <g data-symbol="bjt">
+          <g transform="translate(168 96)">
+            <path class="fig-ink" d="M-12 -13v26 M-20 0H-12 M-12 -7L0 -12 M-12 7L0 12 M-5 6L0 12L-7 13"/>
+          </g>
+          <g transform="translate(168 174)">
+            <path class="fig-ink" d="M-12 -13v26 M-20 0H-12 M-12 -7L0 -12 M-12 7L0 12 M-5 6L0 12L-7 13"/>
+          </g>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M128 125v18 m7-18v18"/>
+        </g>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M159 206h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <circle class="fig-ink" cx="28" cy="174" r="3"/>
+        <circle class="fig-dot" cx="94" cy="96" r="3.4" data-node="bc-vb" data-node-color="red"/>
+        <circle class="fig-dot" cx="100" cy="174" r="3.4" data-node="bc-x" data-node-color="blue"/>
+        <circle class="fig-dot" cx="168" cy="134" r="3.4" data-node="bc-y" data-node-color="red"/>
+        <circle class="fig-dot" cx="168" cy="66" r="3.4" data-node="bc-out" data-node-color="blue"/>
+        <circle class="fig-ink" cx="268" cy="66" r="3"/>
+        <text class="fig-text fig-math" x="190" y="21" text-anchor="start" style="font-size:14px">V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text>
+        <text class="fig-text fig-math" x="190" y="42" text-anchor="start" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+        <text class="fig-text fig-math" x="94" y="78" text-anchor="middle" style="font-size:14px" data-node="bc-vb" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b1</tspan></text>
+        <text class="fig-text fig-math" x="28" y="154" text-anchor="middle" style="font-size:14px">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="60" y="198" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="100" y="198" text-anchor="middle" style="font-size:14px" data-node="bc-x" data-node-color="blue">X</text>
+        <text class="fig-text fig-math" x="132" y="156" text-anchor="middle" style="font-size:12px">C<tspan baseline-shift="sub" font-size="78%">μ1</tspan></text>
+        <text class="fig-text fig-math" x="186" y="139" text-anchor="start" style="font-size:14px" data-node="bc-y" data-node-color="red">Y</text>
+        <text class="fig-text fig-math" x="184" y="102" text-anchor="start" style="font-size:14px">Q<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+        <text class="fig-text fig-math" x="184" y="180" text-anchor="start" style="font-size:14px">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="268" y="46" text-anchor="middle" style="font-size:14px" data-node="bc-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="216" y="140" text-anchor="middle" style="font-size:17px">㉣</text>
+      </svg>
+      <figcaption><span class="loc">㉣</span> BJT 캐스코드의 X–Y 사이 $C_{\mu 1}$ (L05 s50)</figcaption>
+    </figure>
     <h4 class="sub">BJT와 MOS의 $g_m$ 비 비교</h4>
-    <p>BJT 캐스코드에서는 $Q_1$의 베이스–컬렉터 사이 $C_{\mu1}$이 X와 Y를 이어요. 베이스 전류가 작고 두 소자의 온도가 같으면 두 컬렉터 전류가 거의 같아요. 열전압 $V_T=kT/q$로 $g_m=I_C/V_T$를 구하므로 두 $g_m$도 거의 같아요. 이때 X 쪽 밀러 성분은 약 $2C_{\mu1}$이에요.</p>
+    <p>BJT 캐스코드에서는 <span class="loc">㉣</span> $Q_1$의 베이스–컬렉터 사이 $C_{\mu1}$이 X와 Y를 이어요. 베이스 전류가 작고 두 소자의 온도가 같으면 두 컬렉터 전류가 거의 같아요. 열전압 $V_T=kT/q$로 $g_m=I_C/V_T$를 구하므로 두 $g_m$도 거의 같아요. 이때 X 쪽 밀러 성분은 약 $2C_{\mu1}$이에요.</p>
     <p>MOS는 두 소자에 같은 드레인 전류가 흘러도 트랜지스터 크기, 특히 $W/L$에 따라 $g_m$이 달라져요. 장채널 제곱법칙 모델에서는 다음 관계를 써요.</p>
     $$g_m=\sqrt{2\mu_n C_{ox}(W/L)I_D}$$
     <p><b>같은 공정과 전류에서 $W/L$이 같아 두 $g_m$이 비슷할 때, MOS의 X 쪽 밀러 성분도 약 $2C_{GD1}$이에요.</b></p>
@@ -798,6 +1087,61 @@
   </div>
   <div class="layer formal">
     <span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-cascode-node-caps" viewBox="0 0 330 232" role="img" aria-label="밀러 근사 뒤 MOS 캐스코드의 X, Y, 출력 노드에 등가 커패시터 C X, C Y, C out이 각각 접지로 연결돼 있어요.">
+        <path class="fig-ink" d="M142 16V20 M142 44V83 M142 107V160 M142 184V210 M76 95H122 M27 172H38 M66 172H122 M90 172V191 M90 197V215 M142 134H242 V150 M242 156V174 M142 66H299 M242 66V82 M242 88V106"/>
+        <g data-symbol="vdd">
+          <path class="fig-ink" d="M130 16h24"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M142 20l5 4-10 4 10 4-10 4 10 4-5 4"/>
+          <path class="fig-ink" d="M38 172l3.5-4 4.5 8 4.5-8 4.5 8 4.5-8 4.5 8 2-4"/>
+        </g>
+        <g data-symbol="nmos">
+          <g transform="translate(142 95)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+          <g transform="translate(142 172)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M82 191h16 m-16 6h16"/>
+          <path class="fig-ink" d="M234 150h16 m-16 6h16"/>
+          <path class="fig-ink" d="M234 82h16 m-16 6h16"/>
+        </g>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M81 215h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M133 210h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M233 174h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M233 106h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <circle class="fig-ink" cx="24" cy="172" r="3"/>
+        <circle class="fig-dot" cx="76" cy="95" r="3.4" data-node="nc-vb" data-node-color="red"/>
+        <circle class="fig-dot" cx="90" cy="172" r="3.4" data-node="nc-x" data-node-color="blue"/>
+        <circle class="fig-dot" cx="142" cy="134" r="3.4" data-node="nc-y" data-node-color="red"/>
+        <circle class="fig-dot" cx="142" cy="66" r="3.4" data-node="nc-out" data-node-color="blue"/>
+        <circle class="fig-dot" cx="242" cy="66" r="3.4" data-node="nc-out" data-node-color="blue"/>
+        <circle class="fig-ink" cx="302" cy="66" r="3"/>
+        <text class="fig-text fig-math" x="164" y="21" text-anchor="start" style="font-size:14px">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+        <text class="fig-text fig-math" x="164" y="42" text-anchor="start" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+        <text class="fig-text fig-math" x="76" y="75" text-anchor="middle" style="font-size:14px" data-node="nc-vb" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
+        <text class="fig-text fig-math" x="24" y="152" text-anchor="middle" style="font-size:14px">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="52" y="152" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="90" y="152" text-anchor="middle" style="font-size:14px" data-node="nc-x" data-node-color="blue">X</text>
+        <text class="fig-text fig-math" x="122" y="130" text-anchor="middle" style="font-size:14px" data-node="nc-y" data-node-color="red">Y</text>
+        <text class="fig-text fig-math" x="158" y="102" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+        <text class="fig-text fig-math" x="158" y="180" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="302" y="46" text-anchor="middle" style="font-size:14px" data-node="nc-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="74" y="204" text-anchor="end" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+        <text class="fig-text fig-math" x="260" y="158" text-anchor="start" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+        <text class="fig-text fig-math" x="260" y="90" text-anchor="start" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="112" y="198" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="196" y="158" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="200" y="48" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> 입력 X ($C_X$) · <span class="loc">㉡</span> 내부 노드 Y ($C_Y$) · <span class="loc">㉢</span> 출력 ($C_{out}$) (L05 s51)</figcaption>
+    </figure>
     <h4 class="sub">접지형 vs. 플로팅 커패시터</h4>
     <p>X를 1 mV 올렸을 때 Y가 2 mV 내려가면 두 단자의 전압 차는 3 mV 커져요. X 쪽에서 이 변화는 자기 전압 변화의 3배예요. Y 쪽에서는 자기 전압이 2 mV 내려갈 때 Y에서 X를 뺀 전압이 3 mV 내려가므로 1.5배예요.</p>
     <p>한쪽이 AC 접지인 접지형 커패시터(grounded capacitor)는 노드 전압만큼 전압이 걸려요. 반대로 $C_{GD1}$의 두 끝 X와 Y는 둘 다 움직여요. <b>저주파에서 구한 국소 이득 $A_{v,XY}\approx-g_{m1}/g_{m2}$로 이 플로팅 커패시터(floating capacitor)의 양쪽 전류를 근사해요.</b> 이 이득은 몸체효과를 무시하고 $R_L\ll r_{O2}$, $1/g_{m2}\ll r_{O1}$인 모델에서 써요.</p>
@@ -815,47 +1159,18 @@
         <p>같은 커패시터를 두 관찰점에서 본 결과라 두 밀러 배율이 같을 필요는 없어요. 두 $g_m$이 비슷하면 양쪽 배율도 비슷해요.</p>
       </li>
       <li>
-        <p><strong>X에 붙는 성분을 더해요.</strong> $M_1$ 소스가 접지여서 $C_{GS1}$이 그대로 보이고, 여기에 $C_{GD1}$의 X 쪽 등가 성분이 더해져요.</p>
+        <p><strong><span class="loc">㉠</span> X에 붙는 성분을 더해요.</strong> $M_1$ 소스가 접지여서 $C_{GS1}$이 그대로 보이고, 여기에 $C_{GD1}$의 X 쪽 등가 성분이 더해져요.</p>
         $$\begin{aligned} C_X &amp;\approx C_{GS1}\\ &amp;\quad+\left(1+\frac{g_{m1}}{g_{m2}}\right)C_{GD1}\end{aligned}$$
       </li>
       <li>
-        <p><strong>Y에서는 두 소자를 확인해요.</strong> Y에 닿는 단자는 $M_1$ 드레인과 $M_2$ 소스예요. $M_1$에서 $C_{DB1}$과 $C_{GD1}$의 Y 쪽 성분을 가져와요. $M_2$에서는 게이트와 바디가 AC 접지이므로 $C_{GS2}$와 $C_{SB2}$를 그대로 더해요.</p>
+        <p><strong><span class="loc">㉡</span> Y에서는 두 소자를 확인해요.</strong> Y에 닿는 단자는 $M_1$ 드레인과 $M_2$ 소스예요. $M_1$에서 $C_{DB1}$과 $C_{GD1}$의 Y 쪽 성분을 가져와요. $M_2$에서는 게이트와 바디가 AC 접지이므로 $C_{GS2}$와 $C_{SB2}$를 그대로 더해요.</p>
         $$\begin{aligned} C_Y &amp;\approx C_{DB1}+C_{GS2}+C_{SB2}\\ &amp;\quad+\left(1+\frac{g_{m2}}{g_{m1}}\right)C_{GD1} \end{aligned}$$
       </li>
       <li>
-        <p><strong>출력에서는 $M_2$ 드레인을 확인해요.</strong> $C_{GD2}$와 $C_{DB2}$의 반대쪽은 각각 AC 접지인 게이트와 바디예요. 그래서 두 커패시터를 접지형으로 그대로 더해요.</p>
+        <p><strong><span class="loc">㉢</span> 출력에서는 $M_2$ 드레인을 확인해요.</strong> $C_{GD2}$와 $C_{DB2}$의 반대쪽은 각각 AC 접지인 게이트와 바디예요. 그래서 두 커패시터를 접지형으로 그대로 더해요.</p>
         $$C_{out}=C_{GD2}+C_{DB2}$$
       </li>
     </ol>
-    <figure class="figure">
-      <svg id="fig-cascode-cap-nodes" viewBox="0 0 390 250" role="img" aria-label="밀러 등가 변환 뒤 입력 X, 중간 Y, 출력에 각각 커패시터가 AC 접지로 연결된 MOS 캐스코드">
-        <path class="fig-ink" d="M24 167h20l4-5 7 10 7-10 7 10 4-5h82m0-15v30M163 155v24m0-24h21v-24m-21 48h21v28m-10 0h20m-17 4h14m-11 4h8"/>
-        <path class="fig-ink" d="M97 94h58m0-15v30M163 82v24m0-24h21V55m-21 51h21v25M97 94v20m-10 0h20m-17 4h14m-11 4h8"/>
-        <path class="fig-ink" d="M184 55H350M247 55V46l-5-3 10-4-10-4 10-4-5-3V20m-10 0h20m-17-4h14m-11-4h8"/>
-        <path class="fig-ink" d="M109 167v33m-9 0h18m-18 6h18m-9 0v20m-10 0h20m-17 4h14m-11 4h8"/>
-        <path class="fig-ink" d="M184 131H269v31m-9 0h18m-18 6h18m-9 0v19m-10 0h20m-17 4h14m-11 4h8"/>
-        <path class="fig-ink" d="M303 55v30m-9 0h18m-18 6h18m-9 0v18m-10 0h20m-17 4h14m-11 4h8"/>
-        <circle class="fig-dot" cx="24" cy="167" r="3.7" data-node-id="cascode-cap-in" data-node-color="red"/>
-        <circle class="fig-dot" cx="109" cy="167" r="3.7" data-node-id="cascode-cap-x" data-node-color="blue"/>
-        <circle class="fig-dot" cx="184" cy="131" r="3.7" data-node-id="cascode-cap-y" data-node-color="red"/>
-        <circle class="fig-dot" cx="184" cy="55" r="3.7" data-node-id="cascode-cap-out" data-node-color="blue"/>
-        <circle class="fig-dot" cx="247" cy="55" r="3.7" data-node-id="cascode-cap-out" data-node-color="blue"/>
-        <circle class="fig-dot" cx="303" cy="55" r="3.7" data-node-id="cascode-cap-out" data-node-color="blue"/>
-        <circle class="fig-dot" cx="350" cy="55" r="3.7" data-node-id="cascode-cap-out" data-node-color="blue"/>
-        <text class="fig-text fig-math" x="24" y="150" text-anchor="middle" data-node-id="cascode-cap-in" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-        <text class="fig-text fig-math" x="109" y="150" text-anchor="middle" data-node-id="cascode-cap-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-        <text class="fig-text fig-math" x="203" y="116" data-node-id="cascode-cap-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-        <text class="fig-text fig-math" x="350" y="34" text-anchor="middle" data-node-id="cascode-cap-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-        <text class="fig-text fig-math" x="59" y="150" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-        <text class="fig-text fig-math" x="263" y="37">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
-        <text class="fig-text fig-math" x="198" y="98">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="198" y="171">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="125" y="207">C<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-        <text class="fig-text fig-math" x="285" y="169">C<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-        <text class="fig-text fig-math" x="319" y="93">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      </svg>
-      <figcaption>밀러 근사를 적용한 뒤에는 X, Y, 출력에 등가 커패시터가 각각 접지로 이어져요.</figcaption>
-    </figure>
     <p>$M_1$의 소스–바디 커패시터는 두 단자가 AC 접지라 노드 전압 변화에 따른 전류가 없어요. <b>각 소자의 G·D·S·B 단자를 먼저 확인하면 같은 가지를 두 번 넣거나 빠뜨리는 일을 줄일 수 있어요.</b></p>
   </div>
 <p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%BA%90%EC%8A%A4%EC%BD%94%EB%93%9C%EC%9D%98_%EA%B0%80%EC%9E%A5_%EB%82%AE%EC%9D%80_%EA%B7%B9.html">X–Y 사이의 커패시터를 켜고 끄며 저주파 대비 이득과 대역폭을 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%BA%90%EC%8A%A4%EC%BD%94%EB%93%9C%EC%9D%98_%EA%B0%80%EC%9E%A5_%EB%82%AE%EC%9D%80_%EA%B7%B9.html" target="_blank" rel="noopener noreferrer">캐스코드의 가장 낮은 극</a>에서 비교해 보세요.</p>
@@ -919,6 +1234,56 @@
   </div>
   <div class="layer formal">
     <span class="layer-title">정확히 말하면</span>
+    <figure class="figure circuit">
+      <svg id="fig-circuit-cascode-poles" viewBox="0 0 330 232" role="img" aria-label="입력과 바이어스를 교류 접지한 MOS 캐스코드에서 X, Y, 출력 노드의 저항과 커패시터가 각각 극 주파수를 정해요.">
+        <path class="fig-ink" d="M142 16V20 M142 44V83 M142 107V160 M142 184V210 M78 95H122 M78 95V112 M26 172H38 M26 172V188 M66 172H122 M90 172V191 M90 197V215 M142 134H242 V150 M242 156V174 M142 66H299 M242 66V82 M242 88V106"/>
+        <g data-symbol="gnd">
+          <path class="fig-ink" d="M133 16h18 m-15-4h12 m-9-4h6"/>
+          <path class="fig-ink" d="M69 112h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M17 188h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M81 215h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M133 210h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M233 174h18 m-15 4h12 m-9 4h6"/>
+          <path class="fig-ink" d="M233 106h18 m-15 4h12 m-9 4h6"/>
+        </g>
+        <g data-symbol="res">
+          <path class="fig-ink" d="M142 20l5 4-10 4 10 4-10 4 10 4-5 4"/>
+          <path class="fig-ink" d="M38 172l3.5-4 4.5 8 4.5-8 4.5 8 4.5-8 4.5 8 2-4"/>
+        </g>
+        <g data-symbol="nmos">
+          <g transform="translate(142 95)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+          <g transform="translate(142 172)">
+            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
+          </g>
+        </g>
+        <g data-symbol="cap">
+          <path class="fig-ink" d="M82 191h16 m-16 6h16"/>
+          <path class="fig-ink" d="M234 150h16 m-16 6h16"/>
+          <path class="fig-ink" d="M234 82h16 m-16 6h16"/>
+        </g>
+        <circle class="fig-dot" cx="90" cy="172" r="3.4" data-node="dp-x" data-node-color="blue"/>
+        <circle class="fig-dot" cx="142" cy="134" r="3.4" data-node="dp-y" data-node-color="red"/>
+        <circle class="fig-dot" cx="142" cy="66" r="3.4" data-node="dp-out" data-node-color="blue"/>
+        <circle class="fig-dot" cx="242" cy="66" r="3.4" data-node="dp-out" data-node-color="blue"/>
+        <circle class="fig-ink" cx="302" cy="66" r="3"/>
+        <text class="fig-text fig-math" x="164" y="42" text-anchor="start" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+        <text class="fig-text fig-math" x="52" y="152" text-anchor="middle" style="font-size:14px">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+        <text class="fig-text fig-math" x="90" y="152" text-anchor="middle" style="font-size:14px" data-node="dp-x" data-node-color="blue">X</text>
+        <text class="fig-text fig-math" x="122" y="130" text-anchor="middle" style="font-size:14px" data-node="dp-y" data-node-color="red">Y</text>
+        <text class="fig-text fig-math" x="158" y="102" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+        <text class="fig-text fig-math" x="158" y="180" text-anchor="start" style="font-size:14px">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        <text class="fig-text fig-math" x="302" y="46" text-anchor="middle" style="font-size:14px" data-node="dp-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="74" y="204" text-anchor="end" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+        <text class="fig-text fig-math" x="260" y="158" text-anchor="start" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+        <text class="fig-text fig-math" x="260" y="90" text-anchor="start" style="font-size:13px">C<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-loc" x="112" y="198" text-anchor="middle" style="font-size:17px">㉠</text>
+        <text class="fig-text fig-loc" x="196" y="158" text-anchor="middle" style="font-size:17px">㉡</text>
+        <text class="fig-text fig-loc" x="200" y="48" text-anchor="middle" style="font-size:17px">㉢</text>
+      </svg>
+      <figcaption><span class="loc">㉠</span> X ($R_S, C_X$) · <span class="loc">㉡</span> Y ($1/g_{m2}, C_Y$) · <span class="loc">㉢</span> 출력 ($R_L, C_{out}$) (L05 s51)</figcaption>
+    </figure>
     <h4 class="sub">부하 변화 예시와 모델 조건</h4>
     <p>예시에서 처음에는 X의 4 ns가 가장 커서 입력 극이 가장 낮아요. <b>부하 저항을 높여 출력의 시정수가 10 ns가 되면 출력 극이 가장 낮아져요.</b> 예를 들어 출력 커패시턴스가 1 pF로 일정할 때 부하를 $2\,\mathrm{k\Omega}$에서 $10\,\mathrm{k\Omega}$로 바꾸면 출력의 곱이 2 ns에서 10 ns가 돼요. $\mathrm{k\Omega}\cdot\mathrm{pF}=\mathrm{ns}$예요.</p>
     <p>두 부하 값 모두 $R_{out}\approx R_L$인 범위에서 골라요. $R_L\ll r_{O2}$인 모델로 X와 Y의 등가 커패시턴스 및 시정수를 같게 유지한 비교예요.</p>
@@ -926,15 +1291,15 @@
     <p>밀러 근사로 X와 Y 사이의 커패시터를 각 노드의 등가 커패시턴스에 포함시켜요. <b>그다음 저주파에서 입력 독립 전압원을 영점화하고 각 노드에서 바라본 저항을 구해요.</b> 고정 전원과 바이어스 노드는 AC 접지로 봐요.</p>
     <ol class="steps">
       <li>
-        <p><strong>X에서 왼쪽을 봐요.</strong> MOS 게이트로 전류가 흐르지 않으므로 입력 전압원을 단락했을 때 X에서 접지로 이어지는 저항은 전단의 $R_S$예요.</p>
+        <p><strong><span class="loc">㉠</span> X에서 왼쪽을 봐요.</strong> MOS 게이트로 전류가 흐르지 않으므로 입력 전압원을 단락했을 때 X에서 접지로 이어지는 저항은 전단의 $R_S$예요.</p>
         $$R_X=R_S$$
       </li>
       <li>
-        <p><strong>Y에서 위와 아래를 봐요.</strong> 아래로 $r_{O1}$, 위로 $M_2$의 소스 쪽 저항이 보여요. 몸체효과를 무시하고 $R_L\ll r_{O2}$로 두면 CG의 소스 쪽 저항은 약 $1/g_{m2}$예요. 이쪽이 $r_{O1}$보다 충분히 작을 때 Y의 저항을 다음처럼 근사해요.</p>
+        <p><strong><span class="loc">㉡</span> Y에서 위와 아래를 봐요.</strong> 아래로 $r_{O1}$, 위로 $M_2$의 소스 쪽 저항이 보여요. 몸체효과를 무시하고 $R_L\ll r_{O2}$로 두면 CG의 소스 쪽 저항은 약 $1/g_{m2}$예요. 이쪽이 $r_{O1}$보다 충분히 작을 때 Y의 저항을 다음처럼 근사해요.</p>
         $$R_Y\approx r_{O1}\parallel\frac{1}{g_{m2}}\approx\frac{1}{g_{m2}}$$
       </li>
       <li>
-        <p><strong>출력에서 부하와 캐스코드를 봐요.</strong> 저항 부하 $R_L$은 전원 쪽으로 AC 접지에 연결돼요. 아래쪽의 캐스코드 자체 출력저항이 $R_L$보다 훨씬 크면 부하 포함 저항은 $R_L$이 지배해요.</p>
+        <p><strong><span class="loc">㉢</span> 출력에서 부하와 캐스코드를 봐요.</strong> 저항 부하 $R_L$은 전원 쪽으로 AC 접지에 연결돼요. 아래쪽의 캐스코드 자체 출력저항이 $R_L$보다 훨씬 크면 부하 포함 저항은 $R_L$이 지배해요.</p>
         $$R_{out}\approx R_L$$
       </li>
       <li>
