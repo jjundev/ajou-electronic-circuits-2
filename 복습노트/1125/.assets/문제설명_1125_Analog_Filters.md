@@ -59,16 +59,16 @@ $$
 A_{\mathrm{open}}=\frac{I_{out}}{V_{in}}=\frac{V_X}{V_{in}}\frac{I_{out}}{V_X}\ [\mathrm{A/V}]
 $$
 
-소스에 달린 부하를 $R_{\mathrm{source}}=R_L+R_M$으로 두고, 소스 팔로워의 전압 이득 공식을 써요.
+게이트 입력을 0으로 두면 소스 Y에서 위로 $1/g_{m2}$, 아래로 레이저와 감지 저항의 직렬 부하가 보여요. 따라서 $R_Y=(1/g_{m2})\parallel(R_L+R_M)$예요.
 
 $$
-\frac{V_S}{V_X}=\frac{R_{\mathrm{source}}}{1/g_{m2}+R_{\mathrm{source}}}
+\frac{V_S}{V_X}=+g_{m2}R_Y
 $$
 
-부하 양단의 전압 $V_S$를 $R_{\mathrm{source}}$로 나누면 레이저 전류가 나와요.
+부하 양단의 전압 $V_S$를 $R_L+R_M$으로 나누면 레이저 전류가 나와요.
 
 $$
-\frac{I_{out}}{V_X}=\frac{V_S}{V_X}\frac{1}{R_{\mathrm{source}}}=\frac{1}{1/g_{m2}+R_L+R_M}
+\frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L+R_M}=\frac{1}{1/g_{m2}+R_L+R_M}
 $$
 
 $$

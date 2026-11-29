@@ -65,7 +65,16 @@
         <text class="fig-text fig-loc" x="196" y="158" text-anchor="middle" font-size="17">㉡</text>
         <text class="fig-text fig-loc" x="276" y="53" text-anchor="middle" font-size="17">㉢</text>
       <circle cx="142" cy="14" r="3.2" data-node-color="red" data-node-id="p3-supply" class="fig-dot"/></svg><figcaption class="circuit-state">순수 차동 입력에서 꼬리 노드를 AC 접지로 둔 반회로예요.</figcaption></figure>
-<div data-subpart="main"><h4>차동 반회로와 세 극점</h4><div data-answer-step="반회로의 내부 이득"><p>대칭 회로에 반대 부호의 입력을 주면 꼬리 전압 변화가 상쇄돼요. <span class="loc">㉠</span> $M_1$ 게이트에서 <span class="loc">㉡</span> $M_3$ 소스까지는 공통 소스 단이 $1/g_{m3}$를 구동해요. 여기서는 $r_o$와 몸체 효과를 무시해요.</p>$$A_{XY}=v_Y/v_X=-g_{m1}/g_{m3}$$
+<div data-subpart="main"><h4>차동 반회로와 세 극점</h4>
+<div data-answer-step="기생 커패시터의 두 단자"><p>대칭 회로에 순수 차동 입력을 걸면 꼬리 노드가 가상 접지가 돼요. 왼쪽 반회로 한 가지만 세어요. X는 입력 게이트, Y는 입력 소자의 드레인과 캐스코드 소스가 만나는 노드예요. 전원·고정 바이어스와 벌크는 교류 접지(0)예요. 취소선은 두 단자의 소신호 전압차가 0인 칸이에요.</p>
+<table><thead><tr><th scope="col">기생 용량</th><th scope="col">$M_1$</th><th scope="col">$M_3$</th></tr></thead><tbody>
+<tr><th scope="row">$C_{GS}$</th><td>X–0</td><td>0–Y</td></tr>
+<tr><th scope="row">$C_{GD}$</th><td>X–Y</td><td>0–출력</td></tr>
+<tr><th scope="row">$C_{DB}$</th><td>Y–0</td><td>출력–0</td></tr>
+<tr><th scope="row">$C_{SB}$</th><td><s>0–0</s></td><td>Y–0</td></tr>
+</tbody></table>
+<p>$C_{GD1}$은 X–Y를 잇고, 출력에 닿는 접지 성분은 $C_{GD3}$와 $C_{DB3}$예요.</p></div>
+<div data-answer-step="반회로의 내부 이득"><p>대칭 회로에 반대 부호의 입력을 주면 꼬리 전압 변화가 상쇄돼요. <span class="loc">㉠</span> $M_1$ 게이트에서 <span class="loc">㉡</span> $M_3$ 소스까지는 공통 소스 단이 $1/g_{m3}$를 구동해요. 여기서는 $r_o$와 몸체 효과를 무시해요.</p>$$A_{XY}=v_Y/v_X=-g_{m1}/g_{m3}$$
 </div><div data-answer-step="밀러 분리 전후의 회로"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 181" role="img" aria-label="왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
 <text class="fig-text fig-math" x="97" y="16" text-anchor="middle">분리 전</text>
 <text class="fig-text fig-math" x="360" y="16" text-anchor="middle">분리 후</text>

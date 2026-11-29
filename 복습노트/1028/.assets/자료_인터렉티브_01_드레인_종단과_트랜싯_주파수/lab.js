@@ -56,6 +56,25 @@ const SVG = `<svg viewBox="0 0 396 254" role="img" aria-label="드레인 종단�
   </g>
 </svg>`;
 
+
+const NODE_TABLE = `<style>
+.lab-stage:has(.mos-node-table) { flex-direction: column; }
+.mos-node-table { max-width: 30rem; width: 100%; margin: .5rem 0 1rem; border-collapse: collapse; font-size: .9rem; }
+.mos-node-table caption { text-align: left; margin-bottom: .4rem; }
+.mos-node-table th, .mos-node-table td { text-align: left; padding: .25rem .65rem; border-bottom: 1px solid var(--line); }
+.lab-stage .when-short, .lab-stage .removed-cap { display: none; }
+.lab-stage:has([data-port-state="short"]) .when-short,
+.lab-stage:has([data-elem="cdb"].is-off) .removed-cap { display: inline; }
+.lab-stage:has([data-port-state="short"]) .when-free { display: none; }
+</style>
+<table class="mos-node-table"><caption>드레인 종단에 따른 단자 연결 · X는 게이트, Y는 드레인, 0은 교류 접지예요.</caption>
+<thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th></tr></thead><tbody>
+<tr><th scope="row">C<sub>GS</sub></th><td>X–0</td></tr>
+<tr><th scope="row">C<sub>GD</sub></th><td><span class="when-short">X–0</span><span class="when-free">X–Y</span> (모델에서 생략)</td></tr>
+<tr><th scope="row">C<sub>DB</sub></th><td><s class="when-short">0–0</s><span class="when-free">Y–0</span><span class="removed-cap"> (조작으로 제거)</span></td></tr>
+<tr><th scope="row">C<sub>SB</sub></th><td><s>0–0</s></td></tr>
+</tbody></table>`;
+
 const GM = 1 / 150;
 const DRIVE = 10e-9;
 const LOAD = 2000;
@@ -74,7 +93,7 @@ const spec = {
   id: 'mos-transit-termination-1028',
   title: '드레인 종단과 트랜싯 주파수',
   archetype: 'bench',
-  modes: [{ key: 'measure', label: '단락 전류 측정', svg: SVG, ariaLabel: 'MOS 단락 전류 측정 회로' }],
+  modes: [{ key: 'measure', label: '단락 전류 측정', svg: SVG + NODE_TABLE, ariaLabel: 'MOS 단락 전류 측정 회로' }],
   predict: {
     prompt: '드레인을 AC 단락하면 $C_{DB}$로 전류가 흐를까요?',
     options: [{ id: 'none', label: '흐르지 않아요' }, { id: 'flows', label: '흐를 수 있어요' }],

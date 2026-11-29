@@ -10,15 +10,17 @@
     $$A_{\mathrm{open},a}=\left.\frac{Y}{X}\right|_{\mathrm{open},a}=A_1\quad[\mathrm{V/V}]$$
     $$A_{\mathrm{open},b}=\left.\frac{Y}{X}\right|_{\mathrm{open},b}=-A_1$$
     $$A_{\mathrm{open},c}=\left.\frac{Y}{X}\right|_{\mathrm{open},c}=-A_1$$
-    <p><span class="loc">㉠</span> (d)의 $Y$는 $M_1$의 소스예요. 연산증폭기가 $M_1$ 게이트를 구동하면, 부하 $R_2$에 걸리는 소스 전압은 팔로워 전압 이득 공식으로 구해요. P7과 같이 $\lambda=0$이고 몸체 효과는 생략해요.</p>
-    $$A_{\mathrm{open},d}=\frac{v_{g1}}{X}\frac{Y}{v_{g1}}=A_1\frac{R_2}{1/g_m+R_2}$$
+    <p><span class="loc">㉠</span> (d)의 $Y$는 $M_1$의 소스예요. P7과 같이 $\lambda=0$이고 몸체 효과를 생략해요. 게이트 전압을 0으로 두고 소스에서 보면 $1/g_m$과 $R_2$가 병렬이에요. 게이트에 신호를 다시 걸어 비반전 이득을 구해요.</p>
+
+$$R_Y=(1/g_m)\parallel R_2,\qquad \frac{Y}{v_{g1}}=+g_mR_Y$$
+    $$A_{\mathrm{open},d}=\frac{v_{g1}}{X}\frac{Y}{v_{g1}}=A_1g_mR_Y$$
   </div>
   <div data-answer-final="">
     <p>폐루프 이득 $A_{\mathrm{closed}}=Y/X$의 분자에는 방금 구한 개루프 이득을 넣어요. 분모는 $1$에 P7에서 구한 각 회로의 $-V_N/V_{\mathrm{test}}$를 더한 값이에요.</p>
     $$A_{\mathrm{closed},a}=\frac{A_1}{1+KA_1\,\dfrac{R_2}{R_1+R_2}}$$
     $$A_{\mathrm{closed},b}=\frac{-A_1}{1+g_mR_D A_1\,\dfrac{R_2}{R_1+R_2}}$$
     $$A_{\mathrm{closed},c}=\frac{-A_1}{1+g_mR_DA_1}$$
-    $$A_{\mathrm{closed},d}=\frac{A_1\,\dfrac{R_2}{1/g_m+R_2}}{1+A_1\,\dfrac{R_2}{1/g_m+R_2}}$$
+    $$A_{\mathrm{closed},d}=\frac{A_1g_mR_Y}{1+A_1g_mR_Y}$$
   </div>
 </div>
 </div>

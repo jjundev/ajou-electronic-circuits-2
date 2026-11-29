@@ -51,7 +51,16 @@
 
         <text class="fig-text fig-loc" x="98" y="158" text-anchor="middle" font-size="17">㉢</text>
       <circle cx="91" cy="178" r="3.2" data-node-color="blue" data-node-id="p2-X" class="fig-dot"/><circle cx="248" cy="24" r="3.2" data-node-color="blue" data-node-id="p2-supply" class="fig-dot"/></svg><figcaption class="circuit-state">공통 게이트 소자 $M_2$와 전류원 $M_3$가 입력 소자 $M_1$의 전류를 나눠 공급해요.</figcaption></figure>
-<div data-subpart="main"><h4>바이어스에서 두 노드의 극점까지</h4><div data-answer-step="바이어스 전류"><p><span class="loc">㉠</span> $Y$에서 전류를 나누면 $I_{D2}=I_{D1}-I_{D3}=1\,\mathrm{mA}$예요. 장채널 포화식에 각 소자의 폭과 전류를 넣어요.</p>$$g_{m1}=\sqrt{2\mu_n C_{ox}(W/L)_1 I_{D1}}=20\,\mathrm{mS}$$
+<div data-subpart="main"><h4>바이어스에서 두 노드의 극점까지</h4>
+<div data-answer-step="기생 커패시터의 두 단자"><p>X는 입력 게이트, Y는 입력 소자의 드레인과 캐스코드 소스가 만나는 노드예요. 전원·고정 바이어스와 벌크는 교류 접지(0)예요. 취소선은 두 단자의 소신호 전압차가 0인 칸이에요.</p>
+<table><thead><tr><th scope="col">기생 용량</th><th scope="col">$M_1$</th><th scope="col">$M_2$</th><th scope="col">$M_3$</th></tr></thead><tbody>
+<tr><th scope="row">$C_{GS}$</th><td>X–0</td><td>0–Y</td><td><s>0–0</s></td></tr>
+<tr><th scope="row">$C_{GD}$</th><td>X–Y</td><td>0–출력</td><td>0–Y</td></tr>
+<tr><th scope="row">$C_{DB}$</th><td>Y–0</td><td>출력–0</td><td>Y–0</td></tr>
+<tr><th scope="row">$C_{SB}$</th><td><s>0–0</s></td><td>Y–0</td><td><s>0–0</s></td></tr>
+</tbody></table>
+<p>Y에 드레인이 연결된 $M_3$는 $C_{GD3}$와 $C_{DB3}$를 Y–0에 더해요. X–Y의 $C_{GD1}$에는 내부 이득 $v_Y/v_X$를 적용해요.</p></div>
+<div data-answer-step="바이어스 전류"><p><span class="loc">㉠</span> $Y$에서 전류를 나누면 $I_{D2}=I_{D1}-I_{D3}=1\,\mathrm{mA}$예요. 장채널 포화식에 각 소자의 폭과 전류를 넣어요.</p>$$g_{m1}=\sqrt{2\mu_n C_{ox}(W/L)_1 I_{D1}}=20\,\mathrm{mS}$$
 $$g_{m2}=\sqrt{2\mu_n C_{ox}(W/L)_2 I_{D2}}=10\,\mathrm{mS}$$
 </div><div data-answer-step="내부 노드 이득"><p><span class="loc">㉡</span> $M_3$는 게이트와 소스의 교류 전압이 고정되고 $\lambda=0$이므로 $Y$에 저주파 전류를 보태지 않아요. 몸체 효과를 무시하면 $Y$의 부하는 $1/g_{m2}$예요.</p>$$A_{XY}=v_Y/v_X=-g_{m1}/g_{m2}=-2$$
 </div><div data-answer-step="밀러 분리 전후의 회로"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 181" role="img" aria-label="왼쪽은 X와 Y 사이에 떠 있는 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">

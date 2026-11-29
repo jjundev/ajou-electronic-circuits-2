@@ -524,6 +524,10 @@
       </svg>
       <figcaption><span class="loc">㉠</span> 게이트 노드 $v_g$ · <span class="loc">㉡</span> $C_{GS}$ 가지 · <span class="loc">㉢</span> 소스 시험 단자 $v_x$ (L05 s47)</figcaption>
     </figure>
+
+<div class="table-wrap"><table><caption>출력 시험 · Y는 그림의 시험 전압 단자</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>G–Y</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>G–0</td></tr><tr><th scope="row">C<sub>DB</sub></th><td><s>0–0</s></td></tr><tr><th scope="row">C<sub>SB</sub></th><td>Y–0</td></tr></tbody></table></div><p>입력을 0으로 두고 커패시터를 열어요. 그림의 G는 게이트이고 0은 교류 접지예요. 이 모델에서 G–Y의 $C_{GS}$만 유지해요. $R_Y=Z_{out}(0)=1/g_m$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.</p>
+
+
     <h4 class="sub">저주파 출력 임피던스와 숫자 예시</h4>
     <p>게이트로 입력을 받고 소스에서 부하를 구동하는 공통 드레인 회로예요. <b>저주파에서 게이트 전류가 거의 없고 $g_m r_o\gg1$이며 몸체효과를 무시하면, 출력에서 본 저항은 $Z_{out}(0)\approx1/g_m$이에요.</b></p>
     <p>예를 들어 $g_m=10\,\mathrm{mS}$이고 시험 전압을 $10\,\mathrm{mV}$만큼 올리면, 저주파에서는 게이트 전압이 고정돼 $v_{gs}$가 $10\,\mathrm{mV}$ 내려가요. 드레인에서 공급하는 소신호 전류가 $100\,\mu\mathrm{A}$ 줄어들어 시험원이 그만큼 보태요. 이때 출력에서 $100\,\Omega$를 봐요.</p>
@@ -713,17 +717,17 @@
       </svg>
       <figcaption><span class="loc">㉠</span> 전단 입력 $v_{in}$ · <span class="loc">㉡</span> 공통 드레인($R_S$) · <span class="loc">㉢</span> $M_3$ 소스 출력 $Z_{out}$ (L05 s48)</figcaption>
     </figure>
+
+<div class="table-wrap"><table><caption>출력 시험 · Y는 그림의 시험 전압 단자</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th><th scope="col">M₃</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>G₃–Y</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>0–G₃</td><td>0–G₃</td><td>G₃–0</td></tr><tr><th scope="row">C<sub>DB</sub></th><td>G₃–0</td><td>G₃–0</td><td><s>0–0</s></td></tr><tr><th scope="row">C<sub>SB</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>입력을 0으로 두고 커패시터를 열어요. 전단 공통 드레인 G₃는 $R_S=r_{o1}\parallel r_{o2}$를 거쳐 접지되고, 이 모델에서 유지하는 용량은 G₃–Y의 $C_{GS3}$ 하나예요. $R_Y=Z_{out}(0)=1/g_{m3}$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.</p>
+
+
     <h4 class="sub">부하 분압 개선 효과</h4>
     <p>전단의 출력저항과 부하가 모두 $1\,\mathrm{k}\Omega$이라면 부하를 전단에 직접 달았을 때 전압은 개방 출력의 절반이에요. <b>후단 팔로워가 전단을 거의 로딩하지 않고 출력저항을 $50\,\Omega$로 줄이면, 같은 부하에 팔로워의 개방 출력 전압 중 $20/21$이 걸려요.</b> 이 분압은 팔로워 자체의 무부하 이득에 따로 곱해요.</p>
     <h4 class="sub">직접 결합의 전단 저항 $R_S$와 $Z_{out}(s)$</h4>
     <ol class="steps">
-      <li><p><span class="loc">㉠</span> $M_1$은 게이트 입력을 드레인 전류로 바꾸고, $M_2$는 고정 바이어스에 연결한 PMOS 전류원 부하예요. 저주파에는 $M_3$ 게이트 전류가 무시할 만큼 작으므로 전단만 떼어 볼 수 있어요. 입력 $v_{in}$을 유지하고 $M_2$ 게이트와 <span class="loc">㉡</span> 전단 공통 드레인 출력을 AC 접지에 연결해요.</p>
-        <figure class="figure"><svg id="fig-cs-output-short" viewBox="0 0 480 220" role="img" aria-label="입력은 왼쪽 M1 게이트에 유지하고, M2 게이트와 오른쪽 공통 드레인은 교류 접지합니다. 오른쪽 단락에서 공통 드레인으로 전류가 들어갑니다."><path class="fig-ink" d="M274 30 H211 V52 H181 M181 80 H211 V148 H181 M181 176 H211 V191 M177 47 V85 M181 47 V85 M177 144 V181 M181 144 V181"/><path class="fig-ink" d="M80 65 H170 M64 161 H177"/><circle class="fig-ink" cx="173.5" cy="65" r="3.5"/><path class="fig-ink" d="M80 65 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M274 30 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M211 191 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M211 119 H423 V166"/><path class="fig-ink" d="M423 166 v8 m-8 0 h16 m-13 4 h10 m-8 4 h6"/><path class="fig-ink" d="M395 119 H338 m7 -5 l-7 5 l7 5"/><text class="fig-text fig-math" x="80" y="47" text-anchor="middle" font-size="14">v<tspan baseline-shift="sub" font-size="78%">b</tspan> = 0</text><text class="fig-text fig-math" x="228" y="70" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="228" y="168" text-anchor="start" font-size="14">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><circle class="fig-dot" cx="64" cy="161" r="3.6" data-node="in" data-node-color="blue"/><text class="fig-text fig-math" x="64" y="143" text-anchor="middle" font-size="14" data-node="in" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="211" cy="119" r="3.6" data-node="out1" data-node-color="red"/><circle class="fig-dot" cx="423" cy="119" r="3.6" data-node="out1" data-node-color="red"/><text class="fig-text fig-math" x="423" y="100" text-anchor="middle" font-size="14" data-node="out1" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out,1</tspan> = 0</text><text class="fig-text fig-math" x="368" y="140" text-anchor="middle" font-size="14">i<tspan baseline-shift="sub" font-size="78%">out,sc</tspan></text></svg><figcaption>전단 출력을 교류 접지에 단락하고 오른쪽에서 들어오는 전류를 재요.</figcaption></figure>
-        <p>$i_{out,sc}$는 오른쪽 단락선에서 공통 드레인으로 유입되는 전류예요. 두 소자의 $r_o$ 양단이 AC 접지이고 $M_2$의 게이트와 소스도 AC 접지라서, $M_1$이 만드는 전류만 남아요.</p>
-        <p>$$G_{m1}=\frac{i_{out,sc}}{v_{in}}\approx g_{m1}$$</p>
-        <p>입력 영점에서는 두 드레인에서 전원 또는 접지로 보이는 저항이 병렬이에요. 저주파 팔로워의 게이트 전류는 무시할 수 있어요.</p>
+      <li><p><span class="loc">㉠</span> $M_1$은 게이트 입력을 드레인 전류로 바꾸고, $M_2$는 고정 바이어스에 연결한 PMOS 전류원 부하예요. 저주파에는 $M_3$ 게이트 전류가 무시할 만큼 작으므로 전단만 떼어 볼 수 있어요. </p><p>입력 영점에서는 두 드레인에서 전원 또는 접지로 보이는 저항이 병렬이에요. 저주파 팔로워의 게이트 전류는 무시할 수 있어요.</p>
         <p>$$R_S=r_{o1}\parallel r_{o2}$$</p>
-        <p>공통 드레인 노드에서 본 전단 이득은 $A_{v1}\approx-G_{m1}R_S\approx-g_{m1}R_S$예요. 출력에 낮은 저항 부하를 바로 연결하면 $R_S$와 병렬이 되어 이득이 줄어요.</p></li>
+        <p>공통 드레인 노드에서 본 전단 이득은 $A_{v1}\approx-g_{m1}R_S$예요. 출력에 낮은 저항 부하를 바로 연결하면 $R_S$와 병렬이 되어 이득이 줄어요.</p></li>
       <li><p>슬라이드에서는 <span class="loc">㉡</span> 공통 드레인 노드가 $M_3$ 게이트에 직접 이어져요. <span class="loc">㉢</span> $M_3$의 소스가 출력이고, 드레인 전원은 AC 접지이며 소스의 이상적 바이어스 전류원은 소신호에서 열려요. 따라서 입력 영점에서 $M_3$ 게이트 왼쪽에 남는 저항은 바로 $R_S$예요.</p></li>
       <li><p>$M_3$의 유한 $r_{o3}$와 몸체효과를 생략하고 커패시턴스는 $C_{GS3}$만 유지하는 모델이에요. 저주파 출력은 $Z_{out}(0)\approx1/g_{m3}$예요. <a href="#s0-source-impedance">소스 팔로워의 출력에 시험원을 연결해요</a>에서 구한 블록에 이 단의 $g_{m3}$와 $C_{GS3}$를 넣으면 주파수에 따른 출력 임피던스를 얻어요.</p>
         <p>$$Z_{out}(s)\approx\frac{1+(r_{o1}\parallel r_{o2})sC_{GS3}}{g_{m3}+sC_{GS3}}$$</p>
@@ -926,6 +930,10 @@
       </svg>
       <figcaption><span class="loc">㉠</span> 입력 X · <span class="loc">㉡</span> 내부 노드 Y · <span class="loc">㉢</span> 출력 (L05 s50)</figcaption>
     </figure>
+
+<div class="table-wrap"><table><caption>캐스코드 · X는 입력, Y는 두 소자의 접점</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>X–0</td><td>0–Y</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>X–Y</td><td>0–출력</td></tr><tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td><td>출력–0</td></tr><tr><th scope="row">C<sub>SB</sub></th><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. Y에서 아래로 $r_{o1}$, 위로 공통 게이트 소스 저항이 보여요. 강의 근사에서 $R_Y\approx1/g_{m2}$이고, $M_1$의 전류 증가로 Y가 내려가므로 $v_Y/v_X\approx-g_{m1}R_Y$예요. 따라서 X–Y의 $C_{GD1}$만 두 노드로 밀러 분리해요.</p>
+
+
     <h4 class="sub">예시와 캐스코드 저주파 모델</h4>
     <p>예시에서 단독 공통 소스의 게이트–드레인 커패시터 양단 전압은 21 mV 변해요. 캐스코드의 같은 커패시터 양단 전압은 2 mV만 변해요. <b>입력 변화량 1 mV에 대한 이 비가 입력 쪽 밀러 배율이에요.</b></p>
     <p>두 회로에 같은 저항 부하 $R_L$를 달아요. 공통 소스(common source, CS)의 $M_1$ 위에 공통 게이트(common gate, CG)인 $M_2$를 쌓으면 캐스코드가 돼요. <span class="loc">㉠</span> X는 $M_1$ 게이트, <span class="loc">㉡</span> Y는 $M_1$ 드레인과 $M_2$ 소스의 접점, <span class="loc">㉢</span> 출력은 $M_2$ 드레인이에요. 위쪽 게이트의 바이어스 전압은 고정이므로 소신호에서는 접지예요.</p>
@@ -933,49 +941,12 @@
     <h4 class="sub">전체 이득과 국소 이득 $A_{v,XY}$ 유도</h4>
     <ol class="steps">
       <li>
-        <p><strong>출력을 단락해 전류 전달을 봐요.</strong> $v_{out}=0$으로 두고, 접지에서 출력 단자를 통해 증폭기 안으로 들어오는 전류를 $i_{out,sc}$로 정해요. $M_1$의 소스가 접지라서 입력 전압이 곧 제어 전압이고, 그 드레인 전류 변화가 $M_2$를 거쳐 출력 단락선에 나타나요.</p>
-        <figure class="figure">
-          <svg id="fig-cascode-gm-short" viewBox="0 0 390 235" role="img" aria-label="왼쪽 X에 입력을 유지하고 위쪽 M2 게이트를 AC 접지한 캐스코드에서, 오른쪽 출력 단락선을 통해 시험 전류가 회로 안으로 들어가는 그림">
-            <path class="fig-ink" d="M30 175H158m0-15v30M166 163v24m0-24h18v-22m-18 46h18v18m-10 0h20m-17 4h14m-11 4h8"/>
-            <path class="fig-ink" d="M101 103h57m0-15v30M166 91v24m0-24h18V57m-18 58h18v26M101 103v20m-10 0h20m-17 4h14m-11 4h8"/>
-            <path class="fig-ink" d="M184 57H350V99m-10 0h20m-17 4h14m-11 4h8M248 57V48l-5-3 10-4-10-4 10-4-5-3V20m-10 0h20m-17-4h14m-11-4h8"/>
-            <path class="fig-ink" d="M314 68H274m7-4-7 4 7 4"/>
-            <circle class="fig-dot" cx="30" cy="175" r="3.8" data-node-id="cascode-short-x" data-node-color="blue"/>
-            <circle class="fig-dot" cx="184" cy="141" r="3.8" data-node-id="cascode-short-y" data-node-color="red"/>
-            <circle class="fig-dot" cx="184" cy="57" r="3.8" data-node-id="cascode-short-out" data-node-color="blue"/>
-            <circle class="fig-dot" cx="248" cy="57" r="3.8" data-node-id="cascode-short-out" data-node-color="blue"/>
-            <circle class="fig-dot" cx="350" cy="57" r="3.8" data-node-id="cascode-short-out" data-node-color="blue"/>
-            <text class="fig-text fig-math" x="30" y="154" text-anchor="middle" data-node-id="cascode-short-x" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-            <text class="fig-text fig-math" x="198" y="146" data-node-id="cascode-short-y" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-            <text class="fig-text fig-math" x="348" y="40" text-anchor="middle" data-node-id="cascode-short-out" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan> = 0</text>
-            <text class="fig-text fig-math" x="293" y="88" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out,sc</tspan></text>
-            <text class="fig-text fig-math" x="263" y="35">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
-            <text class="fig-text fig-math" x="199" y="105">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-            <text class="fig-text fig-math" x="199" y="177">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          </svg>
-          <figcaption>두 nMOS를 저주파 모델로 그렸어요. 출력이 단락돼 부하 저항에는 소신호 전류가 흐르지 않아요.</figcaption>
-        </figure>
-        <p>출력 단락 전류를 입력으로 나눈 단의 트랜스컨덕턴스(transconductance)는 $M_1$의 $g_{m1}$에 가까워요.</p>
-        $$G_m=\frac{i_{out,sc}}{v_{in}}\approx g_{m1}$$
-      </li>
-      <li>
-        <p><strong>입력을 영점화하고 출력에서 저항을 봐요.</strong> 입력 전압원을 접지로 바꾸면 $R_S$를 거쳐 X가 AC 접지예요. 단락을 풀고 출력에서 보면 위로 $R_L$, 아래로 캐스코드 자체의 큰 저항 $R_{\mathrm{cas}}$가 보여요. 아래 가지는 $M_1$의 $r_{O1}$에 캐스코드 소자 $M_2$의 $g_{m2}r_{O2}$를 곱한 주항으로 봐요.</p>
-        $$R_{\mathrm{cas}}\approx g_{m2}r_{O2}r_{O1}$$
-        <p>$R_L\ll R_{\mathrm{cas}}$이면 부하 포함 출력저항은 $R_L$에 가까워요.</p>
-        $$R_{out}\approx R_{\mathrm{cas}}\parallel R_L\approx R_L$$
-      </li>
-      <li>
-        <p><strong>부호를 붙여 전체 이득을 구해요.</strong> 입력이 오르면 출력에서 회로로 더 많은 전류가 들어가므로 부하 전압 강하가 커지고 출력은 내려가요.</p>
-        $$A_v\approx-G_mR_{out}\approx-g_{m1}R_L$$
-        <p>같은 $M_1$과 $R_L$을 쓰는 단독 CS에서도 $R_L\ll r_{O1}$이면 부하 포함 출력저항이 약 $R_L$이라 전체 이득이 같아요.</p>
-      </li>
-      <li>
         <p><strong>Y를 출력으로 잡으면 다른 이득을 얻어요.</strong> Y에서 아래로 보는 $r_{O1}$보다 위의 CG 소스로 보는 $1/g_{m2}$가 충분히 작다고 봐요. 그래서 Y에 걸리는 전압은 $M_1$이 만드는 전류와 이 작은 저항의 곱으로 정해져요.</p>
         $$R_Y\approx r_{O1}\parallel\frac{1}{g_{m2}}\approx\frac{1}{g_{m2}}$$
         $$\begin{aligned} A_{v,XY} &amp;=\frac{v_Y}{v_X}\\ &amp;\approx-g_{m1}R_Y\approx-\frac{g_{m1}}{g_{m2}}\end{aligned}$$
         <p>$M_2$ 게이트가 AC 접지이므로 $v_{gs2}=-v_Y$예요. $v_Y$가 오르면 위쪽 소자의 드레인 전류가 줄어 부하 전압 강하가 작아져요. 그래서 Y에서 최종 출력으로 가는 이득은 양수예요.</p>
         $$A_{v,Yout}=\frac{v_{out}}{v_Y}\approx+g_{m2}R_L$$
-        <p>두 국소 이득의 곱에서도 전체 이득이 나와요. $g_{m2}$는 중간 이득을 나누는 역할을 해요.</p>
+        <p>출력에서 부하까지 보면 $R_{out}=R_L\parallel R_{\mathrm{cas}}$예요. 캐스코드 자체의 출력저항은 $R_{\mathrm{cas}}\approx g_{m2}r_{O2}r_{O1}$이므로 $R_L\ll R_{\mathrm{cas}}$이면 $R_{out}\approx R_L$예요. 이때 두 국소 이득의 곱으로 전체 이득을 구해요. $g_{m2}$는 중간 이득을 나누는 역할을 해요.</p>
         $$A_v\approx A_{v,XY}A_{v,Yout}\approx-g_{m1}R_L$$
       </li>
       <li>
@@ -1056,7 +1027,7 @@
     <ul class="eq-list">
       <li><span class="eq-name">X에서 Y로 가는 이득</span>$$\begin{aligned} A_{v,XY} &amp;=\frac{v_Y}{v_X}\\ &amp;\approx-g_{m1}R_Y\approx-\frac{g_{m1}}{g_{m2}}\end{aligned}$$</li>
       <li><span class="eq-name">입력의 밀러 성분</span>$$C_{GD1,X}=(1-A_{v,XY})C_{GD1}$$</li>
-      <li><span class="eq-name">전체 이득 · 부하가 지배할 때</span>$$A_v\approx-G_mR_{out}\approx-g_{m1}R_L$$</li>
+      <li><span class="eq-name">전체 이득 · 부하가 지배할 때</span>$$A_v\approx A_{v,XY}A_{v,Yout}\approx-g_{m1}R_L$$</li>
     </ul>
     <p>$R_L\ll r_{O2}$이고 $1/g_{m2}\ll r_{O1}$이면 국소 이득과 입력 밀러 성분을 위 식으로 구해요.</p>
     <p>전체 이득은 $R_L\ll R_{\mathrm{cas}}$일 때 위 식으로 근사해요.</p>
@@ -1142,6 +1113,10 @@
       </svg>
       <figcaption><span class="loc">㉠</span> 입력 X ($C_X$) · <span class="loc">㉡</span> 내부 노드 Y ($C_Y$) · <span class="loc">㉢</span> 출력 ($C_{out}$) (L05 s51)</figcaption>
     </figure>
+
+<div class="table-wrap"><table><caption>캐스코드 · X는 입력, Y는 두 소자의 접점</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>X–0</td><td>0–Y</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>X–Y</td><td>0–출력</td></tr><tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td><td>출력–0</td></tr><tr><th scope="row">C<sub>SB</sub></th><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. 표를 읽으면 X에 직접 붙는 용량은 $C_{GS1}$, Y에는 $C_{DB1}+C_{GS2}+C_{SB2}$, 출력에는 $C_{GD2}+C_{DB2}$예요. X–Y의 $C_{GD1}$에는 아래의 두 밀러 배율을 적용해요.</p>
+
+
     <h4 class="sub">접지형 vs. 플로팅 커패시터</h4>
     <p>X를 1 mV 올렸을 때 Y가 2 mV 내려가면 두 단자의 전압 차는 3 mV 커져요. X 쪽에서 이 변화는 자기 전압 변화의 3배예요. Y 쪽에서는 자기 전압이 2 mV 내려갈 때 Y에서 X를 뺀 전압이 3 mV 내려가므로 1.5배예요.</p>
     <p>한쪽이 AC 접지인 접지형 커패시터(grounded capacitor)는 노드 전압만큼 전압이 걸려요. 반대로 $C_{GD1}$의 두 끝 X와 Y는 둘 다 움직여요. <b>저주파에서 구한 국소 이득 $A_{v,XY}\approx-g_{m1}/g_{m2}$로 이 플로팅 커패시터(floating capacitor)의 양쪽 전류를 근사해요.</b> 이 이득은 몸체효과를 무시하고 $R_L\ll r_{O2}$, $1/g_{m2}\ll r_{O1}$인 모델에서 써요.</p>

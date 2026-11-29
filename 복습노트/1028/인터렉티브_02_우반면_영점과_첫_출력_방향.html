@@ -2591,6 +2591,23 @@ const SVG = `<svg viewBox="0 0 426 259" role="img" aria-label="게이트와 드�
   </g>
 </svg>`;
 
+
+const NODE_TABLE = `<style>
+.lab-stage:has(.mos-node-table) { flex-direction: column; }
+.mos-node-table { max-width: 30rem; width: 100%; margin: .5rem 0 1rem; border-collapse: collapse; font-size: .9rem; }
+.mos-node-table caption { text-align: left; margin-bottom: .4rem; }
+.mos-node-table th, .mos-node-table td { text-align: left; padding: .25rem .65rem; border-bottom: 1px solid var(--line); }
+.lab-stage .removed-cap { display: none; }
+.lab-stage:has([data-elem="cgd"].is-off) .removed-cap { display: inline; }
+</style>
+<table class="mos-node-table"><caption>공통 소스 단 · X는 게이트, Y는 출력 드레인, 0은 교류 접지예요.</caption>
+<thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th></tr></thead><tbody>
+<tr><th scope="row">C<sub>GS</sub></th><td>X–0</td></tr>
+<tr><th scope="row">C<sub>GD</sub></th><td>X–Y<span class="removed-cap"> (조작으로 제거)</span></td></tr>
+<tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td></tr>
+<tr><th scope="row">C<sub>SB</sub></th><td><s>0–0</s></td></tr>
+</tbody></table>`;
+
 const GM = 1 / 150;
 const RL = 2000;
 const CGS = 250e-15;
@@ -2666,8 +2683,8 @@ const spec = {
   title: '우반면 영점과 첫 출력 방향',
   archetype: 'approx',
   modes: [
-    { key: 'early', label: '처음 40 ps', svg: SVG, ariaLabel: 'CS 단의 초기 계단 응답 회로' },
-    { key: 'full', label: '전체 응답', svg: SVG, ariaLabel: 'CS 단의 전체 계단 응답 회로' },
+    { key: 'early', label: '처음 40 ps', svg: SVG + NODE_TABLE, ariaLabel: 'CS 단의 초기 계단 응답 회로' },
+    { key: 'full', label: '전체 응답', svg: SVG + NODE_TABLE, ariaLabel: 'CS 단의 전체 계단 응답 회로' },
   ],
   predict: {
     prompt: 'CS 단에 +1 mV를 갑자기 넣으면 $C_{GD}$가 있는 출력은 처음 어느 쪽으로 움직일까요?',

@@ -70,10 +70,10 @@ $$
 
 예를 들어 $KA_0=10$인데 $g_m$이 변해 개루프 이득이 20% 커지면 $KA_0^*=12$가 돼요. 폐루프 이득은 $\frac{1}{K}\cdot\frac{10}{11}$에서 $\frac{1}{K}\cdot\frac{12}{13}$으로 바뀌어, 배율은 $\frac{132}{130}\approx1.02$로 약 1.54%만 늘어요. 귀환 계수는 보통 1% 이내로 정확히 정해지므로 전류도 그만큼 정확해져요. 이 관계는 [루프 이득이 크면 레이저 전류는 감지 저항이 정해요](#s1-cv-closed)에서 구해요.
 
-이상적인 전류 감지 저항은 0이므로, 가장 쉬운 해석은 $R_M$을 지우고 개루프를 구하는 거예요. 그러면 둘째 단은 $\frac{I_{out}}{V_X}=\frac{1}{1/g_{m2}+R_L}$이에요. 그런데 실제 $R_M$은 충분히 작지 않을 수 있어요. $R_M$이 $M_2$의 소스 전압을 올리면 $V_{GS2}$가 줄어 전류도 줄고, 둘째 단은 다음처럼 바뀌어요.
+이상적인 전류 감지 저항은 0이므로, 가장 쉬운 해석은 $R_M$을 지우고 개루프를 구하는 거예요. 이때 소스 Y에서 본 저항은 $R_Y=(1/g_{m2})\parallel R_L$이고 둘째 단은 $\frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L}=\frac{1}{1/g_{m2}+R_L}$이에요. 그런데 실제 $R_M$은 충분히 작지 않을 수 있어요. $R_M$이 $M_2$의 소스 전압을 올리면 $V_{GS2}$가 줄어 전류도 줄고, 부하가 직렬로 늘어나므로 $R_Y=(1/g_{m2})\parallel(R_L+R_M)$으로 다시 계산해요.
 
 $$
-\frac{I_{out}}{V_X}=\frac{1}{1/g_{m2}+R_L+R_M}
+\frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L+R_M}=\frac{1}{1/g_{m2}+R_L+R_M}
 $$
 
 귀환망이 개루프 특성을 바꾸는 이 현상이 로딩 효과(loading effect)예요. 무선 신호 쪽의 단순한 해법은 모두 디지털로 바꿔 디지털 필터로 거르는 것인데, 아날로그 신호를 디지털로 바꿀 수 있는 대역은 수십 MHz, 높아야 100 MHz 정도예요. GHz 대역 신호는 그대로 디지털 필터에 넣을 수 없어요.
@@ -417,7 +417,7 @@ $$
 
 #### 둘째 단: 소스 팔로워와 연쇄 곱
 
-㉢ 부하 $R_L$ 위쪽의 $M_2$ 소스 전압을 $V_{out}$이라 두면, $I_{out}=V_{out}/R_L$이므로 전체 이득을 두 단의 전압 이득과 $1/R_L$의 연쇄 곱으로 바로 이어 쓸 수 있어요.
+㉢ 게이트 입력을 0으로 두면 소스 Y에서 $R_Y=(1/g_{m2})\parallel R_L$이 보여요. 이 노드의 전압을 $V_{out}$이라 두면, $I_{out}=V_{out}/R_L$이므로 전체 이득을 두 단의 전압 이득과 $1/R_L$의 연쇄 곱으로 바로 이어 쓸 수 있어요.
 
 1. $$
    \begin{aligned}\frac{I_{out}}{V_{in}}&=\frac{V_X}{V_{in}}\cdot\frac{I_{out}}{V_X}\\&=\frac{V_X}{V_{in}}\cdot\frac{V_{out}}{V_X}\cdot\frac{1}{R_L}\end{aligned}
@@ -425,15 +425,15 @@ $$
 
    부하 $R_L$에 걸리는 전압이 $V_{out}$이므로 $I_{out}/V_X=(V_{out}/V_X)\cdot(1/R_L)$이에요.
 2. $$
-   \frac{V_{out}}{V_X}=\frac{R_L}{1/g_{m2}+R_L}
+   \frac{V_{out}}{V_X}=+g_{m2}R_Y
    $$
 
    게이트 입력 $V_X$가 소스 $V_{out}$으로 나오는 소스 팔로워의 기본 전압 이득이에요.
 3. $$
-   \begin{aligned}\frac{I_{out}}{V_{in}}&=(g_{m1}R_D)\cdot\frac{R_L}{1/g_{m2}+R_L}\cdot\frac{1}{R_L}\\&=\frac{g_{m1}R_D}{1/g_{m2}+R_L}\end{aligned}
+   \begin{aligned}\frac{I_{out}}{V_{in}}&=(g_{m1}R_D)\cdot(g_{m2}R_Y)\cdot\frac{1}{R_L}\\&=\frac{g_{m1}R_D}{1/g_{m2}+R_L}\end{aligned}
    $$
 
-   분자와 분모의 $R_L$이 약분돼요.
+   $R_Y=(1/g_{m2})\parallel R_L$을 대입해 정리해요.
 
 **분모는 소스에서 본 $1/g_{m2}$와 부하 $R_L$의 합이어서, 둘 중 큰 쪽이 전류를 정해요.** 이 결과는 $R_M$이 충분히 작을 때만 맞고, 그렇지 않으면 [감지 저항을 양쪽에 복제하고 모두 개방해요](#s1-cv-open)에서 로딩을 넣어요.
 
@@ -451,7 +451,7 @@ $$
 
 <details><summary>답 보기</summary>
 
-$1/g_{m2}=0.2\ \mathrm{k\Omega}$이므로 $8/(0.2+0.8)\ \mathrm{k\Omega}=8\ \mathrm{mS}$예요.
+$R_Y=(0.2\parallel0.8)\,\mathrm{k\Omega}=0.16\,\mathrm{k\Omega}$이고, $I_{out}/V_{in}=8(g_{m2}R_Y)/R_L=8\,\mathrm{mS}$예요.
 
 </details>
 
@@ -469,7 +469,7 @@ $1/g_{m2}=0.2\ \mathrm{k\Omega}$이므로 $8/(0.2+0.8)\ \mathrm{k\Omega}=8\ \mat
 - 소스 팔로워 단
 
   $$
-  \frac{I_{out}}{V_X}=\frac{1}{1/g_{m2}+R_L}
+  \frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L}=\frac{1}{1/g_{m2}+R_L}
   $$
 
 *용어*
@@ -533,15 +533,15 @@ $$
 ㉡ 출력 쪽 복제 $R_M$이 $R_L$ 아래에 직렬로 붙어, ㉢ $M_2$ 소스에서 접지까지 총 저항이 $R_L$에서 $(R_L+R_M)$으로 바뀌어요. 식을 처음부터 다시 풀지 않아도, 이상적 개루프 식의 $R_L$ 자리에 $(R_L+R_M)$을 그대로 치환하면 돼요.
 
 1. $$
-   R_L\longrightarrow R_L+R_M
+   R_Y=(1/g_{m2})\parallel(R_L+R_M)
    $$
 
    직렬 로딩 저항 $R_M$이 더해져 소스 전압이 $V_{out}=I_{out}(R_L+R_M)$으로 더 올라가고, 그만큼 $V_{GS2}$와 전류가 줄어요.
 2. $$
-   \frac{I_{out}}{V_X}=\frac{1}{1/g_{m2}+R_L+R_M}
+   \frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L+R_M}=\frac{1}{1/g_{m2}+R_L+R_M}
    $$
 
-   $\frac{R_L+R_M}{1/g_{m2}+R_L+R_M}\cdot\frac{1}{R_L+R_M}$에서 $(R_L+R_M)$이 약분돼요.
+   소스 전압 이득 $g_{m2}R_Y$를 전류가 흐르는 가지의 저항 $R_L+R_M$으로 나눠요.
 3. $$
    \left.\frac{I_{out}}{V_{in}}\right|_{open}=\frac{g_{m1}R_D}{R_L+R_M+1/g_{m2}}
    $$
