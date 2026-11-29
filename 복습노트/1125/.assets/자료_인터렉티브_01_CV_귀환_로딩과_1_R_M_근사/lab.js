@@ -396,7 +396,7 @@ const spec = {
           { label: '출력 임피던스', val: `${rOutOpenK.toFixed(2)} kΩ` },
         ],
         diagnosis: diag,
-        formula: '$$\\begin{aligned}A_0 &= \\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M} \\\\ R_{\\text{out,open}} &= \\frac{1}{g_{m2}} + R_M\\end{aligned}$$',
+        formula: `$$\\begin{aligned}R_Y &=(1/g_{m2})\\parallel ${rmActive ? '(R_L+R_M)' : 'R_L'} \\\\ A_0 &= g_{m1}R_D\\frac{g_{m2}R_Y}{${rmActive ? '(R_L+R_M)' : 'R_L'}} \\\\ R_{\\mathrm{out,open}} &=1/g_{m2}${rmActive ? '+R_M' : ''}\\end{aligned}$$`,
         summary: `소신호 선형 모델($r_O\\to\\infty$, $g_{m2}=4\\text{ mS}$, $v_{\\text{in}}=10\\text{ mV}$)에서 레이저 전류는 $${iOutUa.toFixed(1)}\\ \\mu\\text{A}$이고, ${rmActive ? '$R_M$ 복제가 직렬로 더해져 개루프 이득이 줄었습니다.' : '$R_M$ 복제를 꺼 두어 이상 개루프 값만 보이고 있습니다.'}`,
         nodes: {
           in: { v: Number(vInMv.toFixed(1)), unit: 'mV', dir: 'up', hot: state.causalStep === 1 },

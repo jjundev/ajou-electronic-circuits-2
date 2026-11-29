@@ -71,7 +71,7 @@ module.exports = {
   id: 'ec2-1030-cg-pole-bottleneck',
   title: '공통 게이트의 대역폭은 어디서 막힐까?',
   archetype: 'approx',
-  modes: [{ key: 'cg', label: '공통 게이트', ariaLabel: '공통 게이트 소신호 회로', svg: circuit }],
+  modes: [{ key: 'cg', label: '공통 게이트', ariaLabel: '공통 게이트 소신호 회로', svg: circuit + "<style>.lab-stage:has(.lab-terminal-map){flex-direction:column}.lab-terminal-map{box-sizing:border-box;width:100%;max-width:620px;font-size:.9rem}.lab-terminal-map table{width:100%;border-collapse:collapse}.lab-terminal-map th,.lab-terminal-map td{text-align:center;padding:.15rem .45rem;border-bottom:1px solid var(--line)}.lab-terminal-map caption{text-align:left;font-weight:600;padding-bottom:.3rem}</style><div class=\"lab-terminal-map\" style=\"overflow-x:auto;padding:.7em 1em;text-align:left\"><div class=\"table-wrap\"><table><caption>공통 게이트 · X는 소스, Y는 드레인</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>0–X</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–Y</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>X–0</td></tr></tbody></table></div><p>게이트와 벌크가 교류 접지(0)예요. 입력을 0으로 두면 R<sub>X</sub> = Rₛ ∥ (1/gₘ), R<sub>Y</sub> = R<sub>D</sub>예요. X가 오르면 드레인 전류가 줄어 v<sub>Y</sub>/v<sub>X</sub> = +gₘR<sub>Y</sub>예요.</p></div>" }],
   predict: {
     prompt: '출력 극점이 더 낮을 때, $R_D$를 충분히 줄이면 어떤 일이 생길까요?',
     options: [

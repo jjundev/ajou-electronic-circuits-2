@@ -5,7 +5,7 @@
   "slug": "CG_CB_and_Follower_Frequency_Response",
   "learning_style": {
     "path": ".claude/skills/ec2-review-pack/references/solution-style.md",
-    "sha256": "c0d5d245440264108ae05807b77141dbbe10c8e93a36978e666902e8aefab321",
+    "sha256": "94075542b7d5125edec0ae9aefcadae7ea749f0f6a887f4058a4294472e446e9",
     "rule_ids": [
       "UNIT-01",
       "CALC-01",
@@ -19,10 +19,11 @@
       "NOTATION-01",
       "EXPLAIN-01",
       "CORRECT-01",
-      "FREQ-01"
+      "FREQ-01",
+      "FREQ-02"
     ]
   },
-  "input_hash": "73c468f7ef1cd53bf562b14458df089dab78d0c9a858126412ba2e97d43ec816",
+  "input_hash": "27d2b0b96895419bdfce31df9050945a0df54464209f3bfca494237e42e975c4",
   "source_inputs": {
     "복습노트/1030/.assets/problems.txt": "d6488a2334c7cdf278230fe7d34fbc23d689928370f88d7ea6c9480afc0cccbe",
     "복습노트/1030/.assets/display-titles.json": "e071898cab59b74e28dfaa04dd7472ebc753f4a7dc22c2f798050108890a715a",
@@ -35,7 +36,7 @@
     "교과서/마이크로전자회로/ch11/figures/fig11-88.png": "f67fe8bc75ae39f36dee53cf02cf1283e84f5288f1f557fb4b758d5f007b9995",
     "교과서/마이크로전자회로/ch11/figures/fig11-45.png": "0698e985053ddeb73927d0cef46b5a7d0d0d9fe5ba59045bf0d74ca46b092641",
     "교과서/마이크로전자회로/ch11/figures/fig11-89.png": "35483282c4896f7794d919f38645aa7c9e3e1823d470a9c9d8efa25e1dd5a8ba",
-    ".claude/skills/ec2-review-pack/references/solution-style.md": "c0d5d245440264108ae05807b77141dbbe10c8e93a36978e666902e8aefab321"
+    ".claude/skills/ec2-review-pack/references/solution-style.md": "94075542b7d5125edec0ae9aefcadae7ea749f0f6a887f4058a4294472e446e9"
   },
   "problems": [
     {
@@ -48,7 +49,7 @@
         {
           "subpart": "main",
           "label": "소스 노드",
-          "html": " 입력원을 0으로 두면 X에서 $R_S$와 공통 게이트 입력저항이 병렬이에요. 게이트·벌크는 교류 접지예요.\n$$R_X=R_S\\parallel 1/g_{m1}$$\n$$C_X=C_{GS1}+C_{SB1}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>다이오드 부하 CG · X는 입력 소스, Y는 출력 드레인</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>0–X</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–Y</td><td><s>Y–Y</s></td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>X–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. 취소선은 두 단자의 소신호 전압이 같은 가지예요. $\\lambda=0$에서 입력을 0으로 두고 커패시터를 열면 Y에는 다이오드 부하만 남아 $R_Y=1/g_{m2}$예요. $v_Y/v_X=+g_{m1}R_Y$이고, 신호원에서 X까지의 분압은 따로 곱해요.</p> 입력원을 0으로 두면 X에서 $R_S$와 공통 게이트 입력저항이 병렬이에요. 게이트·벌크는 교류 접지예요.\n$$R_X=R_S\\parallel 1/g_{m1}$$\n$$C_X=C_{GS1}+C_{SB1}$$"
         },
         {
           "subpart": "main",
@@ -73,7 +74,7 @@
         {
           "subpart": "main",
           "label": "전달비 분해",
-          "html": " $M_1$의 $r_{o1}\\to\\infty$이고 게이트가 교류 접지라 Y의 부하가 X로 되먹임되지 않아요. 몸체 효과는 생략해요.\n$$H_k(s)=\\frac{v_X}{v_{in}}\\frac{v_Y}{v_X}$$\n$$C_X=C_{GS1}+C_{SB1}$$\n$$\\frac{v_X}{v_{in}}=\\frac{1}{1+R_S(g_{m1}+sC_X)}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>(a) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>0–X</td><td>0–Y</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–Y</td><td><s>0–0</s></td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td><s>0–0</s></td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>X–0</td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,a}=(1/g_{m2})\\parallel r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p><div class=\"table-wrap\"><table><caption>(b) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>0–X</td><td><s>0–0</s></td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–Y</td><td>0–Y</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>X–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,b}=r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p><div class=\"table-wrap\"><table><caption>(c) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>0–X</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–Y</td><td><s>Y–Y</s></td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>X–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,c}=(1/g_{m2})\\parallel r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p> $M_1$의 $r_{o1}\\to\\infty$이고 게이트가 교류 접지라 Y의 부하가 X로 되먹임되지 않아요. 몸체 효과는 생략해요.\n$$H_k(s)=\\frac{v_X}{v_{in}}\\frac{v_Y}{v_X}$$\n$$C_X=C_{GS1}+C_{SB1}$$\n$$\\frac{v_X}{v_{in}}=\\frac{1}{1+R_S(g_{m1}+sC_X)}$$"
         },
         {
           "subpart": "main",
@@ -97,19 +98,24 @@
       "steps": [
         {
           "subpart": "main",
-          "label": "소스 부하와 저주파 전압비",
-          "html": " 소스에서 $M_1$ 드레인과 $M_2$ 소스가 모두 교류 접지로 이어져 두 출력저항이 병렬이에요.\n$$R_L=r_{o1}\\parallel r_{o2}$$\n<p>몸체 효과를 생략하고 저주파에서 커패시터를 열면 소스에서 전류가 균형을 이뤄요.</p>\n$$v_s/R_L=g_{m1}(v_{in}-v_s)$$\n$$A_v=\\frac{v_s}{v_{in}}=\\frac{g_{m1}R_L}{1+g_{m1}R_L}$$"
+          "label": "기생 커패시터의 두 단자",
+          "html": "<p>$V_{DD}$와 $V_b$, 두 벌크는 모두 교류 접지(0)예요. 각 칸에 두 단자의 노드를 적고, 양 끝이 같은 칸은 지워요.</p>\n<table><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">$M_1$</th><th scope=\"col\">$M_2$</th></tr></thead><tbody>\n<tr><th scope=\"row\">$C_{GS}$</th><td>X–Y</td><td><s>0–0</s></td></tr>\n<tr><th scope=\"row\">$C_{GD}$</th><td>X–0</td><td>0–Y</td></tr>\n<tr><th scope=\"row\">$C_{DB}$</th><td><s>0–0</s></td><td>Y–0</td></tr>\n<tr><th scope=\"row\">$C_{SB}$</th><td>Y–0</td><td><s>0–0</s></td></tr>\n</tbody></table>"
         },
         {
           "subpart": "main",
-          "label": "게이트 전하",
-          "html": "<p>드레인은 교류 접지라 $C_{GD1}$에는 입력 전압 전체가 걸려요. $C_{GS1}$ 양단에는 입력과 소스 전압의 차이만 걸려요.</p>\n$$q_{in}=C_{GD1}v_{in}+C_{GS1}(v_{in}-v_s)$$"
+          "label": "Y에서 본 저항과 이득",
+          "html": "<p> 저주파에서 커패시터를 열고 $v_X=0$으로 두면, Y에서 위로 $(1/g_{m1})\\parallel r_{o1}$, 아래로 $r_{o2}$가 보여요. 몸체 효과는 생략해요.</p>\n$$R_Y=\\frac{1}{g_{m1}}\\parallel r_{o1}\\parallel r_{o2}$$\n<p>입력을 다시 걸면 $v_X$가 오를 때 소스 전압 $v_Y$도 올라가요.</p>\n$$A_v=\\frac{v_Y}{v_X}=+g_{m1}R_Y$$"
+        },
+        {
+          "subpart": "main",
+          "label": "입력에서 보이는 용량",
+          "html": "<p>표에서 X에 닿는 두 칸을 읽어요. $C_{GD1}$에는 $v_X$가 그대로 걸리고, $C_{GS1}$에는 $v_X-v_Y=(1-A_v)v_X$가 걸려요.</p>"
         }
       ],
       "answers": [
         {
           "subpart": "main",
-          "html": "$$C_{in}=\\frac{q_{in}}{v_{in}}\\approx C_{GD1}+\\frac{C_{GS1}}{1+g_{m1}R_L}$$"
+          "html": "$$C_{in}\\approx C_{GD1}+(1-g_{m1}R_Y)C_{GS1}$$"
         }
       ]
     },
@@ -123,7 +129,7 @@
         {
           "subpart": "main",
           "label": "소스 부하와 저주파 전압비",
-          "html": " 소스에서 다이오드 접속 $M_2$를 보므로 두 출력저항에 $1/g_{m2}$가 병렬로 붙어요.\n$$R_L=(1/g_{m2})\\parallel r_{o1}\\parallel r_{o2}$$\n<p>몸체 효과를 생략하고 저주파에서 커패시터를 열면 소스에서 전류가 균형을 이뤄요.</p>\n$$v_s/R_L=g_{m1}(v_{in}-v_s)$$\n$$A_v=\\frac{v_s}{v_{in}}=\\frac{g_{m1}R_L}{1+g_{m1}R_L}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>다이오드 부하 팔로워 · X는 입력, Y는 소스 출력</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>X–Y</td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>X–0</td><td><s>Y–Y</s></td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td><s>0–0</s></td><td>Y–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td>Y–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. 문제 조건에 따라 X–Y의 $C_{GS1}$만 계산에 넣어요.</p>입력을 0으로 두고 커패시터를 열면, Y에서 위로 $1/g_{m1}\\parallel r_{o1}$, 아래로 다이오드 저항 $1/g_{m2}\\parallel r_{o2}$가 보여요. 몸체 효과는 생략해요.\n$$R_Y=(1/g_{m1})\\parallel r_{o1}\\parallel(1/g_{m2})\\parallel r_{o2}$$\n$$A_v=v_Y/v_X=+g_{m1}R_Y$$"
         },
         {
           "subpart": "main",
@@ -134,7 +140,7 @@
       "answers": [
         {
           "subpart": "main",
-          "html": "$$C_{in}=\\frac{q_{in}}{v_{in}}\\approx \\frac{C_{GS1}}{1+g_{m1}R_L}$$"
+          "html": "$$C_{in}\\approx (1-A_v)C_{GS1}=(1-g_{m1}R_Y)C_{GS1}$$"
         }
       ]
     }

@@ -74,7 +74,7 @@
    "format": "short",
    "title": "감지 저항을 지운 개루프 이득",
    "stem_html": "<p>예제 III 회로에서 감지 저항 $R_M$을 0으로 보고 지운 개루프예요. $M_1$은 공통 게이트(게이트 접지, 소스 입력), $M_2$는 소스 팔로워이고 그 소스 전류 $I_{out}$이 부하 $R_L$을 지나 접지로 가요. 채널 길이 변조와 몸체 효과는 무시해요.</p><p>$g_{m1}=3\\ \\mathrm{mS}$, $R_D=2\\ \\mathrm{k\\Omega}$, $g_{m2}=2\\ \\mathrm{mS}$, $R_L=1\\ \\mathrm{k\\Omega}$일 때 $I_{out}/V_{in}$을 mS 단위 숫자만 입력하세요.</p>",
-   "hint": "첫 단 이득 $V_X/V_{in}$과 둘째 단 $I_{out}/V_X$를 따로 구해 곱해요. 둘째 단 분모는 저항 두 개의 합이에요.",
+   "hint": "첫 단 이득 $V_X/V_{in}$과 둘째 단 $I_{out}/V_X$를 따로 구해 곱해요. 소스 Y에서 $1/g_{m2}$와 $R_L$을 병렬로 묶고, 전압 이득을 부하 저항으로 나눠요.",
    "answer": {
     "canonical": "4",
     "accepted": [
@@ -84,9 +84,9 @@
    },
    "solution": [
     "$V_X/V_{in}=g_{m1}R_D=3\\ \\mathrm{mS}\\times2\\ \\mathrm{k\\Omega}=6$",
-    "$1/g_{m2}=0.5\\ \\mathrm{k\\Omega}$",
-    "$I_{out}/V_X=1/(1/g_{m2}+R_L)=1/(1.5\\ \\mathrm{k\\Omega})$",
-    "$I_{out}/V_{in}=6/(1.5\\ \\mathrm{k\\Omega})=4\\ \\mathrm{mS}$"
+    "$R_Y=(1/g_{m2})\\parallel R_L=(0.5\\parallel1)\\ \\mathrm{k\\Omega}=\\tfrac13\\ \\mathrm{k\\Omega}$",
+    "$I_{out}/V_X=g_{m2}R_Y/R_L=\\tfrac23\\ \\mathrm{mS}$",
+    "$I_{out}/V_{in}=6\\times\\tfrac23\\ \\mathrm{mS}=4\\ \\mathrm{mS}$"
    ]
   },
   {

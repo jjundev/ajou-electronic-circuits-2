@@ -49,18 +49,18 @@
         {
           "subpart": "main",
           "label": "게이트 종단과 저주파 저항",
-          "html": " 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트에는 두 출력저항만 남아요.\n$$R_G=r_{o1}\\parallel r_{o2}$$\n<p>$C_{GS3}$를 열면 $V_G=0$이고 $M_3$의 $\\lambda=0$이므로</p>\n$$Z_{out}(0)=1/g_{m3}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>출력 시험 · Y는 그림의 시험 전압 단자</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th><th scope=\"col\">M₃</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>G₃–Y</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–G₃</td><td>0–G₃</td><td>G₃–0</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>G₃–0</td><td>G₃–0</td><td><s>0–0</s></td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>입력을 0으로 두고 커패시터를 열어요. 전단 공통 드레인 G₃는 $R_G=r_{o1}\\parallel r_{o2}$를 거쳐 접지되고, 문제에서 유지하는 용량은 G₃–Y의 $C_{GS3}$ 하나예요. $R_Y=Z_{out}(0)=1/g_{m3}$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.</p> 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트에는 두 출력저항만 남아요.\n$$R_G=r_{o1}\\parallel r_{o2}$$\n<p>$C_{GS3}$를 열면 $V_G=0$이고 $M_3$의 $\\lambda=0$이므로</p>\n$$Z_{out}(0)=1/g_{m3}$$"
         },
         {
           "subpart": "main",
-          "label": "표준형의 계수",
-          "html": "<p>게이트 종단이 저항 하나이고 제어 포트에만 용량이 있어요. 저주파 출력 컨덕턴스 $A$와 정규화 상수 $B$를 읽어요.</p>\n$$A=g_{m3}$$\n$$B=A Z_{out}(0)=1$$"
+          "label": "시험 전류",
+          "html": "<p>게이트 전류는 $R_G$를 통해 접지로 흘러요. 게이트에서 전류 합을 쓰면</p>\n$$v_G/R_G=sC_{GS3}(v_X-v_G)$$\n$$i_X=(g_{m3}+sC_{GS3})(v_X-v_G)$$"
         }
       ],
       "answers": [
         {
           "subpart": "main",
-          "html": "$$Z_{out}(s)=\\frac{R_G C_{GS3}s+B}{C_{GS3}s+A}=\\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}$$"
+          "html": "$$Z_{out}(s)=\\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}$$"
         }
       ]
     },
@@ -74,7 +74,7 @@
         {
           "subpart": "main",
           "label": "게이트 노드",
-          "html": " 입력을 영점에 두면 게이트의 종단은 $R_G=r_{o1}\\parallel r_{o2}$예요. $V_X$를 출력에 걸고 게이트 KCL을 써요.\n$$\\frac{V_G}{R_G}+sC_{GS3}(V_G-V_X)=0$$\n$$V_{GS3}=V_G-V_X=-\\frac{V_X}{1+sR_GC_{GS3}}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>출력 시험 · Y는 그림의 시험 전압 단자</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th><th scope=\"col\">M₃</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>G₃–Y</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>0–G₃</td><td>0–G₃</td><td>G₃–0</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>G₃–0</td><td>G₃–0</td><td><s>0–0</s></td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td><s>0–0</s></td><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>입력을 0으로 두고 커패시터를 열어요. 전단 공통 드레인 G₃는 $R_G=r_{o1}\\parallel r_{o2}$를 거쳐 접지되고, 문제에서 유지하는 용량은 G₃–Y의 $C_{GS3}$ 하나예요. $R_Y=Z_{out}(0)=(1/g_{m3})\\parallel r_{o3}$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.</p> 입력을 영점에 두면 게이트의 종단은 $R_G=r_{o1}\\parallel r_{o2}$예요. $V_X$를 출력에 걸고 게이트 KCL을 써요.\n$$\\frac{V_G}{R_G}+sC_{GS3}(V_G-V_X)=0$$\n$$V_{GS3}=V_G-V_X=-\\frac{V_X}{1+sR_GC_{GS3}}$$"
         },
         {
           "subpart": "main",
@@ -129,7 +129,7 @@
         {
           "subpart": "main",
           "label": "중간 노드에서 본 저항",
-          "html": " $\\lambda=0$이고 몸체 효과를 생략하면 Y에서 $M_2$의 소스를 본 저항에 $R_P$가 병렬로 걸려요. $M_1$은 이 부하를 구동하는 공통 소스 단이에요.\n$$R_Y=R_P\\parallel(1/g_{m2})$$\n$$A_{XY}=v_Y/v_X=-g_{m1}R_Y$$"
+          "html": "<div class=\"table-wrap\"><table><caption>캐스코드 · X는 입력, Y는 두 소자의 접점</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>X–0</td><td>0–Y</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>X–Y</td><td>0–출력</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td>출력–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. 중간 노드의 기생 저항을 포함하면 $R_Y=R_P\\parallel(1/g_{m2})$예요. 이 저항이 X–Y의 $C_{GD1}$에 쓸 국소 이득 $-g_{m1}R_Y$를 정해요.</p> $\\lambda=0$이고 몸체 효과를 생략하면 Y에서 $M_2$의 소스를 본 저항에 $R_P$가 병렬로 걸려요. $M_1$은 이 부하를 구동하는 공통 소스 단이에요.\n$$R_Y=R_P\\parallel(1/g_{m2})$$\n$$A_{XY}=v_Y/v_X=-g_{m1}R_Y$$"
         },
         {
           "subpart": "main",
@@ -159,7 +159,7 @@
         {
           "subpart": "main",
           "label": "밀러 이득과 소자 크기",
-          "html": " 두 소자가 같고 $\\lambda=0$이므로 Y의 공통 게이트 입력저항은 $1/g_{m2}$예요. 여기에 $M_1$이 전류를 흘려요.\n$$A_{XY}=-g_{m1}/g_{m2}=-1$$\n$$W=\\frac{2I_D L}{\\mu_n C_{ox}V_{ov}^2}=45\\,\\mu\\mathrm m$$\n$$g_{m1}=g_{m2}=2I_D/V_{ov}=5\\,\\mathrm{mS}$$\n$$C_{GS}=\\tfrac23 WLC_{ox}=64.8\\,\\mathrm{fF}$$\n$$C_{GD}=C_0W=9\\,\\mathrm{fF}$$"
+          "html": "<div class=\"table-wrap\"><table><caption>캐스코드 · X는 입력, Y는 두 소자의 접점</caption><thead><tr><th scope=\"col\">기생 용량</th><th scope=\"col\">M₁</th><th scope=\"col\">M₂</th></tr></thead><tbody><tr><th scope=\"row\">C<sub>GS</sub></th><td>X–0</td><td>0–Y</td></tr><tr><th scope=\"row\">C<sub>GD</sub></th><td>X–Y</td><td>0–출력</td></tr><tr><th scope=\"row\">C<sub>DB</sub></th><td>Y–0</td><td>출력–0</td></tr><tr><th scope=\"row\">C<sub>SB</sub></th><td><s>0–0</s></td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. 이 설계에서는 값이 주어진 GS·GD 용량만 사용해요. $R_Y=1/g_{m2}$이고 두 소자가 같아서 $A_{XY}=-g_{m1}R_Y=-1$이에요.</p> 두 소자가 같고 $\\lambda=0$이므로 Y의 공통 게이트 입력저항은 $1/g_{m2}$예요. 여기에 $M_1$이 전류를 흘려요.\n$$A_{XY}=-g_{m1}/g_{m2}=-1$$\n$$W=\\frac{2I_D L}{\\mu_n C_{ox}V_{ov}^2}=45\\,\\mu\\mathrm m$$\n$$g_{m1}=g_{m2}=2I_D/V_{ov}=5\\,\\mathrm{mS}$$\n$$C_{GS}=\\tfrac23 WLC_{ox}=64.8\\,\\mathrm{fF}$$\n$$C_{GD}=C_0W=9\\,\\mathrm{fF}$$"
         },
         {
           "subpart": "main",

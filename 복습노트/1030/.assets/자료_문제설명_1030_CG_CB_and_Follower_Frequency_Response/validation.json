@@ -1,10 +1,10 @@
 {
   "review_policy_version": "problem-explain-2026-10-21-learning-style",
-  "input_hash": "73c468f7ef1cd53bf562b14458df089dab78d0c9a858126412ba2e97d43ec816",
+  "input_hash": "27d2b0b96895419bdfce31df9050945a0df54464209f3bfca494237e42e975c4",
   "references": [
     {
       "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-electronic-circuits-2\\.claude\\skills\\ec2-review-pack\\references\\solution-style.md",
-      "sha256": "c0d5d245440264108ae05807b77141dbbe10c8e93a36978e666902e8aefab321"
+      "sha256": "94075542b7d5125edec0ae9aefcadae7ea749f0f6a887f4058a4294472e446e9"
     },
     {
       "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-electronic-circuits-2\\.claude\\skills\\ec2-problem-explain\\references\\authoring.md",
@@ -22,7 +22,7 @@
   "learning_style_audit": {
     "learning_style": {
       "path": ".claude/skills/ec2-review-pack/references/solution-style.md",
-      "sha256": "c0d5d245440264108ae05807b77141dbbe10c8e93a36978e666902e8aefab321",
+      "sha256": "94075542b7d5125edec0ae9aefcadae7ea749f0f6a887f4058a4294472e446e9",
       "rule_ids": [
         "UNIT-01",
         "CALC-01",
@@ -36,13 +36,14 @@
         "NOTATION-01",
         "EXPLAIN-01",
         "CORRECT-01",
-        "FREQ-01"
+        "FREQ-01",
+        "FREQ-02"
       ]
     },
     "items": {
       "p1:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
+        "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
         "rules": {
           "CALC-01": {
             "disposition": "applied",
@@ -95,12 +96,16 @@
           "DEGEN-01": {
             "disposition": "not_applicable",
             "evidence": "입력 저항은 Rs에 물린 공통 게이트 입력이므로 소스 축퇴 블록의 제어전압 역산은 필요하지 않다."
+          },
+          "FREQ-02": {
+            "evidence": "이번 사용자 지정 시범 적용 범위는 P3 한 문항이다. P1 기존 판본의 표 형식 전환은 보류했으며 이 문항의 새 형식 적용을 승인한 것은 아니다.",
+            "disposition": "not_applicable"
           }
         }
       },
       "p2:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
+        "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
         "rules": {
           "CALC-01": {
             "disposition": "applied",
@@ -153,36 +158,40 @@
           "DEGEN-01": {
             "disposition": "not_applicable",
             "evidence": "입력은 소스에 직접 인가되고 공통 게이트 입력 분압을 계산하므로 소스 축퇴 CS 이득을 적용하지 않는다."
+          },
+          "FREQ-02": {
+            "evidence": "이번 사용자 지정 시범 적용 범위는 P3 한 문항이다. P2 기존 판본의 표 형식 전환은 보류했으며 이 문항의 새 형식 적용을 승인한 것은 아니다.",
+            "disposition": "not_applicable"
           }
         }
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
+        "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
         "rules": {
           "CALC-01": {
             "disposition": "applied",
-            "evidence": "먼저 R_L=ro1∥ro2, 이어 소스 추종 이득과 입력 전하로 정리한다."
+            "evidence": "단자 표를 먼저 채우고 Y에서 보이는 총저항 → 소스 전압비 → 입력 기여 순서로 구한다."
           },
           "CIRCUIT-01": {
             "disposition": "applied",
-            "evidence": "두 트랜지스터의 ro는 같은 두 AC 노드에 걸려 병렬이며 M2의 Vgs는 고정된다."
+            "evidence": "교류 접지된 드레인을 향한 1/gm1∥ro1과 전류원 방향 ro2를 직접 병렬 합성했다."
           },
           "CIRCUIT-02": {
             "disposition": "applied",
-            "evidence": "전류원 M2 부하 소스 팔로워 M1 원 회로 위에 C_GD1(게이트–VDD)과 C_GS1(게이트–소스 vs) 및 ㉠ 위치 표지를 직접 표시했다."
+            "evidence": "원 회로 X(게이트), Y(소스)와 ㉠ 위치에 연결된 C_GD1과 C_GS1을 표와 대조했다."
           },
           "DEGEN-01": {
-            "disposition": "applied",
-            "evidence": "KCL에서 제어전압 v_in−v_s를 사용하고 v_s/R_L로 소스 전류를 연결한다."
+            "evidence": "출력 구동점 저항으로 추종 이득을 구한다. 외부 축퇴 저항으로 제어 전압이나 유효 트랜스컨덕턴스를 역산하는 단계는 없다.",
+            "disposition": "not_applicable"
           },
           "NOTATION-01": {
             "disposition": "applied",
-            "evidence": "v_s와 R_L을 그림·첫 식에서 대응시키고 값이 필요한 곳에만 참조한다."
+            "evidence": "회로 X·Y를 표·식에서 재사용하고 RY, Av를 정의한다."
           },
           "EXPLAIN-01": {
             "disposition": "applied",
-            "evidence": "㉠에서 출력 부하를 고르고 두 단자의 전하 차이로 입력 용량에 도달한다."
+            "evidence": "표에서 X에 닿는 두 항을 찾고 각각의 양단 전압으로 직접 기여와 추종에 따른 감소를 설명한다."
           },
           "CORRECT-01": {
             "disposition": "applied",
@@ -209,14 +218,18 @@
             "evidence": "팔로워 출력 임피던스 Zout(s)에만 적용되는 형태이며 이 문항은 입력 용량·CG 극점·전달함수를 구한다."
           },
           "GAIN-01": {
-            "disposition": "not_applicable",
-            "evidence": "입력 용량이 목표이고 소스 팔로워의 이득 한 항을 보조 계산한다."
+            "evidence": "vY/vX의 양의 부호와 gm1 RY를 명시하여 브리지의 입력 기여에 사용한다.",
+            "disposition": "applied"
+          },
+          "FREQ-02": {
+            "evidence": "4행×2열의 단자 순서, 0–0 세 칸의 취소선, X–Y 브리지와 X–0 직접 기여를 확인했다. 입력 영점화 후 Y에서 1/gm1∥ro1∥ro2, 이득 +gm1 RY, 입력 쪽 1−Av 순으로 계산한다.",
+            "disposition": "applied"
           }
         }
       },
       "p4:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
+        "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
         "rules": {
           "CALC-01": {
             "disposition": "applied",
@@ -269,6 +282,10 @@
           "GAIN-01": {
             "disposition": "not_applicable",
             "evidence": "입력 용량 목표의 단일 팔로워 전압비 계산이라 단간 이득 분해가 없다."
+          },
+          "FREQ-02": {
+            "evidence": "이번 사용자 지정 시범 적용 범위는 P3 한 문항이다. P4 기존 판본의 표 형식 전환은 보류했으며 이 문항의 새 형식 적용을 승인한 것은 아니다.",
+            "disposition": "not_applicable"
           }
         }
       }
@@ -276,18 +293,18 @@
   },
   "source_visual": {
     "status": "pass",
-    "reviewer": "Codex parent reviewer (different from the fragment author)",
-    "evidence": "E11.19, 11장 PDF p20 Fig 11.38(a)/(b), λ=0, 두 노드가 각각 접지 용량을 갖는 연결 확인. P11.46, 11장 PDF p36 Fig 11.88(a)–(c), M1만 λ=0. 상단 소자의 AC 접속과 세 원문 그림 확인. E11.23, 11장 PDF p23 Fig 11.45, λ≠0와 M1 팔로워/M2 바이어스 가지 확인. P11.47, 11장 PDF p36 Fig 11.89, λ≠0, Cgs1만 사용, M2 gate-drain 결선 확인."
+    "reviewer": "Codex P3 source comparison",
+    "evidence": "교재 615쪽 그림 11.45와 P3의 입력 X, 소스 Y, 고정 바이어스 M2, λ≠0 조건을 대조했다. 나머지 문항은 기존 검토 HTML과 바이트 일치."
   },
   "browser": {
     "status": "pass",
-    "reviewer": "main-agent-playwright",
-    "evidence": "playwright-headless(epe_browser_check.py): 4개 문항, 6개 화면·테마 조합 모두 visible·katexErrors=0·rawDollar=false·hScroll/panelOverflow/consoleErrors/spacingErrors 빈 배열 통과."
+    "reviewer": "Codex Playwright",
+    "evidence": "데스크톱·모바일 각 light/dark 4조합 통과. P3 렌더에서 X·Y와 커패시터 표 및 취소선을 확인했다."
   },
   "content": {
     "status": "pass",
-    "reviewer": "content-reviewer-hf-cap-20261129",
-    "evidence": "고주파 기생 커패시턴스 단락·소거 명시 보강(p2:main) 및 전체 문항 일관성 재검토 통과.",
+    "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
+    "evidence": "P3의 8개 단자쌍, 소스의 세 병렬 저항, 양의 이득, 입력 기여 두 항을 대조했다. P1·P2·P4는 보관 원고와 바이트 단위로 동일하며 기존 검산식과 답을 다시 대조했다.",
     "items": {
       "p1:main": {
         "status": "pass",
@@ -300,9 +317,9 @@
         "evidence": "P2 (a) C_GD2·C_DB2, (b) C_GS2, (c) C_GD2 양단 동일 AC 노드 단락·소거 근거 명시 확인. 수식·답·SVG 무결성 유지."
       },
       "p3:main": {
+        "reviewer": "독립 내용 검토자 (2026-11-30, 1030 P3 시범 적용)",
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
-        "evidence": "Yin/s의 DC 극한으로 Cgd1+Cgs1/(1+gm1(ro1∥ro2))를 얻으며 MD와 본문이 동일하다. 그림 위치-첫 식과 HTML/MD/요약의 표기·조건을 대조했다."
+        "evidence": "RY=1/(gm1+go1+go2)이므로 1−gm1 RY=(go1+go2)/(gm1+go1+go2). 독립 Yin/s의 저주파 극한에서 gmb1=0인 결과와 일치한다. 세 단락 칸과 Y에만 걸린 용량의 제외도 확인했다."
       },
       "p4:main": {
         "status": "pass",
@@ -314,7 +331,7 @@
   "independent": {
     "status": "pass",
     "reviewer": "Codex parent blind derivation (sealed questions and original figures before viewing answers)",
-    "evidence": "문제와 원문 그림만으로 저장한 기호 검산을 이후 참고 풀이와 새 조각에 대조했다.",
+    "evidence": "기존 독립 검산을 보존하고, P3는 해설을 보지 않은 검산자의 독립 풀이와 대조했다.",
     "items": {
       "p1:main": {
         "status": "pass",
@@ -332,10 +349,10 @@
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "Codex parent blind derivation (sealed questions and original figures before viewing answers)",
+        "reviewer": "independent P3 circuit reviewer",
         "method": "symbolic",
         "evidence": "evidence/p3-sympy.py, evidence/p3-result.txt",
-        "conclusion": "Yin/s의 DC 극한으로 Cgd1+Cgs1/(1+gm1(ro1∥ro2))를 얻으며 MD와 본문이 동일하다."
+        "conclusion": "입력 전류 s Cgd1 vX + s Cgs1(vX-vY)로부터 Cin=Cgd1+Cgs1/(1+gm1(ro1∥ro2)). 새 식에서 1−gm1 RY가 같은 계수다."
       },
       "p4:main": {
         "status": "pass",
@@ -353,10 +370,10 @@
     ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/f67fe8bc75ae39f3-fig11-88.png": "f67fe8bc75ae39f36dee53cf02cf1283e84f5288f1f557fb4b758d5f007b9995",
     ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p1-fig-p1-1.svg": "d7efebcca8ad4989bfebb67a6eb5bc82ae8f7d5ad5bfaaca9b001edb80d7d7d6",
     ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p2-fig-p2-1.svg": "34782f16ac4342d425a5bb9f203f37baad5b8b28267a0ea52eeb8b881ba31519",
-    ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p3-fig-p3-1.svg": "ca423644a09384b7b7b0586b844bceafd7ea7822272a7fdfcf8114200ef5a3a7",
+    ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p3-fig-p3-1.svg": "3d9600a1adcc329be4fe425255c7c4dbcabbde02f709a687657f0605e7f595c9",
     ".assets/figures_문제설명_1030_CG_CB_and_Follower_Frequency_Response/p4-fig-p4-1.svg": "8179b8d2bf61e3a062208d78d90c0faa5230ed8da16dbeb84790d2d63bb06dd3",
-    ".assets/문제설명_1030_CG_CB_and_Follower_Frequency_Response.md": "bec574e441d1d2afe753ee526fd54c7f028f06239f7355cad1e77cda331080c6",
-    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/answer-overlay.json": "6f815fdc20ed53800e13d00ebea6c30afcc2b689e276fb621258f27cdce3d173",
+    ".assets/문제설명_1030_CG_CB_and_Follower_Frequency_Response.md": "7a8ff698e6bfbad0d62b4fb10f9992a2bade09a6165247ce1078408dc0141180",
+    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/answer-overlay.json": "0e4f722736b1d72bdc2f331208130daef24997cdfd37823a496e607bbc2d1b23",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/evidence/comparison.md": "b997d91a0b702e22cb88493e90b50a062e5fe5e32535da568c62d1471b5db437",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/evidence/content-review-final.json": "166dd75e68fefb91770c5a4f63c3f67c412ee3a6e79d852b344b8b4fb1aa6a25",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/evidence/content-review-glyph.json": "6b956ae2047275928ffd1c1f2439e1fc43f1c2eee2692e8b13a1e262b247cc23",
@@ -376,10 +393,10 @@
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/evidence/p4-sympy.py": "57d269bb323aacdc8454278ed6060eb43922d3d30b9c54227abbfeb96e5c892d",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/fragments/p1.html": "3c917a1c18d792a6b90b85a99d91f8ed40bade7d39a26b0cc89b6eeea62e09bc",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/fragments/p2.html": "0ca0eac285651b566dea70e47eb16c227c9cc4a541133a31d033c267dfa14909",
-    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/fragments/p3.html": "a302223eebc95d8623d87eb2daaa3d37e8304646bd5bede35faec03fb9bec7f1",
+    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/fragments/p3.html": "d1a2d242c1ec571f4437116d23539ad5712ff88f703f4058c9f41dc511fc442f",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/fragments/p4.html": "bb8612423c3d19bf14eddc1bf7f55454c66253f87aa1b9f533b5c4e3279f5393",
     ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/template-provenance.json": "df58e3bc22a94c057389598742586ab4ec80b9ad9e584abf4b48f2fc735c4f17",
-    "문제설명_1030_CG_CB_and_Follower_Frequency_Response.html": "190df887feaffdb3a4277da96dc2815ddfddfb52344aa685d95c32e8ae629484",
-    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/manifest.json": "8d91b229e5bd8a48ac6c99167ceffaa53a7e00ff7611cddb7822199250d71150"
+    "문제설명_1030_CG_CB_and_Follower_Frequency_Response.html": "a39f860431b8b426699585ce8a9afd2ba17158e4f7f1fe0632dbe852cc0d6abd",
+    ".assets/자료_문제설명_1030_CG_CB_and_Follower_Frequency_Response/manifest.json": "57a33c46d43f509f62eb4bee9ce4472bd6fd69c4035b5faf531779b3c6fcb614"
   }
 }
