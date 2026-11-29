@@ -22,7 +22,7 @@
       "FREQ-01"
     ]
   },
-  "input_hash": "befd90320ed30fc03a06fc0b1cb55782f262a4bc11e346670c57d8f0312b06d2",
+  "input_hash": "c31f1bb6397040d394d652d3414e9aa4afd6e021770b3b7855074ae19c78b611",
   "source_inputs": {
     "복습노트/1028/.assets/problems.txt": "0ed7aad5eb6db8e987bb820514fb28dbcaf64c90c08a9e8875ee79805a3a92c5",
     "복습노트/1028/.assets/display-titles.json": "094da3ce38953cbe37018f30d3481439dac454d9574571df301cd2939f99d4b1",
@@ -184,7 +184,7 @@
         {
           "subpart": "main",
           "label": "부하와 용량 선택",
-          "html": " 각 회로에서 입력 소자의 $C_{GD}$만 X–Y에 걸려요. 해당 소자를 $i$로 표시하고 몸체 효과를 생략해요. $\\lambda&gt;0$이므로 두 $r_o$를 남겨요.\n<p>(a) $i=1$. 다이오드 접속 PMOS의 게이트·드레인이 출력이므로</p>\n$$R_{L,a}=r_{o1}\\parallel r_{o2}\\parallel(1/g_{m2})$$\n$$C_{out,a}=C_{DB1}+C_{DB2}+C_{GS2}$$\n<p>(b) $i=1$. 부하의 소스가 출력이므로</p>\n$$R_{L,b}=R_{L,a}$$\n$$C_{out,b}=C_{DB1}+C_{GS2}+C_{SB2}$$\n<p>(c) $i=2$. 위의 PMOS가 입력을 받고 아래의 $M_1$은 바이어스된 전류원 부하예요.</p>\n$$R_{L,c}=r_{o1}\\parallel r_{o2}$$\n$$C_{out,c}=C_{DB1}+C_{GD1}+C_{DB2}$$"
+          "html": " 각 회로에서 입력 소자의 $C_{GD}$만 X–Y에 걸려요. 해당 소자를 $i$로 표시하고 몸체 효과를 생략해요. $\\lambda&gt;0$이므로 두 $r_o$를 남겨요.\n<p>(a) $i=1$. 다이오드 접속 PMOS $M_2$의 게이트·드레인이 출력으로 묶여 $C_{GD2}$는 단락되어 빠지고, $C_{DB2}$·$C_{GS2}$가 출력–접지에 남아요.</p>\n$$R_{L,a}=r_{o1}\\parallel r_{o2}\\parallel(1/g_{m2})$$\n$$C_{out,a}=C_{DB1}+C_{DB2}+C_{GS2}$$\n<p>(b) $i=1$. 다이오드 접속 NMOS $M_2$의 소스가 출력이고 게이트·드레인이 모두 $V_{DD}$(교류 접지)라 $C_{GD2}$·$C_{DB2}$는 단락되어 빠져요.</p>\n$$R_{L,b}=R_{L,a}$$\n$$C_{out,b}=C_{DB1}+C_{GS2}+C_{SB2}$$\n<p>(c) $i=2$. 위의 PMOS가 입력을 받고 아래의 $M_1$은 전류원 부하예요. $M_1$의 게이트($V_b$)와 소스가 모두 교류 접지라 $C_{GS1}$은 단락되어 빠져요.</p>\n$$R_{L,c}=r_{o1}\\parallel r_{o2}$$\n$$C_{out,c}=C_{DB1}+C_{GD1}+C_{DB2}$$"
         },
         {
           "subpart": "main",
@@ -239,12 +239,12 @@
         {
           "subpart": "main",
           "label": "입력·출력 저항",
-          "html": " 원문의 $I_{D1}$을 BJT의 $I_{C1}$로 읽고 두 컬렉터 전류를 같은 $0.5\\,\\mathrm{mA}$로 둬요. 위쪽 $Q_2$의 베이스와 이미터는 교류 접지예요.\n$$g_{m1}=I_{C1}/V_T=20\\,\\mathrm{mS}$$\n$$r_{\\pi1}=\\beta/g_{m1}=10\\,\\mathrm{k}\\Omega$$\n$$R_{Th}=R_S\\parallel r_{\\pi1}=5\\,\\mathrm{k}\\Omega$$\n$$r_{o1}=r_{o2}=V_A/I_C=10\\,\\mathrm{k}\\Omega$$\n$$R_{out}=r_{o1}\\parallel r_{o2}=5\\,\\mathrm{k}\\Omega$$"
+          "html": " 원문의 $I_{D1}$을 BJT의 $I_{C1}$로 읽고 두 컬렉터 전류를 같은 $0.5\\,\\mathrm{mA}$로 둬요. 위쪽 $Q_2$의 베이스($V_b$)와 이미터($V_{CC}$)는 모두 교류 접지이므로, 양단 전압 차가 $0$인 $C_{\\pi2}$는 단락되어 빠져요.\n$$g_{m1}=I_{C1}/V_T=20\\,\\mathrm{mS}$$\n$$r_{\\pi1}=\\beta/g_{m1}=10\\,\\mathrm{k}\\Omega$$\n$$R_{Th}=R_S\\parallel r_{\\pi1}=5\\,\\mathrm{k}\\Omega$$\n$$r_{o1}=r_{o2}=V_A/I_C=10\\,\\mathrm{k}\\Omega$$\n$$R_{out}=r_{o1}\\parallel r_{o2}=5\\,\\mathrm{k}\\Omega$$"
         },
         {
           "subpart": "main",
           "label": "밀러 배수",
-          "html": "<p>$C_{\\mu1}$의 양단 이득을 쓰면 $Q_2$의 베이스–컬렉터 및 컬렉터–기판 용량은 출력에 그대로 남아요.</p>\n$$A_{XY}=-g_{m1}R_{out}=-100$$"
+          "html": "<p>$C_{\\mu1}$의 양단 이득을 쓰면 $Q_2$의 베이스–컬렉터($C_{\\mu2}$)와 컬렉터–기판($C_{CS2}$) 용량은 출력–접지 사이에 그대로 남아 $C_{out}$에 포함돼요. (밀러 배수 없음)</p>\n$$A_{XY}=-g_{m1}R_{out}=-100$$"
         }
       ],
       "answers": [
@@ -369,7 +369,7 @@
         {
           "subpart": "main",
           "label": "부하와 용량 분류",
-          "html": " $M_2$ 게이트와 소스는 교류 접지예요. $C_{GD2}$는 출력에 붙고, 실제로 두 신호 노드를 잇는 용량은 $C_{GD1}$뿐이에요.\n$$R_L=r_{o1}\\parallel r_{o2}$$\n$$C_{in}=C_{GS1}$$\n$$C_{XY}=C_{GD1}$$\n$$C_{out}=C_{DB1}+C_{GD2}+C_{DB2}$$"
+          "html": " $M_2$의 게이트($V_b$)와 소스($V_{DD}$)가 모두 교류 접지이므로 $C_{GS2}$는 단락되어 빠져요. $C_{GD2}$·$C_{DB2}$는 출력–접지에 남고, 실제로 두 신호 노드를 잇는 용량은 $C_{GD1}$뿐이에요.\n$$R_L=r_{o1}\\parallel r_{o2}$$\n$$C_{in}=C_{GS1}$$\n$$C_{XY}=C_{GD1}$$\n$$C_{out}=C_{DB1}+C_{GD2}+C_{DB2}$$"
         },
         {
           "subpart": "main",

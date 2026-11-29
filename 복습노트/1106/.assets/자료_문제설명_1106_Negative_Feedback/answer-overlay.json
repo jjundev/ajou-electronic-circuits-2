@@ -22,7 +22,7 @@
       "FREQ-01"
     ]
   },
-  "input_hash": "672a58f14cde56a4e574dc2c02593ca157c27615118cb017a5b3ba9e2419ace4",
+  "input_hash": "b171d8f4b068a2f35dd08f0274d676c9077345a5ee27a7fd316abb1b95485554",
   "source_inputs": {
     "복습노트/1106/.assets/problems.txt": "ff11d4a0bf674283addeb023b8593c21df3dce267560a8fb7aa11cbb6447c3cf",
     "복습노트/1106/.assets/display-titles.json": "5b0aa7f2d04c7934d89b092106d204e3cb2c0ffe47a1ed6a9648ea695fcafa0a",
@@ -70,7 +70,7 @@
         {
           "subpart": "main",
           "label": "노드별 커패시턴스",
-          "html": "<p>밀러 분리 후 $C_{\\mu1}$은 $X$에서 $(1-A_{XY})$배, $Y$에서 $(1-1/A_{XY})$배예요. 바이어스가 고정된 $Q_3$의 컬렉터 기생 성분도 $Y$에 남아요.</p>$$C_X=C_{\\pi1}+5C_{\\mu1}$$\n$$C_Y=1.25C_{\\mu1}+C_{CS1}+C_{\\pi2}+C_{\\mu3}+C_{CS3}$$\n$$C_{\\mathrm{out}}=C_{\\mu2}+C_{CS2}$$\n"
+          "html": "<p>밀러 분리 후 $C_{\\mu1}$은 $X$에서 $(1-A_{XY})$배, $Y$에서 $(1-1/A_{XY})$배예요. 바이어스가 고정된 $Q_3$는 베이스와 이미터가 모두 교류 접지라 $C_{\\pi3}$는 단락되어 빠지고, 컬렉터 기생 성분 $C_{\\mu3}$·$C_{CS3}$만 $Y$–접지에 남아요.</p>$$C_X=C_{\\pi1}+5C_{\\mu1}$$\n$$C_Y=1.25C_{\\mu1}+C_{CS1}+C_{\\pi2}+C_{\\mu3}+C_{CS3}$$\n$$C_{\\mathrm{out}}=C_{\\mu2}+C_{CS2}$$\n"
         },
         {
           "subpart": "main",
@@ -110,7 +110,7 @@
         {
           "subpart": "main",
           "label": "밀러 분리",
-          "html": "<p> $X$와 $Y$ 사이의 $C_{GD1}$에 밀러 정리를 적용해요.  $M_3$의 드레인에 붙은 $C_{GD3}$·$C_{DB3}$는 $Y$에서 접지로 이어져요.</p>$$C_X=C_{GS1}+3C_{GD1}$$\n$$C_Y=C_{DB1}+C_{GS2}+C_{SB2}+1.5C_{GD1}+C_{GD3}+C_{DB3}$$\n"
+          "html": "<p> $X$와 $Y$ 사이의 $C_{GD1}$에 밀러 정리를 적용해요.  $M_3$는 게이트와 소스가 모두 교류 접지라 $C_{GS3}$는 단락되어 빠지고, 드레인에 붙은 $C_{GD3}$·$C_{DB3}$만 $Y$에서 접지로 이어져요.</p>$$C_X=C_{GS1}+3C_{GD1}$$\n$$C_Y=C_{DB1}+C_{GS2}+C_{SB2}+1.5C_{GD1}+C_{GD3}+C_{DB3}$$\n"
         },
         {
           "subpart": "main",
@@ -181,7 +181,7 @@
         {
           "subpart": "1",
           "label": "밀러 분리",
-          "html": "<p>$C_{GD1}$만 $X$와 $A$를 가로질러요. 출력의 다이오드 접속 $M_4$에서는 게이트와 드레인이 같아 $C_{GD4}$가 빠져요.</p>$$C_{in}=C_{GS1}+(1-A_{XA})C_{GD1}$$\n$$C_A=C_{DB1}+C_{GS2}+C_{SB2}+C_{GS3}+C_{SB3}+(1-1/A_{XA})C_{GD1}$$\n$$C_{out}=C_{GD2}+C_{DB2}+C_{GS4}+C_{DB4}$$\n"
+          "html": "<p>$C_{GD1}$만 $X$와 $A$를 가로질러요. $M_3$는 게이트와 드레인이 모두 교류 접지라 $C_{GD3}$·$C_{DB3}$가 단락되어 빠지고, 출력의 다이오드 접속 $M_4$에서는 게이트와 드레인이 같아 $C_{GD4}$가 빠져요.</p>$$C_{in}=C_{GS1}+(1-A_{XA})C_{GD1}$$\n$$C_A=C_{DB1}+C_{GS2}+C_{SB2}+C_{GS3}+C_{SB3}+(1-1/A_{XA})C_{GD1}$$\n$$C_{out}=C_{GD2}+C_{DB2}+C_{GS4}+C_{DB4}$$\n"
         },
         {
           "subpart": "1",
@@ -201,7 +201,7 @@
         {
           "subpart": "2",
           "label": "밀러 커패시턴스",
-          "html": "<p>양쪽 반회로에서 입력과 출력이 각각 반대 부호이므로 $V_{out}/V_{in}=v_{o1}/v_{in1}$예요. $C_{GD1}$을 이득 $A_v$로 나눠요.</p>$$C_{in}=C_{GS1}+(1-A_v)C_{GD1}$$\n$$C_{out}=C_{DB1}+(1-1/A_v)C_{GD1}+C_{GD5}+C_{DB5}+C_{GS3}+C_{SB3}$$\n"
+          "html": "<p>양쪽 반회로에서 입력과 출력이 각각 반대 부호이므로 $V_{out}/V_{in}=v_{o1}/v_{in1}$예요. $C_{GD1}$을 이득 $A_v$로 나누고, 양단이 모두 교류 접지인 $M_3$의 $C_{GD3}$·$C_{DB3}$와 $M_5$의 $C_{GS5}$는 단락되어 빠져요.</p>$$C_{in}=C_{GS1}+(1-A_v)C_{GD1}$$\n$$C_{out}=C_{DB1}+(1-1/A_v)C_{GD1}+C_{GD5}+C_{DB5}+C_{GS3}+C_{SB3}$$\n"
         },
         {
           "subpart": "2",
