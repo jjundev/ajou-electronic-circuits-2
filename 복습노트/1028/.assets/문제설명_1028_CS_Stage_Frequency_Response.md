@@ -52,9 +52,9 @@ MOSFET에서 transit frequency($f_T$)의 정의를 설명하고, 이를 이용�
 
 </details>
 
-![왼쪽 소신호 전류원 i in이 접지에서 게이트 노드 G로 전류를 넣는다. G에서 C GS가 접지로 내려가고 v GS는 G가 플러스, 접지가 마이너스다. 드레인 노드 D에서 아래로 흐르는 종속 전류원 g m v GS가 접지로 가고, D는 오른쪽 단락선으로 접지에 이어져 v out은 0이다. 단락선에서 D로 왼쪽 방향 i out이 들어온다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p1-fig-p1-ft.svg)
+![NMOS M1 원 회로에 내부 커패시터 C GS를 덧붙인 트랜싯 주파수 측정 회로. 왼쪽 전류원 i in이 게이트 노드 G로 들어가고 C GS가 접지로 연결된다. M1의 소스는 접지이고, 드레인 D는 오른쪽 도선으로 교류 접지에 단락되어 v out은 0이며 단락선에서 드레인으로 왼쪽 방향 i out이 들어온다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p1-fig-p1-ft.svg)
 
-*드레인 단락에서 게이트 전류와 드레인 전류를 비교해요.*
+*원 회로 NMOS에 $C_{GS}$를 덧붙이고 드레인을 교류 단락해 $|I_{out}/I_{in}|=1$을 비교해요.*
 
 ㉠ 드레인을 교류 단락했을 때 $|I_{out}/I_{in}|=1$이 되는 주파수가 $f_T$예요. $C_{GD}$를 생략하면 게이트 전류는 $C_{GS}$에만 흘러요.
 
@@ -239,9 +239,13 @@ E11.16 · 예제 11.16 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![① 변환 전: 왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C GS가 접지로 내려가고 X와 출력 노드 Y 사이에 C GD가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v X, 그 오른쪽 R L, 그 오른쪽 C DB이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C GD 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p5-fig-p5-miller.svg)
+![① 변환 전: 원 회로 CS 단(v in, R S, NMOS M1, 부하 저항 R L, V DD)에 내부 커패시터 C GS(게이트 X–접지), C GD(X–드레인 출력 사이 브리지), C DB(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p5-fig-p5-miller-before.svg)
 
-*위는 원래 결합, 아래는 브리지 용량을 입력과 출력으로 분리한 회로예요.*
+*원 회로 CS 단에 내부 커패시터 $C_{GS}, C_{GD}, C_{DB}$를 직접 덧그린 회로예요.*
+
+![② 변환 후: 같은 CS 원 회로(v in, R S, NMOS M1, R L, V DD)에서 브리지 C GD를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p5-svg2-fig-p5-miller-after.svg)
+
+*브리지 $C_{GD}$를 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
 
 ㉠ 같은 $L$에서 $W$와 $I_D$가 함께 절반이면 $V_{ov}$는 그대로예요. 접합 용량도 폭에 비례하는 교재 모델에서 $C_{GS},C_{GD},C_{DB}$는 각각 절반이에요.
 
@@ -301,9 +305,29 @@ Assuming $\lambda > 0$ and using Miller's theorem, determine the input and outpu
 
 </details>
 
-![① 변환 전: 왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C in가 접지로 내려가고 X와 출력 노드 Y 사이에 C XY가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v X, 그 오른쪽 R L, 그 오른쪽 C out이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C XY 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-fig-p6-miller.svg)
+![① 변환 전 (a): 다이오드 접속 PMOS 부하 CS 원 회로에 입력 소자 M1의 C GS1, 브리지 C GD1와 출력 접지 용량 C out,a를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-fig-p6-a-before.svg)
 
-*각 부하를 $R_L$로 합친 공통 소스 모델. $C_{XY}$는 입력 소자의 게이트–드레인 용량이에요.*
+*(a) 다이오드 접속 PMOS 부하 CS 원 회로에 입력 소자 $C_{GS1}$, 브리지 $C_{GD1}$와 출력 용량 $C_{out,a}$를 덧그린 회로예요.*
+
+![② 변환 후 (a): 같은 다이오드 접속 PMOS 부하 CS 원 회로에서 브리지 C GD1를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-svg2-fig-p6-a-after.svg)
+
+*(a) 브리지 $C_{GD1}$를 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
+
+![① 변환 전 (b): 다이오드 접속 NMOS 부하 CS 원 회로에 입력 소자 M1의 C GS1, 브리지 C GD1와 출력 접지 용량 C out,b를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-svg3-fig-p6-b-before.svg)
+
+*(b) 다이오드 접속 NMOS 부하 CS 원 회로에 입력 소자 $C_{GS1}$, 브리지 $C_{GD1}$와 출력 용량 $C_{out,b}$를 덧그린 회로예요.*
+
+![② 변환 후 (b): 같은 다이오드 접속 NMOS 부하 CS 원 회로에서 브리지 C GD1를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-svg4-fig-p6-b-after.svg)
+
+*(b) 브리지 $C_{GD1}$를 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
+
+![① 변환 전 (c): PMOS 입력·NMOS 전류원 부하 CS 원 회로에 입력 소자 M2의 C GS2, 브리지 C GD2와 출력 접지 용량 C out,c를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-svg5-fig-p6-c-before.svg)
+
+*(c) PMOS 입력·NMOS 전류원 부하 CS 원 회로에 입력 소자 $C_{GS2}$, 브리지 $C_{GD2}$와 출력 용량 $C_{out,c}$를 덧그린 회로예요.*
+
+![② 변환 후 (c): 같은 PMOS 입력·NMOS 전류원 부하 CS 원 회로에서 브리지 C GD2를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p6-svg6-fig-p6-c-after.svg)
+
+*(c) 브리지 $C_{GD2}$를 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
 
 ㉠ 각 회로에서 입력 소자의 $C_{GD}$만 X–Y에 걸려요. 해당 소자를 $i$로 표시하고 몸체 효과를 생략해요. $\lambda>0$이므로 두 $r_o$를 남겨요.
 
@@ -390,9 +414,13 @@ E11.15 · 예제 11.15 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![① 변환 전: 왼쪽 v Th 단자가 R S 병렬 r 파이를 거쳐 입력 노드 X에 이어진다. X에서 C 파이가 접지로 내려가고 X와 출력 노드 Y 사이에 C 뮤가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v 파이, 그 오른쪽 R L, 그 오른쪽 C CS이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C 뮤 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p7-fig-p7-miller.svg)
+![① 변환 전: 원 회로 CE 단(v in, R S, NPN Q1, 부하 저항 R L, V CC)에 내부 커패시터 C 파이(베이스 X–접지), C 뮤(X–컬렉터 출력 사이 브리지), C CS(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p7-fig-p7-miller-before.svg)
 
-*베이스 입력을 테브난 등가로 바꾸고 베이스–컬렉터 용량을 분리해요.*
+*원 회로 CE 단에 내부 캡 $C_\pi, C_\mu, C_{CS}$를 덧그린 회로예요. (입력 $r_\pi$는 수식에서 $R_{Th}=R_S\parallel r_\pi$로 합쳐요)*
+
+![② 변환 후: 같은 CE 원 회로(v in, R S, NPN Q1, R L, V CC)에서 C 뮤를 제거하고 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p7-svg2-fig-p7-miller-after.svg)
+
+*브리지 $C_\mu$를 밀러 등가 $C_{in,M}, C_{out,M}$으로 분리한 회로예요. (입력 저항은 $R_{Th}=R_S\parallel r_\pi$)*
 
 #### (a) 대역폭을 제한하는 노드
 
@@ -473,9 +501,13 @@ $$
 
 </details>
 
-![① 변환 전: 왼쪽 v Th 단자가 R S 병렬 r 파이1를 거쳐 입력 노드 X에 이어진다. X에서 C 파이1가 접지로 내려가고 X와 출력 노드 Y 사이에 C 뮤1가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m1 v 파이1, 그 오른쪽 R out, 그 오른쪽 C out이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C 뮤1 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p8-fig-p8-miller.svg)
+![① 변환 전: NPN Q1과 PNP 전류원 부하 Q2 원 회로에 Q1의 C 파이1(X–접지), C 뮤1(X–출력 브리지)과 출력 측 접지 용량 C out(C CS1+C CS2+C 뮤2)을 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p8-fig-p8-miller-before.svg)
 
-*위는 실제 베이스–컬렉터 결합, 아래는 밀러 분리 후 각 노드에 보이는 가지예요.*
+*PNP 전류원 부하 원 회로에 내부 캡 $C_{\pi1}, C_{\mu1}$과 출력 용량 $C_{out}=C_{CS1}+C_{CS2}+C_{\mu2}$를 덧그린 회로예요.*
+
+![② 변환 후: 같은 PNP 전류원 부하 CE 원 회로에서 브리지 C 뮤1을 제거하고 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p8-svg2-fig-p8-miller-after.svg)
+
+*브리지 $C_{\mu1}$을 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
 
 ㉠ 원문의 $I_{D1}$을 BJT의 $I_{C1}$로 읽고 두 컬렉터 전류를 같은 $0.5\,\mathrm{mA}$로 둬요. 위쪽 $Q_2$의 베이스와 이미터는 교류 접지예요.
 
@@ -546,9 +578,13 @@ We wish to design the CE stage of Fig. 11.94 for an input pole at $500\ \text{MH
 
 </details>
 
-![① 변환 전: 왼쪽 v in 단자가 R B를 거쳐 입력 노드 X에 이어진다. X에서 C 파이가 접지로 내려가고 X와 출력 노드 Y 사이에 C 뮤가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v 파이, 그 오른쪽 R C, 그 오른쪽 C CS이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C 뮤 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p9-fig-p9-miller.svg)
+![① 변환 전: 원 회로 CE 단(v in, R B, NPN Q1, 부하 저항 R C, V CC)에 내부 커패시터 C 파이(베이스 X–접지), C 뮤(X–컬렉터 출력 사이 브리지), C CS(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p9-fig-p9-miller-before.svg)
 
-*베이스 쪽 입력망의 테브난 등가. $v_{Th}=v_{in}r_\pi/(R_B+r_\pi)$이고 직렬 저항은 $K=R_B\parallel r_\pi$예요.*
+*원 회로 CE 단에 내부 캡 $C_\pi, C_\mu, C_{CS}$를 덧그린 회로예요. (입력 $r_\pi$는 수식에서 $K=R_B\parallel r_\pi$로 합쳐요)*
+
+![② 변환 후: 같은 CE 원 회로(v in, R B, NPN Q1, R C, V CC)에서 C 뮤를 제거하고 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p9-svg2-fig-p9-miller-after.svg)
+
+*브리지 $C_\mu$를 밀러 등가 $C_{in,M}, C_{out,M}$으로 분리한 회로예요. (입력 저항은 $K=R_B\parallel r_\pi$)*
 
 ㉠ $V_A=\infty$이므로 브리지 $C_\mu$가 보는 베이스–컬렉터 이득은 $-g_mR_C$예요. $V_T=26\,\mathrm{mV}$를 사용해요.
 
@@ -630,9 +666,9 @@ Compute the transfer function of the circuit shown in Fig. 11.86 without using M
 
 </details>
 
-![왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C X가 접지로 내려가고 X와 출력 노드 Y 사이에 C XY가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v X, g m은 g m1 더하기 g m2, 그 오른쪽 R L, 그 오른쪽 C Y이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p10-fig-p10-model.svg)
+![게이트를 묶은 NMOS M1과 PMOS M2 상보 원 회로에 내부 커패시터를 직접 덧그린 회로. 입력 노드 X에 C GS1(접지)과 C GS2(V DD), X와 출력 Y 사이에 브리지 C GD1+C GD2, 출력 노드 Y에 C DB1(접지)과 C DB2(V DD)가 붙어 있다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p10-fig-p10-model.svg)
 
-*입력용량, X–Y 브리지, 출력용량을 분리한 상보 공통 소스 모델이에요.*
+*NMOS $M_1$·PMOS $M_2$ 상보 원 회로에 각 소자의 내부 커패시터를 직접 덧그린 고주파 회로예요.*
 
 ㉠ 입력 X가 오르면 NMOS가 끌어가는 전류는 늘고 PMOS가 밀어 넣는 전류는 줄어요. 출력에서 빠져나가는 방향으로 두 변화가 더해져요.
 
@@ -716,9 +752,13 @@ E11.18 · 예제 11.18 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![① 변환 전: 왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C GS가 접지로 내려가고 X와 출력 노드 Y 사이에 C GD가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v X, 그 오른쪽 R L, 그 오른쪽 C DB이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C GD 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p11-fig-p11-miller.svg)
+![① 변환 전: 원 회로 CS 단(v in, R S, NMOS M1, 부하 저항 R L, V DD)에 내부 커패시터 C GS(게이트 X–접지), C GD(X–드레인 출력 사이 브리지), C DB(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p11-fig-p11-miller-before.svg)
 
-*위의 원래 브리지를 유지하면 정확식, 아래의 분리된 용량을 쓰면 밀러 근사예요.*
+*원 회로 CS 단의 브리지 $C_{GD}$를 유지한 고주파 회로예요. (정확식·주극점 비교 기준)*
+
+![② 변환 후: 같은 CS 원 회로(v in, R S, NMOS M1, R L, V DD)에서 브리지 C GD를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p11-svg2-fig-p11-miller-after.svg)
+
+*브리지 $C_{GD}$를 입력 $C_{in,M}$과 출력 $C_{out,M}$으로 분리한 밀러 근사 회로예요.*
 
 ㉠ $\lambda=0$인 CS 단의 게이트–드레인 이득을 브리지 양단에 적용해요.
 
@@ -784,7 +824,7 @@ $$
 f_2\approx b/(2\pi a)\approx4.8\,\mathrm{GHz}
 $$
 
-![가로축은 10 MHz부터 100 GHz까지 로그 주파수, 세로축은 dB 크기다. 세 곡선 모두 22.5 dB에서 평평하게 시작한다. 정확한 곡선과 주극점 곡선은 약 250 MHz에서 꺾여 거의 겹치고, 밀러 곡선은 약 310 MHz에서 꺾인 뒤 더 가파르게 떨어져 10 GHz에서 약 영하 30 dB이다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p11-svg2-fig-p11-bode.svg)
+![가로축은 10 MHz부터 100 GHz까지 로그 주파수, 세로축은 dB 크기다. 세 곡선 모두 22.5 dB에서 평평하게 시작한다. 정확한 곡선과 주극점 곡선은 약 250 MHz에서 꺾여 거의 겹치고, 밀러 곡선은 약 310 MHz에서 꺾인 뒤 더 가파르게 떨어져 10 GHz에서 약 영하 30 dB이다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p11-svg3-fig-p11-bode.svg)
 
 *세 곡선은 약 $22.5\,\mathrm{dB}$에서 출발해요. 정확식과 주극점 곡선에는 우반면 영점을 포함해 높은 주파수에서 기울기가 $-20\,\mathrm{dB/dec}$로 돌아와요.*
 
@@ -829,9 +869,13 @@ In the CS stage of Fig. 11.31(a), $R_S = 200\ \Omega$, $R_D = 1\ \text{k}\Omega$
 
 </details>
 
-![① 변환 전: 왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C GS가 접지로 내려가고 X와 출력 노드 Y 사이에 C GD가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v X, 그 오른쪽 R D, 그 오른쪽 C DB이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C GD 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p12-fig-p12-miller.svg)
+![① 변환 전: 원 회로 CS 단(v in, R S, NMOS M1, 부하 저항 R D, V DD)에 내부 커패시터 C GS(게이트 X–접지), C GD(X–드레인 출력 사이 브리지), C DB(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p12-fig-p12-miller-before.svg)
 
-*위 회로의 X–Y 결합을 그대로 두거나 아래와 같이 밀러로 분리해 비교해요.*
+*원 회로 CS 단에 브리지 $C_{GD}$ 결합을 그대로 둔 고주파 회로예요.*
+
+![② 변환 후: 같은 CS 원 회로(v in, R S, NMOS M1, R D, V DD)에서 브리지 C GD를 제거하고 입력 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p12-svg2-fig-p12-miller-after.svg)
+
+*브리지 $C_{GD}$를 $C_{in,M}, C_{out,M}$으로 분리해 입출력 극점을 비교하는 밀러 등가 회로예요.*
 
 ㉠ 교재 모델처럼 $r_o\to\infty$로 놓고 CS 이득을 구해요.
 
@@ -917,9 +961,9 @@ E11.17 · 예제 11.17 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![왼쪽 v in 단자가 R S를 거쳐 입력 노드 X에 이어진다. X에서 C GS1가 접지로 내려가고 X와 출력 노드 Y 사이에 C GD1가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m1 v X, 그 오른쪽 R L, 그 오른쪽 C out이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p13-fig-p13-model.svg)
+![PMOS M2 전류원 부하를 둔 NMOS M1 공통 소스 원 회로에 내부 커패시터를 직접 덧그린 회로. 입력 노드 X에 C GS1(접지), X와 출력 사이에 브리지 C GD1, 출력 노드에 C DB1(접지)과 M2의 C GD2+C DB2(교류 접지 V DD)가 붙어 있다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p13-fig-p13-model.svg)
 
-*두 트랜지스터의 출력저항을 병렬로 묶은 공통 소스 고주파 모델이에요.*
+*PMOS 전류원 부하 CS 원 회로에 $M_1, M_2$의 내부 커패시터를 직접 덧그린 회로예요. ($V_b$·$V_{DD}$는 교류 접지)*
 
 ㉠ $M_2$ 게이트와 소스는 교류 접지예요. $C_{GD2}$는 출력에 붙고, 실제로 두 신호 노드를 잇는 용량은 $C_{GD1}$뿐이에요.
 
@@ -993,9 +1037,13 @@ Consider the amplifier shown in Fig. 11.83, where $V_A = \infty$. Determine the 
 
 </details>
 
-![① 변환 전: 왼쪽 v Th 단자가 R S 병렬 r 파이를 거쳐 입력 노드 X에 이어진다. X에서 C 파이가 접지로 내려가고 X와 출력 노드 Y 사이에 C 뮤가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v 파이, 그 오른쪽 없음(출력 노드 저항 무한대), 그 오른쪽 C CS이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다. ② 변환 후: C 뮤 대신 X에 접지 커패시턴스 C in,M, Y에 접지 커패시턴스 C out,M이 붙고 X와 Y 사이 연결이 없다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p14-fig-p14-miller.svg)
+![① 변환 전: 이상적 전류원 부하 CE 원 회로(v in, R S, NPN Q1, 상단 전류원 I1, V CC)에 C 파이(X–접지), C 뮤(X–출력 브리지), C CS(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p14-fig-p14-miller-before.svg)
 
-*$C_\mu$를 남긴 회로와 밀러 분리를 비교해요. 실제 출력의 저항 가지는 개방이에요.*
+*이상적 전류원 부하 CE 원 회로에 내부 캡 $C_\pi, C_\mu, C_{CS}$를 직접 덧그린 회로예요.*
+
+![② 변환 후: 같은 이상적 전류원 부하 CE 원 회로에서 브리지 C 뮤를 제거하고 X에 C in,M, 출력에 C out,M을 접지로 분리한 밀러 등가 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p14-svg2-fig-p14-miller-after.svg)
+
+*브리지 $C_\mu$를 제거하고 입력 $C_{in,M}$과 출력 $C_{out,M}$을 접지로 분리한 밀러 등가 회로예요.*
 
 ㉠ 입력은 $R_{Th}=R_S\parallel r_\pi$로 보고 유한한 부하 $R_L$에서 출발해요. 이상적 전류원과 $V_A=\infty$ 조건은 마지막에 $R_L\to\infty$로 넣어요.
 
@@ -1065,9 +1113,9 @@ Repeat Problem 11.40 but use the dominant-pole approximation. How do the results
 
 </details>
 
-![왼쪽 v Th 단자가 R S 병렬 r 파이를 거쳐 입력 노드 X에 이어진다. X에서 C 파이가 접지로 내려가고 X와 출력 노드 Y 사이에 C 뮤가 떠 있다. Y에서 아래로 흐르는 종속 전류원 g m v 파이, 그 오른쪽 없음(출력 노드 저항 무한대), 그 오른쪽 C CS이 접지로 내려가고 맨 오른쪽이 출력 단자 v out이다.](figures_문제설명_1028_CS_Stage_Frequency_Response/p15-fig-p15-model.svg)
+![이상적 전류원 부하 CE 원 회로(v in, R S, NPN Q1, 상단 전류원 I1, V CC)에 내부 커패시터 C 파이(X–접지), C 뮤(X–출력 브리지), C CS(출력–접지)를 직접 덧그린 회로.](figures_문제설명_1028_CS_Stage_Frequency_Response/p15-fig-p15-model.svg)
 
-*베이스 입력은 테브난 등가로 바꾸고, $C_\mu$ 양단의 결합은 유지해요.*
+*이상적 전류원 부하 CE 원 회로에 내부 캡 $C_\pi, C_\mu, C_{CS}$를 직접 덧그린 회로예요.*
 
 ㉠ $R_{Th}=R_S\parallel r_\pi$이고 출력은 이상적 전류원 부하예요. 유한한 $R_L$로 분모 $as^2+bs+1$을 쓴 뒤 극한을 취해요.
 
