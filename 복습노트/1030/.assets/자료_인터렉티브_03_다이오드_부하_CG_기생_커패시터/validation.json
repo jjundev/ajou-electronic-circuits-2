@@ -1,0 +1,56 @@
+{
+  "id": "ec2-1030-cg-diode-parasitics",
+  "title": "다이오드 부하 CG의 기생 커패시터와 극점",
+  "archetype": "probe",
+  "source_sha256": "F98AF0B7CB64FB13C8E3D21BAE6B9C8A6E02BF3FF04C302C7A228C29E28A23BB",
+  "sources": [
+    "복습노트/1030/.assets/정리노트_1030_CG_CB_and_Follower_Frequency_Response.md (s1-diode, L05 s40)",
+    "복습노트/1030/문제설명_1030_CG_CB_and_Follower_Frequency_Response.html (P1, Razavi E11.19)"
+  ],
+  "gates": {
+    "machine": "pass",
+    "numeric_independent": "pass",
+    "probe": "pass",
+    "browser": "pass"
+  },
+  "numeric_independent": {
+    "method": "Closed-form complex nodal transfer functions H_X(jw)=1/[1+R_S(g_m1+jwC_X)], H_Y(jw)=g_m1/(g_m2+jwC_Y), A_0=(g_m1/g_m2)/(1+g_m1 R_S), f_pX=1/(2*pi*R_X*C_X), f_pY=1/(2*pi*R_Y*C_Y) without calling mna.js",
+    "cases": [
+      { "name": "default", "ref_vx_mV": 4.961, "lab_vx_mV": 4.96, "ref_vy_mV": 9.026, "lab_vy_mV": 9.03, "ref_cy_fF": 300, "ref_fpx_GHz": 7.958, "ref_fpy_GHz": 1.061, "pass": true },
+      { "name": "resistor_cmp", "ref_vx_mV": 4.961, "lab_vx_mV": 4.96, "ref_vy_mV": 11.832, "lab_vy_mV": 11.83, "ref_cy_fF": 100, "ref_fpx_GHz": 7.958, "ref_fpy_GHz": 3.183, "pass": true },
+      { "name": "fast_m2", "ref_vx_mV": 4.961, "lab_vx_mV": 4.96, "ref_vy_mV": 3.018, "lab_vy_mV": 3.02, "ref_cy_fF": 300, "ref_fpx_GHz": 7.958, "ref_fpy_GHz": 4.244, "pass": true },
+      { "name": "min_params", "ref_vx_mV": 9.076, "lab_vx_mV": 9.08, "ref_vy_mV": 9.308, "lab_vy_mV": 9.31, "ref_cy_fF": 300, "ref_fpx_GHz": 17.507, "ref_fpy_GHz": 0.265, "pass": true },
+      { "name": "max_params", "ref_vx_mV": 0.623, "lab_vx_mV": 0.62, "ref_vy_mV": 0.918, "lab_vy_mV": 0.92, "ref_cy_fF": 300, "ref_fpx_GHz": 12.732, "ref_fpy_GHz": 5.305, "pass": true },
+      { "name": "all_off", "ref_vx_mV": 5.0, "lab_vx_mV": 5.0, "ref_vy_mV": 12.5, "lab_vy_mV": 12.5, "ref_cy_fF": 0, "ref_fpx_GHz": "Inf", "ref_fpy_GHz": "Inf", "pass": true },
+      { "name": "only_m2_caps", "ref_vx_mV": 5.0, "lab_vx_mV": 5.0, "ref_vy_mV": 10.584, "lab_vy_mV": 10.58, "ref_cy_fF": 200, "ref_fpx_GHz": "Inf", "ref_fpy_GHz": 1.592, "pass": true }
+    ]
+  },
+  "probe": {
+    "checks": 84,
+    "defect_count": 0,
+    "widths": [1440, 375],
+    "themes": ["light", "dark"]
+  },
+  "browser": {
+    "engine": "playwright-chromium",
+    "fallback_reason": "iab/cua_repl not available in this session",
+    "url": "http://127.0.0.1:3960/preview.html",
+    "viewports": [
+      { "width": 1440, "height": 900, "themes": ["light", "dark"], "ok": true },
+      { "width": 375, "height": 812, "themes": ["light", "dark"], "ok": true }
+    ],
+    "interactions": {
+      "predict_verify": true,
+      "port_switch_resistor": true,
+      "port_escape_close": true,
+      "elem_toggle_cgs2_off": true,
+      "causal_step_3_hot": true
+    },
+    "console_errors": 0,
+    "page_errors": 0
+  },
+  "fixes": [
+    "V_b 라벨을 (306, 142)로 이동해 375px 모바일 SVG label_gaps 0건 달성",
+    "formula 배열을 equations 키로 변경하고 aligned 줄바꿈을 적용해 핵심 수식 KaTeX 렌더링 및 0px 오버플로 달성"
+  ]
+}
