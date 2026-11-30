@@ -264,6 +264,25 @@ def browser_shape(quiz):
     return report
 
 
+def assert_style_brief_slices(run):
+    """Each claimed parallel brief reads only its role's style slice; non-circuit roles read none."""
+    state = flow.load_state(run)
+    assert state['style_brief_contract'] == 1
+    briefs = {tid: flow._read(row['brief']) for tid, row in state['tasks'].items() if row.get('attempt')}
+    sliced = {'author-why': 'note', 'author-s1': 'note', 'author-s2': 'note', 'content-review': 'note',
+              'style-audit': 'note', 'standalone-svg-qa': 'svg'}
+    for tid, surface in sliced.items():
+        brief = briefs[tid]
+        assert brief['style_brief'] == str(run / f'style-brief-{surface}.md'), tid
+        assert brief['style_brief'] in state['hashes'] and brief['profile_read'] == 'style_brief 필수', tid
+        assert Path(brief['profile']).name == 'solution-style.md', tid
+    for tid in ('stt-0909', 'scope-draft', 'selection', 'scope-final', 'browser-qa'):
+        brief = briefs[tid]
+        assert not {'profile', 'profile_read', 'style_brief', 'snapshot'} & brief.keys(), tid
+        assert not any(Path(p).name in ('solution-style.md', 'learning-style.json', 'style-brief-note.md',
+                                        'style-brief-svg.md') for p in brief['input_paths']), tid
+
+
 def exercise_zero_problem_cli(tmp_path, monkeypatch, scope_change, *, quiz_repair=None, real_browser=False):
     import pack_parallel
     import pymupdf
@@ -444,6 +463,7 @@ def exercise_zero_problem_cli(tmp_path, monkeypatch, scope_change, *, quiz_repai
     assert 'publish-pack' not in flow.next_work(run, slots=1)['actions']
     worker('browser-qa')
     worker('standalone-svg-qa')
+    assert_style_brief_slices(run)
     from pack_actions import run_action
     import pack_approvals
     with monkeypatch.context() as changed:
@@ -745,6 +765,8 @@ def test_early_index_seals_real_questions_for_independent_attempts(tmp_path):
     assert blind['questions'] == author['questions']
     assert {Path(ref).name for ref in author['references']} == {'SKILL.md', 'authoring.md'}
     assert Path(author['profile']).name == 'solution-style.md'
+    # No card registry in this fixture: extract writes no style-briefs, so the author reads the full profile.
+    assert author['profile_read'] == '전체 필수' and 'style_brief' not in author
     assert '간략 해설' in author['instruction']
     assert 'references' not in blind and 'profile' not in blind
     assert set(a['path'] for a in blind['inputs']) == {str(p) for p in Path(blind['questions']).parent.iterdir()}
