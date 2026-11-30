@@ -42,7 +42,7 @@ E11.24 · 예제 11.24 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 </details>
 
-![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 노드 V G를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지)의 게이트와 소스 사이에 내부 기생 커패시터 C GS3를 직접 덧붙인 출력 임피던스 시험 회로. 오른쪽 끝 소스 단자 V X(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p1-fig-p1-1.svg)
+![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 노드 G3(V G)를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지 0)의 게이트와 소스 사이에 내부 기생 커패시터 C GS3를 직접 덧붙인 출력 임피던스 시험 회로. 오른쪽 끝 소스 단자 Y(V X)(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p1-fig-p1-1.svg)
 
 *입력을 0으로 둔 소스 팔로워 원 회로($M_3$)에 $C_{GS3}$를 직접 덧붙인 출력 시험 회로예요.*
 
@@ -119,7 +119,7 @@ $M_1 \sim M_3$에 대하여 $\lambda \neq 0$일 때, 위의 예제에서 $Z_{out
 
 </details>
 
-![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 V G를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지)의 게이트–소스 사이에 C GS3, 소스–접지 사이에 유한 출력저항 r o3를 병렬로 덧붙인 시험 회로. 오른쪽 끝 출력 단자 V X(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p2-fig-p2-1.svg)
+![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 G3(V G)를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지 0)의 게이트–소스 사이에 C GS3, 소스–접지 사이에 유한 출력저항 r o3를 병렬로 덧붙인 시험 회로. 오른쪽 끝 출력 단자 Y(V X)(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p2-fig-p2-1.svg)
 
 *유한한 $r_{o3}$ 가지를 포함한 소스 팔로워 원 회로($M_3$)와 $C_{GS3}$ 시험 회로예요.*
 
@@ -188,7 +188,7 @@ Determine the output impedance of the emitter follower depicted in Fig. 11.90, i
 
 </details>
 
-![입력 영점에서 R B가 접지와 Q1 베이스 노드 v b를 잇고, 컬렉터가 V CC(교류 접지)에 연결된 원 회로 NPN Q1 이미터 팔로워. 내부 기생 커패시터 C 뮤는 베이스와 컬렉터(교류 접지) 사이, C 파이는 베이스와 이미터 사이에 직접 연결된다. 오른쪽 끝 이미터 단자 v t(+)로 시험전류 i t가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-fig-p3-1.svg)
+![입력 영점에서 R B가 접지와 Q1 베이스 노드 X(v b)를 잇고, 컬렉터가 V CC(교류 접지 0)에 연결된 원 회로 NPN Q1 이미터 팔로워. 내부 기생 커패시터 C 뮤는 베이스와 컬렉터(교류 접지) 사이, C 파이는 베이스와 이미터 사이에 직접 연결된다. 오른쪽 끝 이미터 단자 Y(v t)(+)로 시험전류 i t가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-fig-p3-1.svg)
 
 *컬렉터를 교류 접지($V_{CC}$)로 둔 이미터 팔로워 원 회로($Q_1$)에 $C_\mu, C_\pi$를 직접 덧붙인 시험 회로예요.*
 
@@ -283,7 +283,7 @@ Due to manufacturing error, a parasitic resistor $R_p$ has appeared in the casco
 
 </details>
 
-![NMOS 캐스코드 M1, M2 원 회로(M2 게이트 V b 교류 접지, 부하 R D, 중간 노드 Y에 기생 저항 R P) 위에 내부 기생 커패시터를 직접 덧그린 밀러 분리 전 회로. 입력 X에 C GS1(접지), X와 Y 사이에 브리지 C GD1, Y에 C Y0(접지), 출력에 C GD2와 C DB2(접지)가 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p4-fig-p4-1.svg)
+![NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D, 중간 노드 Y에 기생 저항 R P) 위에 내부 기생 커패시터를 직접 덧그린 밀러 분리 전 회로. 입력 X(v X)에 C GS1(접지), X와 Y(v Y) 사이에 브리지 C GD1, Y에 C Y0(접지), 출력에 C GD2와 C DB2(접지)가 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p4-fig-p4-1.svg)
 
 *밀러 분리 전의 캐스코드 원 회로와 내부 기생 캡이에요. ($C_{Y0}=C_{DB1}+C_{GS2}+C_{SB2}$)*
 
@@ -375,7 +375,7 @@ We wish to design the MOS cascode of Fig. 11.97 for an input pole of $5\ \text{G
 
 </details>
 
-![NMOS 캐스코드 M1, M2 원 회로(M2 게이트 V b 교류 접지, 부하 R D)에서 C GD1을 밀러 분리한 뒤 각 노드의 접지 기생 커패시터를 표시한 회로. 입력 X에 C GS1과 C in,M, 중간 노드 Y에 C out,M과 C GS2, 출력에 C GD2가 접지로 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p5-fig-p5-1.svg)
+![NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D)에서 C GD1을 밀러 분리한 뒤 각 노드의 접지 기생 커패시터를 표시한 회로. 입력 X(v X)에 C GS1과 C in,M, 중간 노드 Y(v Y)에 C out,M과 C GS2, 출력에 C GD2가 접지로 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p5-fig-p5-1.svg)
 
 *밀러 분리 후 캐스코드 원 회로에서 입력 $X$, 중간 $Y$, 출력에 남는 기생 용량과 저항이에요.*
 
