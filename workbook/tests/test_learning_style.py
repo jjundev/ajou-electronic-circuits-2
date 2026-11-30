@@ -456,3 +456,18 @@ def test_numeric_ignores_figure_numbers_and_subpart_labels_but_sees_figure_value
     assert 'numeric' in extract_problem_signals(meta, base + [
         ('회로 — Fig 9.70', '```spice\nRC VCC out 2k\nQ1 out b 0 npn\n```')])
     assert 'numeric' in extract_problem_signals(meta, [('조건', '- 회로: Fig 9.70, 전류 0.5 mA')])
+
+
+def test_exam_figure_labels_are_not_device_references():
+    meta = {'id': '2021-1_기말-Q5', 'kind': '기출', 'textbook_chapters': [15],
+            'selection': {'evidence_sections': ['회로 — Fig Q5', '회로 — Fig M1'], 'topics': ['능동 필터']}}
+    sections = [
+        ('조건', '- 회로: Fig Q5, 그림 M1과 같은 연산증폭기 필터'),
+        ('구할 것', '- 전달 함수'),
+        ('회로 — Fig Q5', '```spice\nR4 Vin n2 {R_4}\nX1 n2 n1 Vout opamp\nC1 n3 X {C_1}\n```\n'
+                         '- 표시: 수치·면적 라벨 없음\n\n![Q5](figures/fig-Q5.png)\n![M1](figures/fig-M1.png)'),
+    ]
+    signals = extract_problem_signals(meta, sections)
+    assert {'mos', 'bjt'} <= signals
+    genuine = extract_problem_signals(meta, sections[:2] + [('회로 — Fig Q5', '- $Q_1$의 베이스\n![Q5](fig-Q5.png)')])
+    assert 'bjt' in genuine and 'mos' not in genuine
