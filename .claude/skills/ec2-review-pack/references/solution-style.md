@@ -96,6 +96,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - **조건:** 다이오드 접속 MOS나 게이트가 AC 접지인 소스 쪽 저항(CG 입력 등)이 있는 저주파 문항.
 - **규칙:** 다이오드 접속(몸체효과 무시)은 결선 확인 뒤 $(1/g_m)\parallel r_o\approx1/g_m$이고 반대 단자가 AC 접지면 양쪽에서 같다. 몸체효과 포함 시 $[1/(g_m+g_{mb})]\parallel r_o$, 반대 단자가 움직이거나 일반 MOS·BJT 컬렉터면 확대하지 않는다.
   - 소스 쪽 저항(수업 규칙): $\lambda=0$이면 $1/g_m$, $\lambda\gt0$이면 $(1/g_m)\parallel r_o$. 전류원 부하·$R_D\sim r_o$면 일반식 $(R_D+r_o)/(1+g_mr_o)$를 한 줄 언급 후 수업 규칙으로 진행한다. 같은 값을 $R_{in,\mathrm{open}}$과 테브난 분압에 재사용한다.
+  - 결선 경로의 $R_P$: 게이트 경로면 전압 강하가 없어 $(1/g_m)\parallel r_o$, 드레인 경로면 게이트 전류 0과 무관하게 $R_P/r_o$를 확인한다.
 - **패턴:**
   - ❌ $\lambda\gt0$인데 $R_{in,\mathrm{open}}=1/g_{m1}$, 분압엔 다른 값
   - ✅ $R_{S1}=(1/g_{m1})\parallel r_{O1}$을 $R_{in,\mathrm{open}}$과 $\frac{R_{D1}}{R_A+R_{S1}}$에 사용
@@ -106,7 +107,6 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - **규칙:** 알려진 블록으로 보고 연결 확인 → 적용 조건 한 줄 → 근사식으로 쓰며 등가회로·시험원 그림을 추가하지 않는다. $R_P$만으로 미지의 귀환 구조라고 분류하지 않는다.
   - 베이스 경로($x=C$, $x\to R_P\to B$): $\beta\gg1$에서 $R_{xe}\approx\left(\frac1{g_m}+\frac{R_P}{\beta}\right)\parallel r_o$. $1/g_m$을 지우거나 $r_\pi$ 속에 숨기지 않는다. 정확식이 필요한 예외도 $\left[\frac{\beta}{\beta+1}\left(\frac1{g_m}+\frac{R_P}{\beta}\right)\right]\parallel r_o$처럼 $1/g_m$을 보이며, 유한 $\beta$만으로 보정 유도를 덧붙이지 않는다(보정 전체식은 내부 검산).
   - 컬렉터 경로($x=B$, $x\to R_P\to C$): $R_P\ll r_o$, $\beta\gg1$이면 $R_{xe}\approx\frac1{g_m}\parallel r_o$(유한 베이스 전류면 $\parallel r_\pi$ 추가). $R_P\gtrsim r_o$면 $R_{xe}\approx r_\pi\parallel\frac{1+R_P/r_o}{g_m}$로 $R_P$를 남긴다. $g_mr_o\gg1$만으로 $R_P/r_o$가 작아지지 않는다.
-  - MOS 대응(게이트 전류·몸체효과 무시): 게이트 경로 $R_P$는 무효라 $(1/g_m)\parallel r_o$, 드레인 경로 $R_P$는 $R_P/r_o$를 확인한다.
   - 제3 연결·몸체효과·고주파 기생·바이어스 변화가 있으면 확대하지 않고, $R_P$가 동작점을 바꾸면 새 $g_m,r_o,r_\pi$를 쓴다.
 - **패턴:**
   - ❌ $R_{xe}\approx\frac{r_\pi+R_P}{\beta+1}$ (베이스 경로에서 $1/g_m$ 항이 안 보임)
@@ -251,7 +251,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - **규칙:** $I_D$·$L$·$\lambda$의 고정 여부 → 변하는 인자 → 각 배율 → 최종 배율이며 수치 재계산으로 대체하지 않는다. 변화 후는 $X^*$, 변화량은 부호 있는 $\Delta X=X^*-X$와 상승/하강. 거울은 비례식($3:2:5$), 다단 거울은 통분 연립비($15:10:6$)로 정리하고 유한 $\beta$·$\lambda$·$R_P$ 보정은 CALC-01·CIRCUIT-02를 쓴다.
 - **패턴:**
   - ❌ $W\to NW$ 후 전체 재대입
-  - ✅ $g_m\propto\sqrt{(W/L)I_D}$ → $\sqrt N$배, $r_o$ 그대로 → $A'_v/A_v\approx N$
+  - ✅ P9.30 캐스코드 $A_v\approx-g_{m1}g_{m2}r_{o1}r_{o2}$: $g_m\propto\sqrt{(W/L)I_D}$ → 각 $\sqrt N$배, $r_o$ 그대로 → $A'_v/A_v\approx\sqrt N\cdot\sqrt N=N$
 - **검수:** 고정 조건·배율 합성·$\Delta X$ 부호가 맞는가?
 
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md)
