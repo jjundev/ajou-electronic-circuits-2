@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:52542ff0a0b2622e53e7938d8601c40c3ed2cb63097125127960433b2a61af29 -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.

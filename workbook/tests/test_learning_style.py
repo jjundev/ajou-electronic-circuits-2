@@ -529,3 +529,84 @@ def test_answer_section_only_turns_signals_on():
     assert before <= after
     after_mos = extract_problem_signals(meta, base + [('답 (검증용)', '```spice\nM1 out g 0 0 nmos\n```')])
     assert before <= after_mos
+
+
+COMPILED = '.claude/skills/ec2-review-pack/references/solution-style.md'
+CARD = '.claude/skills/ec2-review-pack/references/solution-style/cards/unit-01.md'
+
+
+def test_compiled_header_embeds_sha256_of_body(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    text = build_style_markdown(repo)
+    header, body = text.split('\n', 1)
+    assert header.startswith('<!-- AUTO-GENERATED FROM ' + REGISTRY_PATH + ' — DO NOT EDIT DIRECTLY — sha256:')
+    assert header.endswith(' -->')
+    assert header.split('sha256:', 1)[1].removesuffix(' -->') == hashlib.sha256(body.encode('utf-8')).hexdigest()
+    assert build_style_markdown(repo) == text
+
+
+def test_build_refuses_to_overwrite_hand_edited_compiled_style_unless_forced(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    out = write_compiled_style(repo)
+    edited = out.read_text(encoding='utf-8').replace('V·mA·kΩ·mS', 'V·mA·kΩ·mS·μA')
+    out.write_text(edited, encoding='utf-8', newline='\n')
+
+    with pytest.raises(LearningStyleError, match='직접 고쳤') as excinfo:
+        read_style(repo)
+    assert '동기화 불일치' in str(excinfo.value)
+    assert any('직접 고쳤' in e and '동기화 불일치' in e for e in lint_style(repo))
+    with pytest.raises(LearningStyleError, match='--force'):
+        write_compiled_style(repo)
+    assert out.read_text(encoding='utf-8') == edited
+
+    write_compiled_style(repo, force=True)
+    assert out.read_bytes() == build_style_markdown(repo).encode('utf-8')
+    assert read_style(repo)['rule_ids'] == ['UNIT-01']
+
+
+def test_card_edit_reports_build_needed_and_build_succeeds(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    write_compiled_style(repo)
+    card = repo / CARD
+    card.write_text(card.read_text(encoding='utf-8').replace('공학 단위', '공학 단위 개정'), encoding='utf-8', newline='\n')
+    with pytest.raises(LearningStyleError, match='build 필요') as excinfo:
+        read_style(repo)
+    assert '직접 고쳤' not in str(excinfo.value)
+    assert any('build 필요' in e for e in lint_style(repo))
+    write_compiled_style(repo)
+    assert '공학 단위 개정' in (repo / COMPILED).read_text(encoding='utf-8')
+    assert lint_style(repo) == []
+
+
+def test_build_treats_missing_hash_header_as_hand_edit(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    out = repo / COMPILED
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text('# 손으로 쓴 명세\n\n### UNIT-01: 단위\n', encoding='utf-8', newline='\n')
+    with pytest.raises(LearningStyleError, match='직접 고쳤'):
+        write_compiled_style(repo)
+
+
+def test_build_accepts_crlf_checkout_of_unedited_compiled_style(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    out = write_compiled_style(repo)
+    out.write_bytes(out.read_bytes().replace(b'\n', b'\r\n'))
+    with pytest.raises(LearningStyleError, match='build 필요'):
+        read_style(repo)
+    write_compiled_style(repo)
+    assert b'\r\n' not in out.read_bytes()
+
+
+def test_cli_build_force_flag(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    script = Path(__file__).resolve().parents[1] / 'learning_style.py'
+    command = [sys.executable, str(script), 'build', '--repo', str(repo)]
+    assert subprocess.run(command, capture_output=True, text=True, encoding='utf-8').returncode == 0
+    out = repo / COMPILED
+    out.write_text(out.read_text(encoding='utf-8') + '손으로 덧붙인 규칙\n', encoding='utf-8', newline='\n')
+    refused = subprocess.run(command, capture_output=True, text=True, encoding='utf-8')
+    assert refused.returncode == 1 and '--force' in refused.stderr and 'Traceback' not in refused.stderr
+    assert '손으로 덧붙인 규칙' in out.read_text(encoding='utf-8')
+    forced = subprocess.run(command + ['--force'], capture_output=True, text=True, encoding='utf-8')
+    assert forced.returncode == 0, forced.stderr
+    assert '손으로 덧붙인 규칙' not in out.read_text(encoding='utf-8')
