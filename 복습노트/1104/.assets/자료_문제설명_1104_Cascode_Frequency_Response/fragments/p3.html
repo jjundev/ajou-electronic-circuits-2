@@ -1,12 +1,19 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
 <figure class="figure circuit"><svg id="fig-p3-1" viewBox="0 0 476 196" role="img" aria-label="입력 영점에서 R B가 접지와 Q1 베이스 노드 v b를 잇고, 컬렉터가 V CC(교류 접지)에 연결된 원 회로 NPN Q1 이미터 팔로워. 내부 기생 커패시터 C 뮤는 베이스와 컬렉터(교류 접지) 사이, C 파이는 베이스와 이미터 사이에 직접 연결된다. 오른쪽 끝 이미터 단자 v t(+)로 시험전류 i t가 왼쪽 방향으로 들어온다."><path class="fig-ink" d="M42 160V96"/><g data-symbol="gnd"><path class="fig-ink" d="M33 160H51 M36.5 164.5H47.5 M39.8 169H44.2"/></g><g data-symbol="res"><path class="fig-ink" d="M42 96H67 L69.6667 91 L75 101 L80.3333 91 L85.6667 101 L91 91 L96.3333 101 L99 96H124"/></g><text class="fig-text fig-math" x="83" y="82" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">B</tspan></text><path class="fig-ink" d="M124 96H244"/><g data-symbol="npn"><path class="fig-ink" d="M244 96H252 M252 83V109 M252 91L266 82V80 M252 101L266 110V112 M258.5 109.2L264.8 109.2L261.5 103.5"/></g><g data-symbol="vdd"><path class="fig-ink" d="M256 26H276"/></g><text class="fig-text fig-math" x="280" y="30">V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text><path class="fig-ink" d="M266 26V80"/><path class="fig-ink" d="M266 112V148H432"/><text class="fig-text fig-math" x="280" y="101">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M156 96V54H178"/><g data-symbol="cap"><path class="fig-ink" d="M178 54H202 M208 54H232"/><path class="fig-accent" d="M202 47V61 M208 47V61"/></g><path class="fig-ink" d="M232 54H266"/><text class="fig-text fig-math" x="205" y="40" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">μ</tspan></text><path class="fig-ink" d="M156 96V148H178"/><g data-symbol="cap"><path class="fig-ink" d="M178 148H202 M208 148H232"/><path class="fig-accent" d="M202 141V155 M208 141V155"/></g><path class="fig-ink" d="M232 148H266"/><text class="fig-text fig-math" x="205" y="172" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">π</tspan></text><path class="fig-accent" d="M408 148H360 M367 143L360 148L367 153"/><text class="fig-text fig-math" x="384" y="170" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text><circle class="fig-dot" cx="156" cy="96" r="3.5" data-node="vb" data-node-color="blue"/><text class="fig-text fig-math" x="144" y="82" text-anchor="end" data-node="vb" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">b</tspan></text><circle class="fig-dot" cx="266" cy="148" r="3.5" data-node="vt" data-node-color="red"/><circle class="fig-dot" cx="432" cy="148" r="3.5" data-node="vt" data-node-color="red"/><text class="fig-text fig-math" x="432" y="132" text-anchor="middle" data-node="vt" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">t</tspan>(+)</text><text class="fig-loc" x="156" y="36" font-size="16" text-anchor="middle">㉠</text><text class="fig-loc" x="342" y="126" font-size="16" text-anchor="middle">㉡</text></svg><figcaption class="circuit-state">컬렉터를 교류 접지($V_{CC}$)로 둔 이미터 팔로워 원 회로($Q_1$)에 $C_\mu, C_\pi$를 직접 덧붙인 시험 회로예요.</figcaption></figure>
+
+<div class="table-wrap"><table><caption>출력 시험 · X는 베이스, Y는 이미터 시험 전압 단자, 0은 교류 접지</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">Q₁</th></tr></thead><tbody><tr><th scope="row">C<sub>π</sub></th><td>X–Y</td></tr><tr><th scope="row">C<sub>μ</sub></th><td>X–0</td></tr><tr><th scope="row">C<sub>CS</sub></th><td><s>0–0</s></td></tr></tbody></table></div><p>입력을 0으로 두고 컬렉터($V_{CC}$)와 기판을 교류 접지(0)로 보면 $C_\pi$는 베이스–이미터(X–Y), $C_\mu$는 베이스–접지(X–0) 사이에 놓이고 $C_{CS}$는 양단이 접지라 소거돼요. 독립 커패시터가 2개이고 고주파에서 $C_\pi\to C_\mu\to 0$으로 출력이 접지에 단락되어 $Z_{out}(\infty)=0$이므로, 1차 극한 공식 대신 저주파 출력저항 공식에 가지 임피던스를 치환해 구해요.</p>
+
 <div data-subpart="main">
-<div data-answer-step="베이스의 두 임피던스"><span class="loc">㉠</span> 입력 영점에서 $C_\mu$는 베이스와 접지 사이, $C_\pi$는 베이스와 이미터 사이예요. 두 용량이 서로 다른 가지에 있으므로 KCL을 써요.
-$$Z_B=R_B/(1+sR_BC_\mu)$$
-$$Z_\pi=r_\pi/(1+sr_\pi C_\pi)$$</div><div data-answer-step="이미터 시험전류"><span class="loc">㉡</span> $v_\pi=v_b-v_t$로 두면 베이스에서 나간 전류와 이미터에 들어온 전류는
-$$v_b/Z_B+v_\pi/Z_\pi=0$$
-$$i_t=-v_\pi(1/Z_\pi+g_m)$$
-$$\frac{v_t}{i_t}=\frac{Z_B+Z_\pi}{1+g_m Z_\pi}$$</div><div data-answer-step="크기 선도의 꺾임"><p>$\beta=g_m r_\pi$로 두면 영점과 두 극점의 각주파수 크기는</p>
+<div data-answer-step="저주파 출력저항과 가지 임피던스"><span class="loc">㉠</span> 커패시터가 없을 때(저주파) 베이스 쪽 저항은 이미터에서 $1/(\beta+1)$배로 작게 보여요. 익숙한 근사 꼴에서 $1/g_m=r_\pi/\beta$, $\beta=g_m r_\pi$로 정확식을 정리해요.
+$$R_{out}\approx\frac{1}{g_m}+\frac{R_B}{\beta+1}$$
+$$R_{out}=\frac{r_\pi+R_B}{\beta+1}=\frac{r_\pi+R_B}{1+g_m r_\pi}$$
+<p>이제 커패시터를 고려해 두 <b>가지 임피던스</b>를 정의해요. 특정 노드에서 본 전체 임피던스가 아니라, 어느 두 노드 사이에 병렬로 걸린 소자들만 묶은 값이에요.</p>
+<p><b>$Z_B$</b>는 트랜지스터 쪽을 제외하고 <b>베이스(X)–교류 접지(0) 사이</b>에 병렬로 걸린 $R_B$와 $C_\mu$만 묶은 가지 임피던스예요.</p>
+$$Z_B=R_B\parallel\frac{1}{sC_\mu}=\frac{R_B}{1+sR_BC_\mu}$$
+<p><b>$Z_\pi$</b>는 <b>베이스(X)–이미터(Y) 두 단자 사이</b>에 병렬로 걸린 $r_\pi$와 $C_\pi$만 묶은 가지 임피던스예요.</p>
+$$Z_\pi=r_\pi\parallel\frac{1}{sC_\pi}=\frac{r_\pi}{1+sr_\pi C_\pi}$$</div><div data-answer-step="가지 임피던스 치환과 정리"><span class="loc">㉡</span> 저주파 출력저항 공식에서 $R_B\to Z_B$, $r_\pi\to Z_\pi$로 치환해요. 이때 분모의 $\beta=g_m r_\pi$도 상수로 두지 않고 $g_m Z_\pi$로 함께 바뀌어요.
+$$Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_m Z_\pi}=\frac{\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)+\left(R_B\parallel\dfrac{1}{sC_\mu}\right)}{1+g_m\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)}$$
+<p>분자·분모에 $(1+sR_BC_\mu)(1+sr_\pi C_\pi)$를 곱해 통분하고 $\beta=g_m r_\pi$로 정리하면 유리함수 꼴이 돼요.</p></div><div data-answer-step="크기 선도의 꺾임"><p>영점과 두 극점의 각주파수 크기는</p>
 $$\omega_z=\frac{1}{(R_B\parallel r_\pi)(C_\pi+C_\mu)}$$
 $$\omega_B=1/(R_B C_\mu)$$
 $$\omega_\pi=(\beta+1)/(r_\pi C_\pi)$$</div><div data-answer-final="">$$Z_{out}(s)=\frac{r_\pi+R_B+s r_\pi R_B(C_\pi+C_\mu)}{(1+sR_B C_\mu)(\beta+1+s r_\pi C_\pi)}$$
@@ -21,7 +28,7 @@ $$\omega_\pi=(\beta+1)/(r_\pi C_\pi)$$</div><div data-answer-final="">$$Z_{out}(
           <text class="fig-text" x="218" y="168" text-anchor="middle">첫 극점</text>
           <text class="fig-text" x="310" y="168" text-anchor="middle">둘째 극점</text>
           <text class="fig-text fig-math" x="430" y="168" text-anchor="end">log ω</text>
-        </svg><figcaption class="circuit-state">저주파 크기는 $(r_\pi+R_B)/(\beta+1)$예요. 그림은 영점이 먼저인 경우예요. 첫 극점이 영점보다 낮으면 기울기는 차례로 $0,-20,0,-20\;\mathrm{dB/dec}$예요.</figcaption></figure></div>
+        </svg><figcaption class="circuit-state">저주파 크기는 $(r_\pi+R_B)/(\beta+1)$이고 고주파에서는 $0$으로 떨어져요. 그림은 영점이 먼저인 경우예요. 첫 극점이 영점보다 낮으면 기울기는 차례로 $0,-20,0,-20\;\mathrm{dB/dec}$예요.</figcaption></figure></div>
 </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">베이스–컬렉터 용량이 추가되면 이미터 출력 임피던스에 두 번째 극점이 생겨요.</p></div>
+<div class="sum" hidden><p class="sum-lead">저주파 출력저항 공식에 베이스–접지($Z_B$)와 베이스–이미터($Z_\pi$) 가지 임피던스를 치환해 두 극점을 구해요.</p></div>
