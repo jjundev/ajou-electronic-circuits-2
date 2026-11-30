@@ -44,6 +44,10 @@ PROBLEM_BASE_SIGNALS = ('always', 'circuit', 'svg')
 NUMERIC_SECTIONS = ('원문', '조건', '구할 것')
 PROSE_SECTIONS = NUMERIC_SECTIONS + ('상속·참조',)
 CIRCUIT_SECTION = re.compile(r'^회로(?=$|[\s—–(-])')
+# 답 (검증용)도 수치·문장으로 훑는다(기생 C·대역폭이 답에만 나오는 문항). 안의 ### 정답 회로 소절은 회로 절처럼 다룬다.
+ANSWER_SECTION = re.compile(r'^답(?=$|[\s(])')
+ANSWER_SUBSECTION = re.compile(r'^ {0,3}###[ \t]+(.*?)[ \t#]*$')
+ANSWER_CIRCUIT = re.compile(r'^(?:정답[ \t]*)?회로(?=$|[\s—–(-])')
 SECTION_CHAPTER = re.compile(r'^\s*(\d+)\.')
 ID_CHAPTER = re.compile(r'^[A-Z]+(\d+)\.')
 DIFF_MIRROR_SECTION = re.compile(r'^\s*9\.[2-5](?!\d)')
@@ -467,42 +471,82 @@ def _has_numeric_value(text: str) -> bool:
     return bool(NUMERIC_VALUE.search(NUMERIC_STRIP.sub('', NUMERIC_REFERENCE.sub('', text))))
 
 
-def extract_problem_signals(meta: dict, sections: list[tuple[str, str]]) -> set[str]:
-    """문항 MD의 meta와 ## 절에서 표면 신호를 보수적으로 뽑는다(애매하면 켠다)."""
-    numeric_parts: list[str] = []
-    prose_parts = _selection_text(meta.get('selection'))
-    spice_parts: list[str] = []
-    circuit_prose: list[str] = []
+def _is_spice(info: str | None) -> bool:
+    return info is not None and info.split()[:1] == ['spice']
+
+
+def _collect_sections(sections: list[tuple[str, str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """문제 쪽 절과 답 절의 줄을 따로 모은다: 각각 numeric·prose·spice·circuit 목록."""
+    problem: dict[str, list[str]] = {key: [] for key in ('numeric', 'prose', 'spice', 'circuit')}
+    answer: dict[str, list[str]] = {key: [] for key in ('numeric', 'prose', 'spice', 'circuit')}
     for title, body in sections:
         name = str(title).strip()
         if name in NUMERIC_SECTIONS:
-            numeric_parts.append(body)
+            problem['numeric'].append(body)
         if name in PROSE_SECTIONS:
-            prose_parts.append(body)
+            problem['prose'].append(body)
         elif CIRCUIT_SECTION.match(name):
             for line, info in _scan_fences(body)[0]:
-                is_spice = info is not None and info.split()[:1] == ['spice']
-                (spice_parts if is_spice else circuit_prose).append(line)
-    spice = '\n'.join(spice_parts)
-    text = _strip_figure_markup('\n'.join(prose_parts + circuit_prose)) + '\n' + spice
-    chapters = _chapters(meta)
-    section = str(meta.get('section') or '')
+                problem['spice' if _is_spice(info) else 'circuit'].append(line)
+        elif ANSWER_SECTION.match(name):
+            in_circuit = False
+            for line, info in _scan_fences(body)[0]:
+                heading = ANSWER_SUBSECTION.match(line) if info is None else None
+                if heading:
+                    in_circuit = bool(ANSWER_CIRCUIT.match(heading.group(1).strip()))
+                    answer['prose'].append(heading.group(1))
+                elif _is_spice(info):
+                    answer['spice'].append(line)
+                elif in_circuit:
+                    answer['circuit'].append(line)
+                else:
+                    answer['numeric'].append(line)
+                    answer['prose'].append(line)
+    return problem, answer
 
-    signals = set(PROBLEM_BASE_SIGNALS)
-    if (_has_numeric_value('\n'.join(numeric_parts)) or SPICE_VALUE.search(spice)
-            or CIRCUIT_VALUE_LABEL.search('\n'.join(circuit_prose))):
-        signals.add('numeric')
-    mos = bool(MOS_SPICE.search(spice) or MOS_TEXT.search(text))
-    bjt = bool(BJT_SPICE.search(spice) or BJT_TEXT.search(text))
-    if mos or not bjt:
-        signals.add('mos')
-    if bjt or not mos:
-        signals.add('bjt')
-    if 10 in chapters or DIFF_MIRROR_SECTION.match(section) or DIFF_MIRROR_TEXT.search(text):
+
+def _surface_hits(parts: dict[str, list[str]]) -> set[str]:
+    """한 묶음의 줄에서 실제로 보인 표면 기호만 신호로 돌려준다(대체값 없음)."""
+    spice = '\n'.join(parts['spice'])
+    circuit = '\n'.join(parts['circuit'])
+    text = _strip_figure_markup('\n'.join(parts['prose'] + parts['circuit'])) + '\n' + spice
+    hits: set[str] = set()
+    if (_has_numeric_value('\n'.join(parts['numeric'])) or SPICE_VALUE.search(spice)
+            or CIRCUIT_VALUE_LABEL.search(circuit)):
+        hits.add('numeric')
+    if MOS_SPICE.search(spice) or MOS_TEXT.search(text):
+        hits.add('mos')
+    if BJT_SPICE.search(spice) or BJT_TEXT.search(text):
+        hits.add('bjt')
+    if DIFF_MIRROR_TEXT.search(text):
+        hits.add('diff_mirror')
+    if FEEDBACK_TEXT.search(text):
+        hits.add('feedback')
+    if FREQ_SPICE.search(spice) or FREQ_TEXT.search(text):
+        hits.add('freq')
+    return hits
+
+
+def extract_problem_signals(meta: dict, sections: list[tuple[str, str]]) -> set[str]:
+    """문항 MD의 meta와 ## 절에서 표면 신호를 보수적으로 뽑는다(애매하면 켠다).
+
+    답 (검증용) 절은 신호를 켜기만 한다: 문제 쪽에 소자 단서가 없어 mos·bjt를 둘 다 켠 경우를
+    답의 소자 기호가 끄지 않는다.
+    """
+    problem, answer = _collect_sections(sections)
+    problem['prose'][:0] = _selection_text(meta.get('selection'))
+    hits = _surface_hits(problem)
+    signals = set(PROBLEM_BASE_SIGNALS) | hits
+    if not hits & {'mos', 'bjt'}:
+        signals |= {'mos', 'bjt'}
+    signals |= _surface_hits(answer)
+
+    chapters = _chapters(meta)
+    if 10 in chapters or DIFF_MIRROR_SECTION.match(str(meta.get('section') or '')):
         signals.add('diff_mirror')
-    if 12 in chapters or FEEDBACK_TEXT.search(text):
+    if 12 in chapters:
         signals.add('feedback')
-    if chapters & {11, 15} or FREQ_SPICE.search(spice) or FREQ_TEXT.search(text):
+    if chapters & {11, 15}:
         signals.add('freq')
     return signals
 
