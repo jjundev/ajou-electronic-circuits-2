@@ -57,6 +57,14 @@ NUMERIC_REFERENCE = re.compile(
 # 그림에만 인쇄된 값: 회로 절의 "수치·면적 라벨 …"(없음 제외)이나 SPICE 소자 값 리터럴(R1 a b 1k)
 CIRCUIT_VALUE_LABEL = re.compile(r'수치·면적 라벨(?![ \t]*없음)')
 SPICE_VALUE = re.compile(r'(?im)^[ \t]*[RCLVI]\S*[ \t]+\S+[ \t]+\S+[ \t]+(?:(?:dc|ac)[ \t]+)?[-+]?\.?\d')
+# 소자 탐지 전에 지우는 그림 표지: 이미지·링크 대상·그림 파일명, "Fig Q5"·"그림 M1"류 그림 번호
+# (기출 그림 id "Q5"를 BJT Q5로, fig-M1.png를 MOS M1로 오인하지 않게)
+MARKDOWN_IMAGE = re.compile(r'!\[[^\]\n]*\]\([^)\n]*\)')
+MARKDOWN_LINK = re.compile(r'\[([^\]\n]*)\]\([^)\n]*\)')
+FIGURE_FILE = re.compile(r'\S+\.(?:png|jpe?g|gif|svg|pdf)\b', re.IGNORECASE)
+FIGURE_LABEL = re.compile(r'(?:\bFig(?:ure)?s?\.?|그림)[ \t]*[A-Za-z]*\d+(?:\.\d+)*')
+# selection 안의 검토 메타데이터(절 이름 목록·검토 상태·해시)는 문항 내용이 아니다.
+SELECTION_METADATA_KEYS = frozenset({'evidence_sections', 'review_status', 'reviewed_content_sha256'})
 MOS_SPICE = re.compile(r'(?im)^\s*M\S+|\b(?:nmos|pmos)\b')
 BJT_SPICE = re.compile(r'(?im)^\s*Q\S+|\b(?:npn|pnp)\b')
 FREQ_SPICE = re.compile(r'(?im)^\s*C\S+')
@@ -442,6 +450,18 @@ def _flatten_text(value: object) -> list[str]:
     return [] if value is None else [str(value)]
 
 
+def _selection_text(selection: object) -> list[str]:
+    if isinstance(selection, dict):
+        selection = {key: value for key, value in selection.items() if key not in SELECTION_METADATA_KEYS}
+    return _flatten_text(selection)
+
+
+def _strip_figure_markup(text: str) -> str:
+    """이미지·링크 대상·그림 파일명·그림 번호를 지워 소자 기호로 오인하지 않게 한다."""
+    text = MARKDOWN_LINK.sub(r'\1', MARKDOWN_IMAGE.sub('', text))
+    return FIGURE_LABEL.sub('', FIGURE_FILE.sub('', text))
+
+
 def _has_numeric_value(text: str) -> bool:
     """그림·식 번호, 소문항 번호, 첨자·위첨자·식별자 숫자를 지운 뒤 실제 수치나 =, %, ≈가 남는지 본다."""
     return bool(NUMERIC_VALUE.search(NUMERIC_STRIP.sub('', NUMERIC_REFERENCE.sub('', text))))
@@ -450,7 +470,7 @@ def _has_numeric_value(text: str) -> bool:
 def extract_problem_signals(meta: dict, sections: list[tuple[str, str]]) -> set[str]:
     """문항 MD의 meta와 ## 절에서 표면 신호를 보수적으로 뽑는다(애매하면 켠다)."""
     numeric_parts: list[str] = []
-    prose_parts = _flatten_text(meta.get('selection'))
+    prose_parts = _selection_text(meta.get('selection'))
     spice_parts: list[str] = []
     circuit_prose: list[str] = []
     for title, body in sections:
@@ -464,7 +484,7 @@ def extract_problem_signals(meta: dict, sections: list[tuple[str, str]]) -> set[
                 is_spice = info is not None and info.split()[:1] == ['spice']
                 (spice_parts if is_spice else circuit_prose).append(line)
     spice = '\n'.join(spice_parts)
-    text = '\n'.join(prose_parts + circuit_prose + spice_parts)
+    text = _strip_figure_markup('\n'.join(prose_parts + circuit_prose)) + '\n' + spice
     chapters = _chapters(meta)
     section = str(meta.get('section') or '')
 
