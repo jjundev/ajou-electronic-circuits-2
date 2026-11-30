@@ -297,3 +297,21 @@ def test_lint_pins_card_line_limit_at_35_with_valid_registry(tmp_path):
 
     at_limit = write_registry_repo(tmp_path / 'limit', card_body=card_with_lines(35))
     assert lint_style(at_limit, check_compiled=False) == []
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+EXPECTED_FOURTEEN_IDS = [
+    'UNIT-01', 'CALC-01', 'CALC-02', 'CIRCUIT-01', 'CIRCUIT-02',
+    'GAIN-01', 'DEGEN-01', 'SCALE-01', 'BIAS-01', 'NOTATION-01',
+    'EXPLAIN-01', 'CORRECT-01', 'FREQ-01', 'FREQ-02',
+]
+
+
+def test_real_repo_registry_passes_lint_and_preserves_fourteen_rule_ids():
+    assert has_registry(REPO_ROOT) is True
+    assert lint_style(REPO_ROOT) == []
+    snap = read_style(REPO_ROOT)
+    assert snap['rule_ids'] == EXPECTED_FOURTEEN_IDS
+    compiled_bytes = (REPO_ROOT / STYLE_PATH).read_bytes()
+    assert len(compiled_bytes) < 48_000
+    assert '위치 표시 예외' in compiled_bytes.decode('utf-8')

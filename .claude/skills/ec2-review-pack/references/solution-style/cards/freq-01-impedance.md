@@ -1,0 +1,12 @@
+#### freq-01-impedance: 구동점 임피던스의 극한·시정수 공식과 가지 임피던스 치환
+- **조건:** 고주파 구동점 임피던스 $Z(s)$($Z_{out}(s)$, $Z_{in}(s)$)를 구하는 문항. 전달함수 $H(s)$에는 확대하지 않고, 교차 결합·귀환 회로나 원문이 KCL 유도를 지정하면 KCL로 푼다.
+- **규칙:** KCL 연립을 길게 전개하지 않는다.
+  - 경로 A(독립 커패시터 1개, $Z(0)$·$Z(\infty)$ 모두 유한·비영): $C$ 개방으로 $Z(0)$(이미터 팔로워는 $1/g_m+R_S/(\beta+1)$처럼 $1/g_m$을 보임) → $C$ 단락으로 $Z(\infty)$(예: 소스 팔로워의 $C_{GS}$ 단락 시 $v_{gs}=0$이라 $R_G$, 유한 $r_o$면 $r_o\parallel R_G$) → 포트 단락($v_X=0$)에서 $C$ 양단 저항으로 $\tau_z=R_{C,\mathrm{short}}C$(또는 포트 개방에서 $\tau_p=R_{C,\mathrm{open}}C$) → 비율식 $\tau_p=\tau_z\frac{Z(0)}{Z(\infty)}$ → $Z(s)=Z(0)\frac{1+s\tau_z}{1+s\tau_p}$. 출력 단자의 단순 병렬 $r_o$(1104 P2)도 그대로 적용하고 $r_o\parallel\cdots$ 동치형을 덧붙일 수 있다.
+  - $r_o$를 무시하고 게이트/베이스 쪽이 $R_S$ 하나인 팔로워는 $(R_SCs+B)/(Cs+A)$($A$: 출력 총 컨덕턴스, $B=A\cdot Z_{out}(0)$)와 동치이며 검산에 쓴다. $Z(\infty)>Z(0)$이면 유도성이라는 판단을 붙일 수 있다.
+  - 경로 B(커패시터 2개 이상 또는 $Z(\infty)=0$ 등 퇴화 극한, 예: 1104 P3): DC 출력저항 공식에서 출발한다. 이미터 팔로워($V_A=\infty$)는 베이스 쪽 저항이 $1/(\beta+1)$배로 보인다는 판단으로 $R_{out}\approx\frac1{g_m}+\frac{R_B}{\beta+1}$을 먼저 쓰고 $\frac1{g_m}=\frac{r_\pi}{\beta}$, $\beta=g_mr_\pi$로 $R_{out}=\frac{r_\pi+R_B}{1+g_mr_\pi}$로 정리한다.
+  - 치환 임피던스는 노드에서 본 전체가 아니라 두 노드 사이에 병렬로 걸린 소자만 묶은 가지임을 본문에 밝힌다: $Z_B$는 트랜지스터 쪽을 뺀 베이스(X)–AC 접지 사이($Z_B=R_B\parallel\frac1{sC_\mu}=\frac{R_B}{1+sR_BC_\mu}$), $Z_\pi$는 베이스(X)–이미터(Y) 사이($Z_\pi=r_\pi\parallel\frac1{sC_\pi}=\frac{r_\pi}{1+sr_\pi C_\pi}$).
+  - $R_B\to Z_B$, $r_\pi\to Z_\pi$와 함께 분모의 $\beta$도 상수로 두지 않고 $g_mZ_\pi$로 치환해 $Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_mZ_\pi}$를 세운 뒤 번분수를 통분해 유리함수·영점·극점으로 정리한다. $Z(0)$·$Z(\infty)$ 극한은 검산에 쓴다.
+- **패턴:**
+  - ❌ $C_\pi$, $C_\mu$가 모두 있는 팔로워에 경로 A를 쓰거나, $\beta$를 상수로 둔 채 $r_\pi$만 치환
+  - ✅ $Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_mZ_\pi}$ (경로 B), 1차 회로는 $Z(s)=Z(0)\frac{1+s\tau_z}{1+s\tau_p}$ (경로 A)
+- **검수:** 1차·유한 극한이면 경로 A($Z(0)\to Z(\infty)\to\tau\to$ 비율식 $\to$ 1차 공식), 2차 이상·퇴화 극한이면 경로 B(DC 공식 → 가지 의미 명시 → $R_B\to Z_B$, $r_\pi\to Z_\pi$, $\beta\to g_mZ_\pi$ → 통분)를 KCL 연립 없이 썼는가? $Z_B$·$Z_\pi$가 어느 두 노드 사이 가지인지 본문에서 구별되는가?
