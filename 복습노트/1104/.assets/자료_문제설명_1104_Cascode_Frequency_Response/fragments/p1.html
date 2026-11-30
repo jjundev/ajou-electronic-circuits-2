@@ -5,13 +5,15 @@
 
 
 <div data-subpart="main">
-<div data-answer-step="게이트 종단과 저주파 저항"><span class="loc">㉠</span> 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트에는 두 출력저항만 남아요.
+<div data-answer-step="저주파와 고주파 극한"><span class="loc">㉠</span> 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트에는 두 출력저항만 남아요.
 $$R_G=r_{o1}\parallel r_{o2}$$
-<p>$C_{GS3}$를 열면 $V_G=0$이고 $M_3$의 $\lambda=0$이므로</p>
-$$Z_{out}(0)=1/g_{m3}$$</div><div data-answer-step="시험 전류"><p>게이트 전류는 $R_G$를 통해 접지로 흘러요. 게이트에서 전류 합을 쓰면</p>
-$$v_G/R_G=sC_{GS3}(v_X-v_G)$$
+<p>유지하는 커패시터가 $C_{GS3}$ 하나뿐인 1차 회로예요. $C_{GS3}$를 열면($s\to0$, $\lambda=0$) $V_G=0$이고, 단락하면($s\to\infty$) $V_{GS3}=0$이 되어 제어 전류가 사라져요.</p>
+$$Z_{out}(0)=1/g_{m3}$$
 
-$$i_X=(g_{m3}+sC_{GS3})(v_X-v_G)$$</div><div data-answer-final="">$$Z_{out}(s)=\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}$$</div><p>고주파에서는 게이트와 소스가 단락되어 $Z_{out}\to R_G$예요.</p>
+$$Z_{out}(\infty)=R_G$$</div><div data-answer-step="시정수와 1차 공식"><p>출력을 접지로 단락($V_X=0$)하면 $C_{GS3}$ 양단에서 본 저항은 $R_G$이므로 영점 시정수는</p>
+$$\tau_z=R_GC_{GS3}$$
+<p>1차 임피던스 비율식으로 극점 시정수를 바로 구해요.</p>
+$$\tau_p=\tau_z\cdot\frac{Z_{out}(0)}{Z_{out}(\infty)}=\frac{C_{GS3}}{g_{m3}}$$</div><div data-answer-final="">$$Z_{out}(s)=Z_{out}(0)\frac{1+s\tau_z}{1+s\tau_p}=\frac{1}{g_{m3}}\frac{1+sR_GC_{GS3}}{1+sC_{GS3}/g_{m3}}=\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}$$</div><p>저주파에서는 $1/g_{m3}$, 고주파에서는 $R_G$로 수렴해요.</p>
 </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">게이트 저항과 제어 포트 용량이 출력 임피던스의 저주파·고주파 한계를 정해요.</p></div>
+<div class="sum" hidden><p class="sum-lead">커패시터가 하나인 1차 회로이므로 저주파·고주파 극한과 영점 시정수로 출력 임피던스를 바로 조립해요.</p></div>

@@ -5,10 +5,13 @@
 
 
 <div data-subpart="main">
-<div data-answer-step="게이트 노드"><span class="loc">㉠</span> 입력을 영점에 두면 게이트의 종단은 $R_G=r_{o1}\parallel r_{o2}$예요. $V_X$를 출력에 걸고 게이트 KCL을 써요.
-$$\frac{V_G}{R_G}+sC_{GS3}(V_G-V_X)=0$$
-$$V_{GS3}=V_G-V_X=-\frac{V_X}{1+sR_GC_{GS3}}$$</div><div data-answer-step="출력의 세 전류"><span class="loc">㉡</span> $r_{o3}$가 소스에서 접지로 이어져요. 출력으로 들어오는 시험전류에는 이 가지의 전류까지 더해요.
-$$I_X=V_X/r_{o3}-(g_{m3}+sC_{GS3})V_{GS3}$$</div><div data-answer-final="">$$Z_{out}(s)=\frac{V_X}{I_X}=r_{o3}\parallel\frac{1+sR_G C_{GS3}}{g_{m3}+sC_{GS3}}$$</div><p>저주파에서는 $r_{o3}\parallel(1/g_{m3})$, 고주파에서는 $r_{o3}\parallel R_G$로 수렴해요.</p>
+<div data-answer-step="저주파와 고주파 극한"><span class="loc">㉠</span> 입력을 영점에 두면 게이트 종단은 $R_G=r_{o1}\parallel r_{o2}$이고, <span class="loc">㉡</span> $r_{o3}$가 소스에서 접지로 병렬 연결돼요. $C_{GS3}$를 개방($s\to0$)하거나 단락($s\to\infty$, $V_{GS3}=0$)하면
+$$Z_{out}(0)=r_{o3}\parallel\frac{1}{g_{m3}}=\frac{r_{o3}}{1+g_{m3}r_{o3}}$$
+
+$$Z_{out}(\infty)=r_{o3}\parallel R_G=\frac{r_{o3}R_G}{r_{o3}+R_G}$$</div><div data-answer-step="시정수와 1차 공식"><p>출력을 접지로 단락($V_X=0$)하면 $r_{o3}$ 양단이 묶여 사라지고 $C_{GS3}$가 보는 저항은 $R_G$ 그대로예요.</p>
+$$\tau_z=R_GC_{GS3}$$
+
+$$\tau_p=\tau_z\cdot\frac{Z_{out}(0)}{Z_{out}(\infty)}=\frac{r_{o3}+R_G}{1+g_{m3}r_{o3}}\,C_{GS3}$$</div><div data-answer-final="">$$Z_{out}(s)=Z_{out}(0)\frac{1+s\tau_z}{1+s\tau_p}=\frac{r_{o3}(1+sR_GC_{GS3})}{1+g_{m3}r_{o3}+s(r_{o3}+R_G)C_{GS3}}=r_{o3}\parallel\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}$$</div><p>저주파에서는 $r_{o3}\parallel(1/g_{m3})$, 고주파에서는 $r_{o3}\parallel R_G$로 수렴해요.</p>
 </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">세 번째 트랜지스터의 출력저항이 시험 단자에 병렬로 붙어요.</p></div>
+<div class="sum" hidden><p class="sum-lead">유한 $r_{o3}$가 병렬로 붙어도 커패시터가 하나인 1차 회로여서 두 극한과 같은 영점 시정수로 바로 구해요.</p></div>
