@@ -169,6 +169,23 @@ class TestLearningStyleBriefs(unittest.TestCase):
             self.assertIn(required, skill)
 
 
+class TestStyleBriefSlices(unittest.TestCase):
+    def test_worker_prompt_prefers_role_style_brief(self):
+        text = (SKILL / "references/worker-prompt.md").read_text(encoding="utf-8")
+        for token in ("`style_brief`", "`profile`", "style_brief 필수"):
+            with self.subTest(token=token):
+                self.assertIn(token, text)
+
+    def test_update_solution_style_edits_cards_not_compiled_profile(self):
+        text = (SKILL.parent / "ec2-update-solution-style/SKILL.md").read_text(encoding="utf-8")
+        for token in ("solution-style/registry.json", "cards/", "35줄", "- **조건:**", "- **규칙:**",
+                      "- **패턴:**", "- **검수:**", "❌", "✅", "docs/learning/solution-style-updates/",
+                      "learning_style.py build --repo", "learning_style.py lint --repo",
+                      "workbook/tests/test_learning_style.py", "직접 수정하지 않는다"):
+            with self.subTest(token=token):
+                self.assertIn(token, text)
+
+
 class TestHardenedContracts(unittest.TestCase):
     """1106 run lessons must stay in the documents workers and the main agent read."""
 

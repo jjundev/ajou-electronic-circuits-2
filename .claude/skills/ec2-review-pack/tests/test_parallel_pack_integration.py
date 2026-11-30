@@ -53,6 +53,10 @@ class Trial:
         profile = Path('.claude/skills/ec2-review-pack/references/solution-style.md')
         (self.repo/profile).parent.mkdir()
         shutil.copyfile(REPO/profile, self.repo/profile)
+        # The card registry compiles solution-style.md; its lint checks history_refs exist.
+        for cards in ('.claude/skills/ec2-review-pack/references/solution-style',
+                      'docs/learning/solution-style-updates'):
+            shutil.copytree(REPO/cards, self.repo/cards)
         self.stt = self.repo/'STT/0909 전회2.md'
         self.stt.parent.mkdir()
         self.stt.write_text('합성 테스트 강의')
@@ -113,10 +117,9 @@ class Trial:
         self.action('precheck')
         self.action('convert-md')
 
-    def worker(self, tid, *, edit=None):
-        claim = self.cli('task', 'claim', '--task', tid)['next']
-        brief = read(claim['brief'])
-        task = ('--task', tid, '--attempt', claim['attempt'])
+    def worker(self, tid, *, edit=None, claimed=None):
+        brief = claimed or read(self.cli('task', 'claim', '--task', tid)['next']['brief'])
+        task = ('--task', tid, '--attempt', brief['attempt'])
         self.cli('task', 'bind', *task, '--agent-id', 'synthetic-' + tid)
         outputs = list(map(Path, brief['required_outputs']))
         for path in outputs:
@@ -504,7 +507,7 @@ def test_author_brief_lists_sections_to_read(tmp_path):
     brief = trial.worker('author-why')
     guide = next(p for p in brief['references'] if p.endswith('execution-guide.md'))
     assert brief['reference_sections'][guide] == ['3. 작성', *COMMON_SECTIONS]
-    assert brief['profile_read'] == '전체 필수'
+    assert brief['profile_read'] == 'style_brief 필수'
 
 
 def test_run_without_contract_keeps_profile_for_exempt_roles(tmp_path):
@@ -525,3 +528,33 @@ def test_parallel_brief_names_runner_python(tmp_path):
     trial.action('candidate-index')
     trial.action('source-prep')
     assert trial.worker('stt-0909')['python'] == sys.executable
+
+
+def test_style_brief_contract_slices_workers_without_polluting_blind_sealed_dir(tmp_path):
+    # Review Focus #5: blind sealed dir stays untouched; scope-draft is exempt; explain-author gets p1 brief
+    trial = Trial(tmp_path, problem=True, ids=('P10.01',))
+    trial.action('candidate-index')
+    trial.action('source-prep')
+    trial.worker('stt-0909')
+    scope_brief = read(trial.cli('task', 'claim', '--task', 'scope-draft')['next']['brief'])
+    assert 'profile' not in scope_brief and 'style_brief' not in scope_brief
+    assert not any(p.endswith('solution-style.md') for p in scope_brief['input_paths'])
+    trial.worker('scope-draft', claimed=scope_brief)
+    trial.worker('selection')
+    trial.action('stage-problem-index')
+
+    author_brief = read(trial.cli('task', 'claim', '--task', 'explain-author-p1')['next']['brief'])
+    blind_brief = read(trial.cli('task', 'claim', '--task', 'explain-blind-p1')['next']['brief'])
+    assert author_brief['profile_read'] == 'style_brief 필수'
+    assert Path(author_brief['style_brief']).name == 'p1.md'
+    assert Path(author_brief['profile']).name == 'solution-style.md'
+    assert 'style_brief' not in blind_brief and 'profile' not in blind_brief
+    sealed_files = {p.name for p in Path(blind_brief['questions']).parent.iterdir()}
+    assert 'p1.md' not in sealed_files and 'style-brief.md' not in sealed_files
+    # The per-problem brief is frozen for its author only, beside (never inside) sealed/.
+    style_brief = Path(author_brief['style_brief'])
+    assert author_brief['style_brief'] in author_brief['input_paths']
+    assert style_brief.parent.name == 'style-briefs'
+    assert style_brief.parent.parent == Path(blind_brief['questions']).parent.parent.parent
+    assert set(blind_brief['input_paths']) == {str(p) for p in Path(blind_brief['questions']).parent.iterdir()}
+    assert '활성 규칙' in style_brief.read_text(encoding='utf-8')

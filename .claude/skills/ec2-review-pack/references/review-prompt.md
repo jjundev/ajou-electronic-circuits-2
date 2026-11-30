@@ -24,7 +24,7 @@
 ---
 전자회로2 복습팩 초안을 검토한다. 학습 산출물은 읽기 전용이며 아래 개인화 감사 기록과 `<RUN>/work/review/report.md`만 쓴다.
 
-- 개인 명세(필수 읽기): `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 절대 경로와 `<RUN>/manifest.json`의 `learning_style` snapshot. 현재 바이트와 snapshot이 일치하는지 확인한다.
+- 개인 명세(필수 읽기): `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 절대 경로와 `<RUN>/manifest.json`의 `learning_style` snapshot. 현재 바이트와 snapshot이 일치하는지 확인한다. 병렬 실행에서 브리프에 `style_brief`가 있으면 역할 슬라이스(노트 내용·개인화 검토는 `<RUN>/style-brief-note.md`, 독립 SVG 검토는 `<RUN>/style-brief-svg.md`)를 필수로 읽고, 슬라이스에 없는 경계 사례만 `profile` 전체 명세로 대조한다. 감사 규칙은 그래도 snapshot의 모든 rule_ids다.
 - 개인화 감사 산출: `<RUN>/learning-style-audit.json`. 대상은 manifest의 **모든 topic ID**(why·요약·예고·링크 포함), 규칙은 snapshot의 모든 rule_ids다. 각 토픽의 첫 설명에서 회로 역할과 핵심 관계가 먼저 보이고 formal에 상세 유도가 이어지는지 실제로 읽는다.
 - 대상: `<RUN>/repo/복습노트/<range>/<정리노트 html>`, `<RUN>/manifest.json`의 `problems`
 - 근거: `<RUN>/summaries/stt-*.md`, `<RUN>/slides.txt`, `<RUN>/candidates.json`, `<RUN>/exam-catalog/`, `<RUN>/selection-review.json`, Razavi `<RUN>/repo/교과서/마이크로전자회로/<N>장.pdf`, 문제 md(`<RUN>/repo/교과서/마이크로전자회로/chNN/…`, `<RUN>/repo/from_the_past/md/…`)

@@ -112,8 +112,9 @@ def test_pdf_brief_contains_only_direct_inputs(tmp_path):
     run, _ = pdf_run(tmp_path)
     claim = flow.claim_task(run, 'pdf-qa')
     brief = flow._read(claim['brief'])
-    assert set(brief['input_paths']).isdisjoint(flow.load_state(run)['hashes'].keys() -
-        {brief['snapshot'], brief['profile']})
+    # pdf-qa is exempt from the style brief contract: no profile, snapshot or style slice is read or frozen.
+    assert not {'profile', 'profile_read', 'snapshot', 'style_brief'} & brief.keys()
+    assert set(brief['input_paths']).isdisjoint(flow.load_state(run)['hashes'].keys())
     assert all('synthetic.json' not in p for p in brief['input_paths'])
     assert set(brief['approval_plan']['pending']) == {'pdf-page:1','pdf-page:2'}
 

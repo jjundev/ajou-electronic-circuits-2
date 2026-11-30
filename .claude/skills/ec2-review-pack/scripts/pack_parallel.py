@@ -4,6 +4,7 @@ from uuid import uuid4
 import copy
 import hashlib
 import json
+import re
 import tempfile
 import shutil
 import subprocess
@@ -102,19 +103,60 @@ def original_worker_inputs(state, spec):
     return file_records(paths)
 
 
+def _uses_style_brief_contract(state):
+    return bool(state.get('approval_contract') and state.get('style_brief_contract'))
+
+
+def style_brief_path(state, role, task_id):
+    """The role's style slice under the style brief contract, or None (full profile or no style input)."""
+    if not _uses_style_brief_contract(state):
+        return None
+    run = Path(state['run'])
+    if role in ('author', 'style-audit', 'content-review'):
+        return run / 'style-brief-note.md'
+    if role == 'standalone-svg-qa':
+        return run / 'style-brief-svg.md'
+    if role == 'explain-author':
+        # Extracted per-problem briefs live beside sealed/, never in it. A repo without a card
+        # registry extracts none; that author falls back to the full profile.
+        found = f._record(state, 'stage-problem-index').get('style_briefs', {}).get(problem_key(task_id))
+        return Path(found) if found else None
+    return None
+
+
+def _style_inputs(state):
+    """Run-frozen style files: the snapshot, the profile it names and the role slices."""
+    run = Path(state['run'])
+    snapshot = run / 'learning-style.json'
+    return {str(f.nfc_path(p)) for p in (snapshot, Path(state['repo']) / f._read(snapshot)['path'],
+                                         run / 'style-brief-note.md', run / 'style-brief-svg.md')}
+
+
 def worker_inputs(state, spec):
     if not state.get('approval_contract'):
         return original_worker_inputs(state, spec)
     role = f._record(state, spec.id)['role']
     if role_of(spec.id) in ('explain-blind', 'explain-author'):
-        return file_records(sealed_question_paths(state, spec))
+        paths = sealed_question_paths(state, spec)
+        if role == 'explain-author' and (brief := style_brief_path(state, role, spec.id)):
+            paths = [*paths, brief]
+        return file_records(paths)
     snapshot = Path(state['run'])/'learning-style.json'
-    paths = set() if role in f.PROFILE_EXEMPT else {snapshot, Path(state['repo'])/f._read(snapshot)['path']}
+    profile = Path(state['repo'])/f._read(snapshot)['path']
+    if _uses_style_brief_contract(state):
+        brief = style_brief_path(state, role, spec.id)
+        if role == 'child-coordinator':
+            paths = {snapshot}  # the child receipt binds the parent snapshot; the profile itself is not read
+        else:
+            paths = set() if role in f.STYLE_BRIEF_EXEMPT else {snapshot, profile, *([brief] if brief else [])}
+    else:
+        paths = set() if role in f.PROFILE_EXEMPT else {snapshot, profile}
     if role == 'concept-review':
         source = output(state, 'concept-draft', 'source.json')
         paths.update([source, *map(Path, f._read(source)['inputs'])])
     elif role == 'source-prep':
-        paths.update(map(Path, state['hashes']))
+        style = _style_inputs(state) if _uses_style_brief_contract(state) else set()
+        paths.update(Path(p) for p in state['hashes'] if p not in style)
     elif role == 'stt':
         source = f._record(state, 'source-prep')
         paths.add(Path(source['artifacts']['source-map.json']))
@@ -204,11 +246,14 @@ def claim_worker(state, task):
             repo = Path(state['repo'])
             explain_skill = repo / '.claude/skills/ec2-problem-explain'
             explain_refs = [str(explain_skill / name) for name in ('SKILL.md', 'references/authoring.md')]
+            style_brief = style_brief_path(state, role, spec.id)
+            if style_brief:
+                data['style_brief'] = str(style_brief)
             data.update(
                 references=explain_refs,
                 reference_sections={path: ['전체'] for path in explain_refs},
                 profile=str(repo / f._read(snapshot)['path']),
-                profile_read='전체 필수',
+                profile_read='style_brief 필수' if style_brief else '전체 필수',
                 snapshot=str(snapshot),
                 instruction=('봉인된 문항과 그림, 지정한 스킬과 개인 풀이 명세를 읽고 문항별 간략 해설 HTML 조각을 작성한다. '
                              '회로 위치 표지에서 첫 판단과 식으로 이어가고 필수 중간식과 소문항별 답을 담는다.'),
@@ -223,8 +268,18 @@ def claim_worker(state, task):
             guide = str(refs / 'execution-guide.md')
             sections[guide] = [*sections.get(guide, []), *f._COMMON_SECTIONS]
         data.update(repo=str(repo), references=list(sections), reference_sections=sections)
-        if state.get('approval_contract') and role in f.PROFILE_EXEMPT:
+        style_brief = style_brief_path(state, role, spec.id)
+        if _uses_style_brief_contract(state):
+            exempt = role in f.STYLE_BRIEF_EXEMPT
+        else:
+            exempt = bool(state.get('approval_contract')) and role in f.PROFILE_EXEMPT
+        if exempt:
             data['constraints'] = ['Read the referenced review criteria sections. Perform the actual inspection.']
+        elif style_brief:
+            data.update(snapshot=str(snapshot), profile=str(repo / f._read(snapshot)['path']),
+                        style_brief=str(style_brief), profile_read='style_brief 필수',
+                        constraints=['Read the complete style_brief and referenced review criteria. '
+                                     'Perform the actual inspection.'])
         else:
             data.update(snapshot=str(snapshot), profile=str(repo / f._read(snapshot)['path']), profile_read='전체 필수',
                         constraints=['Read the complete profile and referenced review criteria. Perform the actual inspection.'])
@@ -898,7 +953,10 @@ def _accept_batch(run, submissions, *, stop=None):
 
 
 def seal_questions(state, paths, root, slug):
-    """Export only question fields and their figure bytes to the two early workers."""
+    """Export only question fields and their figure bytes to the two early workers.
+
+    Extracted per-problem style briefs go to root/style-briefs, a sibling of sealed/: the blind
+    solver's folder must hold only its question and figures."""
     from urllib.parse import unquote
     import xml.etree.ElementTree as ET
     script = Path(__file__).resolve().parents[2] / 'ec2-problem-explain/scripts/epe_cli.py'
@@ -911,6 +969,12 @@ def seal_questions(state, paths, root, slug):
             raise f.FlowError('question extraction failed: ' + result.stderr)
         bucket, = f._read(extracted / 'run.json')['targets']
         source = f._read(extracted / bucket / 'source.json')
+        style_briefs = {}
+        extracted_briefs = extracted / bucket / 'style-briefs'
+        if _uses_style_brief_contract(state) and extracted_briefs.is_dir():
+            briefs = root / 'style-briefs'
+            shutil.copytree(extracted_briefs, briefs)
+            style_briefs = {p.stem: p for p in sorted(briefs.glob('p*.md')) if re.fullmatch(r'p[1-9][0-9]*', p.stem)}
     sealed = root / 'sealed'
     sealed.mkdir()
     problems = []
@@ -946,11 +1010,13 @@ def seal_questions(state, paths, root, slug):
                 shutil.copyfile(sealed/name, folder/name)
             f._atomic_json(folder/'questions.json', dict(problems=[item]))
             per_problem[item['id']] = sorted(folder.iterdir())
+    if style_briefs and sorted(style_briefs) != sorted(item['id'] for item in problems):
+        raise f.FlowError('extracted style briefs differ from the sealed problems')
     inputs = [paths.source_file(p) for p in source['inputs']]
     digest = hashlib.sha256(''.join(f._sha(p) for p in inputs).encode()).hexdigest()
     if digest != source['sha256']:
         raise f.FlowError('question inputs changed during extraction')
-    return sealed, inputs, per_problem
+    return sealed, inputs, per_problem, style_briefs
 
 
 def input_bundle(state, spec, root):
@@ -1253,9 +1319,12 @@ def execute_action(state, spec, root):
         roster = {p.relative_to(paths.work_pack).as_posix(): f._sha(p) for p in produced}
         extras.update(pack=dict(root=str(paths.work_pack), files=roster), candidate_root=str(paths.work_pack))
         if tid == 'stage-problem-index':
-            sealed, sources, per_problem = seal_questions(state, paths, root, f._read(bundle/'manifest.json')['slug'])
+            sealed, sources, per_problem, style_briefs = seal_questions(state, paths, root,
+                                                                        f._read(bundle/'manifest.json')['slug'])
             extras.update(questions=[str(p) for p in sorted(sealed.iterdir()) if p.is_file()],
                           source_inputs=file_records(sources))
+            if style_briefs:
+                extras['style_briefs'] = {k: str(v) for k, v in style_briefs.items()}
             if state.get('problem_contract'):
                 extras['problem_questions'] = {k: [str(p) for p in v] for k, v in per_problem.items()}
             files['questions.json'] = sealed/'questions.json'
@@ -1272,6 +1341,9 @@ def execute_action(state, spec, root):
     extras['artifacts'] = {key: str(path) for key, path in files.items()}
     evidence = set(files.values()) | set(map(Path, extras.get('questions', [])))
     evidence.update(Path(p) for group in extras.get('problem_questions', {}).values() for p in group)
+    if extras.get('style_briefs'):
+        # Every copied brief (pN.md and reviewer.md) is verified and read-only like the sealed files.
+        evidence.update(p for p in (root / 'style-briefs').iterdir() if p.is_file())
     for name in extras.get('pack', {}).get('files', {}):
         evidence.add(paths.work_file(name))
     if tid == 'precheck':
@@ -1377,7 +1449,8 @@ def stopped_candidate(state, tid, attempt, root):
     if record['status'] == 'done' and verify_receipt_files(record):
         raise f.FlowError('completed attempt files changed')
     fields = ('status', 'error_code', 'detail', 'artifacts', 'pack', 'candidate_root', 'questions',
-              'problem_questions', 'source_inputs', 'verified_files', 'converted_assets', 'completed_at')
+              'problem_questions', 'style_briefs', 'source_inputs', 'verified_files', 'converted_assets',
+              'completed_at')
     return {key: record[key] for key in fields if key in record}
 
 

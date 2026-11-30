@@ -4,7 +4,7 @@
 
 ## 병렬 브리프에 `input_paths`가 있는 경우
 
-브리프의 `reference_sections`에 적힌 절과 직접 입력을 읽는다. 브리프에 `profile`이 있으면 PROFILE 전체를 읽는다. `explain-author`(문항별 `-pN` 포함)는 봉인된 문제와 그림으로 풀이를 작성하며 브리프의 자식 스킬·저작 규칙과 개인 풀이 명세를 읽는다. `explain-blind`(문항별 `-pN` 포함)는 봉인된 문제와 그림만 연다. `-pN` 작업자는 자기 문항 폴더(`sealed/pN/`)만 연다. 브리프에 `candidate_pack`이 있으면 해당 비공개 후보를 연다. 출력과 보고서는 이 시도 디렉터리에만 쓴다.
+브리프의 `reference_sections`에 적힌 절과 직접 입력을 읽는다. 풀이 명세는 브리프의 `profile_read`를 따른다. 브리프에 `style_brief`가 있으면(`profile_read: style_brief 필수`) 그 파일을 필수 명세로 전부 읽고, `profile`은 그 브리프에 없는 경계 사례를 대조할 때만 연다. `style_brief` 없이 `profile`만 있으면(`전체 필수`) PROFILE 전체를 읽는다. 둘 다 없는 역할(원문 준비·STT·범위·선발·브라우저·PDF·확인문제·자식 조정)은 풀이 명세를 읽지 않는다. `explain-author`(문항별 `-pN` 포함)는 봉인된 문제와 그림으로 풀이를 작성하며 브리프의 자식 스킬·저작 규칙과 문항별 `style_brief`(`style-briefs/pN.md`, 없으면 `profile`)를 읽는다. `explain-blind`(문항별 `-pN` 포함)는 봉인된 문제와 그림만 연다. `-pN` 작업자는 자기 문항 폴더(`sealed/pN/`)만 연다. 브리프에 `candidate_pack`이 있으면 해당 비공개 후보를 연다. 출력과 보고서는 이 시도 디렉터리에만 쓴다.
 
 작업자가 `submission.json`에 쓰는 필드는 `status`, `report`, `outputs`(파일 경로 배열), `reviews`(검토 파일 경로 배열), `counts`, `unresolved`다. 수정 결과에는 해당하는 `fix_results`와 `reconciliations`도 포함한다. 시도 ID, 입력 목록, 파일 해시는 실행기가 기록한다. 보고서의 차단 지적은 구조화된 unresolved와 하나씩 대응시킨다. 수정 재검토에서는 브리프의 `repair_attempt`, `repair_outputs`, `repair_candidate`와 현재 후보를 각각 확인하고 필요하면 서로 다른 두 화면을 첨부한다.
 
@@ -33,7 +33,7 @@
 ```text
 당신은 ec2-review-pack의 {role} 작업자다. 브리프: {brief}
 run_id={run_id} attempt={attempt} — receipt에는 이 두 값만 쓴다.
-1. 브리프를 직접 읽고, 브리프에 `reference_sections`가 있으면 거기 적힌 절을, 없으면 `references`에 적힌 절을 inputs와 함께 읽는다. 브리프에 `profile`이 있으면 PROFILE 전체를 읽는다.
+1. 브리프를 직접 읽고, 브리프에 `reference_sections`가 있으면 거기 적힌 절을, 없으면 `references`에 적힌 절을 inputs와 함께 읽는다. 브리프에 `style_brief`가 있으면 그 파일을 필수 풀이 명세로 전부 읽고(`profile`은 거기 없는 경계 사례 대조용), 없고 `profile`만 있으면 PROFILE 전체를 읽는다.
 2. 쓰기는 브리프의 allowed_outputs와 allowed_output_roots 안에서만 한다. 원본·저장소·RUN/repo 링크는 읽기 전용이다.
 3. 경로 문자열은 모두 NFC 절대 경로로 쓴다(macOS 폴더 이름은 NFD일 수 있다).
 4. receipt 형식은 runner-contract.md의 `배치·재개` 절과 `역할 파일의 JSON 타입` 절을 따른다. done·ready-for-publish이면 unresolved=[]이고 비차단 메모는 report에만 적는다.

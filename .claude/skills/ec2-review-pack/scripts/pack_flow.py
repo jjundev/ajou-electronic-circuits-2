@@ -309,6 +309,24 @@ def update_state(run: Path, expected_revision: int, change: Callable[[dict], dic
         return changed
 
 
+STYLE_BRIEF_SURFACES = ('note', 'svg')
+
+
+def _compile_style_briefs(repo: Path, run: Path) -> list[Path]:
+    """Write RUN/style-brief-note.md and RUN/style-brief-svg.md, the role slices of the profile."""
+    paths = []
+    for surface in STYLE_BRIEF_SURFACES:
+        out = run / f"style-brief-{surface}.md"
+        command = [sys.executable, str(repo / "workbook/learning_style.py"), "compile-surface",
+                   "--repo", str(repo), "--surface", surface, "--out", str(out)]
+        result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
+                                env=dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"))
+        if result.returncode or not out.is_file():
+            raise FlowError(f"{out}: style brief failed: {result.stderr.strip()}")
+        paths.append(out)
+    return paths
+
+
 def init_run(repo: Path, run: Path, range_: str, *,
              browser_owner: str = "main", pdf_owner: str = "main",
              seed_from: Path | None = None, redo: list[str] | None = None,
@@ -370,15 +388,18 @@ def init_run(repo: Path, run: Path, range_: str, *,
                 raise ValueError("snapshot hash/path mismatch")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise FlowError(f"{snapshot_path}: invalid snapshot: {exc}") from exc
+        style_briefs = _compile_style_briefs(repo, run) if workflow == 'parallel' else []
         state = dict(schema_version=1, revision=0, run_id=str(uuid4()), repo=str(repo), run=str(run),
                      range=range_, capabilities=dict(browser_owner=browser_owner, pdf_owner=pdf_owner),
                      phase=0, status="ready", tasks={}, actions={}, concept_check_enabled=True,
-                     hashes={str(nfc_path(p)): _sha(p) for p in [*sources, profile, snapshot_path]}, backups={},
+                     hashes={str(nfc_path(p)): _sha(p) for p in [*sources, profile, snapshot_path, *style_briefs]},
+                     backups={},
                      fix_rounds=dict(content=0, machine_browser=0), explain_run=None,
                      publication={}, recovery={}, sessions=[p.name[:4] for p in sources])
         state['workflow'] = workflow
         if workflow == 'parallel':
             state['approval_contract'] = 1
+            state['style_brief_contract'] = 1  # role-sliced RUN/style-brief-*.md and per-problem briefs
             state['source_contract'] = 1
             state['problem_contract'] = 1  # one explain-author/-blind pair per selected problem
             state['concept_contract'] = 1
@@ -753,6 +774,9 @@ _REFERENCES = {
     'pdf-qa': [('problem-explain-integration.md', '답안 PDF 렌더 검토 기록')],
 }
 PROFILE_EXEMPT = ('stt', 'selection', 'scope-final')
+# Under style_brief_contract these roles neither read nor freeze the profile or any style slice.
+STYLE_BRIEF_EXEMPT: tuple[str, ...] = ('source-prep', 'stt', 'scope-draft', 'selection', 'scope-final',
+                                       'browser-qa', 'pdf-qa', 'concept-review', 'child-coordinator')
 _COMMON_SECTIONS = ['기본 근사와 회로 표기', '전압이득의 계산 순서', '확정한 문제 해설 형식',
                     '본문과 페이지 요약의 계약', '수치 표시', 'HTML 가독성 생성·검사']
 
