@@ -15,9 +15,14 @@ from learning_style import (
     LearningStyleError,
     build_style_markdown,
     check_style,
+    compile_pack_reviewer_brief,
+    compile_problem_brief,
+    compile_surface_brief,
+    extract_problem_signals,
     has_registry,
     lint_style,
     read_style,
+    route_problem_style,
     validate_style_audit,
     write_compiled_style,
 )
@@ -315,3 +320,139 @@ def test_real_repo_registry_passes_lint_and_preserves_fourteen_rule_ids():
     compiled_bytes = (REPO_ROOT / STYLE_PATH).read_bytes()
     assert len(compiled_bytes) < 48_000
     assert '위치 표시 예외' in compiled_bytes.decode('utf-8')
+
+
+def test_router_excludes_freq_on_dc_cascode_and_keeps_core_rules():
+    meta = {'id': 'P9.14', 'kind': '장말문제', 'number': '9.14', 'section': '9.1.1 전류원으로서의 캐스코드'}
+    sections = [
+        ('조건', '- $I_D = 0.5\\ \\text{mA}$, $\\mu_n C_{ox} = 100\\ \\mu\\text{A/V}^2$'),
+        ('구할 것', '- 출력 저항 $R_{out}$을 구하라.'),
+        ('회로', '```spice\nM1 out g1 x 0 nmos\nM2 x g2 0 0 nmos\n```'),
+    ]
+    route = route_problem_style(REPO_ROOT, meta, sections)
+    assert 'mos' in route['signals'] and 'numeric' in route['signals']
+    assert 'freq' not in route['signals']
+    assert set(route['auto_not_applicable']) == {'FREQ-01', 'FREQ-02'}
+    brief = compile_problem_brief(REPO_ROOT, route, role='author', problem_label='p1 (P9.14)')
+    assert 'freq-01' not in brief and 'freq-02' not in brief
+    assert len(brief.encode('utf-8')) < 20_000
+
+
+def test_router_includes_freq_on_multichapter_exam_or_capacitor_symbol():
+    # Review Focus #1: exam without `section`, mixing ch10 & ch11, Miller cap only in subpart (2)
+    meta = {'id': '2023-1_중간-Q1', 'kind': '기출', 'textbook_chapters': [10, 11]}
+    sections = [
+        ('조건', '- 대칭 차동 증폭기 회로이다.'),
+        ('구할 것', '- (1) 공통 모드 제거 원리를 설명하라.\n- (2) 입력 Miller 커패시턴스를 설명하라.'),
+        ('회로 — 없음 (서술형)', ''),
+    ]
+    route = route_problem_style(REPO_ROOT, meta, sections)
+    assert {'freq', 'diff_mirror', 'mos', 'bjt'} <= set(route['signals'])
+    assert 'FREQ-01' not in route['auto_not_applicable']
+    assert 'FREQ-02' not in route['auto_not_applicable']
+
+
+def test_numeric_signal_ignores_subscript_digits_but_catches_real_values():
+    # Review Focus #3: $M_1$, $Q_2$, $r_{o1}$ subscripts must NOT trigger numeric
+    qual_meta = {'id': 'P9.01', 'kind': '장말문제', 'section': '9.1 Cascode'}
+    qual_sections = [
+        ('조건', '- 트랜지스터 $M_1$, $M_2$가 포화 영역에서 동작하고 $r_{o1}, r_{o2}$는 유한하다.'),
+        ('구할 것', '- 소신호 출력 저항 $R_{out}$의 기호식을 유도하라.'),
+        ('회로', '```spice\nM1 out g1 s1 0 nmos\n```'),
+    ]
+    qual_route = route_problem_style(REPO_ROOT, qual_meta, qual_sections)
+    assert 'numeric' not in qual_route['signals']
+    assert {'UNIT-01', 'CALC-02'} <= set(qual_route['auto_not_applicable'])
+
+    num_sections = [('조건', '- $I_{D1} = 1\\ \\text{mA}$'), ('구할 것', '- $g_{m1}$을 구하라.')]
+    num_route = route_problem_style(REPO_ROOT, qual_meta, num_sections)
+    assert 'numeric' in num_route['signals']
+    assert 'UNIT-01' not in num_route['auto_not_applicable']
+
+
+def test_surface_brief_svg_contains_only_svg_cards():
+    svg_brief = compile_surface_brief(REPO_ROOT, 'svg')
+    assert 'notation-01-svg-font' in svg_brief
+    assert 'circuit-02-svg-port' in svg_brief
+    assert 'freq-01' not in svg_brief
+    assert len(svg_brief.encode('utf-8')) < 8_000
+
+
+def test_router_freq_from_spice_capacitor_and_signals_are_sorted():
+    meta = {'id': 'P10.02', 'kind': '장말문제', 'section': '10.1 General Considerations'}
+    sections = [
+        ('원문', 'Repeat Problem 10.1 for the circuit of Fig. 10.2(a).'),
+        ('조건', '- 회로: Fig 10.2(a)'),
+        ('구할 것', '- 소신호 이득'),
+        ('회로 — Fig 10.2(a)', '```spice\nQ1 X n2 0 npn\nCC n1 n2 ; 결합\n```'),
+    ]
+    route = route_problem_style(REPO_ROOT, meta, sections)
+    assert route['signals'] == sorted(route['signals'])
+    assert {'freq', 'bjt', 'diff_mirror'} <= set(route['signals'])
+    assert 'mos' not in route['signals']
+    assert 'freq-01-impedance' in route['card_ids']
+    assert extract_problem_signals(meta, sections) == set(route['signals'])
+
+
+def test_problem_route_falls_back_to_mos_and_bjt_and_lists_reasons():
+    route = route_problem_style(REPO_ROOT, {'id': 'X', 'kind': '기출'}, [('구할 것', '- 이득을 설명하라.')])
+    assert {'always', 'circuit', 'svg', 'mos', 'bjt'} <= set(route['signals'])
+    assert route['auto_not_applicable'] == {
+        'UNIT-01': '수치·단위 대입이나 반올림이 없는 순수 정성·기호 문항',
+        'CALC-02': '수치·단위 대입이나 반올림이 없는 순수 정성·기호 문항',
+        'FREQ-01': '커패시터·주파수 응답 성분이 없는 저주파·DC 문항',
+        'FREQ-02': '커패시터·주파수 응답 성분이 없는 저주파·DC 문항',
+    }
+    assert not set(route['active_rule_ids']) & set(route['auto_not_applicable'])
+    reviewer = compile_problem_brief(REPO_ROOT, route, role='reviewer', problem_label='p3 (X)')
+    assert 'reviewer' in reviewer and 'p3 (X)' in reviewer
+    assert '수치·단위 대입이나 반올림이 없는 순수 정성·기호 문항' in reviewer
+    assert '#### unit-01:' not in reviewer and '#### circuit-01-bjt-rp-block:' in reviewer
+
+
+def test_pack_reviewer_brief_unions_cards_once_with_per_problem_table():
+    dc = route_problem_style(REPO_ROOT, {'id': 'P9.14', 'kind': '장말문제', 'section': '9.1.1'},
+                             [('조건', '- $I_D = 0.5\\ \\text{mA}$'), ('회로', '```spice\nM1 a b 0 0 nmos\n```')])
+    ac = route_problem_style(REPO_ROOT, {'id': 'E11.01', 'kind': '예제', 'section': '11.2 Miller'},
+                             [('구할 것', '- 극점을 구하라.')])
+    brief = compile_pack_reviewer_brief(REPO_ROOT, {'p1': dc, 'p2': ac})
+    assert brief.count('# 전자회로2 개인 풀이 방식') == 1
+    assert brief.count('#### freq-01-impedance:') == 1
+    assert brief.count('#### circuit-02-svg-port:') == 1
+    assert '| p1 |' in brief and '| p2 |' in brief
+    assert '커패시터·주파수 응답 성분이 없는 저주파·DC 문항' in brief
+    rule_lines = [line for line in brief.splitlines() if line.startswith('### ')]
+    assert len(rule_lines) == len(set(rule_lines))
+
+
+def test_surface_brief_note_cli_and_single_file_fallback(tmp_path):
+    note = compile_surface_brief(REPO_ROOT, 'note')
+    assert note.startswith('# 전자회로2 개인 풀이 방식') or '# 전자회로2 개인 풀이 방식' in note
+    assert '#### unit-01:' in note and '#### freq-02-cap-table:' in note
+
+    out = tmp_path / 'brief' / 'svg.md'
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / 'workbook' / 'learning_style.py'), 'compile-surface',
+         '--repo', str(REPO_ROOT), '--surface', 'svg', '--out', str(out)],
+        capture_output=True, text=True, encoding='utf-8')
+    assert result.returncode == 0, result.stderr
+    assert out.read_bytes() == compile_surface_brief(REPO_ROOT, 'svg').encode('utf-8')
+
+    legacy = write_profile(tmp_path / 'legacy', ['UNIT-01'])
+    assert compile_surface_brief(legacy, 'svg') == (legacy / STYLE_PATH).read_text(encoding='utf-8')
+
+
+def test_numeric_ignores_figure_numbers_and_subpart_labels_but_sees_figure_values():
+    meta = {'id': 'P9.48', 'kind': '장말문제', 'section': '9.2 Current mirrors'}
+    base = [
+        ('원문', 'Compute the error in $I_{copy}$ for the circuits illustrated in Fig. 9.70.'),
+        ('조건', '- 회로: Fig 9.70 (a), (b) — 그림 9.26과 같은 거울, 식 (9.23) 참고'),
+        ('구할 것', '- (1) $I_{copy}$ 오차\n- (2) 그 이유'),
+    ]
+    assert 'numeric' not in extract_problem_signals(meta, base + [
+        ('회로 — Fig 9.70', '```spice\nQ1 out b 0 npn\n```\n- 표시: 수치·면적 라벨 없음')])
+    assert 'numeric' in extract_problem_signals(meta, base + [
+        ('회로 — Fig 9.70', '```spice\nQ1 out b 0 npn\n```\n- 표시: 수치·면적 라벨 "5A_E" (Q1 옆)')])
+    assert 'numeric' in extract_problem_signals(meta, base + [
+        ('회로 — Fig 9.70', '```spice\nRC VCC out 2k\nQ1 out b 0 npn\n```')])
+    assert 'numeric' in extract_problem_signals(meta, [('조건', '- 회로: Fig 9.70, 전류 0.5 mA')])

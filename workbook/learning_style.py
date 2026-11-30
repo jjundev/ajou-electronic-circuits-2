@@ -35,6 +35,50 @@ CARD_TOP_HEADING = re.compile(r'^ {0,3}#{1,3}(?:[ \t]|$)')
 COMPILED_HEADER = f'<!-- AUTO-GENERATED FROM {REGISTRY_PATH} — DO NOT EDIT DIRECTLY -->\n'
 SYNC_ERROR = '규칙 카드와 solution-style.md 동기화 불일치: build 필요'
 
+# 문항 라우터: 표면 기호만 보고, 애매하면 켠다(미탐 0 우선). 끄는 규칙은 auto_na_signal이 있는 것뿐이다.
+AUTO_NA_REASONS = {
+    'numeric': '수치·단위 대입이나 반올림이 없는 순수 정성·기호 문항',
+    'freq': '커패시터·주파수 응답 성분이 없는 저주파·DC 문항',
+}
+PROBLEM_BASE_SIGNALS = ('always', 'circuit', 'svg')
+NUMERIC_SECTIONS = ('원문', '조건', '구할 것')
+PROSE_SECTIONS = NUMERIC_SECTIONS + ('상속·참조',)
+CIRCUIT_SECTION = re.compile(r'^회로(?=$|[\s—–(-])')
+SECTION_CHAPTER = re.compile(r'^\s*(\d+)\.')
+ID_CHAPTER = re.compile(r'^[A-Z]+(\d+)\.')
+DIFF_MIRROR_SECTION = re.compile(r'^\s*9\.[2-5](?!\d)')
+# 첨자·위첨자·식별자 꼬리 숫자($M_1$, $r_{o1}$, $V^2$, M1)는 수치가 아니다.
+NUMERIC_STRIP = re.compile(r'_\{[^{}]*\}|_[A-Za-z0-9]+|\^\{[^{}]*\}|\^[A-Za-z0-9]+|[A-Za-z]\d+')
+NUMERIC_VALUE = re.compile(r'=|%|\\approx|≈|(?<![A-Za-z\\])\d')
+# 그림·식 번호(Fig 9.8, 그림 10.2(a), 식 (9.23))와 줄머리 소문항 번호 "- (1)"도 수치가 아니다.
+NUMERIC_REFERENCE = re.compile(
+    r'(?:\bFig(?:ure)?s?\.?|그림|\bEq(?:uation)?s?\.?|식)[ \t]*\(?\d+(?:\.\d+)*[a-z]?\)?(?:[ \t]*\([a-z]\))?'
+    r'|(?m:^[ \t]*(?:[-*][ \t]*)?\(\d+\))')
+# 그림에만 인쇄된 값: 회로 절의 "수치·면적 라벨 …"(없음 제외)이나 SPICE 소자 값 리터럴(R1 a b 1k)
+CIRCUIT_VALUE_LABEL = re.compile(r'수치·면적 라벨(?![ \t]*없음)')
+SPICE_VALUE = re.compile(r'(?im)^[ \t]*[RCLVI]\S*[ \t]+\S+[ \t]+\S+[ \t]+(?:(?:dc|ac)[ \t]+)?[-+]?\.?\d')
+MOS_SPICE = re.compile(r'(?im)^\s*M\S+|\b(?:nmos|pmos)\b')
+BJT_SPICE = re.compile(r'(?im)^\s*Q\S+|\b(?:npn|pnp)\b')
+FREQ_SPICE = re.compile(r'(?im)^\s*C\S+')
+MOS_TEXT = re.compile(r'MOS|NMOS|PMOS|V_\{?(?:GS|TH|ov|DS)|W/L|\\mu_[np]|\bM_?\d|(?i:\b[np]?mos(?:fet)?\b)')
+BJT_TEXT = re.compile(r'BJT|바이폴라|\\beta|V_\{?(?:BE|CB|CE|A)|r_\\pi|\bQ_?\d|(?i:\bbjt\b|bipolar|\bnpn\b|\bpnp\b)')
+DIFF_MIRROR_TEXT = re.compile(
+    r'CMRR|V_\{?(?:CM|id|od)|I_\{?(?:SS|EE|REF|copy)|(?i:차동|differential|거울|mirror)')
+FEEDBACK_TEXT = re.compile(r'A_\{?\\mathrm\{?(?:open|closed)|R_F|(?i:귀환|feedback|loop|루프|레이저)')
+FREQ_TEXT = re.compile(
+    r'C_\{?(?:\\pi|\\mu|GS|GD|DB|SB|CS|gs|gd|db|sb|in|out|L|F|M|[0-9])|\\omega|\\tau|H\(s\)|Z\(s\)'
+    r'|Z_\{?(?:out|in)\}?\(s\)'
+    r'|(?i:커패시|용량|주파수|극점|영점|pole|zero|bode|필터|filter|capacit|miller|밀러|frequen|대역폭|bandwidth|시정수)')
+BRIEF_ROLES = {
+    'author': '아래 카드를 이 문항 해설에 적용한다. 자동 비적용 규칙의 카드는 싣지 않았다.',
+    'reviewer': '활성 규칙마다 적용 위치나 not_applicable 이유를 직접 확인해 기록한다. '
+                '자동 비적용은 [auto-router] 선채움이며 status는 리뷰어가 정한다.',
+}
+SURFACE_BRIEFS = {
+    'note': '정리노트 작성·검토용: note 표면 카드 전부.',
+    'svg': '회로 SVG 작성·검수용: svg 표면 카드만.',
+}
+
 
 class StyleSnapshot(TypedDict):
     path: str
@@ -81,27 +125,43 @@ class StyleRegistry(TypedDict):
     rules: list[StyleRule]
 
 
+class ProblemStyleRoute(TypedDict):
+    signals: list[str]
+    card_ids: list[str]
+    active_rule_ids: list[str]
+    auto_not_applicable: dict[str, str]
+
+
 class LearningStyleError(ValueError):
     pass
 
 
-def _unfenced_lines(source: str) -> tuple[list[str], bool]:
-    """코드 펜스 밖의 줄과, 펜스가 열린 채 끝났는지를 돌려준다."""
-    lines: list[str] = []
+def _scan_fences(source: str) -> tuple[list[tuple[str, str | None]], bool]:
+    """각 줄을 (줄, 펜스 안이면 정보 문자열·밖이면 None)으로 나누고 펜스가 열린 채 끝났는지 돌려준다.
+
+    펜스 표지 줄 자체는 결과에 넣지 않는다.
+    """
+    lines: list[tuple[str, str | None]] = []
     fence_char = ''
     fence_length = 0
+    info = ''
     for line in source.splitlines():
         fence = FENCE.match(line)
         if fence:
             marker, trailing = fence.groups()
             if not fence_char:
-                fence_char, fence_length = marker[0], len(marker)
+                fence_char, fence_length, info = marker[0], len(marker), trailing.strip()
             elif marker[0] == fence_char and len(marker) >= fence_length and not trailing.strip():
                 fence_char = ''
             continue
-        if not fence_char:
-            lines.append(line)
+        lines.append((line, info if fence_char else None))
     return lines, bool(fence_char)
+
+
+def _unfenced_lines(source: str) -> tuple[list[str], bool]:
+    """코드 펜스 밖의 줄과, 펜스가 열린 채 끝났는지를 돌려준다."""
+    lines, unclosed = _scan_fences(source)
+    return [line for line, info in lines if info is None], unclosed
 
 
 def _rule_ids(source: str) -> list[str]:
@@ -338,12 +398,187 @@ def build_style_markdown(repo: Path) -> str:
     registry = load_registry(repo)
     parts = [COMPILED_HEADER, _read_card_source(repo, registry['preamble']).rstrip('\n') + '\n', '\n## 적용 규칙\n']
     for rule in registry['rules']:
-        parts.append(f"\n### {rule['id']}: {rule['title']}\n\n")
-        parts.append('\n'.join(_read_card_source(repo, card['file']).rstrip('\n') + '\n' for card in rule['cards']))
+        parts.append(_rule_block(repo, rule, rule['cards']))
         refs = list(dict.fromkeys(ref for card in rule['cards'] for ref in card['history_refs']))
         if refs:
             parts.append('\n' + ''.join(f'- [근거 기록](../../../../{ref})\n' for ref in refs))
     return ''.join(parts).rstrip('\n') + '\n'
+
+
+def _rule_block(repo: Path, rule: StyleRule, cards: list[StyleCard]) -> str:
+    """### 규칙 제목 한 줄과 주어진 카드 본문을 레지스트리 순서로 잇는다."""
+    head = f"\n### {rule['id']}: {rule['title']}\n\n"
+    return head + '\n'.join(_read_card_source(repo, card['file']).rstrip('\n') + '\n' for card in cards)
+
+
+def _render_rules(repo: Path, registry: StyleRegistry, card_ids: set[str]) -> str:
+    """고른 카드만 규칙 제목 아래 모은다. 카드가 없는 규칙은 제목도 넣지 않는다."""
+    blocks = []
+    for rule in registry['rules']:
+        cards = [card for card in rule['cards'] if card['card_id'] in card_ids]
+        if cards:
+            blocks.append(_rule_block(repo, rule, cards))
+    return '\n## 적용 규칙\n' + ''.join(blocks)
+
+
+def _chapters(meta: dict) -> set[int]:
+    chapters: set[int] = set()
+    raw = meta.get('textbook_chapters') or ()
+    for value in raw if isinstance(raw, (list, tuple)) else (raw,):
+        if str(value).strip().isdigit():
+            chapters.add(int(str(value).strip()))
+    for pattern, key in ((SECTION_CHAPTER, 'section'), (ID_CHAPTER, 'id')):
+        match = pattern.match(str(meta.get(key) or ''))
+        if match:
+            chapters.add(int(match.group(1)))
+    return chapters
+
+
+def _flatten_text(value: object) -> list[str]:
+    if isinstance(value, dict):
+        return [text for key, item in value.items() for text in (str(key), *_flatten_text(item))]
+    if isinstance(value, (list, tuple)):
+        return [text for item in value for text in _flatten_text(item)]
+    return [] if value is None else [str(value)]
+
+
+def _has_numeric_value(text: str) -> bool:
+    """그림·식 번호, 소문항 번호, 첨자·위첨자·식별자 숫자를 지운 뒤 실제 수치나 =, %, ≈가 남는지 본다."""
+    return bool(NUMERIC_VALUE.search(NUMERIC_STRIP.sub('', NUMERIC_REFERENCE.sub('', text))))
+
+
+def extract_problem_signals(meta: dict, sections: list[tuple[str, str]]) -> set[str]:
+    """문항 MD의 meta와 ## 절에서 표면 신호를 보수적으로 뽑는다(애매하면 켠다)."""
+    numeric_parts: list[str] = []
+    prose_parts = _flatten_text(meta.get('selection'))
+    spice_parts: list[str] = []
+    circuit_prose: list[str] = []
+    for title, body in sections:
+        name = str(title).strip()
+        if name in NUMERIC_SECTIONS:
+            numeric_parts.append(body)
+        if name in PROSE_SECTIONS:
+            prose_parts.append(body)
+        elif CIRCUIT_SECTION.match(name):
+            for line, info in _scan_fences(body)[0]:
+                is_spice = info is not None and info.split()[:1] == ['spice']
+                (spice_parts if is_spice else circuit_prose).append(line)
+    spice = '\n'.join(spice_parts)
+    text = '\n'.join(prose_parts + circuit_prose + spice_parts)
+    chapters = _chapters(meta)
+    section = str(meta.get('section') or '')
+
+    signals = set(PROBLEM_BASE_SIGNALS)
+    if (_has_numeric_value('\n'.join(numeric_parts)) or SPICE_VALUE.search(spice)
+            or CIRCUIT_VALUE_LABEL.search('\n'.join(circuit_prose))):
+        signals.add('numeric')
+    mos = bool(MOS_SPICE.search(spice) or MOS_TEXT.search(text))
+    bjt = bool(BJT_SPICE.search(spice) or BJT_TEXT.search(text))
+    if mos or not bjt:
+        signals.add('mos')
+    if bjt or not mos:
+        signals.add('bjt')
+    if 10 in chapters or DIFF_MIRROR_SECTION.match(section) or DIFF_MIRROR_TEXT.search(text):
+        signals.add('diff_mirror')
+    if 12 in chapters or FEEDBACK_TEXT.search(text):
+        signals.add('feedback')
+    if chapters & {11, 15} or FREQ_SPICE.search(spice) or FREQ_TEXT.search(text):
+        signals.add('freq')
+    return signals
+
+
+def route_problem_style(repo: Path, meta: dict, sections: list[tuple[str, str]]) -> ProblemStyleRoute:
+    """문항 신호로 explain 카드와 활성 규칙을 고르고, 신호가 없는 auto_na 규칙만 자동 비적용한다."""
+    registry = load_registry(repo)
+    signals = extract_problem_signals(meta, sections)
+    card_ids: list[str] = []
+    active: list[str] = []
+    auto_na: dict[str, str] = {}
+    for rule in registry['rules']:
+        na_signal = rule['auto_na_signal']
+        if na_signal is not None and na_signal not in signals:
+            auto_na[rule['id']] = AUTO_NA_REASONS[na_signal]
+            continue
+        active.append(rule['id'])
+        card_ids += [card['card_id'] for card in rule['cards']
+                     if 'explain' in card['surfaces'] and signals & set(card['signals'])]
+    return {'signals': sorted(signals), 'card_ids': card_ids,
+            'active_rule_ids': active, 'auto_not_applicable': auto_na}
+
+
+def _route_card_ids(registry: StyleRegistry, routes: list[ProblemStyleRoute]) -> set[str]:
+    known = {card['card_id'] for rule in registry['rules'] for card in rule['cards']}
+    wanted = {card_id for route in routes for card_id in route['card_ids']}
+    if wanted - known:
+        raise LearningStyleError(f'레지스트리에 없는 카드: {sorted(wanted - known)}')
+    return wanted
+
+
+def _auto_na_summary(route: ProblemStyleRoute) -> str:
+    """같은 사유의 자동 비적용 규칙을 묶어 한 줄로 적는다."""
+    by_reason: dict[str, list[str]] = {}
+    for rule_id, reason in route['auto_not_applicable'].items():
+        by_reason.setdefault(reason, []).append(rule_id)
+    return '; '.join(f"{'·'.join(ids)} — {reason}" for reason, ids in by_reason.items()) or '없음'
+
+
+def _preamble(repo: Path, registry: StyleRegistry) -> str:
+    return _read_card_source(repo, registry['preamble']).rstrip('\n') + '\n'
+
+
+def compile_problem_brief(repo: Path, route: ProblemStyleRoute, *, role: Literal['author', 'reviewer'] = 'author',
+                          problem_label: str = '') -> str:
+    """머리말과 이 문항에 켜진 explain 카드만 담은 역할별 브리프를 만든다(근거 링크 없음)."""
+    if role not in BRIEF_ROLES:
+        raise LearningStyleError(f'브리프 역할은 author 또는 reviewer여야 해요: {role!r}')
+    registry = load_registry(repo)
+    card_ids = _route_card_ids(registry, [route])
+    header = (
+        f"> **문항 브리프** {problem_label or '문항'} · {role}: {BRIEF_ROLES[role]}\n"
+        f"> 활성 규칙: {', '.join(route['active_rule_ids']) or '없음'}\n"
+        f"> 자동 비적용: {_auto_na_summary(route)}\n\n"
+    )
+    body = header + _preamble(repo, registry) + _render_rules(repo, registry, card_ids)
+    return body.rstrip('\n') + '\n'
+
+
+def _table_cell(text: str) -> str:
+    return text.replace('|', '\\|').replace('\n', ' ')
+
+
+def compile_pack_reviewer_brief(repo: Path, routes: dict[str, ProblemStyleRoute]) -> str:
+    """팩 전체 문항이 켠 카드의 합집합(카드당 한 번)과 문항별 활성·자동 비적용 표를 만든다."""
+    registry = load_registry(repo)
+    card_ids = _route_card_ids(registry, list(routes.values()))
+    rows = ''.join(
+        f"| {_table_cell(label)} | {', '.join(route['active_rule_ids']) or '없음'} "
+        f"| {_table_cell(_auto_na_summary(route))} |\n"
+        for label, route in routes.items()
+    )
+    header = (
+        f"> **팩 리뷰어 브리프** 문항 {len(routes)}개 · reviewer: {BRIEF_ROLES['reviewer']}\n\n"
+        '| 문항 | 활성 규칙 | 자동 비적용 |\n|---|---|---|\n' + rows + '\n'
+    )
+    body = header + _preamble(repo, registry) + _render_rules(repo, registry, card_ids)
+    return body.rstrip('\n') + '\n'
+
+
+def compile_surface_brief(repo: Path, surface: Literal['note', 'svg']) -> str:
+    """note는 머리말+note 카드 전부, svg는 svg 카드만. 레지스트리가 없으면 단일 명세 파일 그대로."""
+    if surface not in SURFACE_BRIEFS:
+        raise LearningStyleError(f'표면은 note 또는 svg여야 해요: {surface!r}')
+    repo = Path(repo)
+    if not has_registry(repo):
+        try:
+            return (repo / STYLE_PATH).read_text(encoding='utf-8')
+        except (OSError, UnicodeError) as exc:
+            raise LearningStyleError(f'개인 명세를 읽을 수 없어요: {STYLE_PATH}: {exc}') from exc
+    registry = load_registry(repo)
+    card_ids = {card['card_id'] for rule in registry['rules'] for card in rule['cards'] if surface in card['surfaces']}
+    header = f'> **{surface} 표면 브리프** {SURFACE_BRIEFS[surface]}\n\n'
+    preamble = _preamble(repo, registry) if surface == 'note' else ''
+    body = header + preamble + _render_rules(repo, registry, card_ids)
+    return body.rstrip('\n') + '\n'
 
 
 def write_compiled_style(repo: Path) -> Path:
@@ -428,9 +663,18 @@ def main() -> int:
     lint_parser.add_argument('--repo', type=Path, required=True)
     build_parser = subparsers.add_parser('build')
     build_parser.add_argument('--repo', type=Path, required=True)
+    surface_parser = subparsers.add_parser('compile-surface')
+    surface_parser.add_argument('--repo', type=Path, required=True)
+    surface_parser.add_argument('--surface', choices=sorted(SURFACE_BRIEFS), required=True)
+    surface_parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     try:
-        if args.command == 'lint':
+        if args.command == 'compile-surface':
+            text = compile_surface_brief(args.repo, args.surface)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(text, encoding='utf-8', newline='\n')
+            print(f'style surface brief: {args.out}')
+        elif args.command == 'lint':
             errors = lint_style(args.repo)
             if errors:
                 raise LearningStyleError('\n'.join(errors))
