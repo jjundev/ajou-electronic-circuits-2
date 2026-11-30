@@ -374,8 +374,12 @@ def test_surface_brief_svg_contains_only_svg_cards():
     svg_brief = compile_surface_brief(REPO_ROOT, 'svg')
     assert 'notation-01-svg-font' in svg_brief
     assert 'circuit-02-svg-port' in svg_brief
+    # FREQ-02 표 카드는 SVG 작도 규칙(점 옆 노드 라벨·(0) 표시·원회로 기생 C·밀러 전후 탭)을 담는다.
+    assert '#### freq-02-cap-table:' in svg_brief
     assert 'freq-01' not in svg_brief
-    assert len(svg_brief.encode('utf-8')) < 8_000
+    assert 'unit-01' not in svg_brief
+    svg_bytes = len(svg_brief.encode('utf-8'))
+    assert svg_bytes < 8_000, f'svg 표면 브리프 예산 8,000 B 초과: {svg_bytes} B (카드를 줄이거나 나누고, 예산 상향은 사용자 승인)'
 
 
 def test_router_freq_from_spice_capacitor_and_signals_are_sorted():

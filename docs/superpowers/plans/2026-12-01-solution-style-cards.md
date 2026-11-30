@@ -253,7 +253,7 @@ Expected: FAIL with `assert has_registry(REPO_ROOT) is True` (`False`).
 
 1. Move the observation source table (`H0909`..`H0923`), worked examples (`E9.05`..`P9.30`), internal reviewer appendix (`## 내부 리뷰어 부록`), `CORRECT-01`'s 11 problem-specific notes, and `## 변경 이력` verbatim into `docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md`.
 2. Author `00-preamble.md` (core approximations $g_mr_o\gg1, g_mR_e\gg1$, concise solving priority 1–6, concise explanation order, one-equation-per-row rule) and the 25 sub-cards (`<= 35` lines each, 4 mandatory slots `조건`·`규칙`·`패턴`·`검수` with crisp `❌` vs `✅` LaTeX/SVG examples, preserving every active circuit/SVG/math rule without prose bloat; include `"위치 표시 예외"` in `circuit-02-svg-port.md`).
-3. Set `auto_na_signal` in `registry.json` to `"numeric"` on `UNIT-01` and `CALC-02`, `"freq"` on `FREQ-01` and `FREQ-02`, and `null` on the remaining 10 parent rules. Assign accurate `surfaces` (`"note"` omitted on problem-only layout rules if any; `"svg"` included ONLY on `circuit-02-svg-port` and `notation-01-svg-font`) and `signals` per Spec §1–§2.
+3. Set `auto_na_signal` in `registry.json` to `"numeric"` on `UNIT-01` and `CALC-02`, `"freq"` on `FREQ-01` and `FREQ-02`, and `null` on the remaining 10 parent rules. Assign accurate `surfaces` (`"note"` omitted on problem-only layout rules if any; `"svg"` included ONLY on `circuit-02-svg-port` and `notation-01-svg-font`; final review F6 added `freq-02-cap-table`, which holds the FREQ-02 SVG drawing rules) and `signals` per Spec §1–§2.
 4. Run `python workbook/learning_style.py build --repo .` and `python workbook/learning_style.py lint --repo .`.
 
 - [ ] **Step 4: Run migration & skill link/contract test suites to verify PASS**
