@@ -10,10 +10,16 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from learning_style import (
+    REGISTRY_PATH,
+    STYLE_PATH,
     LearningStyleError,
+    build_style_markdown,
     check_style,
+    has_registry,
+    lint_style,
     read_style,
     validate_style_audit,
+    write_compiled_style,
 )
 
 
@@ -174,3 +180,96 @@ def test_cli_snapshot_check_and_fail_closed(tmp_path):
     result = subprocess.run(check, capture_output=True, text=True)
     assert result.returncode != 0
     assert 'Traceback' not in result.stderr
+
+
+def write_registry_repo(tmp_path, *, card_body=None, max_lines=35, history_exists=True):
+    base = tmp_path / '.claude/skills/ec2-review-pack/references/solution-style'
+    cards = base / 'cards'
+    cards.mkdir(parents=True)
+    if history_exists:
+        hist = tmp_path / 'docs/learning/solution-style-updates/2026-10-21-note.md'
+        hist.parent.mkdir(parents=True)
+        hist.write_text('# Archive\n', encoding='utf-8', newline='\n')
+    (cards / '00-preamble.md').write_text('# 전자회로2 개인 풀이 방식\n\n공통 원칙.\n', encoding='utf-8', newline='\n')
+    default_body = (
+        '#### unit-01: 공학 단위\n'
+        '- **조건:** 수치 계산이 있는 문항.\n'
+        '- **규칙:** V·mA·kΩ·mS 단위를 유지한다.\n'
+        '- **패턴:**\n'
+        '  - ❌ `100e-6 * 5000`\n'
+        '  - ✅ `0.1 mA * 5 kΩ = 0.5 V`\n'
+        '- **검수:** 단위 환산 인자 $10^3$ 누락이 없는가?\n'
+    )
+    (cards / 'unit-01.md').write_text(card_body or default_body, encoding='utf-8', newline='\n')
+    registry = {
+        'schema_version': 2,
+        'version_date': '2026-12-01',
+        'max_card_lines': max_lines,
+        'preamble': 'cards/00-preamble.md',
+        'rules': [{
+            'id': 'UNIT-01',
+            'title': '공학 단위와 환산',
+            'auto_na_signal': 'numeric',
+            'cards': [{
+                'card_id': 'unit-01',
+                'file': 'cards/unit-01.md',
+                'surfaces': ['explain', 'note', 'pdf'],
+                'signals': ['numeric'],
+                'history_refs': ['docs/learning/solution-style-updates/2026-10-21-note.md'],
+            }],
+        }],
+    }
+    (tmp_path / REGISTRY_PATH).write_text(json.dumps(registry, ensure_ascii=False, indent=2) + '\n',
+                                          encoding='utf-8', newline='\n')
+    return tmp_path
+
+
+def test_build_is_deterministic_lf_and_read_style_detects_registry_drift(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    assert has_registry(repo) is True
+    out = write_compiled_style(repo)
+    assert b'\r\n' not in out.read_bytes()
+    assert lint_style(repo) == []
+    snap = read_style(repo)
+    assert snap['rule_ids'] == ['UNIT-01']
+    # Mutating a source card without rebuilding must fail read_style/check_style
+    card = repo / '.claude/skills/ec2-review-pack/references/solution-style/cards/unit-01.md'
+    card.write_text(card.read_text(encoding='utf-8') + '<!-- drift -->\n', encoding='utf-8', newline='\n')
+    with pytest.raises(LearningStyleError, match='동기화 불일치'):
+        read_style(repo)
+
+
+def test_lint_rejects_oversized_card_missing_slots_and_archaeology(tmp_path):
+    repo = write_registry_repo(tmp_path, max_lines=5)
+    errors = lint_style(repo, check_compiled=False)
+    assert any('35' in e or '줄' in e for e in errors)
+
+    bad_card = '#### unit-01: 제목\n- **관찰:** 과거 필기\n- **조건:** c\n'
+    repo2 = write_registry_repo(tmp_path / 'r2', card_body=bad_card, history_exists=False)
+    errors2 = lint_style(repo2, check_compiled=False)
+    assert any('관찰' in e for e in errors2)
+    assert any('패턴' in e for e in errors2)
+    assert any('history_refs' in e for e in errors2)
+
+
+def test_lint_rejects_unclosed_code_fence_and_ignores_fenced_headings(tmp_path):
+    fenced_ok = (
+        '#### unit-01: 공학 단위\n'
+        '- **조건:** 수치 문항.\n'
+        '- **규칙:** 단위를 유지한다.\n'
+        '- **패턴:**\n'
+        '  - ❌ 나쁜 예\n'
+        '  - ✅ 좋은 예:\n'
+        '```md\n'
+        '### FAKE-99: 코드 펜스 안 가짜 규칙\n'
+        '```\n'
+        '- **검수:** 단위가 맞는가?\n'
+    )
+    repo = write_registry_repo(tmp_path / 'ok', card_body=fenced_ok)
+    write_compiled_style(repo)
+    assert lint_style(repo) == []
+    assert read_style(repo)['rule_ids'] == ['UNIT-01']
+
+    unclosed = fenced_ok.replace('```\n- **검수:**', '- **검수:**')
+    repo_bad = write_registry_repo(tmp_path / 'bad', card_body=unclosed)
+    assert any('코드 펜스' in e for e in lint_style(repo_bad, check_compiled=False))
