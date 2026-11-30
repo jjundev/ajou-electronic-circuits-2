@@ -3,5 +3,5 @@
 - **규칙:** $I_D$·$L$·$\lambda$의 고정 여부 → 변하는 인자 → 각 배율 → 최종 배율이며 수치 재계산으로 대체하지 않는다. 변화 후는 $X^*$, 변화량은 부호 있는 $\Delta X=X^*-X$와 상승/하강. 거울은 비례식($3:2:5$), 다단 거울은 통분 연립비($15:10:6$)로 정리하고 유한 $\beta$·$\lambda$·$R_P$ 보정은 CALC-01·CIRCUIT-02를 쓴다.
 - **패턴:**
   - ❌ $W\to NW$ 후 전체 재대입
-  - ✅ $g_m\propto\sqrt{(W/L)I_D}$ → $\sqrt N$배, $r_o$ 그대로 → $A'_v/A_v\approx N$
+  - ✅ P9.30 캐스코드 $A_v\approx-g_{m1}g_{m2}r_{o1}r_{o2}$: $g_m\propto\sqrt{(W/L)I_D}$ → 각 $\sqrt N$배, $r_o$ 그대로 → $A'_v/A_v\approx\sqrt N\cdot\sqrt N=N$
 - **검수:** 고정 조건·배율 합성·$\Delta X$ 부호가 맞는가?
