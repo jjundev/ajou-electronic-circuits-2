@@ -471,3 +471,61 @@ def test_exam_figure_labels_are_not_device_references():
     assert {'mos', 'bjt'} <= signals
     genuine = extract_problem_signals(meta, sections[:2] + [('회로 — Fig Q5', '- $Q_1$의 베이스\n![Q5](fig-Q5.png)')])
     assert 'bjt' in genuine and 'mos' not in genuine
+
+
+E12_09_LIKE_SECTIONS = [
+    ('원문', '전류 이득이 단위 크기인 그림 12.19(d)의 토폴로지는 전선보다 좋아 보이지 않는다. 이 회로의 장점은 무엇인가?'),
+    ('조건', '- 회로: Fig 12.19(d) (공통 게이트 $M_1$, 입력 전류원 $I_{in}$)\n- 소자 값은 주어지지 않음'),
+    ('구할 것', '- 전선 대신 CG 단을 쓰는 장점'),
+    ('회로 — Fig 12.19(d)', '```spice\nM1   out  Vb  n1  nmos\nIIN  0    n1\n```\n- 표시: 수치·면적 라벨 없음'),
+]
+
+
+def test_router_scans_answer_section_for_capacitor_and_bandwidth():
+    # E12.09: 원문·조건에는 커패시터가 없고 답 (검증용)에만 기생 C_p·−3 dB 대역폭·g_m/C_p 극점이 있다.
+    meta = {'id': 'E12.09', 'kind': '예제', 'number': '12.9', 'section': '12.3.2 증폭기 형태의 예'}
+    assert not {'freq', 'numeric'} & extract_problem_signals(meta, E12_09_LIKE_SECTIONS)
+    answer_prose = ('답 (검증용)', '- 입력 전류원이 큰 기생 커패시턴스 $C_p$를 가지면 −3 dB 대역폭이 겨우 '
+                    '$(R_D C_p)^{-1}$이다. CG 단을 쓰면 입력 극점이 $g_m/C_p$로 옮겨짐')
+    route = route_problem_style(REPO_ROOT, meta, E12_09_LIKE_SECTIONS + [answer_prose])
+    assert 'freq' in route['signals']
+    assert 'FREQ-01' not in route['auto_not_applicable']
+    assert 'FREQ-02' not in route['auto_not_applicable']
+
+    # 정답 회로 SPICE의 커패시터 줄만으로도 freq가 켜진다.
+    answer_spice = ('답 (검증용)', '- 입력 임피던스가 낮다.\n\n### 정답 회로 — Fig 12.20(a)\n'
+                    '```spice\nIIN  0     Vout\nCP   Vout  0    {C_P}\nRD   Vout  0    {R_D}\n```\n'
+                    '- 배치: 접속점 (세 갈래 이상, 2곳) / 수치·면적 라벨 없음')
+    signals = extract_problem_signals(meta, E12_09_LIKE_SECTIONS + [answer_spice])
+    assert 'freq' in signals
+    # 정답 회로의 배치 설명(2곳)은 회로 절처럼 수치로 보지 않는다.
+    assert 'numeric' not in signals
+
+
+def test_router_scans_answer_section_for_numeric_values():
+    meta = {'id': 'E9.04', 'kind': '예제', 'section': '9.1 Cascode'}
+    base = [('조건', '- 트랜지스터 $M_1$이 포화 영역에 있다.'), ('구할 것', '- 출력 저항의 기호식')]
+    assert 'numeric' not in extract_problem_signals(meta, base)
+    assert 'numeric' in extract_problem_signals(meta, base + [('답 (검증용)', '- $R_{out} \\approx 50\\ \\text{k}\\Omega$')])
+    assert 'numeric' in extract_problem_signals(meta, base + [
+        ('답 (검증용)', '### 정답 회로 — Fig 9.1\n```spice\nRD VDD out 2k\nM1 out g 0 0 nmos\n```')])
+
+
+def test_router_turns_freq_on_for_real_e12_09():
+    from problem import load_problem
+    problem = load_problem(REPO_ROOT / '교과서/마이크로전자회로/ch12/예제/E12.09.md')
+    route = route_problem_style(REPO_ROOT, problem.meta, problem.sections)
+    assert 'freq' in route['signals']
+    assert not {'FREQ-01', 'FREQ-02'} & set(route['auto_not_applicable'])
+
+
+def test_answer_section_only_turns_signals_on():
+    # 문제 쪽에 소자 단서가 없어 mos·bjt를 둘 다 켠 문항에서 답이 BJT만 말해도 mos를 끄지 않는다.
+    meta = {'id': 'E15.11', 'kind': '예제', 'section': '15.3 Sallen-Key'}
+    base = [('구할 것', '- 이득을 설명하라.')]
+    before = extract_problem_signals(meta, base)
+    assert {'mos', 'bjt'} <= before
+    after = extract_problem_signals(meta, base + [('답 (검증용)', '- $Q_1$의 $\\beta$가 크면 이득은 $R_C/R_E$이다.')])
+    assert before <= after
+    after_mos = extract_problem_signals(meta, base + [('답 (검증용)', '```spice\nM1 out g 0 0 nmos\n```')])
+    assert before <= after_mos
