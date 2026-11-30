@@ -13,13 +13,7 @@ description: "전자회로2 복습팩이 이미 고른 workbook 문제(날짜별
 
 **같은 회로량에는 한 기호:** 계산 경로에서 이미 이름을 붙인 양은 이후 식과 요약에서도 그 기호를 쓴다. 예를 들어 $R_C\parallel(R_1+R_2)$ 전체가 $R_{\mathrm{out,open}}$이면 $R_L$을 추가하지 않고 개루프 출력저항으로 한 번 적는다. 근사식으로 얻었으면 계산한 첫 줄에 $\approx$를 표시한다. 실제로 별도 부하나 다른 측정 조건의 저항을 뜻하는 기호와 원문 지정 기호는 해당 의미를 유지한다. 내용 검토에서 새로 정의한 기호마다 독립된 회로량을 가리키는지 확인한다.
 
-**기본 근사와 회로 표기:** 공통 `solution-style.md`의 수업 기본 근사를 적용한다. $g_mr_o\gg1$, $g_mR_e\gg1$의 주항을 쓰고 캐스코드의 곱 인자 소자를 밝힌다. 내부 $r_e=1/g_m$는 축퇴 저항과 구분하고 유한 $r_\pi$는 보존한다. 다중 트랜지스터 고주파 회로에서 양단이 같은 AC 노드로 단락·소거되는 부하·보조 소자의 기생 커패시턴스($C_\pi, C_{GS}, C_{GD}, C_{DB}$)는 해당 식 앞에 빠지는 이유를 명시한다. 생성 SVG는 NOTATION-01의 native text/tspan 실제 첨자(기본 78%)·Pretendard 600 정체로 통일하고 실제 face 사용을 HTML·독립 SVG·PDF에서 검토한다. CM 이득은 성립 조건을 확인한 $2R_{SS}$ 반회로를 본풀이에 앞세우고 테일 저항 유도는 보충으로 분리한다. 부하 불일치·거울 결합·원문 지정 방법의 예외는 PROFILE CIRCUIT-02를 따른다.
-
-**이득의 계산 순서:** PROFILE GAIN-01에 따라 단별 로딩을 포함한 연쇄 곱이 성립하는지 판단한다. 성립하면 목표 전달비를 중간 노드 기준의 곱으로 먼저 쓰고 각 항을 채운다. 귀환 문항은 포트 역할과 복제 종단부터 읽고, 바로 읽히는 재사용 저항을 항 계산 전에 둔다. 병렬 전류 입력이 노턴 등가로 분리되면 $v_{\mathrm{Th}}=I_{in}R_p$로 놓고 $R_p$에 테브난 전압 기준 이득을 곱한다. 실제 입력 노드까지의 분압은 그 이득에 포함하고 $R_{in,\mathrm{open}}$은 별도로 구한다. 귀환율의 측정 조건과 기준 방향은 해당 식 앞에 놓는다. $G_m$·$R_{out}$ 경로의 적용 조건과 저작 표지는 [저작 규칙](references/authoring.md#전압이득의-계산-순서)을 따른다.
-
-**전압 이득에서 부하 전류 계산:** 원문이 방법을 지정하지 않고 부하 양단의 전압 이득을 바로 구할 수 있으면, 적용한 전압 이득 공식을 먼저 보인 뒤 같은 부하 저항으로 나눈다. 직렬 가지라면 가지 전체의 전압과 저항을 사용한다. 단별 이득은 부호가 포함된 노드 전압비로 쓰고, 회로 연결이 드러나는 병렬저항을 이득식에 유지한다. 이득에 필요하지 않고 다른 회로 상태에서 구하는 임피던스는 이득 계산 뒤에 둔다. [저작 규칙](references/authoring.md#전압이득의-계산-순서)의 예를 따른다.
-
-**귀환 이득과 레이저 출력저항:** 전체 전달비는 PROFILE NOTATION-01의 $A_{\mathrm{open}}$, $A_{\mathrm{closed}}$와 단위를 사용한다. 시험전압으로 루프 이득을 구할 때는 주입점부터 귀환점까지 부호 있는 노드 전압비를 곱하고, 그 결과를 폐루프 이득의 분모 $1+\cdots$에 직접 넣는다. $K$와 $A_{\mathrm{open}}$을 따로 구한 문항은 분모에 $1+KA_{\mathrm{open}}$을 쓴다. 레이저를 직렬로 감지하는 회로의 출력저항은 [귀환 저작 규칙](references/authoring.md#귀환-이득과-레이저-출력저항)의 부하 조건과 식을 따른다.
+**개인 풀이 규칙은 브리프에서 읽는다:** 기본 근사·회로 표기(CIRCUIT-01·CIRCUIT-02·NOTATION-01), 이득 계산 순서(GAIN-01), 전압 이득에서 부하 전류, 귀환 이득·레이저 출력저항 같은 규칙 본문은 이 파일에 다시 적지 않는다. 규칙 카드 레지스트리(`../ec2-review-pack/references/solution-style/registry.json`)가 있으면 extract가 문항 표면 기호로 잘라 둔 `BUCKET/style-briefs/pN.md`(작성자)와 `BUCKET/style-briefs/reviewer.md`(내용 리뷰어)가 그 문항에 켜진 카드만 담는다. 레지스트리가 없는 저장소에서는 PROFILE 전체를 읽는다. 해설 HTML에 적용하는 형식은 [전압이득의 계산 순서](references/authoring.md#전압이득의-계산-순서)와 [귀환 이득과 레이저 출력저항](references/authoring.md#귀환-이득과-레이저-출력저항)을 따른다.
 
 **표시 제목:** 대상 팩 `.assets/display-titles.json`의 workbook ID별 짧은 제목을 사용한다. 없다면 검토 전에 선정된 ID 전체의 맵을 작성한다. 값에는 `P<n>.` 접두사나 Fig 번호를 넣지 않고 목차·본문·MD에서 생성기가 붙이는 `P<n>. 짧은 제목`을 사용한다. 원본 문제은행 제목과 출처는 유지한다. 맵 변경은 입력 해시를 바꾸므로 기존 승인을 재사용하지 않는다.
 
@@ -52,9 +46,10 @@ PDF에 실을 회로·판단·계산·답은 [저작 규칙의 단일 원고 예
 
 - `SKILL` = 이 파일이 있는 폴더(`.claude/skills/ec2-problem-explain`)의 절대 경로
 - `REPO` = 이 checkout의 저장소 루트 절대 경로
-- `PROFILE` = `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md`의 실제 절대 경로. 작성자·내용 리뷰어가 필수로 읽고 `source.json.learning_style` snapshot과 대조한다.
+- `PROFILE` = `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md`의 실제 절대 경로. `source.json.learning_style` snapshot이 이 파일의 바이트를 고정한다. 레지스트리가 있으면 이 파일은 카드에서 컴파일된 산출물이며(직접 수정 금지) 작성자·내용 리뷰어는 전체 대신 아래 문항별 브리프를 읽는다. 레지스트리가 없으면 작성자·내용 리뷰어가 PROFILE을 필수로 읽는다.
 - `RUN` = `<scratchpad>/ec2-problem-explain/<실행ID>` (실행ID 예: `1007-20261013-1530`). 매번 새로 정하며, 없거나 빈 폴더여야 한다.
 - `BUCKET` = `RUN/review-<range>-<slug>/` (팩마다 하나, extract가 만든다)
+- 레지스트리가 있으면 extract가 `BUCKET/style-routing.json`(문항별 신호·활성 규칙·`auto_not_applicable`), `BUCKET/style-briefs/pN.md`(문항 `pN` 작성자용), `BUCKET/style-briefs/reviewer.md`(팩 전체 내용 리뷰어용)를 함께 만든다.
 - 셸 상태는 Bash 호출 사이에 이어지지 않는다. 아래 명령의 `$SKILL`, `$RUN`, `$REPO`, `$BUCKET`은 실행할 때마다 실제 절대 경로로 바꿔 쓰거나, 같은 셸 호출에서 `SKILL=…; RUN=…; REPO=…;`로 먼저 설정한다. `RUN=… python3 … "$RUN"`처럼 인자 확장과 같은 명령 앞에 설정하지 않는다. `cd`는 쓰지 않고 파일도 절대 경로로 넘긴다.
 
 CLI는 [scripts/epe_cli.py](scripts/epe_cli.py) 하나이며 `extract`, `build`, `check`, `publish`, `rerender` 및 선택 실험용 `select-lab` 명령이 있다. 설명은 에이전트가 저작한다. CLI만 실행하면 풀이가 자동으로 써지지 않는다.
@@ -69,14 +64,14 @@ CLI는 [scripts/epe_cli.py](scripts/epe_cli.py) 하나이며 `extract`, `build`,
    python3 -c "import sympy; print(sympy.__version__)" || pip3 install --user --break-system-packages sympy
    ```
 
-4. `PROFILE`을 실제로 읽는다. extract는 현재 명세의 원본 바이트 snapshot을 필수로 저장한다. 누락·변경은 새 저작/검토 대상이며 구버전 검토로 대체하지 않는다.
+4. `PROFILE` snapshot을 확인한다. extract는 현재 명세의 원본 바이트 snapshot을 필수로 저장한다. 누락·변경은 새 저작/검토 대상이며 구버전 검토로 대체하지 않는다. 규칙 카드만 고치고 `python3 workbook/learning_style.py build --repo "$REPO"`를 돌리지 않아 카드와 PROFILE이 어긋나면 extract·check·publish가 `LearningStyleError`(동기화 불일치)로 멈춘다. 이 경우 build로 다시 컴파일한 뒤 extract부터 다시 한다.
 
 ### 1. extract
 ```bash
 python3 "$SKILL/scripts/epe_cli.py" extract --repo "$REPO" --target 1007 --run "$RUN"
 ```
 - `--target`은 인자 그대로(`1007`, `0923-1002`), 인자가 없으면 `--target`을 뺀다.
-- 팩마다 `BUCKET/source.json`, 빈 `explanations/`, 빈 `evidence/`가 생기고 `RUN/run.json`에 목록이 남는다. 출력의 `extract: …/source.json` 줄이 팩 목록이다.
+- 팩마다 `BUCKET/source.json`, 빈 `explanations/`, 빈 `evidence/`가 생기고 `RUN/run.json`에 목록이 남는다. 출력의 `extract: …/source.json` 줄이 팩 목록이다. 레지스트리가 있으면 `style-routing.json`과 `style-briefs/`도 생긴다. 이 파일들은 고치지 않는다(build가 다시 계산해 다르면 멈춘다).
 - 새 팩의 `.assets/selection.json`은 ID·순서와 메타데이터를 검증하고 원본 해시에 포함한다. 핵심/추가·소문항 묶음 수·추정 시간은 selection.json에 보관하고 해설 HTML·동반 MD에는 학습량 행을 출력하지 않는다. PDF 표시는 기존 PDF 정책을 따른다. 저작자가 제목이나 원문에 중복 삽입하지 않는다. 참고 풀이가 없는 source의 reference_steps/reference_answer는 빈 값이며 정상 입력이다.
 - 대상 오류(없음·문제 없는 팩·여러 후보)는 메시지를 그대로 보여 주고 멈춘다. 한 팩만 실패하면(종료 코드 1, stderr에 그 팩) 그 팩을 withheld로 적고 나머지는 계속한다.
 
@@ -95,7 +90,7 @@ python3 "$SKILL/scripts/epe_cli.py" extract --repo "$REPO" --target 1007 --run "
 
 ### 3. 저작 (문항마다 작성자 1명, 병렬)
 - 문항마다 작성자 1명을 **한 메시지에서 병렬로** 띄운다. 위 모델 선택 규칙을 적용한다.
-- 브리프 필수 슬롯: `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 실제 절대 경로, `BUCKET/source.json.learning_style` snapshot, 원문 `subparts` 순서, 간략 `circuit-explanation` 풀이 구역, 회로 위치 표시와 첫 식의 대응, 소문항별 답안 선택 표지, 마지막 sum, 독립 계산 한 행 규칙, 연쇄 곱이면 목표식·재사용 저항·항별 이득 순서와 귀환율의 시험 방향, 규칙별 적용 위치 또는 비적용 이유 보고.
+- 브리프 필수 슬롯: 개인 풀이 규칙으로 `BUCKET/style-briefs/pN.md` 실제 절대 경로(레지스트리가 없으면 `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 실제 절대 경로), `BUCKET/source.json.learning_style` snapshot, 원문 `subparts` 순서, 간략 `circuit-explanation` 풀이 구역, 회로 위치 표시와 첫 식의 대응, 소문항별 답안 선택 표지, 마지막 sum, 독립 계산 한 행 규칙, 연쇄 곱이면 목표식·재사용 저항·항별 이득 순서와 귀환율의 시험 방향, 규칙별 적용 위치 또는 비적용 이유 보고.
 - 브리프에 적을 것: [저작 규칙](references/authoring.md)의 절대 경로를 먼저 읽으라는 지시, `BUCKET/source.json` 경로와 문항 id(`pN`), 그 문항의 `subparts`, 2에서 정한 참고 자료 경로와 쪽, 출력 파일 `BUCKET/explanations/pN.html` 하나(다른 곳에는 쓰지 않는다), 임시 파일은 `RUN/work/pN/`에만.
 - 작성자는 원문·조건·구할 것·그림을 다시 쓰지 않는다(조립기가 md에서 붙인다).
 - 회로 브리프에는 PROFILE `CIRCUIT-02`와 [저작 규칙의 회로 기준](references/authoring.md#회로-배치와-출력저항-표시-기준)을 연결한다. 계산과 함께 측정 접속, 생략 근거, 노드 관계를 확인한다. 선택할 고정 회로와 대상 소문항도 명시한다.
@@ -120,13 +115,13 @@ python3 "$SKILL/scripts/epe_cli.py" select-lab --run "$RUN"
 python3 "$SKILL/scripts/epe_cli.py" build --run "$RUN"
 python3 "$SKILL/scripts/epe_cli.py" check --run "$RUN"
 ```
-- build는 `BUCKET/stage/<id>/`에 발행 위치와 같은 구조로 `문제설명_<range>_<slug>.html`과 `.assets/`의 `문제설명_<range>_<slug>.md`, `figures_…/`, `자료_…/`를 만들고 `BUCKET/stage.json`, `BUCKET/review.json`(모든 검토 `not_run`, `artifact_hashes` 포함)을 새로 쓴다. **다시 build하면 review.json이 초기화되므로 검토 기록은 마지막 build 뒤에 쓴다.**
+- build는 `BUCKET/stage/<id>/`에 발행 위치와 같은 구조로 `문제설명_<range>_<slug>.html`과 `.assets/`의 `문제설명_<range>_<slug>.md`, `figures_…/`, `자료_…/`를 만들고 `BUCKET/stage.json`, `BUCKET/review.json`(모든 검토 `not_run`, `artifact_hashes` 포함)을 새로 쓴다. `learning_style_audit`에는 `style-routing.json`의 `auto_not_applicable` 규칙만 `not_applicable`·`[auto-router] <사유>`로 선채움되고 소문항 `status`는 `not_run`, `reviewer`는 빈 값으로 남는다. **다시 build하면 review.json이 초기화되므로 검토 기록은 마지막 build 뒤에 쓴다.**
 - check는 `BUCKET/machine.json`을 쓰고 `check: machine PASS (수학·화면 검토는 별도)`를 출력해야 한다. 실패 메시지(구역·소문항·수식 구분자·자원·해시)는 담당 작성자에게 되돌리고, 고친 뒤 build부터 다시 한다. 최대 2회, 그래도 남으면 그 팩을 withheld로 보고한다.
 
 ### 6. 검토 기록
 [검토 기록](references/verification.md)을 읽고 네 검토와 `learning_style_audit`의 모든 소문항·규칙 감사를 실제로 수행해 `BUCKET/review.json`에 기록한다.
 - `source_visual`: `workbook/source_pages.py render`로 원본 쪽을 렌더해 문항 조건·그림·소문항과 대조.
-- `content`: 필수 읽기 `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 절대 경로와 `source.json.learning_style`을 브리프에 넣는다. 회로 위치와 첫 식의 대응·한 행에 하나의 식·같은 회로량의 기호 일관성·설명의 간결함과 본문·요약·MD의 답·단위·근사·그림을 대조하고 `learning_style_audit`를 작성한다. 위 모델 선택 규칙을 적용한 별도 리뷰어 1명이 팩의 모든 조각을 읽고 소문항별로 판정한다.
+- `content`: 필수 읽기 `BUCKET/style-briefs/reviewer.md` 절대 경로(레지스트리가 없으면 `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 절대 경로)와 `source.json.learning_style`을 브리프에 넣는다. `[auto-router]`로 선채움된 규칙도 리뷰어가 회로·본문을 보고 비적용이 맞는지 확인하고(틀리면 `applied`와 적용 위치로 고친다), 나머지 활성 규칙을 모두 채운 뒤 소문항 `status`·`reviewer`를 직접 정한다. 회로 위치와 첫 식의 대응·한 행에 하나의 식·같은 회로량의 기호 일관성·설명의 간결함과 본문·요약·MD의 답·단위·근사·그림을 대조하고 `learning_style_audit`를 작성한다. 위 모델 선택 규칙을 적용한 별도 리뷰어 1명이 팩의 모든 조각을 읽고 소문항별로 판정한다.
 - `independent`: 4의 판정을 그대로 옮긴다(evidence 경로는 stage에 복사된 `evidence/`와 같은 이름).
 - `browser`: 메인 에이전트가 stage 폴더를 `python3 -m http.server`로 열고(몇 초 뒤 측정), 네 조합 측정은 헤드리스 Playwright [scripts/epe_browser_check.py](scripts/epe_browser_check.py)로 해요(`playwright`·chromium 필요). 내장 브라우저 창은 목차·pager·테마 토글을 눌러 보는 확인에만 쓰고, 그 페이지의 `document.visibilityState`가 `'visible'`일 때만 결과로 써요. `ERR_CONNECTION_RESET` 같은 연결 끊김은 fail이 아니라 다시 실행해요. evidence에 어느 경로로 확인했는지 적어요.
 - `references`: 실제로 읽은 저장소 자료의 절대 경로와 SHA-256.

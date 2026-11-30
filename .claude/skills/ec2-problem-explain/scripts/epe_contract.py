@@ -111,15 +111,26 @@ def validate_fragment(problem, fragment, *, allow_legacy=True):
     errors.extend(math_errors(root))
     return [f'{problem.id}: {e}' for e in errors]
 
-def initial_reviews(pack, fragments):
-    keys = [f'{p.id}:{s}' for p in pack.problems for s in p.subparts]
+def initial_reviews(pack, fragments, *, routing=None):
+    """Fresh not_run reviews. `routing` (style-routing.json) pre-fills only its auto_not_applicable
+    rules as `[auto-router]` not_applicable; item status/reviewer and every other rule stay empty."""
+    pairs = [(p.id, f'{p.id}:{s}') for p in pack.problems for s in p.subparts]
+    keys = [k for _, k in pairs]
     pending = {'status': 'not_run', 'reviewer': '', 'evidence': ''}
     style_path = next((name for name in pack.inputs
                        if Path(name).as_posix().endswith('/' + pack.learning_style['path'])), None)
     references = [{'path': style_path, 'sha256': pack.learning_style['sha256']}] if style_path else []
+    routed = (routing or {}).get('problems', {})
+
+    def rule_audit(pid, rule):
+        reason = routed.get(pid, {}).get('auto_not_applicable', {}).get(rule)
+        if reason:
+            return {'disposition': 'not_applicable', 'evidence': f'[auto-router] {reason}'}
+        return {'disposition': '', 'evidence': ''}
+
     audit = {'learning_style': pack.learning_style, 'items': {k: {
-        'status': 'not_run', 'reviewer': '', 'rules': {rule: {
-            'disposition': '', 'evidence': ''} for rule in pack.learning_style['rule_ids']}} for k in keys}}
+        'status': 'not_run', 'reviewer': '', 'rules': {rule: rule_audit(pid, rule)
+            for rule in pack.learning_style['rule_ids']}} for pid, k in pairs}}
     return {'review_policy_version': POLICY_VERSION, 'input_hash': payload_hash(pack, fragments),
             'references': references, 'learning_style_audit': audit,
             'source_visual': dict(pending), 'browser': dict(pending),

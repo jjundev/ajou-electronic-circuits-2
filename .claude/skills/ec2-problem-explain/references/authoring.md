@@ -54,7 +54,7 @@
 
 ## 식과 회로
 
-`<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md`와 `source.json.learning_style`을 대조하고 원문 조건을 확인한다. 한 행에 독립 계산 하나를 쓴다. 같은 양의 연속 등식은 유지하고, 긴 관계식은 한 `aligned` 블록에서 줄을 나눈다.
+개인 풀이 규칙은 `BUCKET/style-briefs/pN.md`(이 문항에 켜진 카드만 담은 작성자 브리프)에서 읽는다. 레지스트리가 없어 브리프가 없으면 `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 전체를 읽는다. 어느 쪽이든 `source.json.learning_style` snapshot과 대조하고 원문 조건을 확인한다. 브리프 머리의 자동 비적용 규칙은 이 문항에 해당 신호가 없다는 보수적 판정이므로 카드가 빠져 있다. 그래도 그 성분이 풀이에 나오면 비적용으로 두지 말고 보고한다. 한 행에 독립 계산 하나를 쓴다. 같은 양의 연속 등식은 유지하고, 긴 관계식은 한 `aligned` 블록에서 줄을 나눈다.
 
 ### 회로 배치와 출력저항 표시 기준
 
