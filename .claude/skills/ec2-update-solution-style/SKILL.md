@@ -65,10 +65,22 @@ RECORD에는 다음을 보관한다.
 
 원본 파일이 나중에 없어져도 근거 기록을 읽을 수 있게 하되, 당시 관찰과 나중의 재확인을 구분한다. 기록은 근거 보관용이며 별도 규칙 원본으로 사용하지 않는다. 카드 본문이 아니라 `registry.json`의 `history_refs`로 RECORD를 연결한다.
 
+## 브리프 크기 예산
+
+워커가 읽는 명세 조각이 커지지 않도록 `workbook/tests/test_learning_style.py`가 다음 예산을 검사한다.
+
+| 대상 | 예산 |
+|---|---|
+| 컴파일 PROFILE(`solution-style.md`) | 48,000 B 미만 |
+| MOS 문항 author 브리프(`compile_problem_brief`, DC 캐스코드 예) | 20,000 B 미만 |
+| svg 표면 브리프(`RUN/style-brief-svg.md`) | 8,000 B 미만 |
+
+갱신이 예산을 넘기면 카드 문장을 줄이거나, 특정 신호·표면에만 필요한 내용을 새 서브카드로 나눠 `signals`·`surfaces`를 맞춘다. 그래도 넘치면 초과 크기와 이유를 보여 주고 사용자에게 예산 상향 승인을 받는다. 테스트의 예산 숫자를 말없이 올리지 않는다.
+
 ## 검증과 완료
 
 - `python workbook/learning_style.py lint --repo <REPO>`가 `style lint PASS`이고, `workbook.learning_style.read_style(Path(REPO))`가 규칙 ID와 현재 snapshot을 오류 없이 돌려주는지 확인한다(카드와 PROFILE이 어긋나면 실패한다).
-- `python -B -m pytest -p no:cacheprovider workbook/tests/test_learning_style.py -q`를 실행한다. 카드·라우팅 표면을 바꿨으면 `.claude/skills/ec2-review-pack/tests/test_skill_files.py`도 실행한다. 문서의 로컬 상대 링크도 확인한다.
+- `python -B -m pytest -p no:cacheprovider workbook/tests/test_learning_style.py -q`를 실행한다. 카드·라우팅 표면을 바꿨으면 `.claude/skills/ec2-review-pack/tests/test_skill_files.py`도 실행한다. 문서의 로컬 상대 링크도 확인한다. 이 테스트는 원래 14개 규칙 ID의 순서(`UNIT-01`…`FREQ-02`)만 고정하므로 끝에 덧붙인 새 규칙은 통과한다.
 - diff를 읽어 무관한 내용·문제 조건·원본 손풀이가 변경되지 않았는지 확인한다. 근거 없는 일반화와 질문 미응답 항목의 반영 여부를 다시 확인한다.
 - 최종 보고: 반영/유지한 규칙·카드와 이유, 보류 항목, 수정한 카드·PROFILE·RECORD 링크, 검증 결과. 수정이 없으면 그 이유를 말한다.
 - 명세 바이트가 바뀌면 이전 개인화 검토는 새 발행에 재사용할 수 없다. 과거 산출물을 자동 변경하거나 검토 승인·해시를 새 명세에 맞춘 것처럼 덮어쓰지 않는다.

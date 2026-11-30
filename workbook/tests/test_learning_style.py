@@ -305,6 +305,12 @@ def test_lint_pins_card_line_limit_at_35_with_valid_registry(tmp_path):
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+# 브리프 크기 예산(ec2-update-solution-style SKILL.md '브리프 크기 예산'). 초과하면 카드를 줄이거나 나누고,
+# 예산 상향은 사용자 승인 없이 하지 않는다.
+COMPILED_BUDGET = 48_000
+MOS_AUTHOR_BRIEF_BUDGET = 20_000
+SVG_BRIEF_BUDGET = 8_000
+BUDGET_HINT = '카드를 줄이거나 나누고, 예산 상향은 사용자 승인 후에만'
 EXPECTED_FOURTEEN_IDS = [
     'UNIT-01', 'CALC-01', 'CALC-02', 'CIRCUIT-01', 'CIRCUIT-02',
     'GAIN-01', 'DEGEN-01', 'SCALE-01', 'BIAS-01', 'NOTATION-01',
@@ -316,9 +322,12 @@ def test_real_repo_registry_passes_lint_and_preserves_fourteen_rule_ids():
     assert has_registry(REPO_ROOT) is True
     assert lint_style(REPO_ROOT) == []
     snap = read_style(REPO_ROOT)
-    assert snap['rule_ids'] == EXPECTED_FOURTEEN_IDS
+    # 원래 14개 규칙의 ID와 순서는 고정, 새 규칙은 끝에 덧붙일 수 있다(ec2-update-solution-style).
+    assert snap['rule_ids'][:14] == EXPECTED_FOURTEEN_IDS
+    assert len(snap['rule_ids']) == len(set(snap['rule_ids']))
     compiled_bytes = (REPO_ROOT / STYLE_PATH).read_bytes()
-    assert len(compiled_bytes) < 48_000
+    assert len(compiled_bytes) < COMPILED_BUDGET, (
+        f'컴파일 명세 예산 {COMPILED_BUDGET:,} B 초과: {len(compiled_bytes):,} B ({BUDGET_HINT})')
     assert '위치 표시 예외' in compiled_bytes.decode('utf-8')
 
 
@@ -335,7 +344,9 @@ def test_router_excludes_freq_on_dc_cascode_and_keeps_core_rules():
     assert set(route['auto_not_applicable']) == {'FREQ-01', 'FREQ-02'}
     brief = compile_problem_brief(REPO_ROOT, route, role='author', problem_label='p1 (P9.14)')
     assert 'freq-01' not in brief and 'freq-02' not in brief
-    assert len(brief.encode('utf-8')) < 20_000
+    size = len(brief.encode('utf-8'))
+    assert size < MOS_AUTHOR_BRIEF_BUDGET, (
+        f'MOS 문항 author 브리프 예산 {MOS_AUTHOR_BRIEF_BUDGET:,} B 초과: {size:,} B ({BUDGET_HINT})')
 
 
 def test_router_includes_freq_on_multichapter_exam_or_capacitor_symbol():
@@ -379,7 +390,8 @@ def test_surface_brief_svg_contains_only_svg_cards():
     assert 'freq-01' not in svg_brief
     assert 'unit-01' not in svg_brief
     svg_bytes = len(svg_brief.encode('utf-8'))
-    assert svg_bytes < 8_000, f'svg 표면 브리프 예산 8,000 B 초과: {svg_bytes} B (카드를 줄이거나 나누고, 예산 상향은 사용자 승인)'
+    assert svg_bytes < SVG_BRIEF_BUDGET, (
+        f'svg 표면 브리프 예산 {SVG_BRIEF_BUDGET:,} B 초과: {svg_bytes:,} B ({BUDGET_HINT})')
 
 
 def test_router_freq_from_spice_capacitor_and_signals_are_sorted():
