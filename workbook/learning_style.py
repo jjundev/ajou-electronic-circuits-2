@@ -32,8 +32,12 @@ AUTO_NA_SIGNALS = (None, 'numeric', 'freq')
 REQUIRED_CARD_SLOTS = ('- **조건:**', '- **규칙:**', '- **패턴:**', '- **검수:**')
 FORBIDDEN_CARD_MARKERS = ('- **관찰:**', '- **확신도:**', '## 변경 이력', '## 내부 리뷰어 부록')
 CARD_TOP_HEADING = re.compile(r'^ {0,3}#{1,3}(?:[ \t]|$)')
-COMPILED_HEADER = f'<!-- AUTO-GENERATED FROM {REGISTRY_PATH} — DO NOT EDIT DIRECTLY -->\n'
+# 첫 줄에 나머지 본문의 sha256을 적어, 본문을 손으로 고쳤는지(해시 불일치) 카드가 바뀌었는지 구별한다.
+COMPILED_HEADER_PREFIX = f'<!-- AUTO-GENERATED FROM {REGISTRY_PATH} — DO NOT EDIT DIRECTLY — sha256:'
+COMPILED_HEADER = re.compile(re.escape(COMPILED_HEADER_PREFIX) + r'([0-9a-f]{64}) -->')
 SYNC_ERROR = '규칙 카드와 solution-style.md 동기화 불일치: build 필요'
+EDITED_ERROR = ('solution-style.md를 직접 고쳤어요(규칙 카드와 동기화 불일치): '
+                '변경을 카드로 옮긴 뒤 build')
 
 # 문항 라우터: 표면 기호만 보고, 애매하면 켠다(미탐 0 우선). 끄는 규칙은 auto_na_signal이 있는 것뿐이다.
 AUTO_NA_REASONS = {
@@ -199,7 +203,7 @@ def read_style(repo: Path) -> StyleSnapshot:
     except (OSError, UnicodeError) as exc:
         raise LearningStyleError(f'개인 명세를 읽을 수 없어요: {STYLE_PATH}: {exc}') from exc
     if has_registry(repo) and data != build_style_markdown(repo).encode('utf-8'):
-        raise LearningStyleError(SYNC_ERROR)
+        raise LearningStyleError(_drift_error(data))
 
     rule_ids = _rule_ids(source)
     if not rule_ids:
@@ -400,21 +404,40 @@ def lint_style(repo: Path, *, check_compiled: bool = True) -> list[str]:
             errors.append(f'{STYLE_PATH}: 심볼릭 링크가 아닌 정규 파일이어야 해요')
         elif not out.is_file():
             errors.append(f'{STYLE_PATH}: 컴파일된 명세 없음: build 필요')
-        elif out.read_bytes() != built.encode('utf-8'):
-            errors.append(SYNC_ERROR)
+        else:
+            data = out.read_bytes()
+            if data != built.encode('utf-8'):
+                errors.append(_drift_error(data))
     return errors
+
+
+def _compiled_unedited(data: bytes) -> bool:
+    """컴파일 산출물이 첫 줄에 적힌 자기 본문 해시와 맞는지 본다(CRLF 체크아웃은 LF로 보고 비교)."""
+    try:
+        text = data.decode('utf-8').replace('\r\n', '\n')
+    except UnicodeError:
+        return False
+    header, sep, body = text.partition('\n')
+    match = COMPILED_HEADER.fullmatch(header)
+    return bool(sep and match and match.group(1) == hashlib.sha256(body.encode('utf-8')).hexdigest())
+
+
+def _drift_error(data: bytes) -> str:
+    """컴파일 파일을 직접 고친 경우와 카드만 바뀐 경우를 다른 문구로 알린다."""
+    return SYNC_ERROR if _compiled_unedited(data) else EDITED_ERROR
 
 
 def build_style_markdown(repo: Path) -> str:
     """레지스트리 순서대로 머리말·카드·근거 링크를 이어 붙인 LF 마크다운을 만든다."""
     registry = load_registry(repo)
-    parts = [COMPILED_HEADER, _read_card_source(repo, registry['preamble']).rstrip('\n') + '\n', '\n## 적용 규칙\n']
+    parts = [_read_card_source(repo, registry['preamble']).rstrip('\n') + '\n', '\n## 적용 규칙\n']
     for rule in registry['rules']:
         parts.append(_rule_block(repo, rule, rule['cards']))
         refs = list(dict.fromkeys(ref for card in rule['cards'] for ref in card['history_refs']))
         if refs:
             parts.append('\n' + ''.join(f'- [근거 기록](../../../../{ref})\n' for ref in refs))
-    return ''.join(parts).rstrip('\n') + '\n'
+    body = ''.join(parts).rstrip('\n') + '\n'
+    return f"{COMPILED_HEADER_PREFIX}{hashlib.sha256(body.encode('utf-8')).hexdigest()} -->\n" + body
 
 
 def _rule_block(repo: Path, rule: StyleRule, cards: list[StyleCard]) -> str:
@@ -645,14 +668,24 @@ def compile_surface_brief(repo: Path, surface: Literal['note', 'svg']) -> str:
     return body.rstrip('\n') + '\n'
 
 
-def write_compiled_style(repo: Path) -> Path:
-    """카드 lint를 통과한 경우에만 solution-style.md를 정규 파일로 다시 쓴다."""
+def write_compiled_style(repo: Path, *, force: bool = False) -> Path:
+    """카드 lint를 통과한 경우에만 solution-style.md를 정규 파일로 다시 쓴다.
+
+    기존 파일이 자기 머리말 해시와 맞지 않으면(직접 수정) force 없이는 덮어쓰지 않는다.
+    """
     repo = Path(repo)
     errors = lint_style(repo, check_compiled=False)
     if errors:
         raise LearningStyleError('규칙 카드 lint 실패:\n' + '\n'.join(errors))
     text = build_style_markdown(repo)
     out = repo / STYLE_PATH
+    if not force and out.is_file() and not out.is_symlink():
+        data = out.read_bytes()
+        if data != text.encode('utf-8') and not _compiled_unedited(data):
+            raise LearningStyleError(
+                f'{STYLE_PATH}를 직접 고쳤어요(머리말 해시 불일치·없음): 덮어쓰지 않았어요. '
+                '바뀐 규칙 문장을 solution-style/cards/의 카드로 옮긴 뒤 build하거나, '
+                '직접 고친 내용을 버리려면 build --force')
     if out.is_symlink():
         out.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -727,6 +760,8 @@ def main() -> int:
     lint_parser.add_argument('--repo', type=Path, required=True)
     build_parser = subparsers.add_parser('build')
     build_parser.add_argument('--repo', type=Path, required=True)
+    build_parser.add_argument('--force', action='store_true',
+                              help='solution-style.md를 직접 고친 내용을 버리고 카드에서 다시 쓴다')
     surface_parser = subparsers.add_parser('compile-surface')
     surface_parser.add_argument('--repo', type=Path, required=True)
     surface_parser.add_argument('--surface', choices=sorted(SURFACE_BRIEFS), required=True)
@@ -744,7 +779,7 @@ def main() -> int:
                 raise LearningStyleError('\n'.join(errors))
             print('style lint PASS')
         elif args.command == 'build':
-            print(f'style build: {write_compiled_style(args.repo)}')
+            print(f'style build: {write_compiled_style(args.repo, force=args.force)}')
         elif args.command == 'snapshot':
             snapshot = read_style(args.repo)
             args.out.parent.mkdir(parents=True, exist_ok=True)

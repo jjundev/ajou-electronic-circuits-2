@@ -64,7 +64,7 @@ CLI는 [scripts/epe_cli.py](scripts/epe_cli.py) 하나이며 `extract`, `build`,
    python3 -c "import sympy; print(sympy.__version__)" || pip3 install --user --break-system-packages sympy
    ```
 
-4. `PROFILE` snapshot을 확인한다. extract는 현재 명세의 원본 바이트 snapshot을 필수로 저장한다. 누락·변경은 새 저작/검토 대상이며 구버전 검토로 대체하지 않는다. 규칙 카드만 고치고 `python3 workbook/learning_style.py build --repo "$REPO"`를 돌리지 않아 카드와 PROFILE이 어긋나면 extract·check·publish가 `LearningStyleError`(동기화 불일치)로 멈춘다. 이 경우 build로 다시 컴파일한 뒤 extract부터 다시 한다.
+4. `PROFILE` snapshot을 확인한다. extract는 현재 명세의 원본 바이트 snapshot을 필수로 저장한다. 누락·변경은 새 저작/검토 대상이며 구버전 검토로 대체하지 않는다. 규칙 카드만 고치고 `python3 workbook/learning_style.py build --repo "$REPO"`를 돌리지 않아 카드와 PROFILE이 어긋나면 extract·check·publish가 `LearningStyleError`(동기화 불일치)로 멈춘다. 이 경우 build로 다시 컴파일한 뒤 extract부터 다시 한다. 메시지가 "solution-style.md를 직접 고쳤어요"이면 PROFILE을 손으로 고친 것이라 build가 덮어쓰지 않고 멈춘다: 바뀐 문장을 ec2-update-solution-style 절차로 카드에 옮긴 뒤 build한다.
 
 ### 1. extract
 ```bash

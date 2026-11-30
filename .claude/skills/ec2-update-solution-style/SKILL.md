@@ -54,6 +54,8 @@ python workbook/learning_style.py lint --repo <REPO>   # style lint PASS 확인
 
 `build`가 PROFILE을 다시 쓰고, `lint`는 레지스트리 스키마·카드 규격·`history_refs` 존재·PROFILE과 카드의 바이트 일치를 검사한다. 실패하면 메시지대로 카드나 레지스트리를 고친 뒤 두 명령을 다시 실행한다.
 
+PROFILE 첫 줄 머리말에는 본문의 `sha256:`이 들어 있다. 누군가 PROFILE을 직접 고쳐 이 해시가 맞지 않으면 `read_style`·`lint`는 "직접 고쳤어요(…동기화 불일치)"로 알리고 `build`는 PROFILE을 덮어쓰지 않고 멈춘다. 이때 PROFILE의 바뀐 문장을 해당 카드로 옮긴 뒤 `build`한다. 직접 고친 내용을 버려도 된다고 사용자가 확인한 경우에만 `build --repo <REPO> --force`를 쓴다. 카드만 바뀐 경우("동기화 불일치: build 필요")는 그냥 `build`하면 된다.
+
 RECORD에는 다음을 보관한다.
 
 - 입력 파일명·SHA-256·페이지 수/검토 쪽수와 필요한 경우 현재 경로. 원본은 이동하거나 저장소에 복사하지 않는다. 파일에 접근하지 못하면 해시를 추정하지 않는다.
