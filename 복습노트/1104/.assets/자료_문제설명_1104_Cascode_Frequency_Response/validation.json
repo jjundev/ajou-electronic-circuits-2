@@ -1,10 +1,10 @@
 {
   "review_policy_version": "problem-explain-2026-10-21-learning-style",
-  "input_hash": "0933fe55f2346bcd3b4e3456d612599bb2958cd285aa1a1407ca461a7109d7b1",
+  "input_hash": "4915ae11f7b598adbfee67535796816b312eaa1d2d9a66068ac669a79a21cf35",
   "references": [
     {
       "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-electronic-circuits-2\\.claude\\skills\\ec2-review-pack\\references\\solution-style.md",
-      "sha256": "4531ebf23b0862af97aa04cbe926582e83715fa4d0a49148f2064311ef0bc608"
+      "sha256": "12e8c1c65b2457371ae4ad752150fedce5a965eb8d0d5073df250bc07d119de3"
     },
     {
       "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-electronic-circuits-2\\.claude\\skills\\ec2-problem-explain\\references\\authoring.md",
@@ -54,7 +54,7 @@
   "learning_style_audit": {
     "learning_style": {
       "path": ".claude/skills/ec2-review-pack/references/solution-style.md",
-      "sha256": "4531ebf23b0862af97aa04cbe926582e83715fa4d0a49148f2064311ef0bc608",
+      "sha256": "12e8c1c65b2457371ae4ad752150fedce5a965eb8d0d5073df250bc07d119de3",
       "rule_ids": [
         "UNIT-01",
         "CALC-01",
@@ -199,39 +199,43 @@
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
+        "reviewer": "Antigravity reviewer (FREQ-01/02 update)",
         "rules": {
           "CALC-01": {
             "disposition": "applied",
-            "evidence": "ZB·Zπ를 먼저 정의하고 β를 포함한 정확식·영점/극점을 조립한다."
+            "evidence": "저주파 R_out, 가지 임피던스 Z_B·Z_pi, 치환식, 영점/두 극점을 한 행씩 분리해 최종 유리함수로 조립한다."
           },
           "CIRCUIT-01": {
             "disposition": "applied",
-            "evidence": "출력 이미터에서 베이스 저항과 베이스-컬렉터 용량이 연결된 가지를 분리한다."
+            "evidence": "출력 이미터에서 베이스–접지(X–0) 가지와 베이스–이미터(X–Y) 가지를 분리해 정의한다."
           },
           "CIRCUIT-02": {
             "disposition": "applied",
-            "evidence": "입력 영점과 컬렉터 접지, Cμ와 Cπ의 다른 가지, 출력 시험 점과 방향이 원문과 대응한다."
+            "evidence": "입력 영점, 컬렉터 교류 접지, C_mu·C_pi 위치, 출력 시험 단자와 전류 방향이 원문과 대응한다."
           },
           "DEGEN-01": {
-            "disposition": "applied",
-            "evidence": "vπ=vb−vt를 선언해 i_t의 부호와 유한 rπ를 사용한다."
+            "disposition": "not_applicable",
+            "evidence": "KCL 연립이나 제어전압 축퇴 전개 대신 이미터 팔로워 DC 출력저항 공식의 가지 임피던스 치환(FREQ-01 경로 B)으로 푼다."
           },
           "NOTATION-01": {
             "disposition": "applied",
-            "evidence": "vπ, vt, it 및 두 극과 영점 기호를 구분했다."
+            "evidence": "r_pi, g_m, Z_B, Z_pi, omega_z, omega_B, omega_pi 기호를 일관되게 표기하고 가지 임피던스 의미를 명시했다."
           },
           "EXPLAIN-01": {
             "disposition": "applied",
-            "evidence": "㉠ 베이스의 두 임피던스→㉡ 시험전류→식과 선도 순으로 문제의 두 요구에 답한다."
+            "evidence": "기생 용량 표→㉠ 저주파 공식·가지 임피던스→㉡ 임피던스 치환·통분→영점·극점과 선도 순으로 중복 없이 연결한다."
           },
           "CORRECT-01": {
             "disposition": "applied",
-            "evidence": "정해지지 않은 코너 순서를 일반화하지 않고 가능한 두 방향을 명시한다."
+            "evidence": "근사 꼴(≈)과 정확식(=)을 구분하고, 정해지지 않은 코너 순서를 일반화하지 않고 두 경우의 기울기를 명시한다."
           },
           "FREQ-01": {
-            "disposition": "not_applicable",
-            "evidence": "Cpi와 Cmu 두 독립 커패시터를 포함한 2차 회로이며 Zout(inf)=0이므로 1차 극한·시정수 공식 예외에 해당해 임피던스 합성·KCL로 푼다."
+            "disposition": "applied",
+            "evidence": "커패시터 2개 및 Z_out(inf)=0이므로 경로 A 대신 경로 B(DC 공식→Z_B·Z_pi 가지 의미 명시→임피던스 치환·통분)를 적용했다."
+          },
+          "FREQ-02": {
+            "disposition": "applied",
+            "evidence": "BJT 기생 용량 단자 표(C_pi: X–Y, C_mu: X–0, C_CS: ~~0–0~~)를 본문 앞에 표시했다."
           },
           "UNIT-01": {
             "disposition": "not_applicable",
@@ -251,11 +255,7 @@
           },
           "GAIN-01": {
             "disposition": "not_applicable",
-            "evidence": "이득을 구하지 않고 출력 주파수 의존성을 구한다."
-          },
-          "FREQ-02": {
-            "disposition": "not_applicable",
-            "evidence": "BJT 이미터 팔로워 문항이므로 MOS 기생 용량 단자 표 규칙은 적용하지 않는다."
+            "evidence": "전압이득이 아니라 출력 임피던스 주파수 응답을 구한다."
           }
         }
       },
@@ -393,11 +393,11 @@
   "browser": {
     "status": "pass",
     "reviewer": "Playwright headless (epe_browser_check.py)",
-    "evidence": "epe_browser_check.py 4조합(1280x900/375x812 x light/dark) pass=true, topics=5, katex=176(errors=0), rawDollar=false, sumsInPanel=5, mathPan=0, hScroll=[], panelOverflow=[], spacingErrors=[], consoleErrors=[]."
+    "evidence": "epe_browser_check.py 4조합(1280x900/375x812 x light/dark) pass=true, topics=5, katex=196(errors=0), rawDollar=false, sumsInPanel=5, mathPan=0, hScroll=[], panelOverflow=[], spacingErrors=[], consoleErrors=[]."
   },
   "content": {
     "status": "pass",
-    "reviewer": "Antigravity reviewer (FREQ-01 update)",
+    "reviewer": "Antigravity reviewer (FREQ-01/02 update)",
     "evidence": "stage HTML, MD, 회로 위치와 근사 조건, 소문항별 최종 식과 요약을 대조했다.",
     "items": {
       "p1:main": {
@@ -412,8 +412,8 @@
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "Codex parent reviewer (different from the fragment author)",
-        "evidence": "Yb=1/Rb+sCμ, Yπ=1/rπ+sCπ일 때 Zout=(Yb+Yπ)/(Yb(Yπ+gm))으로 참고식에 일치한다. 첫 꺾임에 따라 기울기가 달라지고 최종 -20 dB/dec다. 그림 위치-첫 식과 HTML/MD/요약의 표기·조건을 대조했다."
+        "reviewer": "Antigravity reviewer (FREQ-01/02 update)",
+        "evidence": "FREQ-02 BJT 기생 용량 단자 표(C_pi: X-Y, C_mu: X-0, C_CS: ~~0-0~~)를 본문 앞에 배치하고, FREQ-01 경로 B에 따라 R_out≈1/g_m+R_B/(beta+1)→R_out=(r_pi+R_B)/(1+g_m r_pi) 출발, Z_B(B-0)·Z_pi(B-E) 가지 임피던스 의미 명시, R_B→Z_B·r_pi→Z_pi·beta→g_m Z_pi 치환 및 통분, 영점/극점·보드 선도까지 KCL 연립 없이 도출했다. HTML/MD/요약 일치 확인."
       },
       "p4:main": {
         "status": "pass",
@@ -451,7 +451,7 @@
         "reviewer": "Codex parent blind derivation (sealed questions and original figures before viewing answers)",
         "method": "symbolic",
         "evidence": "evidence/p3-sympy.py, evidence/p3-result.txt",
-        "conclusion": "Yb=1/Rb+sCμ, Yπ=1/rπ+sCπ일 때 Zout=(Yb+Yπ)/(Yb(Yπ+gm))으로 참고식에 일치한다. 첫 꺾임에 따라 기울기가 달라지고 최종 -20 dB/dec다."
+        "conclusion": "저주파 공식에 Z_B=R_B||(1/sC_mu), Z_pi=r_pi||(1/sC_pi)를 대입한 (Z_pi+Z_B)/(1+g_m Z_pi)가 SymPy KCL 기준식 (r_pi+R_B+s*r_pi*R_B*(C_pi+C_mu))/((1+s*R_B*C_mu)*(beta+1+s*r_pi*C_pi))과 차이 0으로 일치한다. Z_out(0)=(r_pi+R_B)/(beta+1), Z_out(inf)=0."
       },
       "p4:main": {
         "status": "pass",
@@ -483,8 +483,8 @@
     ".assets/figures_문제설명_1104_Cascode_Frequency_Response/p4-svg3-fig-p4-3.svg": "4fed9818b9884051ae555f22b7cf81349741e719a1d6706900467c4d0540a846",
     ".assets/figures_문제설명_1104_Cascode_Frequency_Response/p5-fig-p5-1.svg": "3167ca98b150da6ef7592c4b72fc8747b6a91773d77b257997239fe1fdf5f93b",
     ".assets/figures_문제설명_1104_Cascode_Frequency_Response/p5-svg2-fig-p5-2.svg": "81274a6ee798459e79ea982ed4fc2f7cc47b09cc91fbbd9200cc2cae478c218d",
-    ".assets/문제설명_1104_Cascode_Frequency_Response.md": "ba1ad9df8c46faacbe745adcb1f9474418f534ff23bd4dae759c3b9c2264a72f",
-    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/answer-overlay.json": "98a9252bb4dde0f9d0e226265e5e50e57ba3c098cc1bf4c3f90000df1495dab2",
+    ".assets/문제설명_1104_Cascode_Frequency_Response.md": "098e141d8694aa2ca16760b8971c4673f67b25e06ddc49254f639eede985bd65",
+    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/answer-overlay.json": "f6ce6f38fded0781d6cebaa19d1038584f5298ead0a7103a4db737d43929eeaf",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/evidence/p1-result.txt": "b2e8a376fcf3e4ddfa1be4a1f0b5f672c98c36d770a2d6f187b6a276b868e930",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/evidence/p1-sympy.py": "e2ea4e538dbe8b46fc96e950018e897a568d083afc71f5d90ec9068775f6672c",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/evidence/p2-result.txt": "21672a13ece7f23b5a61f5eec8b0237ab3a7b56218bc7e3bd38120c9de58e103",
@@ -497,11 +497,11 @@
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/evidence/p5-sympy.py": "0c0fe7aff43ebe4d60247fd68105a905c0b9a451f8b8f5a2f6c733de5591e40e",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p1.html": "28164c28a78ea6d42f402d638cdf84ab5b1fcb1dff2faa079e9416df0c79e0fb",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p2.html": "6082a4130fb9b0fcf05562a274d3482f13aa7d9ee25e8f31993c2a6ec75a69f3",
-    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p3.html": "973fe622c808b8d7c32f5c53c8be3559c5aa9ce72bdb14b3c4524f19831f75be",
+    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p3.html": "f91f291bf76b35b165214b3b83a5815c2a0f383ecb82a9a95ae58bef7e20128e",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p4.html": "ca6e609579f89c08cedb358ee1a8601d531a1a0131211b4aa66811c0eebb5526",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/fragments/p5.html": "a58f9c31c5bb2ccc268102ad6a1443768de14eedf8ed870d281f955874b2115a",
     ".assets/자료_문제설명_1104_Cascode_Frequency_Response/template-provenance.json": "df58e3bc22a94c057389598742586ab4ec80b9ad9e584abf4b48f2fc735c4f17",
-    "문제설명_1104_Cascode_Frequency_Response.html": "484fde67df7f1fbf3a3bb660e8f4c002da941dfb09b0d1f65bf2f64853aab2fa",
-    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/manifest.json": "771eb2ba69b38517be474d78102e5ed4ba706ec8c831bc626c0e284a1c8e80eb"
+    "문제설명_1104_Cascode_Frequency_Response.html": "b0e8a60e11692876e2ced85a1fd52a1b4624572d151fda314e86727727b2bdaa",
+    ".assets/자료_문제설명_1104_Cascode_Frequency_Response/manifest.json": "e1392f7aae834a5693cbd5e4ca59717dfcdec58c5a39d7dfe02aaf46276b7388"
   }
 }

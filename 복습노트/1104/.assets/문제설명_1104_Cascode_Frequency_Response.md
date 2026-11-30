@@ -192,31 +192,47 @@ Determine the output impedance of the emitter follower depicted in Fig. 11.90, i
 
 *컬렉터를 교류 접지($V_{CC}$)로 둔 이미터 팔로워 원 회로($Q_1$)에 $C_\mu, C_\pi$를 직접 덧붙인 시험 회로예요.*
 
-㉠ 입력 영점에서 $C_\mu$는 베이스와 접지 사이, $C_\pi$는 베이스와 이미터 사이예요. 두 용량이 서로 다른 가지에 있으므로 KCL을 써요.
+| 기생 용량 | Q₁ |
+|---|---|
+| C<sub>π</sub> | X–Y |
+| C<sub>μ</sub> | X–0 |
+| C<sub>CS</sub> | 0–0 |
+
+입력을 0으로 두고 컬렉터($V_{CC}$)와 기판을 교류 접지(0)로 보면 $C_\pi$는 베이스–이미터(X–Y), $C_\mu$는 베이스–접지(X–0) 사이에 놓이고 $C_{CS}$는 양단이 접지라 소거돼요. 독립 커패시터가 2개이고 고주파에서 $C_\pi\to C_\mu\to 0$으로 출력이 접지에 단락되어 $Z_{out}(\infty)=0$이므로, 1차 극한 공식 대신 저주파 출력저항 공식에 가지 임피던스를 치환해 구해요.
+
+㉠ 커패시터가 없을 때(저주파) 베이스 쪽 저항은 이미터에서 $1/(\beta+1)$배로 작게 보여요. 익숙한 근사 꼴에서 $1/g_m=r_\pi/\beta$, $\beta=g_m r_\pi$로 정확식을 정리해요.
 
 $$
-Z_B=R_B/(1+sR_BC_\mu)
-$$
-
-$$
-Z_\pi=r_\pi/(1+sr_\pi C_\pi)
-$$
-
-㉡ $v_\pi=v_b-v_t$로 두면 베이스에서 나간 전류와 이미터에 들어온 전류는
-
-$$
-v_b/Z_B+v_\pi/Z_\pi=0
-$$
-
-$$
-i_t=-v_\pi(1/Z_\pi+g_m)
+R_{out}\approx\frac{1}{g_m}+\frac{R_B}{\beta+1}
 $$
 
 $$
-\frac{v_t}{i_t}=\frac{Z_B+Z_\pi}{1+g_m Z_\pi}
+R_{out}=\frac{r_\pi+R_B}{\beta+1}=\frac{r_\pi+R_B}{1+g_m r_\pi}
 $$
 
-$\beta=g_m r_\pi$로 두면 영점과 두 극점의 각주파수 크기는
+이제 커패시터를 고려해 두 **가지 임피던스**를 정의해요. 특정 노드에서 본 전체 임피던스가 아니라, 어느 두 노드 사이에 병렬로 걸린 소자들만 묶은 값이에요.
+
+**$Z_B$**는 트랜지스터 쪽을 제외하고 **베이스(X)–교류 접지(0) 사이**에 병렬로 걸린 $R_B$와 $C_\mu$만 묶은 가지 임피던스예요.
+
+$$
+Z_B=R_B\parallel\frac{1}{sC_\mu}=\frac{R_B}{1+sR_BC_\mu}
+$$
+
+**$Z_\pi$**는 **베이스(X)–이미터(Y) 두 단자 사이**에 병렬로 걸린 $r_\pi$와 $C_\pi$만 묶은 가지 임피던스예요.
+
+$$
+Z_\pi=r_\pi\parallel\frac{1}{sC_\pi}=\frac{r_\pi}{1+sr_\pi C_\pi}
+$$
+
+㉡ 저주파 출력저항 공식에서 $R_B\to Z_B$, $r_\pi\to Z_\pi$로 치환해요. 이때 분모의 $\beta=g_m r_\pi$도 상수로 두지 않고 $g_m Z_\pi$로 함께 바뀌어요.
+
+$$
+Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_m Z_\pi}=\frac{\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)+\left(R_B\parallel\dfrac{1}{sC_\mu}\right)}{1+g_m\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)}
+$$
+
+분자·분모에 $(1+sR_BC_\mu)(1+sr_\pi C_\pi)$를 곱해 통분하고 $\beta=g_m r_\pi$로 정리하면 유리함수 꼴이 돼요.
+
+영점과 두 극점의 각주파수 크기는
 
 $$
 \omega_z=\frac{1}{(R_B\parallel r_\pi)(C_\pi+C_\mu)}
@@ -236,11 +252,11 @@ $$
 
 ![영점이 두 극점보다 낮을 때 보드 크기 선도는 저주파 평탄, 영점 이후 상승, 첫 극점 이후 평탄, 둘째 극점 이후 하강합니다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-svg2-fig-p3-2.svg)
 
-*저주파 크기는 $(r_\pi+R_B)/(\beta+1)$예요. 그림은 영점이 먼저인 경우예요. 첫 극점이 영점보다 낮으면 기울기는 차례로 $0,-20,0,-20\;\mathrm{dB/dec}$예요.*
+*저주파 크기는 $(r_\pi+R_B)/(\beta+1)$이고 고주파에서는 $0$으로 떨어져요. 그림은 영점이 먼저인 경우예요. 첫 극점이 영점보다 낮으면 기울기는 차례로 $0,-20,0,-20\;\mathrm{dB/dec}$예요.*
 
 **페이지 요약**
 
-베이스–컬렉터 용량이 추가되면 이미터 출력 임피던스에 두 번째 극점이 생겨요.
+저주파 출력저항 공식에 베이스–접지($Z_B$)와 베이스–이미터($Z_\pi$) 가지 임피던스를 치환해 두 극점을 구해요.
 
 ---
 
