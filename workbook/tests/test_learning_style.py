@@ -273,3 +273,27 @@ def test_lint_rejects_unclosed_code_fence_and_ignores_fenced_headings(tmp_path):
     unclosed = fenced_ok.replace('```\n- **검수:**', '- **검수:**')
     repo_bad = write_registry_repo(tmp_path / 'bad', card_body=unclosed)
     assert any('코드 펜스' in e for e in lint_style(repo_bad, check_compiled=False))
+
+
+def test_lint_pins_card_line_limit_at_35_with_valid_registry(tmp_path):
+    def card_with_lines(total):
+        head = (
+            '#### unit-01: 공학 단위\n'
+            '- **조건:** 수치 계산이 있는 문항.\n'
+            '- **규칙:** 단위를 유지한다.\n'
+            '- **패턴:**\n'
+            '  - ❌ `100e-6 * 5000`\n'
+            '  - ✅ `0.1 mA * 5 kΩ = 0.5 V`\n'
+        )
+        filler = ''.join(f'  - 보충 {n}\n' for n in range(total - 7))
+        body = head + filler + '- **검수:** 단위가 맞는가?\n'
+        assert len(body.splitlines()) == total
+        return body
+
+    over = write_registry_repo(tmp_path / 'over', card_body=card_with_lines(36))
+    errors = lint_style(over, check_compiled=False)
+    assert any('36줄' in e for e in errors)
+    assert not any('max_card_lines' in e for e in errors)
+
+    at_limit = write_registry_repo(tmp_path / 'limit', card_body=card_with_lines(35))
+    assert lint_style(at_limit, check_compiled=False) == []
