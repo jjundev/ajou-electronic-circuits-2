@@ -176,6 +176,15 @@ class TestStyleBriefSlices(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, text)
 
+    def test_role_docs_follow_profile_read(self):
+        # Sliced roles read their style_brief; PROFILE 전체 is only the no-style_brief fallback.
+        for rel in ("SKILL.md", "references/execution-guide.md", "references/delegation.md",
+                    "references/content-rules.md", "references/review-prompt.md", "references/runner-contract.md"):
+            with self.subTest(file=rel):
+                self.assertIn("style_brief", (SKILL / rel).read_text(encoding="utf-8"))
+        svg = (SKILL / "references/delegation.md").read_text(encoding="utf-8")
+        self.assertIn("RUN/style-brief-svg.md", svg)
+
     def test_update_solution_style_edits_cards_not_compiled_profile(self):
         text = (SKILL.parent / "ec2-update-solution-style/SKILL.md").read_text(encoding="utf-8")
         for token in ("solution-style/registry.json", "cards/", "35줄", "- **조건:**", "- **규칙:**",

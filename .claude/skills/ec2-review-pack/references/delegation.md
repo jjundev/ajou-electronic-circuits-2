@@ -27,7 +27,7 @@
 
 snapshot **파일 경로**로 전체 객체를 전달한다. 담당자는 이를 읽고 실제 PROFILE 해시와 대조하며 manifest/source에 객체 전체를 넣는다. 경로만 받았다는 이유로 규칙·원문·참조 자료를 읽지 않아도 되는 것은 아니다.
 
-작성·내용/개인화 감사 브리프에는 execution-guide의 `기본 근사와 회로 표기`, `전압이득의 계산 순서`, `확정한 문제 해설 형식`, `본문과 페이지 요약의 계약`, `수치 표시`, `HTML 가독성 생성·검사`도 읽을 범위로 포함한다. 이 공통 계약은 단계 밖에 있다는 이유로 누락하지 않는다. PROFILE 전체와 원문 조건을 유지한다.
+작성·내용/개인화 감사 브리프에는 execution-guide의 `기본 근사와 회로 표기`, `전압이득의 계산 순서`, `확정한 문제 해설 형식`, `본문과 페이지 요약의 계약`, `수치 표시`, `HTML 가독성 생성·검사`도 읽을 범위로 포함한다. 이 공통 계약은 단계 밖에 있다는 이유로 누락하지 않는다. 풀이 명세(브리프에 `style_brief`가 있으면 `RUN/style-brief-note.md` 전부, 없으면 PROFILE 전체)와 원문 조건을 유지한다.
 
 ## 역할과 산출
 
@@ -40,7 +40,7 @@ snapshot **파일 경로**로 전체 객체를 전달한다. 담당자는 이를
 | 개인화 감사자 | review-prompt의 감사 계약, PROFILE, manifest·전체 토픽 | 브리프 `audit_output`과 `report` |
 | 내용 리뷰어 | review-prompt 전체·원문 근거·선발 기록 | 전체 감사 재검토, 브리프 `report` |
 | 브라우저 QA | browser-check 전체·PROFILE의 화면 기준 | `work/browser/` 증거·실제 이미지·브리프 `report` |
-| 독립 SVG QA (`standalone-svg-qa`) | PROFILE 전체·NOTATION-01/CIRCUIT-02·execution-guide `8`, 변환된 MD/SVG | `work/standalone-svg-qa/report.json`, `report.md`, 대상별 지정 PNG·receipt; MD/SVG 읽기 전용 |
+| 독립 SVG QA (`standalone-svg-qa`) | `style_brief`(`RUN/style-brief-svg.md`; 없으면 PROFILE 전체)·NOTATION-01/CIRCUIT-02·execution-guide `8`, 변환된 MD/SVG | `work/standalone-svg-qa/report.json`, `report.md`, 대상별 지정 PNG·receipt; MD/SVG 읽기 전용 |
 | 문제설명 조정자 | problem-explain-integration 부모 호출·형제 스킬/참조 | EXPLAIN_RUN 전체 stage/검산/검토, `child-receipt.json`; 발행 직전 반환 |
 | PDF QA | 통합 계약 `답안 PDF 렌더 검토 기록`·승인 HTML/overlay | `answer-pages/`, 브리프 `report`, `answer-review.json` |
 

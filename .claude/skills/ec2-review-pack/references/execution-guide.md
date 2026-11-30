@@ -63,7 +63,7 @@
 4. PDF와 브라우저를 실제로 검토할 수 있는 작업 주체를 확인한다. 새 병렬 RUN의 `render-preflight`가 원문 준비와 별도로 Chromium 실행, 로컬 자원과 글꼴 로드, 한 쪽 PDF 쓰기를 검증한다. 레거시 RUN은 같은 `workbook.render.render_preflight`를 별도 확인용 폴더에서 실행한다. 도구를 사용할 수 없으면 해당 owner를 `unavailable`로 넘긴다.
    KaTeX·Pretendard는 네트워크가 필요 없다. 렌더러와 `layout_probe.py`는 템플릿의 CDN 요청에 저장소 사본(`workbook/vendor_route.py`)으로 응답한다. 자원이나 수식 렌더링이 실패하면 사전 검사에 기록된 원인을 해결한다.
 5. 새 RUN과 실제 browser/pdf owner를 [runner 계약](runner-contract.md)의 init에 전달한다. RUN은 `--run`을 빼서 기본 위치 `~/.cache/ec2-review-pack/<range>-<YYYYmmdd-HHMMSS>`를 쓴다. `/tmp`·`/private/tmp`에 두면 재부팅 때 RUN 전체(상태·receipt·백업)가 사라진다. 실행기가 디렉터리와 `RUN/learning-style.json` snapshot을 만든다. 별도 snapshot 명령/수기 run-status를 실행하지 않는다. 원본은 읽기 전용이고 최상위 메인만 발행한다.
-6. PROFILE 존재·현재 snapshot을 확인한다. 작성자·감사자·리뷰어는 PROFILE 전체를 읽으며 메인은 객체와 해시를 확인한다.
+6. PROFILE 존재·현재 snapshot을 확인한다. 작성자·감사자·리뷰어는 브리프의 `profile_read`대로 읽는다: 병렬 RUN에서 `style_brief`가 있으면 그 역할 슬라이스(`RUN/style-brief-note.md`)를 전부 읽고 `profile`은 경계 사례 대조용이며, `style_brief`가 없는 레거시·레지스트리 없는 RUN은 PROFILE 전체를 읽는다. 메인은 객체와 해시를 확인한다.
 
 ### 1. 범위 파악
 1. 실행기의 `source-prep`가 모든 Lec PDF를 `RUN/slides.txt`로 뽑는다. 관련 PDF 선택과 슬라이드 없는 날짜 판단은 요약자가 한다.
@@ -154,7 +154,7 @@
 ### 8. MD 변환
 부모 실행: next가 요청한 `convert-md` action을 runner로 한 번 실행한다. 실제 argv/로그는 RUN에 보존한다.
 
-변환 SVG가 있으면 phase 8의 `standalone-svg-qa`를 이어 수행한다. 브리프에 고정된 MD·모든 SVG를 독립 문서로 직접 열어 PROFILE 전체, NOTATION-01의 native text/tspan 첨자와 실제 Pretendard 600 정체 face, CIRCUIT-02 배치·색·간격·클리핑을 확인한다. 각 SVG의 지정 PNG와 실제 검사 결과를 RUN/work/standalone-svg-qa/report.json 및 report.md에 남긴다. counts.targets는 검토한 SVG 절대 경로 전체다. 실행기는 browser_owner에 따라 작업자/메인/blocked로 안내하며, 이 검토 전에는 자식이나 문제 0개의 최종 검사로 진행하지 않는다. 위치 표시 ㉠–㉭는 Pretendard에 없는 글자라 변환기가 독립 SVG에서 원(`.fig-loc-ring`)과 Pretendard 자모로 다시 그린다. 이 표시는 대체 글꼴 결함이 아니며, 위치와 간격이 HTML 회로와 같은지 확인한다. 변환기의 동등성 검사 성공은 실제 SVG·글꼴 검토 승인이 아니다. 실제 출력 SVG가 0개일 때만 명시적 생략이 허용된다.
+변환 SVG가 있으면 phase 8의 `standalone-svg-qa`를 이어 수행한다. 브리프에 고정된 MD·모든 SVG를 독립 문서로 직접 열어 브리프의 풀이 명세(병렬 RUN은 `style_brief`인 `RUN/style-brief-svg.md`를 전부 읽고 `profile`은 경계 사례 대조용; `style_brief`가 없으면 PROFILE 전체), NOTATION-01의 native text/tspan 첨자와 실제 Pretendard 600 정체 face, CIRCUIT-02 배치·색·간격·클리핑을 확인한다. 각 SVG의 지정 PNG와 실제 검사 결과를 RUN/work/standalone-svg-qa/report.json 및 report.md에 남긴다. counts.targets는 검토한 SVG 절대 경로 전체다. 실행기는 browser_owner에 따라 작업자/메인/blocked로 안내하며, 이 검토 전에는 자식이나 문제 0개의 최종 검사로 진행하지 않는다. 위치 표시 ㉠–㉭는 Pretendard에 없는 글자라 변환기가 독립 SVG에서 원(`.fig-loc-ring`)과 Pretendard 자모로 다시 그린다. 이 표시는 대체 글꼴 결함이 아니며, 위치와 간격이 HTML 회로와 같은지 확인한다. 변환기의 동등성 검사 성공은 실제 SVG·글꼴 검토 승인이 아니다. 실제 출력 SVG가 0개일 때만 명시적 생략이 허용된다.
 - `OK`가 나와야 한다.
 - 누락이 나오면 대부분 HTML 조각의 마크업 문제다(수식이 `svg`나 `.controls` 안에 있는 경우 등). 조각을 고치고 4단계부터 다시 한다.
 
