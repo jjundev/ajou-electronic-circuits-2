@@ -133,3 +133,145 @@ def test_parent_failure_restores_coherent_pack(pipeline):
     withheld = Path(restored['withheld'])
     assert (withheld / '.assets/problems.txt').read_text() == 'P9.23 | changed selection\n'
     assert p.run_answers().returncode == 0  # restored bundle remains coherent to real consumer
+
+
+def make_registry_repo(tmp_path, *, ids=('E9.05',)):
+    import shutil
+    from _util import make_repo, REPO
+    repo = make_repo(tmp_path / 'repo', ids=ids)
+    src_dir = REPO / '.claude/skills/ec2-review-pack/references/solution-style'
+    dst_dir = repo / '.claude/skills/ec2-review-pack/references/solution-style'
+    shutil.copytree(src_dir, dst_dir)
+    # Cards' history_refs must resolve for `write_compiled_style` (card lint) in the temp repo.
+    history = 'docs/learning/solution-style-updates'
+    shutil.copytree(REPO / history, repo / history)
+    return repo
+
+
+def test_extract_with_registry_writes_sliced_briefs_and_prefills_only_auto_na(tmp_path):
+    from epe_cli import extract, load_run, build, load_fragments
+    from _util import concise_fragment
+    repo = make_registry_repo(tmp_path, ids=('E9.05',))
+    run = tmp_path / 'run'
+    assert extract(repo, '1007', run) == 0
+    item = load_run(run)[0]
+    folder = item['folder']
+    routing = json.loads((folder / 'style-routing.json').read_text(encoding='utf-8'))
+    assert set(routing['problems']['p1']['auto_not_applicable']) == {'FREQ-01', 'FREQ-02'}
+    p1_brief = (folder / 'style-briefs/p1.md').read_text(encoding='utf-8')
+    assert 'freq-01' not in p1_brief and 'unit-01' in p1_brief
+    assert (folder / 'style-briefs/reviewer.md').is_file()
+
+    p = item['pack'].problems[0]
+    (folder / 'explanations/p1.html').write_text(concise_fragment(p), encoding='utf-8')
+    build(item, load_fragments(item))
+    review = json.loads((folder / 'review.json').read_text(encoding='utf-8'))
+    audit_item = review['learning_style_audit']['items'][f'p1:{p.subparts[0]}']
+    assert audit_item['status'] == 'not_run' and audit_item['reviewer'] == ''
+    assert audit_item['rules']['FREQ-01']['disposition'] == 'not_applicable'
+    assert audit_item['rules']['FREQ-01']['evidence'].startswith('[auto-router]')
+    assert audit_item['rules']['UNIT-01']['evidence'] == ''
+
+
+def test_prefilled_audit_still_blocks_publish_until_reviewer_completes_active_rules(tmp_path):
+    # Review Focus #4
+    from epe_cli import extract, load_run, build, load_fragments, load_artifacts
+    from epe_publish import publish_explanation
+    from epe_types import ExplainError
+    from _util import concise_fragment
+    repo = make_registry_repo(tmp_path, ids=('E9.05',))
+    run = tmp_path / 'run'
+    assert extract(repo, '1007', run) == 0
+    item = load_run(run)[0]
+    p = item['pack'].problems[0]
+    (item['folder'] / 'explanations/p1.html').write_text(concise_fragment(p), encoding='utf-8')
+    fragments = load_fragments(item)
+    build(item, fragments)
+    artifacts = load_artifacts(item)
+    review = json.loads((item['folder'] / 'review.json').read_text(encoding='utf-8'))
+    for kind in ('source_visual', 'browser', 'content', 'independent'):
+        review[kind]['status'] = 'pass'
+        review[kind]['reviewer'] = 'qa'
+        review[kind]['evidence'] = 'checked'
+        for sub in review[kind].get('items', {}).values():
+            sub.update(status='pass', reviewer='qa', evidence='checked', method='sympy', conclusion='match')
+    with pytest.raises(ExplainError, match='개인화'):
+        publish_explanation(item['pack'], artifacts, fragments, review, item['pack'].folder, tmp_path / 'bak', repo)
+
+
+def test_rerender_after_card_edit_resets_approval_without_crash(tmp_path):
+    import shutil
+    from epe_cli import extract, load_run, build, load_fragments, load_artifacts, rerender
+    from _util import approved, concise_fragment
+    from learning_style import write_compiled_style
+    repo = make_registry_repo(tmp_path, ids=('P10.02',))
+    run1 = tmp_path / 'run1'
+    assert extract(repo, '1007', run1) == 0
+    item = load_run(run1)[0]
+    for p in item['pack'].problems:
+        (item['folder'] / 'explanations' / f'{p.id}.html').write_text(concise_fragment(p), encoding='utf-8')
+    fragments = load_fragments(item)
+    build(item, fragments)
+    artifacts = load_artifacts(item)
+    reviews = approved(item['pack'], fragments, artifacts)
+    shutil.copytree(artifacts.html.parent, item['pack'].folder, dirs_exist_ok=True)
+    data = item['pack'].folder / artifacts.manifest.relative_to(artifacts.html.parent).parent
+    (data / 'validation.json').write_text(json.dumps(reviews), encoding='utf-8')
+
+    # Edit a rule card and rebuild solution-style.md, then rerender the older published pack
+    card = repo / '.claude/skills/ec2-review-pack/references/solution-style/cards/unit-01.md'
+    card.write_text(card.read_text(encoding='utf-8').replace('공학 단위', '공학 단위 개정'), encoding='utf-8', newline='\n')
+    write_compiled_style(repo)
+    run2 = tmp_path / 'run2'
+    assert rerender(repo, '1007', run2) == 0
+    rebuilt = json.loads((load_run(run2)[0]['folder'] / 'review.json').read_text(encoding='utf-8'))
+    assert rebuilt['content']['status'] == 'not_run'
+
+
+def test_extract_fails_closed_when_cards_and_compiled_style_drift(tmp_path, capsys):
+    from epe_cli import extract
+    repo = make_registry_repo(tmp_path, ids=('E9.05',))
+    card = repo / '.claude/skills/ec2-review-pack/references/solution-style/cards/unit-01.md'
+    card.write_text(card.read_text(encoding='utf-8').replace('공학 단위', '공학 단위 개정'), encoding='utf-8', newline='\n')
+    run = tmp_path / 'run'
+    assert extract(repo, '1007', run) == 1
+    assert '동기화 불일치' in capsys.readouterr().err
+    assert not list(run.rglob('style-routing.json')) and not list(run.rglob('style-briefs'))
+    assert json.loads((run / 'run.json').read_text(encoding='utf-8'))['targets'] == []
+
+
+def test_extract_without_registry_writes_no_style_bundle_and_prefills_nothing(tmp_path):
+    from epe_cli import extract, load_run, build, load_fragments
+    from epe_source import write_style_bundle
+    repo = make_repo(tmp_path / 'repo', ids=('E9.05',))
+    run = tmp_path / 'run'
+    assert extract(repo, '1007', run) == 0
+    item = load_run(run)[0]
+    folder = item['folder']
+    assert not (folder / 'style-routing.json').exists() and not (folder / 'style-briefs').exists()
+    assert write_style_bundle(repo, item['pack'], folder) is None
+    assert not (folder / 'style-routing.json').exists()
+    p = item['pack'].problems[0]
+    (folder / 'explanations/p1.html').write_text(concise_fragment(p), encoding='utf-8')
+    build(item, load_fragments(item))
+    review = json.loads((folder / 'review.json').read_text(encoding='utf-8'))
+    rules = review['learning_style_audit']['items'][f'p1:{p.subparts[0]}']['rules']
+    assert all(rule == {'disposition': '', 'evidence': ''} for rule in rules.values())
+
+
+def test_build_rejects_edited_style_routing(tmp_path):
+    from epe_cli import extract, load_run, build, load_fragments
+    from epe_types import ExplainError
+    repo = make_registry_repo(tmp_path, ids=('E9.05',))
+    run = tmp_path / 'run'
+    assert extract(repo, '1007', run) == 0
+    item = load_run(run)[0]
+    folder = item['folder']
+    path = folder / 'style-routing.json'
+    routing = json.loads(path.read_text(encoding='utf-8'))
+    routing['problems']['p1']['auto_not_applicable']['UNIT-01'] = 'forged'
+    path.write_text(json.dumps(routing), encoding='utf-8')
+    p = item['pack'].problems[0]
+    (folder / 'explanations/p1.html').write_text(concise_fragment(p), encoding='utf-8')
+    with pytest.raises(ExplainError, match='style-routing'):
+        build(item, load_fragments(item))

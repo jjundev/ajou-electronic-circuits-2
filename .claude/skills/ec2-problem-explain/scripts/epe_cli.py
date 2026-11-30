@@ -8,7 +8,8 @@ import shutil
 import sys
 import uuid
 from epe_contract import initial_reviews, payload_hash, validate_fragment
-from epe_source import inside, load_source, resolve_sources, sha256
+from epe_source import (inside, load_source, resolve_sources, sha256, style_routing, write_style_bundle,
+                        STYLE_ROUTING)
 from epe_render import build_explanation, check_artifacts, artifact_hashes, dump
 from epe_labs import load_lab, select_lab
 from epe_publish import build_explanation_candidate, publish_explanation
@@ -50,6 +51,7 @@ def extract(repo, target, run, *, pack_paths=None, slug=None):
             (folder / 'explanations').mkdir()
             (folder / 'evidence').mkdir()
             dump(folder / 'source.json', serialized(pack))
+            write_style_bundle(repo, pack, folder)
             for problem in pack.problems:
                 if getattr(problem,'choice',None) is None and re.search(r'class=[\"\'][^\"\']*\bchoices\b',problem.conditions_html+problem.ask_html):
                     print(f'{problem.id}: 보기 모델 없음/불일치 — 정적 표시',file=sys.stderr)
@@ -114,8 +116,17 @@ def load_artifacts(item):
     files = tuple(inside(stage / name, stage) for name in manifest['files']) + (paths[2],)
     return Artifacts(*paths, files)
 
+def load_style_routing(item):
+    """Recompute the conservative routing; an extracted style-routing.json must match it exactly."""
+    routing = style_routing(item['repo'], item['pack'])
+    path = item['folder'] / STYLE_ROUTING
+    if routing is not None and path.exists() and read_json(inside(path, item['run'])) != routing:
+        raise ExplainError(f'{STYLE_ROUTING} 변경 또는 원본 불일치: extract부터 다시 실행하세요')
+    return routing
+
 def build(item, fragments, *, include_problem_pdf=True, rerender_from=None):
     folder, pack, repo = item['folder'], item['pack'], item['repo']
+    routing = load_style_routing(item)
     from_publication = rerender_from is not None
     if from_publication:
         verify_rerender_origin(pack, fragments, repo, rerender_from, folder / 'explanations')
@@ -144,7 +155,7 @@ def build(item, fragments, *, include_problem_pdf=True, rerender_from=None):
     dump(folder / 'stage.json', {'stage': stage.relative_to(folder).as_posix(),
                                'html': artifacts.html.name, 'md': artifacts.md.relative_to(stage).as_posix(),
                                'manifest': artifacts.manifest.relative_to(stage).as_posix()})
-    review = initial_reviews(item['pack'], fragments)
+    review = initial_reviews(item['pack'], fragments, routing=routing)
     review['artifact_hashes'] = artifact_hashes(artifacts)
     dump(folder / 'review.json', review)
     print('build:', artifacts.html)

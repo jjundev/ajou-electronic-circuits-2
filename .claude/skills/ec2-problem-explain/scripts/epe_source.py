@@ -1,5 +1,6 @@
 """Select a review pack's problems.txt and read the workbook problems it lists."""
 import hashlib
+import json
 import os
 import re
 import unicodedata
@@ -10,7 +11,9 @@ from urllib.parse import quote
 from epe_types import PackPaths, BUNDLE, ExplainError, Problem, SourcePack
 from epe_shared import (load_problem, html_fields, problem_figures, solution, ProblemError,
                         TEXTBOOK_ID_RE, EXAM_ID_RE, KIND_DIR, textbook_figure_filename,
-                        exam_figure_filename, parse, read_style, LearningStyleError)
+                        exam_figure_filename, parse, read_style, LearningStyleError,
+                        has_registry, route_problem_style, compile_problem_brief,
+                        compile_pack_reviewer_brief)
 
 from display_titles import DisplayTitlesError, load_display_titles, numbered_title
 from review_selection import load_selection, workload_label
@@ -285,3 +288,50 @@ def load_source(path: Path, repo: Path, *, pack_paths: PackPaths | None = None, 
         inputs = [pack_paths.logical(item) for item in inputs]
     return SourcePack('review', range_, slug, logical, digest.hexdigest(), tuple(problems),
                       tuple(str(item) for item in inputs), learning_style, pack_paths)
+
+
+STYLE_ROUTING = 'style-routing.json'
+STYLE_BRIEFS = 'style-briefs'
+
+
+def style_routing(repo: Path, pack: SourcePack) -> dict | None:
+    """Route each problem's workbook md through the card registry; None for a single-file profile."""
+    repo = Path(repo).absolute()
+    if not has_registry(repo):
+        return None
+    problems = {}
+    for p in pack.problems:
+        try:
+            workbook = load_problem(md_path(repo, p.workbook_id))
+            route = route_problem_style(repo, workbook.meta, workbook.sections)
+        except (ExplainError, ProblemError, LearningStyleError, OSError) as exc:
+            raise ExplainError(f'문항 {p.workbook_id}: 개인 명세 라우팅 실패: {exc}') from exc
+        problems[p.id] = {'workbook_id': p.workbook_id, **route}
+    return {'version': 1, 'learning_style': pack.learning_style, 'problems': problems}
+
+
+def _brief_label(p: Problem) -> str:
+    return f'{p.id} ({p.workbook_id})'
+
+
+def write_style_bundle(repo: Path, pack: SourcePack, folder: Path) -> dict | None:
+    """Write BUCKET/style-routing.json and the sliced author/reviewer briefs when a registry exists."""
+    routing = style_routing(repo, pack)
+    if routing is None:
+        return None
+    by_id = {p.id: p for p in pack.problems}
+    try:
+        briefs = {f'{pid}.md': compile_problem_brief(repo, route, role='author', problem_label=_brief_label(by_id[pid]))
+                  for pid, route in routing['problems'].items()}
+        briefs['reviewer.md'] = compile_pack_reviewer_brief(
+            repo, {_brief_label(by_id[pid]): route for pid, route in routing['problems'].items()})
+    except LearningStyleError as exc:
+        raise ExplainError(f'개인 명세 브리프 생성 실패: {exc}') from exc
+    folder = Path(folder)
+    out = folder / STYLE_BRIEFS
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in briefs.items():
+        (out / name).write_text(text, encoding='utf-8', newline='\n')
+    (folder / STYLE_ROUTING).write_text(json.dumps(routing, ensure_ascii=False, indent=2) + '\n',
+                                       encoding='utf-8', newline='\n')
+    return routing

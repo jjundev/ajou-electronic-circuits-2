@@ -223,3 +223,24 @@ def test_source_image_unicode_spelling_resolves_before_hashing(tmp_path):
     p=replace(pack.problems[0],figures_html=('<img src="'+unicodedata.normalize('NFD','그림.png')+'" alt="fixture">',))
     result=build_explanation(replace(pack,problems=(p,)),fragments,tmp_path/'stage',repo)
     assert result.html.is_file()
+
+
+def test_initial_reviews_prefills_only_routed_auto_na_rules_for_every_subpart():
+    from _util import pack
+    from epe_contract import initial_reviews
+    source = pack()
+    fragments = {p.id: fragment(p) for p in source.problems}
+    first = source.problems[0]
+    routing = {'problems': {first.id: {'auto_not_applicable': {
+        'FREQ-01': '주파수 성분 없음', 'NOT-A-RULE-99': 'ignored'}}}}
+    review = initial_reviews(source, fragments, routing=routing)
+    items = review['learning_style_audit']['items']
+    for key, item in items.items():
+        assert item['status'] == 'not_run' and item['reviewer'] == ''
+        assert set(item['rules']) == set(source.learning_style['rule_ids'])
+        for rule_id, rule in item['rules'].items():
+            if key.startswith(first.id + ':') and rule_id == 'FREQ-01':
+                assert rule == {'disposition': 'not_applicable', 'evidence': '[auto-router] 주파수 성분 없음'}
+            else:
+                assert rule == {'disposition': '', 'evidence': ''}
+    assert initial_reviews(source, fragments) == initial_reviews(source, fragments, routing=None)
