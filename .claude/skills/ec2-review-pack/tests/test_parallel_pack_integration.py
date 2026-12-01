@@ -1,5 +1,6 @@
 """Isolated end-to-end trials. All worker judgments in this file are synthetic."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pymupdf
+import pytest
 
 from _util import REPO, prepare_mini_run
 from cli_runner import run_pack_cli
@@ -558,3 +560,104 @@ def test_style_brief_contract_slices_workers_without_polluting_blind_sealed_dir(
     assert style_brief.parent.parent == Path(blind_brief['questions']).parent.parent.parent
     assert set(blind_brief['input_paths']) == {str(p) for p in Path(blind_brief['questions']).parent.iterdir()}
     assert '활성 규칙' in style_brief.read_text(encoding='utf-8')
+
+
+def _reach_stage_problem_index(trial):
+    trial.action('candidate-index')
+    trial.action('source-prep')
+    for tid in ('stt-0909', 'scope-draft', 'selection'):
+        trial.worker(tid)
+
+
+def test_seal_rejects_reviewer_only_style_briefs(tmp_path, monkeypatch):
+    # Review Focus #4: an extract that leaves only reviewer.md must stop the seal, not fall back to PROFILE.
+    if os.environ.get('EC2_TEST_CLI') == 'subprocess':
+        pytest.skip('the extract wrapper needs the in-process CLI')
+    trial = Trial(tmp_path, problem=True, ids=('P10.01',))
+    _reach_stage_problem_index(trial)
+    real_run = subprocess.run
+
+    def drop_problem_briefs(args, *rest, **kwargs):
+        result = real_run(args, *rest, **kwargs)
+        if isinstance(args, list) and len(args) > 2 and str(args[1]).endswith('epe_cli.py') and args[2] == 'extract':
+            for brief in Path(args[args.index('--run') + 1]).glob('*/style-briefs/p*.md'):
+                brief.unlink()
+        return result
+
+    monkeypatch.setattr(subprocess, 'run', drop_problem_briefs)
+    result = trial.cli('run', '--action', 'stage-problem-index', error=True)
+    assert 'extracted style briefs differ' in json.dumps(result, ensure_ascii=False)
+
+
+def test_pack_style_briefs_hold_only_problem_briefs(tmp_path):
+    trial = Trial(tmp_path, problem=True, ids=('P10.01',))
+    _reach_stage_problem_index(trial)
+    trial.action('stage-problem-index')
+    found = read(trial.run/'run-status.json')['actions']['stage-problem-index']['style_briefs']
+    assert set(found) == {'p1'}
+    folder = Path(found['p1']).parent
+    assert folder.name == 'style-briefs'
+    assert sorted(p.name for p in folder.iterdir()) == ['p1.md']
+
+
+def test_pack_init_fails_on_card_drift(tmp_path):
+    trial = Trial(tmp_path)
+    assert (trial.repo/'.claude/skills/ec2-review-pack/references/solution-style/registry.json').is_file()
+    card = trial.repo/'.claude/skills/ec2-review-pack/references/solution-style/cards/unit-01.md'
+    card.write_text(card.read_text(encoding='utf-8') + '\n- 드리프트 합성 조항\n', encoding='utf-8')
+    proc = run_pack_cli('init', '--repo', trial.repo, '--range', '0909', '--browser-owner', 'workers',
+                        '--pdf-owner', 'workers', '--allow-tmp', '--run', tmp_path/'run-drift')
+    assert proc.returncode == 1
+    assert '동기화 불일치' in proc.stdout + proc.stderr
+
+
+def _assert_no_style_inputs(brief):
+    assert 'profile' not in brief and 'style_brief' not in brief and 'profile_read' not in brief
+    assert not any(p.endswith('solution-style.md') or Path(p).name.startswith('style-brief')
+                   or Path(p).parent.name == 'style-briefs' for p in brief['input_paths'])
+
+
+def test_contract_exempt_roles_get_no_style_inputs(tmp_path):
+    import pack_flow
+    # source-prep is a machine action under source_contract; drop only that contract to claim it.
+    prep = Trial(tmp_path/'prep')
+    state = pack_flow.load_state(prep.run)
+    assert state['style_brief_contract']
+    pack_flow.update_state(prep.run, state['revision'], lambda s: {k: v for k, v in s.items()
+                                                                  if k != 'source_contract'} | {'tasks': {}, 'actions': {}})
+    state = pack_flow.load_state(prep.run)
+    pack_flow.update_state(prep.run, state['revision'], lambda s: pack_flow.refresh_tasks(s))
+    source_brief = read(prep.cli('task', 'claim', '--task', 'source-prep')['next']['brief'])
+    _assert_no_style_inputs(source_brief)
+    assert not any(p.endswith('learning-style.json') for p in source_brief['input_paths'])
+
+    quiz = Trial(tmp_path/'quiz')
+    quiz.prepare_note()
+    quiz.convert()
+    quiz.action('concept-draft')
+    concept_brief = read(quiz.cli('task', 'claim', '--task', 'concept-review')['next']['brief'])
+    _assert_no_style_inputs(concept_brief)
+    assert not any(p.endswith('learning-style.json') for p in concept_brief['input_paths'])
+
+    coordinated = coordinator_trial(tmp_path/'child')
+    child_brief = read(coordinated.cli('task', 'claim', '--task', 'child-coordinator')['next']['brief'])
+    _assert_no_style_inputs(child_brief)
+    # Only the child coordinator freezes the parent snapshot: its child receipt binds it.
+    assert str(coordinated.run/'learning-style.json') in child_brief['input_paths']
+
+
+def test_legacy_run_without_style_brief_contract_reads_full_profile(tmp_path):
+    import pack_flow
+    trial = Trial(tmp_path)
+    trial.action('candidate-index')
+    trial.action('source-prep')
+    state = pack_flow.load_state(trial.run)
+    state.pop('style_brief_contract')
+    pack_flow.update_state(trial.run, state['revision'], lambda _: state)
+    stt = trial.worker('stt-0909')
+    assert 'profile' not in stt and 'profile_read' not in stt and 'style_brief' not in stt
+    trial.worker('scope-draft')
+    author = read(trial.cli('task', 'claim', '--task', 'author-why')['next']['brief'])
+    assert author['profile_read'] == '전체 필수' and 'style_brief' not in author
+    assert author['profile'] in author['input_paths']
+    assert not any(Path(p).name.startswith('style-brief') for p in author['input_paths'])

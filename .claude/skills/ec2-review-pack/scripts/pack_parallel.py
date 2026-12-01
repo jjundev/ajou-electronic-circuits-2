@@ -107,6 +107,13 @@ def _uses_style_brief_contract(state):
     return bool(state.get('approval_contract') and state.get('style_brief_contract'))
 
 
+def _style_exempt(state, role):
+    """Roles that neither read nor freeze the profile or any style slice."""
+    if _uses_style_brief_contract(state):
+        return role in f.STYLE_BRIEF_EXEMPT
+    return bool(state.get('approval_contract')) and role in f.PROFILE_EXEMPT
+
+
 def style_brief_path(state, role, task_id):
     """The role's style slice under the style brief contract, or None (full profile or no style input)."""
     if not _uses_style_brief_contract(state):
@@ -143,14 +150,13 @@ def worker_inputs(state, spec):
         return file_records(paths)
     snapshot = Path(state['run'])/'learning-style.json'
     profile = Path(state['repo'])/f._read(snapshot)['path']
-    if _uses_style_brief_contract(state):
-        brief = style_brief_path(state, role, spec.id)
-        if role == 'child-coordinator':
-            paths = {snapshot}  # the child receipt binds the parent snapshot; the profile itself is not read
-        else:
-            paths = set() if role in f.STYLE_BRIEF_EXEMPT else {snapshot, profile, *([brief] if brief else [])}
+    if _uses_style_brief_contract(state) and role == 'child-coordinator':
+        paths = {snapshot}  # the child receipt binds the parent snapshot; the profile itself is not read
+    elif _style_exempt(state, role):
+        paths = set()
     else:
-        paths = set() if role in f.PROFILE_EXEMPT else {snapshot, profile}
+        brief = style_brief_path(state, role, spec.id)
+        paths = {snapshot, profile, *([brief] if brief else [])}
     if role == 'concept-review':
         source = output(state, 'concept-draft', 'source.json')
         paths.update([source, *map(Path, f._read(source)['inputs'])])
@@ -269,11 +275,7 @@ def claim_worker(state, task):
             sections[guide] = [*sections.get(guide, []), *f._COMMON_SECTIONS]
         data.update(repo=str(repo), references=list(sections), reference_sections=sections)
         style_brief = style_brief_path(state, role, spec.id)
-        if _uses_style_brief_contract(state):
-            exempt = role in f.STYLE_BRIEF_EXEMPT
-        else:
-            exempt = bool(state.get('approval_contract')) and role in f.PROFILE_EXEMPT
-        if exempt:
+        if _style_exempt(state, role):
             data['constraints'] = ['Read the referenced review criteria sections. Perform the actual inspection.']
         elif style_brief:
             data.update(snapshot=str(snapshot), profile=str(repo / f._read(snapshot)['path']),
@@ -971,9 +973,13 @@ def seal_questions(state, paths, root, slug):
         source = f._read(extracted / bucket / 'source.json')
         style_briefs = {}
         extracted_briefs = extracted / bucket / 'style-briefs'
-        if _uses_style_brief_contract(state) and extracted_briefs.is_dir():
+        # A registry repo extracts briefs; then every sealed problem needs its own pN.md.
+        has_briefs = _uses_style_brief_contract(state) and extracted_briefs.is_dir()
+        if has_briefs:
             briefs = root / 'style-briefs'
-            shutil.copytree(extracted_briefs, briefs)
+            # Only the per-problem author briefs: reviewer.md has no reader in the parent pack.
+            shutil.copytree(extracted_briefs, briefs, ignore=lambda _d, names: [
+                n for n in names if not re.fullmatch(r'p[1-9][0-9]*\.md', n)])
             style_briefs = {p.stem: p for p in sorted(briefs.glob('p*.md')) if re.fullmatch(r'p[1-9][0-9]*', p.stem)}
     sealed = root / 'sealed'
     sealed.mkdir()
@@ -1010,7 +1016,7 @@ def seal_questions(state, paths, root, slug):
                 shutil.copyfile(sealed/name, folder/name)
             f._atomic_json(folder/'questions.json', dict(problems=[item]))
             per_problem[item['id']] = sorted(folder.iterdir())
-    if style_briefs and sorted(style_briefs) != sorted(item['id'] for item in problems):
+    if has_briefs and sorted(style_briefs) != sorted(item['id'] for item in problems):
         raise f.FlowError('extracted style briefs differ from the sealed problems')
     inputs = [paths.source_file(p) for p in source['inputs']]
     digest = hashlib.sha256(''.join(f._sha(p) for p in inputs).encode()).hexdigest()
@@ -1342,7 +1348,7 @@ def execute_action(state, spec, root):
     evidence = set(files.values()) | set(map(Path, extras.get('questions', [])))
     evidence.update(Path(p) for group in extras.get('problem_questions', {}).values() for p in group)
     if extras.get('style_briefs'):
-        # Every copied brief (pN.md and reviewer.md) is verified and read-only like the sealed files.
+        # Every copied per-problem brief (pN.md) is verified and read-only like the sealed files.
         evidence.update(p for p in (root / 'style-briefs').iterdir() if p.is_file())
     for name in extras.get('pack', {}).get('files', {}):
         evidence.add(paths.work_file(name))
