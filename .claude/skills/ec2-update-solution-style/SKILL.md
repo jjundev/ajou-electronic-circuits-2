@@ -73,9 +73,9 @@ RECORD에는 다음을 보관한다.
 
 | 대상 | 예산 |
 |---|---|
-| 컴파일 PROFILE(`solution-style.md`) | 48,000 B 미만 |
-| MOS 문항 author 브리프(`compile_problem_brief`, DC 캐스코드 예) | 20,000 B 미만 |
-| svg 표면 브리프(`RUN/style-brief-svg.md`) | 8,000 B 미만 |
+| 컴파일 PROFILE(`solution-style.md`) | 52,000 B 미만 |
+| MOS 문항 author 브리프(`compile_problem_brief`, DC 캐스코드 예) | 24,000 B 미만 |
+| svg 표면 브리프(`RUN/style-brief-svg.md`) | 9,000 B 미만 |
 
 갱신이 예산을 넘기면 카드 문장을 줄이거나, 특정 신호·표면에만 필요한 내용을 새 서브카드로 나눠 `signals`·`surfaces`를 맞춘다. 그래도 넘치면 초과 크기와 이유를 보여 주고 사용자에게 예산 상향 승인을 받는다. 테스트의 예산 숫자를 말없이 올리지 않는다.
 

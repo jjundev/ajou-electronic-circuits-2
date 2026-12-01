@@ -1,7 +1,7 @@
 # 개인 풀이 명세(`solution-style`) 원자 카드 레지스트리 및 브리프 슬라이싱 개편 설계
 
 ## 의도
-109KB(825줄) 단일 산문으로 비대해진 `.claude/skills/ec2-review-pack/references/solution-style.md`를 **표준 라이브러리 전용 `registry.json` + 35줄 이하 고정 4칸 원자 서브카드(`cards/*.md`)** 체계로 분리하여, 새 풀이 규칙을 추가·개정하는 작성자(사용자 및 `ec2-update-solution-style`)에게는 스키마 린터로 통제되는 깔끔한 규격을 제공하고, `ec2-review-pack`·`ec2-problem-explain` 서브에이전트들에게는 문항의 물리적 표면 흔적과 워커 역할에 맞는 **문항·역할별 맞춤형 슬라이스 브리프**만 전달한다(실측 2026-12-01: 문항 author 18~39KB, 중간 26KB. 모든 문항에 always·circuit·svg 신호가 켜져 기본만 약 17KB다. 크기 회귀는 대표 문항 예산 테스트—PROFILE 48,000 / MOS DC 캐스코드 author 20,000 / svg 8,000 B—로 막는다). 동시에 `workbook/learning_style.py`가 원본 카드들로부터 기존 경로의 `solution-style.md`를 결정론적으로 컴파일 생성하고 상위 14개 규칙 ID를 유지함으로써, 기존 12개 스크립트·20개 테스트·기발행 21개 복습팩 호환성을 깨뜨리지 않고 모든 회귀 테스트와 신규 카드 린터를 통과하면 완료다.
+109KB(825줄) 단일 산문으로 비대해진 `.claude/skills/ec2-review-pack/references/solution-style.md`를 **표준 라이브러리 전용 `registry.json` + 35줄 이하 고정 4칸 원자 서브카드(`cards/*.md`)** 체계로 분리하여, 새 풀이 규칙을 추가·개정하는 작성자(사용자 및 `ec2-update-solution-style`)에게는 스키마 린터로 통제되는 깔끔한 규격을 제공하고, `ec2-review-pack`·`ec2-problem-explain` 서브에이전트들에게는 문항의 물리적 표면 흔적과 워커 역할에 맞는 **문항·역할별 맞춤형 슬라이스 브리프**만 전달한다(실측 2026-12-01: 문항 author 18~39KB, 중간 26KB. 모든 문항에 always·circuit·svg 신호가 켜져 기본만 약 17KB다. 크기 회귀는 대표 문항 예산 테스트—PROFILE 52,000 / MOS DC 캐스코드 author 24,000 / svg 9,000 B, 2026-12-01 사용자 승인으로 상향—로 막는다). 동시에 `workbook/learning_style.py`가 원본 카드들로부터 기존 경로의 `solution-style.md`를 결정론적으로 컴파일 생성하고 상위 14개 규칙 ID를 유지함으로써, 기존 12개 스크립트·20개 테스트·기발행 21개 복습팩 호환성을 깨뜨리지 않고 모든 회귀 테스트와 신규 카드 린터를 통과하면 완료다.
 
 분류: 아키텍처 (architectural) — 단일 마크다운 파일 파서에 규칙 레지스트리·컴파일러·표면 신호 라우터 하위 시스템을 도입하고 두 스킬의 워커 브리프 주입 계약을 개편함.
 
