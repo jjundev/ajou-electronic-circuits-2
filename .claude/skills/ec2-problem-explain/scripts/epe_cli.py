@@ -8,8 +8,8 @@ import shutil
 import sys
 import uuid
 from epe_contract import initial_reviews, payload_hash, validate_fragment
-from epe_source import (inside, load_source, resolve_sources, sha256, style_routing, write_style_bundle,
-                        STYLE_ROUTING)
+from epe_source import (inside, load_source, resolve_sources, sha256, style_bundle, write_style_bundle,
+                        STYLE_BRIEFS, STYLE_ROUTING)
 from epe_render import build_explanation, check_artifacts, artifact_hashes, dump
 from epe_labs import load_lab, select_lab
 from epe_publish import build_explanation_candidate, publish_explanation
@@ -43,11 +43,13 @@ def extract(repo, target, run, *, pack_paths=None, slug=None):
     buckets = []
     failed = False
     for source in sources:
+        created = None
         try:
             pack = load_source(source, repo, pack_paths=pack_paths, slug=slug)
             name = f'review-{pack.range}-{pack.slug}'
             folder = run / name
             folder.mkdir()
+            created = folder
             (folder / 'explanations').mkdir()
             (folder / 'evidence').mkdir()
             dump(folder / 'source.json', serialized(pack))
@@ -59,6 +61,8 @@ def extract(repo, target, run, *, pack_paths=None, slug=None):
             print('extract:', folder / 'source.json')
         except ExplainError as exc:
             failed = True
+            if created is not None:
+                shutil.rmtree(created)  # never leave a half-made bucket that run.json does not list
             print(f'{source}: {exc}', file=sys.stderr)
     index = {'version': 1, 'repo': str(repo), 'targets': buckets}
     if pack_paths:
@@ -117,11 +121,21 @@ def load_artifacts(item):
     return Artifacts(*paths, files)
 
 def load_style_routing(item):
-    """Recompute the conservative routing; an extracted style-routing.json must match it exactly."""
-    routing = style_routing(item['repo'], item['pack'])
+    """Recompute routing and briefs; an extracted style-routing.json and style-briefs/ must match them exactly."""
+    bundle = style_bundle(item['repo'], item['pack'])
+    if bundle is None:
+        return None
+    routing, briefs = bundle
     path = item['folder'] / STYLE_ROUTING
-    if routing is not None and path.exists() and read_json(inside(path, item['run'])) != routing:
+    if path.exists() and read_json(inside(path, item['run'])) != routing:
         raise ExplainError(f'{STYLE_ROUTING} 변경 또는 원본 불일치: extract부터 다시 실행하세요')
+    if path.exists():
+        out = inside(item['folder'] / STYLE_BRIEFS, item['run'])
+        actual = {p.name for p in out.iterdir()} if out.is_dir() else set()
+        if actual != set(briefs) or any(
+                inside(out / name, item['run']).read_bytes() != text.encode('utf-8')
+                for name, text in briefs.items()):
+            raise ExplainError(f'{STYLE_BRIEFS} 변경 또는 원본 불일치: extract부터 다시 실행하세요')
     return routing
 
 def build(item, fragments, *, include_problem_pdf=True, rerender_from=None):

@@ -314,8 +314,8 @@ def _brief_label(p: Problem) -> str:
     return f'{p.id} ({p.workbook_id})'
 
 
-def write_style_bundle(repo: Path, pack: SourcePack, folder: Path) -> dict | None:
-    """Write BUCKET/style-routing.json and the sliced author/reviewer briefs when a registry exists."""
+def style_bundle(repo: Path, pack: SourcePack) -> tuple[dict, dict[str, str]] | None:
+    """Pure: (routing, {'pN.md': author brief, ..., 'reviewer.md': pack reviewer brief}); None without a registry."""
     routing = style_routing(repo, pack)
     if routing is None:
         return None
@@ -327,6 +327,15 @@ def write_style_bundle(repo: Path, pack: SourcePack, folder: Path) -> dict | Non
             repo, {_brief_label(by_id[pid]): route for pid, route in routing['problems'].items()})
     except LearningStyleError as exc:
         raise ExplainError(f'개인 명세 브리프 생성 실패: {exc}') from exc
+    return routing, briefs
+
+
+def write_style_bundle(repo: Path, pack: SourcePack, folder: Path) -> dict | None:
+    """Write BUCKET/style-routing.json and the sliced author/reviewer briefs when a registry exists."""
+    bundle = style_bundle(repo, pack)
+    if bundle is None:
+        return None
+    routing, briefs = bundle
     folder = Path(folder)
     out = folder / STYLE_BRIEFS
     out.mkdir(parents=True, exist_ok=True)
