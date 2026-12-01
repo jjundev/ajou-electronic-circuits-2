@@ -443,7 +443,7 @@ def test_pack_reviewer_brief_unions_cards_once_with_per_problem_table():
 
 def test_surface_brief_note_cli_and_single_file_fallback(tmp_path):
     note = compile_surface_brief(REPO_ROOT, 'note')
-    assert note.startswith('# 전자회로2 개인 풀이 방식') or '# 전자회로2 개인 풀이 방식' in note
+    assert note.startswith('> **note 표면 브리프**') and '# 전자회로2 개인 풀이 방식' in note
     assert '#### unit-01:' in note and '#### freq-02-cap-table:' in note
 
     out = tmp_path / 'brief' / 'svg.md'
@@ -733,3 +733,53 @@ def test_write_compiled_style_builds_once(tmp_path, monkeypatch):
     monkeypatch.setattr(learning_style, 'build_style_markdown', lambda r: calls.append(r) or real(r))
     write_compiled_style(repo)
     assert len(calls) == 1
+
+
+import learning_style  # noqa: E402
+from problem import load_problem  # noqa: E402
+
+# 라우터 정규식을 좁히기 전 코드로 뽑은 신호(미탐 0 회귀 기준, 2026-12-01).
+P15_SIGNALS = {
+    'P15.25': ['always', 'bjt', 'circuit', 'freq', 'mos', 'numeric', 'svg'],
+    'P15.26': ['always', 'bjt', 'circuit', 'freq', 'mos', 'numeric', 'svg'],
+    'P15.27': ['always', 'bjt', 'circuit', 'freq', 'mos', 'numeric', 'svg'],
+}
+
+
+def _signals(**sections):
+    meta = {'id': 'P9.99', 'section': '9.1'}
+    return extract_problem_signals(meta, list(sections.items()))
+
+
+def test_markdown_link_in_math_is_kept_but_path_links_are_stripped():
+    # 경로·URL 링크 텍스트만 남기고 대상은 지운다. 수식 [..](..)는 건드리지 않는다.
+    assert learning_style._strip_figure_markup('[그림](figs/Q5.png)') == '그림'
+    kept = learning_style._strip_figure_markup(r'$[g_m](r_o\parallel R_D)$')
+    assert kept == r'$[g_m](r_o\parallel R_D)$'
+    assert learning_style._strip_figure_markup('[보기](https://x.y/M1)') == '보기'
+
+
+def test_figure_file_does_not_swallow_attached_device_label():
+    assert 'mos' in _signals(**{'원문': 'M1:fig-a.png 를 보라'})
+    stripped = learning_style._strip_figure_markup('M1:fig-a.png')
+    assert 'M1' in stripped and 'png' not in stripped
+
+
+def test_device_labels_inside_subscripts_and_controlled_sources():
+    assert 'mos' in _signals(**{'원문': r'$g_{mM_1}$ 을 구하라'})
+    assert 'bjt' in _signals(**{'원문': r'$g_{mQ_2}$ 을 구하라'})
+    hits = learning_style._surface_hits({'numeric': [], 'prose': [], 'circuit': [],
+                                         'spice': ['E1 out 0 in 0 10', 'F1 a b Vsense 5']})
+    assert 'numeric' in hits
+
+
+def test_equation_reference_needs_left_boundary():
+    assert 'numeric' in _signals(**{'조건': '방정식 2개를 세운다'})
+    assert 'numeric' not in _signals(**{'조건': '식 (9.23)을 이용하라'})
+
+
+def test_p15_25_to_27_signals_unchanged():
+    for pid, expected in P15_SIGNALS.items():
+        path = next(REPO_ROOT.glob(f'교과서/**/{pid}.md'))
+        problem = load_problem(path)
+        assert sorted(extract_problem_signals(problem.meta, problem.sections)) == expected

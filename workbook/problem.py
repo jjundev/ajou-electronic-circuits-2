@@ -23,6 +23,7 @@ MATH_RE = re.compile(r"\$\$.+?\$\$|\$[^$]+?\$", re.DOTALL)
 # 작성자 보충 표시: 한 줄 안의 (…) 가운데 안쪽 괄호가 없고 이 말이 든 것
 MARKER_RE = re.compile(r"[ \t]*\([^()\n]*(?:원문에 없음|원문의 |보조 출처)[^()\n]*\)")
 MASK_RE = re.compile(r"\x00(\d+)\x00")
+# learning_style.NUMERIC_STRIP/_has_numeric_value도 같은 일(식 안 실제 수치 판정)을 한다. 한쪽을 바꾸면 다른 쪽도 검토.
 # 값을 적은 줄: =, %, ≈ 가 있거나 수식 안에 첨자가 아닌 숫자가 있음 ($0.5\ \text{mA}$는 값, $Q_1$은 아님)
 VALUE_RE = re.compile(r"=|%|\\approx|≈")
 NUMBER_IN_MATH_RE = re.compile(r"(?<![\w{])\d")
