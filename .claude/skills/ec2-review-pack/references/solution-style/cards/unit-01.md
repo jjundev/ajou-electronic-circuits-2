@@ -1,6 +1,6 @@
 #### unit-01: 공학 단위와 환산
 - **조건:** 수치·단위를 대입하는 문항(정성 문항에 수치를 억지로 넣지 않음).
-- **규칙:** MOS는 V·mA·kΩ·mS로 쓰고 첫 사용에서 환산한다($100\ \mu\mathrm{A/V^2}=0.1\ \mathrm{mA/V^2}$). mA×kΩ=V, mS×kΩ=1을 유지하고 인자·답에 $[\mathrm{V/V}]$ 등 단위를 적는다. BJT $g_m=1/26\ \mathrm{S}$도 되지만 kΩ과 곱하면 $10^3$을 분자에 적는다.
+- **규칙:** MOS는 V·mA·kΩ·mS로 쓰고 첫 사용에서 환산한다($100\ \mu\mathrm{A/V^2}=0.1\ \mathrm{mA/V^2}$). mA×kΩ=V, mS×kΩ=1, mS×kΩ²=kΩ를 유지하고 인자·답에 $[\mathrm{V/V}]$ 등 단위를 적는다. BJT $g_m=1/26\ \mathrm{S}$도 되지만 kΩ과 곱하면 $10^3$을 분자에 적는다.
 - **패턴:**
   - ❌ $A_v=-\frac{1}{50}\cdot5=-0.1$
   - ✅ $A_v=-\frac{1000}{50}\ \mathrm{mS}\cdot5\ \mathrm{k\Omega}=-100\ [\mathrm{V/V}]$
