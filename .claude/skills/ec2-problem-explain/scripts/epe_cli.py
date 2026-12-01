@@ -64,6 +64,10 @@ def extract(repo, target, run, *, pack_paths=None, slug=None):
             if created is not None:
                 shutil.rmtree(created)  # never leave a half-made bucket that run.json does not list
             print(f'{source}: {exc}', file=sys.stderr)
+        except BaseException:
+            if created is not None:
+                shutil.rmtree(created, ignore_errors=True)
+            raise
     index = {'version': 1, 'repo': str(repo), 'targets': buckets}
     if pack_paths:
         index.update(public_pack=str(pack_paths.public_pack), candidate_pack=str(pack_paths.work_pack), slug=slug,
@@ -127,10 +131,13 @@ def load_style_routing(item):
         return None
     routing, briefs = bundle
     path = item['folder'] / STYLE_ROUTING
+    out = item['folder'] / STYLE_BRIEFS
+    if out.exists() and not path.exists():
+        raise ExplainError(f'{STYLE_ROUTING} 없음: extract부터 다시 실행하세요')
     if path.exists() and read_json(inside(path, item['run'])) != routing:
         raise ExplainError(f'{STYLE_ROUTING} 변경 또는 원본 불일치: extract부터 다시 실행하세요')
     if path.exists():
-        out = inside(item['folder'] / STYLE_BRIEFS, item['run'])
+        out = inside(out, item['run'])
         actual = {p.name for p in out.iterdir()} if out.is_dir() else set()
         if actual != set(briefs) or any(
                 inside(out / name, item['run']).read_bytes() != text.encode('utf-8')

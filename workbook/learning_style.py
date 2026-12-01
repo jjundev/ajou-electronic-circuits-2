@@ -464,11 +464,13 @@ def _lint(repo: Path, *, check_compiled: bool) -> tuple[list[str], str | None]:
 
 def _orphan_card_errors(repo: Path, registry: dict) -> list[str]:
     """cards/ 폴더에 있지만 레지스트리(카드 file·preamble)가 가리키지 않는 .md를 찾는다."""
-    known = {registry.get('preamble')}
+    preamble = registry.get('preamble')
+    known = {preamble} if isinstance(preamble, str) else set()  # schema errors report wrong types; never hash them
     rules = registry.get('rules')
     for rule in rules if isinstance(rules, list) else []:
         cards = rule.get('cards') if isinstance(rule, dict) else None
-        known |= {card.get('file') for card in (cards if isinstance(cards, list) else []) if isinstance(card, dict)}
+        known |= {card.get('file') for card in (cards if isinstance(cards, list) else []) if isinstance(card, dict)
+                  and isinstance(card.get('file'), str)}
     folder = Path(repo) / STYLE_DIR / 'cards'
     found = sorted(path.relative_to(Path(repo) / STYLE_DIR).as_posix() for path in folder.glob('*.md'))
     return [f'{rel}: 레지스트리에 없는 카드 파일' for rel in found if rel not in known]
