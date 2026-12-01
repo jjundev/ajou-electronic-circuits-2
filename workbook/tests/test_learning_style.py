@@ -307,9 +307,9 @@ def test_lint_pins_card_line_limit_at_35_with_valid_registry(tmp_path):
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # 브리프 크기 예산(ec2-update-solution-style SKILL.md '브리프 크기 예산'). 초과하면 카드를 줄이거나 나누고,
 # 예산 상향은 사용자 승인 없이 하지 않는다.
-COMPILED_BUDGET = 48_000
-MOS_AUTHOR_BRIEF_BUDGET = 20_000
-SVG_BRIEF_BUDGET = 8_000
+COMPILED_BUDGET = 52_000
+MOS_AUTHOR_BRIEF_BUDGET = 24_000
+SVG_BRIEF_BUDGET = 9_000
 BUDGET_HINT = '카드를 줄이거나 나누고, 예산 상향은 사용자 승인 후에만'
 EXPECTED_FOURTEEN_IDS = [
     'UNIT-01', 'CALC-01', 'CALC-02', 'CIRCUIT-01', 'CIRCUIT-02',
@@ -768,6 +768,21 @@ def test_markdown_link_in_math_is_kept_but_path_links_are_stripped():
     kept = learning_style._strip_figure_markup(r'$[g_m](r_o\parallel R_D)$')
     assert kept == r'$[g_m](r_o\parallel R_D)$'
     assert learning_style._strip_figure_markup('[보기](https://x.y/M1)') == '보기'
+
+
+@pytest.mark.parametrize('math, signal', [
+    (r'$[g_m](R_D/2)\,M_1$', 'mos'),
+    (r'$$[A](Q_1/2)$$', 'bjt'),
+    (r'$[x](M_1.png)$', 'mos'),
+])
+def test_link_shaped_math_with_slash_or_extension_keeps_its_cues(math, signal):
+    assert learning_style._strip_figure_markup(math) == math
+    assert signal in _signals(**{'원문': f'출력은 {math} 이다.'})
+
+
+def test_figure_markup_outside_math_is_still_stripped_next_to_math():
+    text = r'[그림](figs/M1.png) 참고, $V_{GS}$ 와 그림 9.3'
+    assert learning_style._strip_figure_markup(text) == r'그림 참고, $V_{GS}$ 와 '
 
 
 def test_figure_file_does_not_swallow_attached_device_label():

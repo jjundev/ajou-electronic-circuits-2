@@ -81,6 +81,8 @@ MARKDOWN_IMAGE = re.compile(r'!\[[^\]\n]*\]\([^)\n]*\)')
 MARKDOWN_LINK = re.compile(
     r'\[([^\]\n]*)\]\((?:[a-z]+://[^)\s]*'
     r'|[^)\s\\{}$]*(?:/|\.(?:md|html?|png|jpe?g|gif|svg|pdf))[^)\s\\{}$]*)\)')
+# 수식 구간($$…$$, $…$)은 그림 표기 제거에서 뺀다. 짝이 어긋나면 덜 지울 뿐이라 오탐 쪽이다.
+MATH_SPAN = re.compile(r'(\$\$.*?\$\$|\$[^$\n]*\$)', re.DOTALL)
 # 파일명 앞부분에서 :·괄호·따옴표를 빼 "M1:fig-a.png"의 M1을 함께 지우지 않는다.
 FIGURE_FILE = re.compile(r'[\w./-]+\.(?:png|jpe?g|gif|svg|pdf)\b', re.IGNORECASE)
 FIGURE_LABEL = re.compile(r'(?:\bFig(?:ure)?s?\.?|그림)[ \t]*[A-Za-z]*\d+(?:\.\d+)*')
@@ -549,9 +551,15 @@ def _selection_text(selection: object) -> list[str]:
 
 
 def _strip_figure_markup(text: str) -> str:
-    """이미지·링크 대상·그림 파일명·그림 번호를 지워 소자 기호로 오인하지 않게 한다."""
-    text = MARKDOWN_LINK.sub(r'\1', MARKDOWN_IMAGE.sub('', text))
-    return FIGURE_LABEL.sub('', FIGURE_FILE.sub('', text))
+    """이미지·링크 대상·그림 파일명·그림 번호를 지워 소자 기호로 오인하지 않게 한다.
+
+    수식 안은 건드리지 않는다: $[g_m](R_D/2)$처럼 링크 모양인 식을 지우면 괄호 안 단서를 잃는다(미탐).
+    """
+    def strip(part: str) -> str:
+        part = MARKDOWN_LINK.sub(r'\1', MARKDOWN_IMAGE.sub('', part))
+        return FIGURE_LABEL.sub('', FIGURE_FILE.sub('', part))
+    pieces = MATH_SPAN.split(text)  # odd indexes are the captured math spans
+    return ''.join(piece if i % 2 else strip(piece) for i, piece in enumerate(pieces))
 
 
 def _has_numeric_value(text: str) -> bool:
