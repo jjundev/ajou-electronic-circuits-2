@@ -552,7 +552,7 @@ git commit -m "feat(problem-explain): generate per-problem style briefs and pref
   - `RUN / 'style-brief-note.md'` and `RUN / 'style-brief-svg.md'` generated during `init_run`
   - `stage-problem-index` copies extracted `style-briefs/` to `root / 'style-briefs'` (**outside** `root / 'sealed'`)
   - Parallel worker briefs under `approval_contract` + `style_brief_contract`:
-    - `role in STYLE_BRIEF_EXEMPT` or `role == 'explain-blind'`: omit `profile`, `profile_read`, `style_brief`, `snapshot`, and do NOT freeze `solution-style.md` in worker `inputs`
+    - `role in STYLE_BRIEF_EXEMPT` or `role == 'explain-blind'`: omit `profile`, `profile_read`, `style_brief`, `snapshot`, and do NOT freeze `solution-style.md` in worker `inputs` (예외: `child-coordinator`는 자식 receipt가 부모 snapshot을 묶으므로 `learning-style.json`만 inputs에 고정하고 profile은 읽지 않는다)
     - `role in ('author', 'style-audit', 'content-review')`: `style_brief = str(RUN / 'style-brief-note.md')`, `profile = str(repo / snapshot['path'])`, `profile_read = 'style_brief 필수'`
     - `role == 'standalone-svg-qa'`: `style_brief = str(RUN / 'style-brief-svg.md')`, `profile = str(repo / snapshot['path'])`, `profile_read = 'style_brief 필수'`
     - `role == 'explain-author'`: `style_brief = str(style_brief_path)` (when present), `profile = str(repo / snapshot['path'])`, `profile_read = 'style_brief 필수'`

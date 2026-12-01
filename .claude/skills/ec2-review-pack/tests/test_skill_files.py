@@ -180,8 +180,16 @@ class TestStyleBriefSlices(unittest.TestCase):
         # Sliced roles read their style_brief; PROFILE 전체 is only the no-style_brief fallback.
         for rel in ("SKILL.md", "references/execution-guide.md", "references/delegation.md",
                     "references/content-rules.md", "references/review-prompt.md", "references/runner-contract.md"):
+            text = (SKILL / rel).read_text(encoding="utf-8")
             with self.subTest(file=rel):
-                self.assertIn("style_brief", (SKILL / rel).read_text(encoding="utf-8"))
+                self.assertIn("style_brief", text)
+                for line in text.splitlines():
+                    if 'PROFILE 전체' in line or '명세 전체' in line:
+                        self.assertTrue('style_brief' in line or '없으면' in line, f'{rel}: {line}')
+        # Exempt roles (no style_brief, no profile in their brief) read no solution spec at all.
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`style_brief`나 `profile`이 있는 역할만 풀이 명세를 읽고", skill)
+        self.assertIn("면제 역할", skill)
         svg = (SKILL / "references/delegation.md").read_text(encoding="utf-8")
         self.assertIn("RUN/style-brief-svg.md", svg)
 

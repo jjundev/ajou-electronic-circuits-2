@@ -93,7 +93,7 @@ python3 "$SKILL/scripts/epe_cli.py" extract --repo "$REPO" --target 1007 --run "
 - 브리프 필수 슬롯: 개인 풀이 규칙으로 `BUCKET/style-briefs/pN.md` 실제 절대 경로(레지스트리가 없으면 `<REPO>/.claude/skills/ec2-review-pack/references/solution-style.md` 실제 절대 경로), `BUCKET/source.json.learning_style` snapshot, 원문 `subparts` 순서, 간략 `circuit-explanation` 풀이 구역, 회로 위치 표시와 첫 식의 대응, 소문항별 답안 선택 표지, 마지막 sum, 독립 계산 한 행 규칙, 연쇄 곱이면 목표식·재사용 저항·항별 이득 순서와 귀환율의 시험 방향, 규칙별 적용 위치 또는 비적용 이유 보고.
 - 브리프에 적을 것: [저작 규칙](references/authoring.md)의 절대 경로를 먼저 읽으라는 지시, `BUCKET/source.json` 경로와 문항 id(`pN`), 그 문항의 `subparts`, 2에서 정한 참고 자료 경로와 쪽, 출력 파일 `BUCKET/explanations/pN.html` 하나(다른 곳에는 쓰지 않는다), 임시 파일은 `RUN/work/pN/`에만.
 - 작성자는 원문·조건·구할 것·그림을 다시 쓰지 않는다(조립기가 md에서 붙인다).
-- 회로 브리프에는 PROFILE `CIRCUIT-02`와 [저작 규칙의 회로 기준](references/authoring.md#회로-배치와-출력저항-표시-기준)을 연결한다. 계산과 함께 측정 접속, 생략 근거, 노드 관계를 확인한다. 선택할 고정 회로와 대상 소문항도 명시한다.
+- 회로 브리프에는 `style-briefs/pN.md`의 `CIRCUIT-02` 카드(레지스트리가 없으면 PROFILE)와 [저작 규칙의 회로 기준](references/authoring.md#회로-배치와-출력저항-표시-기준)을 연결한다. 계산과 함께 측정 접속, 생략 근거, 노드 관계를 확인한다. 선택할 고정 회로와 대상 소문항도 명시한다.
 - 모든 조각이 모이면 `explanations/`의 파일 집합이 `source.json`의 문항 id 집합과 같은지 확인한다.
 
 ### 4. 독립 검산 (작성자와 다른 에이전트)
