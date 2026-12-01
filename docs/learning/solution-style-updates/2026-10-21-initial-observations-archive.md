@@ -7,10 +7,17 @@
 이 문서는 새 풀이를 만들 때 읽는 입력이 아니다(근거 재확인·이력 추적 전용).
 
 - 이관 전 원본 SHA-256: `6709d3a73768f0edec44ad7bf6f17dcf997ff660e6d226de2faa1eadbef884cd`
-  (커밋 `c73a93d` 시점의 `.claude/skills/ec2-review-pack/references/solution-style.md`)
-- 아래 "이관 전 원문 전문"은 그 파일을 한 바이트도 바꾸지 않고 붙였다. 그 안의 상대 링크
-  (`../../../../docs/...`, `../../ec2-problem-explain/...`)는 원래 위치인
-  `.claude/skills/ec2-review-pack/references/` 기준이다.
+  (마지막 원본 커밋 `c73a93d` 시점의 `.claude/skills/ec2-review-pack/references/solution-style.md`)
+- 원본 출처 커밋(`git log --format='%h %ad %s' --date=short f3fcd63^ -- .claude/skills/ec2-review-pack/references/solution-style.md`, 25개):
+  - 2026-10-22: `ced5143`, `de8e175`, `024e9e8`, `f648e5b`, `a7eb16a`, `355f4db`, `a1db8f5`, `f7609a6`
+  - 2026-11-04: `918579d` / 2026-11-25: `be31287`
+  - 2026-11-26: `0929c78`, `967ae71`, `1dd256c`, `2d0f240`, `b932fad`
+  - 2026-11-27: `c6d70ee`, `7a81df6`, `97ebd35`, `5840fb3` / 2026-11-28: `7ddb451` / 2026-11-29: `3073066`
+  - 2026-11-30: `4c85851`, `cb3f002` / 2026-12-01: `bab1e51`, `c73a93d`
+  - `ced5143` 이전에는 `docs/learning/solution-style.md`였다(`d230fb7` 2026-10-21, `36f17b6`·`c47cda3` 2026-10-22; `git log --follow`).
+- 아래 "이관 전 원문 전문"은 그 파일을 그대로 붙이되 상대 링크 대상만 이 문서 위치
+  (`docs/learning/solution-style-updates/`) 기준으로 다시 계산했다. 그래서 전문의 바이트는
+  위 SHA-256과 링크 대상만큼 다르다.
 
 ## 이 문서에 보존한 항목
 
@@ -73,13 +80,13 @@ workbook 원본 MD의 `## 풀이`를 교체하도록 요청받으면 같은 풀�
    교류 접지 연결 직렬 판정을 우선한다.
 
 명시적 선호 1–4와 추가 후보 C5·C6의 사용자 선택·44쪽 시각 검토 근거는
-[간결한 풀이 업데이트 기록](../../../../docs/learning/solution-style-updates/2026-10-22-clean-circuit-solving.md)에,
+[간결한 풀이 업데이트 기록](2026-10-22-clean-circuit-solving.md)에,
 1125 수업 필기 기반 연쇄 블록·테브난·접지 연결 풀이 선호와 검산 근거는
-[연쇄 블록·테브난·접지 연결 풀이 업데이트 기록](../../../../docs/learning/solution-style-updates/2026-11-26-block-chain-solving.md)에 보관한다.
+[연쇄 블록·테브난·접지 연결 풀이 업데이트 기록](2026-11-26-block-chain-solving.md)에 보관한다.
 
 ## 문제 해설 본문 (2026-11-26)
 
-회로에서 내린 판단 → 첫 식 → 필수 중간식 → 소문항별 답을 한 번씩 제시한다. 10월 중순까지의 중간고사 범위는 이미 혼자 풀 수 있는 범위로 보고 기본 개념과 반복 대입은 생략한다. 이후 범위도 새 판단과 답에 영향을 주는 조건만 해당 식 곁에 한두 문장으로 설명한다. 문제 설명 패널이 제공하는 조건·원문·그림을 본문에서 되풀이하지 않는다. 결과를 판별하는 짧은 검산을 쓸 수 있다. 상세 독립 검산은 별도로 남긴다. 구체 형식은 [문제설명 저작 규칙](../../ec2-problem-explain/references/authoring.md)을 따른다. 기존 일곱 구역 자료는 읽기·재조립을 지원한다.
+회로에서 내린 판단 → 첫 식 → 필수 중간식 → 소문항별 답을 한 번씩 제시한다. 10월 중순까지의 중간고사 범위는 이미 혼자 풀 수 있는 범위로 보고 기본 개념과 반복 대입은 생략한다. 이후 범위도 새 판단과 답에 영향을 주는 조건만 해당 식 곁에 한두 문장으로 설명한다. 문제 설명 패널이 제공하는 조건·원문·그림을 본문에서 되풀이하지 않는다. 결과를 판별하는 짧은 검산을 쓸 수 있다. 상세 독립 검산은 별도로 남긴다. 구체 형식은 [문제설명 저작 규칙](../../../.claude/skills/ec2-problem-explain/references/authoring.md)을 따른다. 기존 일곱 구역 자료는 읽기·재조립을 지원한다.
 
 ## 한 행에 하나의 식
 
@@ -99,9 +106,9 @@ $$r_o=V_A/I_C=5\,\mathrm{k\Omega}$$
 
 ## 근거 자료와 해석 경계
 
-아래 초기 기록은 [동반 설계](../../../../docs/superpowers/specs/2026-10-21-ec2-learning-style-design.md)의
+아래 초기 기록은 [동반 설계](../../../docs/superpowers/specs/2026-10-21-ec2-learning-style-design.md)의
 2026-10-21 관찰을 옮겼고, 2026-10-22에는 `H0918`·`H0923` 22쪽 전체를 실제 이미지로 확인해
-[2026-10-22 손풀이 업데이트 기록](../../../../docs/learning/solution-style-updates/2026-10-22-0918-0923-handwritten.md)에
+[2026-10-22 손풀이 업데이트 기록](2026-10-22-0918-0923-handwritten.md)에
 보관했다. 초기 29쪽 원본은 당시 `/Users/hyunjun_macbook_pro/Downloads/`에, 추가 22쪽 원본은
 `C:\Users\Hyunjun\Downloads\`에 있었으며, 이후 자료 생성에 원본의 존재를
 필수 조건으로 삼지 않는다. 근거의 파일명·쪽수·해시는 재확인을 위한 기록이다.
@@ -214,7 +221,7 @@ H0918 p5·p6 및 p10·p11은 각각 한 문항의 소문항 풀이이므로 독�
   수업 규칙인 $(1/g_m)\parallel r_o$를 사용한다고 밝힌 뒤 그 식으로 진행한다. 저항 부하($R_D\ll r_o$)에서는
   일반식을 언급하지 않는다. 일반식과의 대조는 내부 검산에 둔다. 몸체효과를 포함하는 원문은 위
   $[1/(g_m+g_{mb})]\parallel r_o$ 꼴을 따른다. 근거: 1120 P11(P12.47) 손풀이 2장과 사용자 확인
-  ([업데이트 기록](../../../../docs/learning/solution-style-updates/2026-11-27-lambda-source-resistance.md)).
+  ([업데이트 기록](2026-11-27-lambda-source-resistance.md)).
 
 - **저항을 포함한 다이오드 접속형 블록(2026-10-22 사용자 명시적 선호):**
   `Notes_261022_164633.jpg`의 두 구조도 알려진 블록으로 취급해 소신호 등가회로를 새로 그리지 않고
@@ -236,7 +243,7 @@ H0918 p5·p6 및 p10·p11은 각각 한 문항의 소문항 풀이이므로 독�
      $$R_{xe}=\left[\frac{\beta}{\beta+1}\left(\frac1{g_m}+\frac{R_P}{\beta}\right)\right]\parallel r_o.$$
 
      이는 정확식 예외의 표기 규칙이며 통상 풀이에 보정식·유도를 덧붙이라는 뜻이 아니다.
-     ([추가 선호·동치 검산 기록](../../../../docs/learning/solution-style-updates/2026-10-22-explicit-inverse-gm.md)).
+     ([추가 선호·동치 검산 기록](2026-10-22-explicit-inverse-gm.md)).
   2. **컬렉터 경로에 $R_P$:** $x=B$, $x$에서 $R_P$를 거쳐 $C$로 연결되고 $E=e$인 구조다.
      $R_P\ll r_o$이고 $\beta\gg1$이면 필기의 근사식으로 바로 쓴다.
 
@@ -258,7 +265,7 @@ H0918 p5·p6 및 p10·p11은 각각 한 문항의 소문항 풀이이므로 독�
   $R_P$로 DC 바이어스가 달라지면 바뀐 동작점의 $g_m,r_o,r_\pi$를 사용한다.
   **근거·확신도:** 두 회로와 수식은 이미지 1장 전체에서 확인했고, 그림 생략 선호는 사용자 본문으로 확정했다.
   수식의 보완 조건은 사용자 취향 추론이 아닌 독립 KCL 검산 결과다
-  ([입력 해시·비교·내부 검산 기록](../../../../docs/learning/solution-style-updates/2026-10-22-diode-connected-resistor.md)).
+  ([입력 해시·비교·내부 검산 기록](2026-10-22-diode-connected-resistor.md)).
 
 - **관찰:** 입력 소자·출력 노드·위아래로 바라보는 저항·전류 경로를 회로에 표시한다.
   $R_{out}=R_{on}\parallel R_{op}$로 합치거나 입력 아래를 $R_s^*$로 묶는다.
@@ -561,9 +568,9 @@ H0918 p5·p6 및 p10·p11은 각각 한 문항의 소문항 풀이이므로 독�
      시정수 하나($\tau_z$ 또는 $\tau_p$)로 바로 구성한다.
      기존에 등록한 팔로워 $B/A$ 꼴 $(R_SCs+B)/(Cs+A)$은 $r_o$를 무시하는 팔로워에서의 동치 특수형이다.
   2. 커패시터가 2개 이상이거나 $Z(\infty)=0$이어서 1차 공식이 성립하지 않는 팔로워(예: $C_\pi, C_\mu$를 모두 포함하는 1104 P3)에서도 KCL 연립을 새로 전개하지 않고, 저주파(커패시터 개방) 출력저항 공식의 저항을 $s$-영역 가지 임피던스($R_B\to Z_B$, $r_\pi\to Z_\pi$)로 치환해 $Z_{out}(s)$를 바로 구한다.
-- **근거:** 2026-11-04 사용자 명시적 선호([이전 기록](../../../../docs/learning/solution-style-updates/2026-11-04-follower-impedance-form.md)),
-  2026-11-30 1차 공식 개정([개정 기록](../../../../docs/learning/solution-style-updates/2026-11-30-first-order-impedance-formula.md)), 및
-  2026-11-30 P11.48 손풀이·사용자 확정([임피던스 치환 및 BJT 표 기록](../../../../docs/learning/solution-style-updates/2026-11-30-impedance-substitution-and-bjt-cap-table.md)).
+- **근거:** 2026-11-04 사용자 명시적 선호([이전 기록](2026-11-04-follower-impedance-form.md)),
+  2026-11-30 1차 공식 개정([개정 기록](2026-11-30-first-order-impedance-formula.md)), 및
+  2026-11-30 P11.48 손풀이·사용자 확정([임피던스 치환 및 BJT 표 기록](2026-11-30-impedance-substitution-and-bjt-cap-table.md)).
 - **확신도:** 사용자 확정. 1차 극한·시정수 공식과 2차/퇴화 극한 팔로워의 DC 공식 가지 임피던스 치환 분기, $Z_B$·$Z_\pi$ 의미 명시, 이미터 팔로워의 $R_{out}\approx 1/g_m+R_B/(\beta+1)$ 출발 흐름까지 확정했다.
 - **생성 규칙:**
   - **경로 A — 1차 회로(독립 커패시터 $C$ 1개 & $Z(0), Z(\infty)$ 모두 유한·비영):**
@@ -624,9 +631,9 @@ $$C_{in}\approx C_{GD1}+(1-g_{m1}R_Y)C_{GS1}$$
 | $C_{CS}$ | ~~0–0~~ |
 
 - **검토 기준** Y–0에만 붙는 용량은 Y의 부하로 분류한다. 저주파 이득으로 입력 용량을 구할 때에는 X에 직접 연결된 항과 X–Y 브리지의 입력 기여를 더한다. 다이오드 접속 부하는 묶인 두 단자를 표에 반영하고, 그 부하의 소신호 저항으로 $R_Y$를 다시 구한다. BJT 고주파 회로에서도 $C_\pi, C_\mu, C_{CS}$ 표로 양 끝 노드를 먼저 분류하고 정리한 결과를 원 회로의 저주파 모델과 대조한다. 기생 용량 표에 등장하는 노드 기호(`X, Y, G₃` 등)와 비자명 AC 접지 `(0)`이 원 회로 SVG에 직접 표기되어 있고, 표 `<caption>`이 긴 범례 없이 짧은 1줄 제목으로 정리되었는지 확인한다.
-- [손풀이 근거 및 HTML 반영 범위 (MOS)](../../../../docs/learning/solution-style-updates/2026-11-30-mos-cap-node-table.md)
-- [손풀이 근거 및 HTML 반영 범위 (BJT·임피던스 치환)](../../../../docs/learning/solution-style-updates/2026-11-30-impedance-substitution-and-bjt-cap-table.md)
-- [회로도 노드 직접 표기 및 표 캡션 간소화 기록](../../../../docs/learning/solution-style-updates/2026-12-01-circuit-node-labels-for-cap-table.md)
+- [손풀이 근거 및 HTML 반영 범위 (MOS)](2026-11-30-mos-cap-node-table.md)
+- [손풀이 근거 및 HTML 반영 범위 (BJT·임피던스 치환)](2026-11-30-impedance-substitution-and-bjt-cap-table.md)
+- [회로도 노드 직접 표기 및 표 캡션 간소화 기록](2026-12-01-circuit-node-labels-for-cap-table.md)
 
 ## 근거를 이용한 적용 예시
 
@@ -798,7 +805,7 @@ H0930에서 대칭 차동 반회로는 추가 확인했지만 빈칸 문항·주
 
 - 2026-10-22: 사용자 확정에 따라 큰 곱 근사와 캐스코드 곱셈을 기본화하고, 생성 회로 수식을 native SVG text/tspan으로 통일했다. 기존 12규칙 ID는 유지한다.
 
-- 2026-10-22 (H0918·H0923 손풀이 반영): `H0918`(12쪽)·`H0923`(10쪽) 전체를 시각적으로 검토하고 사용자 확정(C1–C4)에 따라 전류 거울의 비례식·줄 맞춤 연립비 통분(SCALE-01), NMOS 게이트·드레인 포화 경계 출발식 $V_{GD}=V_G-V_D\le V_{TH}$(BIAS-01), 파라미터 변경 후 표기 $X^*$와 변화량 $\Delta X=X^*-X$(SCALE-01·NOTATION-01), 유한 $\beta$ 거울의 기준 노드 전류 분기 KCL·상대 오차 $\varepsilon$·축퇴 저항 $R_P$의 전류비-루프 전압 연립(CIRCUIT-02·CALC-01·NOTATION-01)을 반영했다. 손풀이의 산술·모델 오기 5건은 CORRECT-01에 교정 기준으로 기록하고 기존 12규칙 ID를 유지한다([업데이트 기록](../../../../docs/learning/solution-style-updates/2026-10-22-0918-0923-handwritten.md)).
+- 2026-10-22 (H0918·H0923 손풀이 반영): `H0918`(12쪽)·`H0923`(10쪽) 전체를 시각적으로 검토하고 사용자 확정(C1–C4)에 따라 전류 거울의 비례식·줄 맞춤 연립비 통분(SCALE-01), NMOS 게이트·드레인 포화 경계 출발식 $V_{GD}=V_G-V_D\le V_{TH}$(BIAS-01), 파라미터 변경 후 표기 $X^*$와 변화량 $\Delta X=X^*-X$(SCALE-01·NOTATION-01), 유한 $\beta$ 거울의 기준 노드 전류 분기 KCL·상대 오차 $\varepsilon$·축퇴 저항 $R_P$의 전류비-루프 전압 연립(CIRCUIT-02·CALC-01·NOTATION-01)을 반영했다. 손풀이의 산술·모델 오기 5건은 CORRECT-01에 교정 기준으로 기록하고 기존 12규칙 ID를 유지한다([업데이트 기록](2026-10-22-0918-0923-handwritten.md)).
 
 - 2026-10-22 (간결한 회로 풀이): 명시적 선호 1–4에 따라 원 회로·알려진 블록 우선,
   필요한 경우에만 소신호 등가회로, 먼 부분부터 출력까지 연쇄 합성(CIRCUIT-01·02),
@@ -806,50 +813,50 @@ H0930에서 대칭 차동 반회로는 추가 확인했지만 빈칸 문항·주
   사용자 선택 C5·C6으로 차동 반회로(CIRCUIT-02)와 제약 기반 설계 역산(CALC-01·BIAS-01)을 추가했다.
   H0930의 CM 하한·BJT 활성 경계 부등호 및 이득 역산 오기는 CORRECT-01에 교정 기준으로 보관했다.
   기존 12규칙 ID·원본 자료·과거 산출물은 유지한다
-  ([44쪽 검토 및 확정 기록](../../../../docs/learning/solution-style-updates/2026-10-22-clean-circuit-solving.md)).
+  ([44쪽 검토 및 확정 기록](2026-10-22-clean-circuit-solving.md)).
 
 - 2026-10-22 (저항 포함 다이오드 접속): 사용자 명시적 선호에 따라 CIRCUIT-01·02에
   베이스/컬렉터 경로의 $R_P$를 구분하는 알려진 블록과 등가회로 그림 생략을 반영했다.
   왼쪽은 큰 $\beta$에서 $(1/g_m+R_P/\beta)\parallel r_o$, 오른쪽은 $R_P\ll r_o$와 큰 $\beta$에서
   $(1/g_m)\parallel r_o$로 쓴다. 오른쪽의 $R_P/r_o$ 영향과 MOS 대응의 범위는 CORRECT-01에도 명시했다.
   기존 12규칙 ID를 유지하며 과거 산출물·검토 승인은 갱신하지 않는다
-  ([입력 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-10-22-diode-connected-resistor.md)).
+  ([입력 및 검산 기록](2026-10-22-diode-connected-resistor.md)).
 
 - 2026-10-22 ($1/g_m$ 명시 보완): 사용자 추가 선호로 CIRCUIT-01의 왼쪽 구조는
   $(1/g_m+R_P/\beta)\parallel r_o$를 기본식으로 고정하고 $r_\pi$만으로 숨기는 대체를 금지했다.
   필요한 정확식 예외에서도 $[\beta/(\beta+1)](1/g_m+R_P/\beta)$의 동치형을 사용한다.
   보정 전체식은 기본적으로 내부 검산에만 두며, 기존 12규칙 ID와 과거 산출물·검토 기록을 유지한다
-  ([추가 선호 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-10-22-explicit-inverse-gm.md)).
+  ([추가 선호 및 검산 기록](2026-10-22-explicit-inverse-gm.md)).
 
 - 2026-11-04 (팔로워 출력 임피던스 꼴): 사용자 명시적 선호에 따라 FREQ-01을 추가했다.
   저주파 값 $B/A$($A$: 출력 노드 총 컨덕턴스, $B=A\cdot Z_{out}(0)$)에서 $(R_SCs+B)/(Cs+A)$를 쓰고
   두 극한으로 검산한다. 사용자 선택으로 적용 범위는 팔로워 출력 임피던스, 역할은 조건부 지름길
   (추가 소자가 있으면 KCL 유지·꼴은 검산)로 정했다. 기존 12규칙 ID는 유지한다
-  ([입력 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-11-04-follower-impedance-form.md)).
+  ([입력 및 검산 기록](2026-11-04-follower-impedance-form.md)).
 
 - 2026-11-25: 사용자 확정에 따라 정리노트의 `figure.circuit`에 한해 위치 표시 ㉠㉡㉢㉣을 허용했다(CIRCUIT-02).
   라벨 간격 0.6em 등 다른 규칙과 문제설명·답안 PDF의 그림은 바꾸지 않았다
-  ([입력 기록](../../../../docs/learning/solution-style-updates/2026-11-25-note-circuit-location-marks.md)).
+  ([입력 기록](2026-11-25-note-circuit-location-marks.md)).
 
 - 2026-11-26 (연쇄 블록·테브난·접지 연결 풀이 반영): 1125 수업 필기 5쪽(Lec6 s57–60)과 사용자 확정(`#1=C`, `#5=A`)에 따라
   전류·전압 연립방정식 대신 중간 노드 연쇄 이득 곱·직렬 로딩 치환($R_L\to R_L+R_M$)·전류 입력 노턴→테브난 변환·부하 기준 교류 접지 연결 직렬 판정·귀환 계수 직접 기호($I_{out}, I_F$)를 상위 우선순위 및 `CIRCUIT-01`·`CIRCUIT-02`·`GAIN-01`·`DEGEN-01`·`NOTATION-01`에 반영했다.
   필기 4쪽의 PMOS $M_2$ 음수 부호 생략은 `CORRECT-01`에 교정 기준으로 기록했다.
   기존 13규칙 ID와 과거 산출물·검토 해시는 유지한다
-  ([입력 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-11-26-block-chain-solving.md)).
+  ([입력 및 검산 기록](2026-11-26-block-chain-solving.md)).
 
 - 2026-11-26 (공통 베이스의 저항 블록): 1002 해설에서 사용한 $1/g_m+R_B/\beta$ 구조를 1120 P4의 출력 단락 $G_m$에 연결했다. GAIN-01에 적용 조건과 첫 식의 표시를 명시했다.
-  ([공통 베이스 풀이 업데이트 기록](../../../../docs/learning/solution-style-updates/2026-11-26-common-base-gm-block.md)).
+  ([공통 베이스 풀이 업데이트 기록](2026-11-26-common-base-gm-block.md)).
 
-- 2026-11-26 (1120 P7 손풀이 순서): 사용자 선택 A에 따라 포트 판단과 복제 종단, 재사용하는 개루프 저항, 목표 전달비의 연쇄 곱, 항별 계산, 귀환망 시험 방향을 CIRCUIT-02·GAIN-01·NOTATION-01에 반영했다. [손풀이 근거 및 비교 기록](../../../../docs/learning/solution-style-updates/2026-11-26-feedback-solution-order.md).
+- 2026-11-26 (1120 P7 손풀이 순서): 사용자 선택 A에 따라 포트 판단과 복제 종단, 재사용하는 개루프 저항, 목표 전달비의 연쇄 곱, 항별 계산, 귀환망 시험 방향을 CIRCUIT-02·GAIN-01·NOTATION-01에 반영했다. [손풀이 근거 및 비교 기록](2026-11-26-feedback-solution-order.md).
 
 - 2026-11-27 (λ에 따른 MOS 소스 쪽 저항): 1120 P11(P12.47) 손풀이 2장과 사용자 확인(교수님 수업 규칙, `#9`·`#10`)에 따라 CIRCUIT-01에 소스 쪽 구동점 저항을 $\lambda=0$이면 $1/g_m$, $\lambda\gt0$이면 $(1/g_m)\parallel r_o$로 쓰는 규칙과, $R_{in,\mathrm{open}}$·테브난 분압의 같은 기호 재사용을 추가했다. 능동 부하·$R_D\sim r_o$에서는 일반식을 한 줄 언급한 뒤 수업 규칙으로 진행한다. 손풀이의 $M_2$ 단·부호 누락과 분모 불일치는 CORRECT-01에 교정 기준으로 기록했다. 기존 13규칙 ID를 유지한다
-  ([입력 및 비교 기록](../../../../docs/learning/solution-style-updates/2026-11-27-lambda-source-resistance.md)).
+  ([입력 및 비교 기록](2026-11-27-lambda-source-resistance.md)).
 
-- 2026-11-27 (귀환 이득과 레이저 출력저항): 사용자 요청에 따라 GAIN-01·NOTATION-01에 전달비·단위·부호 있는 루프 곱 표기와 레이저 부하를 포함한 출력저항 계산을 명시했다. [변경 기록](../../../../docs/learning/solution-style-updates/2026-11-27-feedback-gain-notation.md).
-- 2026-11-27 (전압 이득에서 부하 전류 계산): 부하를 연결한 전압 이득을 먼저 보이고 같은 부하 저항으로 나누는 순서를 GAIN-01과 1125 P1·P2에 반영했다. [변경 기록](../../../../docs/learning/solution-style-updates/2026-11-27-voltage-gain-to-load-current.md).
-- 2026-11-27 (전압비 표기와 임피던스 배치): 부호가 포함된 전압비, 병렬저항을 유지한 이득식, 별도로 측정하는 임피던스의 배치 기준을 GAIN-01과 1125 P2에 반영했다. [변경 기록](../../../../docs/learning/solution-style-updates/2026-11-27-stage-gain-and-port-impedance-order.md).
-- 2026-11-28 (시험점에서 구하는 루프 이득): 1106 P7·P8의 부호 있는 노드 전압비와 폐루프 분모 대입을 GAIN-01·NOTATION-01에 반영했다. [변경 기록](../../../../docs/learning/solution-style-updates/2026-11-28-loop-return-voltage-ratios.md).
+- 2026-11-27 (귀환 이득과 레이저 출력저항): 사용자 요청에 따라 GAIN-01·NOTATION-01에 전달비·단위·부호 있는 루프 곱 표기와 레이저 부하를 포함한 출력저항 계산을 명시했다. [변경 기록](2026-11-27-feedback-gain-notation.md).
+- 2026-11-27 (전압 이득에서 부하 전류 계산): 부하를 연결한 전압 이득을 먼저 보이고 같은 부하 저항으로 나누는 순서를 GAIN-01과 1125 P1·P2에 반영했다. [변경 기록](2026-11-27-voltage-gain-to-load-current.md).
+- 2026-11-27 (전압비 표기와 임피던스 배치): 부호가 포함된 전압비, 병렬저항을 유지한 이득식, 별도로 측정하는 임피던스의 배치 기준을 GAIN-01과 1125 P2에 반영했다. [변경 기록](2026-11-27-stage-gain-and-port-impedance-order.md).
+- 2026-11-28 (시험점에서 구하는 루프 이득): 1106 P7·P8의 부호 있는 노드 전압비와 폐루프 분모 대입을 GAIN-01·NOTATION-01에 반영했다. [변경 기록](2026-11-28-loop-return-voltage-ratios.md).
 - 2026-11-30 — 1030 P3 손풀이에서 확정한 MOS 기생 용량 표와 팔로워의 직접 저항 합성을 FREQ-02에 추가했다.
-- 2026-11-30 (1차 회로 구동점 임피던스 극한·시정수 공식): 사용자 확정에 따라 `FREQ-01`을 개정·확장했다. 독립 커패시터가 1개이고 $Z(0)$·$Z(\infty)$가 모두 유한·비영인 1차 회로의 구동점 임피던스는 $Z(0)$, $Z(\infty)$, $\tau_z$(또는 $\tau_p$), 비율식 $\tau_p=\tau_z\cdot Z(0)/Z(\infty)$로 $Z(s)=Z(0)(1+s\tau_z)/(1+s\tau_p)$를 직접 구성하며, 기존 $B/A$ 꼴은 $r_o$ 없는 팔로워의 동치 특수형으로 통합했다. 2차 이상(예: 1104 P3)과 퇴화 극한은 제외한다. 기존 14규칙 ID는 유지한다([개정 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-11-30-first-order-impedance-formula.md)).
-- 2026-11-30 (2차 팔로워 DC 공식 가지 임피던스 치환 및 BJT 기생 용량 표): 1104 P3(P11.48) 손풀이 이미지 1장과 사용자 확정(`#1=A`, `#2=A`, `#3=B`, $Z_B$·$Z_\pi$ 의미 명시)에 따라 `FREQ-01`에 2차 이상·퇴화 극한 팔로워의 DC 저항 공식 가지 임피던스 치환 경로($R_{out}\approx 1/g_m+R_B/(\beta+1)\to R_{out}=(r_\pi+R_B)/(1+g_mr_\pi)$, B–AC 접지 가지 $Z_B$·B–E 가지 $Z_\pi$ 정의 명시, $R_B\to Z_B, r_\pi\to Z_\pi, \beta\to g_mZ_\pi$ 치환)를 추가하고, `FREQ-02`를 BJT($C_\pi, C_\mu, C_{CS}$) 기생 용량 단자 표까지 공통 적용하도록 확장했다. 기존 14규칙 ID는 유지한다([손풀이 및 검산 기록](../../../../docs/learning/solution-style-updates/2026-11-30-impedance-substitution-and-bjt-cap-table.md)).
-- 2026-12-01 (기생 용량 표 노드 기호의 회로도 직접 표기 및 캡션 간소화): 1104 P3 좁은 표 캡션 뭉침 피드백과 `/grill-yourself` 사용자 확정(`#5=A`, `#6=A`, `#7=A`)에 따라 `FREQ-02`에 기생 용량 표 노드 기호(`X, Y, G₃` 등)의 원 회로 SVG 직접 병기(예: `X (v_b)`, `Y (v_t)(+)`)와 비자명 AC 접지 `(0)` 표기, 표 `<caption>` 1줄 제목 간소화 규칙을 추가했다. 기존 14규칙 ID는 유지한다([변경 기록](../../../../docs/learning/solution-style-updates/2026-12-01-circuit-node-labels-for-cap-table.md)).
+- 2026-11-30 (1차 회로 구동점 임피던스 극한·시정수 공식): 사용자 확정에 따라 `FREQ-01`을 개정·확장했다. 독립 커패시터가 1개이고 $Z(0)$·$Z(\infty)$가 모두 유한·비영인 1차 회로의 구동점 임피던스는 $Z(0)$, $Z(\infty)$, $\tau_z$(또는 $\tau_p$), 비율식 $\tau_p=\tau_z\cdot Z(0)/Z(\infty)$로 $Z(s)=Z(0)(1+s\tau_z)/(1+s\tau_p)$를 직접 구성하며, 기존 $B/A$ 꼴은 $r_o$ 없는 팔로워의 동치 특수형으로 통합했다. 2차 이상(예: 1104 P3)과 퇴화 극한은 제외한다. 기존 14규칙 ID는 유지한다([개정 및 검산 기록](2026-11-30-first-order-impedance-formula.md)).
+- 2026-11-30 (2차 팔로워 DC 공식 가지 임피던스 치환 및 BJT 기생 용량 표): 1104 P3(P11.48) 손풀이 이미지 1장과 사용자 확정(`#1=A`, `#2=A`, `#3=B`, $Z_B$·$Z_\pi$ 의미 명시)에 따라 `FREQ-01`에 2차 이상·퇴화 극한 팔로워의 DC 저항 공식 가지 임피던스 치환 경로($R_{out}\approx 1/g_m+R_B/(\beta+1)\to R_{out}=(r_\pi+R_B)/(1+g_mr_\pi)$, B–AC 접지 가지 $Z_B$·B–E 가지 $Z_\pi$ 정의 명시, $R_B\to Z_B, r_\pi\to Z_\pi, \beta\to g_mZ_\pi$ 치환)를 추가하고, `FREQ-02`를 BJT($C_\pi, C_\mu, C_{CS}$) 기생 용량 단자 표까지 공통 적용하도록 확장했다. 기존 14규칙 ID는 유지한다([손풀이 및 검산 기록](2026-11-30-impedance-substitution-and-bjt-cap-table.md)).
+- 2026-12-01 (기생 용량 표 노드 기호의 회로도 직접 표기 및 캡션 간소화): 1104 P3 좁은 표 캡션 뭉침 피드백과 `/grill-yourself` 사용자 확정(`#5=A`, `#6=A`, `#7=A`)에 따라 `FREQ-02`에 기생 용량 표 노드 기호(`X, Y, G₃` 등)의 원 회로 SVG 직접 병기(예: `X (v_b)`, `Y (v_t)(+)`)와 비자명 AC 접지 `(0)` 표기, 표 `<caption>` 1줄 제목 간소화 규칙을 추가했다. 기존 14규칙 ID는 유지한다([변경 기록](2026-12-01-circuit-node-labels-for-cap-table.md)).
