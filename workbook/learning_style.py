@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -26,6 +27,9 @@ MAX_CARD_LINES = 35
 RULE_ID = re.compile(r'^[A-Z][A-Z0-9]*-[0-9]{2}$')
 CARD_ID = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 VERSION_DATE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+REGISTRY_KEYS = frozenset({'schema_version', 'version_date', 'max_card_lines', 'preamble', 'rules'})
+RULE_KEYS = frozenset({'id', 'title', 'auto_na_signal', 'cards'})
+CARD_KEYS = frozenset({'card_id', 'file', 'surfaces', 'signals', 'history_refs'})
 VALID_SURFACES = frozenset({'explain', 'note', 'pdf', 'svg'})
 VALID_SIGNALS = frozenset({'always', 'circuit', 'numeric', 'mos', 'bjt', 'diff_mirror', 'feedback', 'freq', 'svg'})
 AUTO_NA_SIGNALS = (None, 'numeric', 'freq')
@@ -36,8 +40,8 @@ CARD_TOP_HEADING = re.compile(r'^ {0,3}#{1,3}(?:[ \t]|$)')
 COMPILED_HEADER_PREFIX = f'<!-- AUTO-GENERATED FROM {REGISTRY_PATH} — DO NOT EDIT DIRECTLY — sha256:'
 COMPILED_HEADER = re.compile(re.escape(COMPILED_HEADER_PREFIX) + r'([0-9a-f]{64}) -->')
 SYNC_ERROR = '규칙 카드와 solution-style.md 동기화 불일치: build 필요'
-EDITED_ERROR = ('solution-style.md를 직접 고쳤어요(규칙 카드와 동기화 불일치): '
-                '변경을 카드로 옮긴 뒤 build')
+EDITED_ERROR = ('solution-style.md를 직접 고쳤거나 병합 충돌을 해결했어요(머리말 해시 불일치, 규칙 카드와 동기화 불일치): '
+                '바뀐 문장은 카드로 옮긴 뒤 build, 카드 쪽 병합·이전이 끝났다면 build --force')
 
 # 문항 라우터: 표면 기호만 보고, 애매하면 켠다(미탐 0 우선). 끄는 규칙은 auto_na_signal이 있는 것뿐이다.
 AUTO_NA_REASONS = {
@@ -239,11 +243,13 @@ def _registry_errors(registry: object) -> list[str]:
     if not isinstance(registry, dict):
         return ['registry.json 최상위는 객체여야 해요']
     errors: list[str] = []
+    _unknown_keys(errors, 'registry.json', registry, REGISTRY_KEYS)
     if registry.get('schema_version') != SCHEMA_VERSION:
         errors.append(f'schema_version은 {SCHEMA_VERSION}이어야 해요: {registry.get("schema_version")!r}')
-    if not isinstance(registry.get('version_date'), str) or not VERSION_DATE.match(registry['version_date']):
+    if not _valid_date(registry.get('version_date')):
         errors.append('version_date는 YYYY-MM-DD 문자열이어야 해요')
-    if registry.get('max_card_lines') != MAX_CARD_LINES:
+    max_lines = registry.get('max_card_lines')
+    if type(max_lines) is not int or max_lines != MAX_CARD_LINES:
         errors.append(f'max_card_lines는 {MAX_CARD_LINES}이어야 해요: {registry.get("max_card_lines")!r}')
     preamble = registry.get('preamble')
     if not _safe_relpath(preamble) or not preamble.endswith('.md'):
@@ -259,6 +265,7 @@ def _registry_errors(registry: object) -> list[str]:
             continue
         rule_id = rule.get('id')
         where = rule_id if isinstance(rule_id, str) else f'rules[{index}]'
+        _unknown_keys(errors, where, rule, RULE_KEYS)
         if not isinstance(rule_id, str) or not RULE_ID.match(rule_id):
             errors.append(f'{where}: 규칙 ID는 UNIT-01 형식이어야 해요: {rule_id!r}')
         elif rule_id in rule_ids:
@@ -268,18 +275,26 @@ def _registry_errors(registry: object) -> list[str]:
         title = rule.get('title')
         if not _nonempty_text(title) or '\n' in title or title != title.strip():
             errors.append(f'{where}: title은 앞뒤 공백 없는 한 줄 문자열이어야 해요')
-        if rule.get('auto_na_signal') not in AUTO_NA_SIGNALS:
+        if 'auto_na_signal' not in rule:
+            errors.append(f'{where}: auto_na_signal 키가 필요해요(null 허용)')
+        elif rule['auto_na_signal'] not in AUTO_NA_SIGNALS:
             errors.append(f'{where}: auto_na_signal은 null, numeric, freq 중 하나여야 해요')
         cards = rule.get('cards')
         if not isinstance(cards, list) or not cards:
             errors.append(f'{where}: cards는 비어 있지 않은 배열이어야 해요')
             continue
+        # 상시 규칙(auto_na_signal null)은 모든 문항에 활성이므로 base 신호 카드가 있어야 브리프에 실린다.
+        if rule.get('auto_na_signal', 'missing') is None and not any(
+                isinstance(card, dict) and _string_list(card.get('signals'))
+                and set(card['signals']) & set(PROBLEM_BASE_SIGNALS) for card in cards):
+            errors.append(f'{where}: 상시 규칙에는 base 신호(always/circuit/svg) 카드가 하나 이상 필요해요')
         for card_index, card in enumerate(cards):
             if not isinstance(card, dict):
                 errors.append(f'{where}/cards[{card_index}]: 객체여야 해요')
                 continue
             card_id = card.get('card_id')
             label = f'{where}/{card_id}' if isinstance(card_id, str) else f'{where}/cards[{card_index}]'
+            _unknown_keys(errors, label, card, CARD_KEYS)
             if not isinstance(card_id, str) or not CARD_ID.match(card_id):
                 errors.append(f'{label}: card_id는 소문자·숫자·하이픈이어야 해요: {card_id!r}')
             elif card_id in card_ids:
@@ -298,6 +313,22 @@ def _registry_errors(registry: object) -> list[str]:
             if not _string_list(refs) or not all(_safe_relpath(ref) for ref in refs):
                 errors.append(f'{label}: history_refs는 저장소 상대 경로 배열이어야 해요: {refs!r}')
     return errors
+
+
+def _unknown_keys(errors: list[str], where: str, obj: dict, allowed: frozenset[str]) -> None:
+    extra = set(obj) - allowed
+    if extra:
+        errors.append(f'{where}: 모르는 키 {sorted(extra)}')
+
+
+def _valid_date(value: object) -> bool:
+    if not isinstance(value, str) or not VERSION_DATE.match(value):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def load_registry(repo: Path) -> StyleRegistry:
@@ -352,14 +383,19 @@ def _card_errors(repo: Path, card: dict, max_lines: int) -> list[str]:
 
 def lint_style(repo: Path, *, check_compiled: bool = True) -> list[str]:
     """레지스트리 스키마, 카드 규격, 컴파일 결과의 규칙 제목·바이트 일치를 검사한다."""
+    return _lint(Path(repo), check_compiled=check_compiled)[0]
+
+
+def _lint(repo: Path, *, check_compiled: bool) -> tuple[list[str], str | None]:
+    """lint 에러와, 카드 단계를 통과했으면 한 번 컴파일한 결과(아니면 None)를 돌려준다."""
     repo = Path(repo)
     try:
         registry = _parse_registry(repo)
     except LearningStyleError as exc:
-        return [str(exc)]
+        return [str(exc)], None
     errors = _registry_errors(registry)
     if not isinstance(registry, dict):
-        return errors
+        return errors, None
     max_lines = registry.get('max_card_lines')
     if not isinstance(max_lines, int) or isinstance(max_lines, bool):
         max_lines = MAX_CARD_LINES
@@ -387,15 +423,16 @@ def lint_style(repo: Path, *, check_compiled: bool = True) -> list[str]:
                 refs = card.get('history_refs')
                 safe_refs = [ref for ref in refs if _safe_relpath(ref)] if _string_list(refs) else []
                 errors += _card_errors(repo, {**card, 'history_refs': safe_refs}, max_lines)
+    errors += _orphan_card_errors(repo, registry)
     if errors:
-        return errors
+        return errors, None
 
     built = build_style_markdown(repo)
     expected_ids = [rule['id'] for rule in registry['rules']]
     try:
         built_ids = _rule_ids(built)
     except LearningStyleError as exc:
-        return [f'컴파일 결과 오류: {exc}']
+        return [f'컴파일 결과 오류: {exc}'], None
     if built_ids != expected_ids:
         errors.append(f'컴파일 결과 규칙 제목 불일치: {built_ids} != {expected_ids}')
     if check_compiled:
@@ -405,10 +442,26 @@ def lint_style(repo: Path, *, check_compiled: bool = True) -> list[str]:
         elif not out.is_file():
             errors.append(f'{STYLE_PATH}: 컴파일된 명세 없음: build 필요')
         else:
-            data = out.read_bytes()
-            if data != built.encode('utf-8'):
-                errors.append(_drift_error(data))
-    return errors
+            try:
+                data = out.read_bytes()
+            except OSError as exc:
+                errors.append(f'{STYLE_PATH}: 읽을 수 없어요: {exc}')
+            else:
+                if data != built.encode('utf-8'):
+                    errors.append(_drift_error(data))
+    return errors, built
+
+
+def _orphan_card_errors(repo: Path, registry: dict) -> list[str]:
+    """cards/ 폴더에 있지만 레지스트리(카드 file·preamble)가 가리키지 않는 .md를 찾는다."""
+    known = {registry.get('preamble')}
+    rules = registry.get('rules')
+    for rule in rules if isinstance(rules, list) else []:
+        cards = rule.get('cards') if isinstance(rule, dict) else None
+        known |= {card.get('file') for card in (cards if isinstance(cards, list) else []) if isinstance(card, dict)}
+    folder = Path(repo) / STYLE_DIR / 'cards'
+    found = sorted(path.relative_to(Path(repo) / STYLE_DIR).as_posix() for path in folder.glob('*.md'))
+    return [f'{rel}: 레지스트리에 없는 카드 파일' for rel in found if rel not in known]
 
 
 def _compiled_unedited(data: bytes) -> bool:
@@ -674,18 +727,17 @@ def write_compiled_style(repo: Path, *, force: bool = False) -> Path:
     기존 파일이 자기 머리말 해시와 맞지 않으면(직접 수정) force 없이는 덮어쓰지 않는다.
     """
     repo = Path(repo)
-    errors = lint_style(repo, check_compiled=False)
-    if errors:
+    errors, text = _lint(repo, check_compiled=False)
+    if errors or text is None:
         raise LearningStyleError('규칙 카드 lint 실패:\n' + '\n'.join(errors))
-    text = build_style_markdown(repo)
     out = repo / STYLE_PATH
     if not force and out.is_file() and not out.is_symlink():
         data = out.read_bytes()
         if data != text.encode('utf-8') and not _compiled_unedited(data):
             raise LearningStyleError(
-                f'{STYLE_PATH}를 직접 고쳤어요(머리말 해시 불일치·없음): 덮어쓰지 않았어요. '
+                f'{STYLE_PATH}를 직접 고쳤거나 병합 충돌을 해결했어요(머리말 해시 불일치·없음): 덮어쓰지 않았어요. '
                 '바뀐 규칙 문장을 solution-style/cards/의 카드로 옮긴 뒤 build하거나, '
-                '직접 고친 내용을 버리려면 build --force')
+                '카드 쪽 병합·이전이 끝났거나 직접 고친 내용을 버리려면 build --force')
     if out.is_symlink():
         out.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
