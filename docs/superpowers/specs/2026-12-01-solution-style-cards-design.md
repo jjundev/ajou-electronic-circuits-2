@@ -1,7 +1,7 @@
 # 개인 풀이 명세(`solution-style`) 원자 카드 레지스트리 및 브리프 슬라이싱 개편 설계
 
 ## 의도
-109KB(825줄) 단일 산문으로 비대해진 `.claude/skills/ec2-review-pack/references/solution-style.md`를 **표준 라이브러리 전용 `registry.json` + 35줄 이하 고정 4칸 원자 서브카드(`cards/*.md`)** 체계로 분리하여, 새 풀이 규칙을 추가·개정하는 작성자(사용자 및 `ec2-update-solution-style`)에게는 스키마 린터로 통제되는 깔끔한 규격을 제공하고, `ec2-review-pack`·`ec2-problem-explain` 서브에이전트들에게는 문항의 물리적 표면 흔적과 워커 역할에 맞는 **3~6KB 맞춤형 슬라이스 브리프**만 전달한다. 동시에 `workbook/learning_style.py`가 원본 카드들로부터 기존 경로의 `solution-style.md`를 결정론적으로 컴파일 생성하고 상위 14개 규칙 ID를 유지함으로써, 기존 12개 스크립트·20개 테스트·기발행 21개 복습팩 호환성을 깨뜨리지 않고 모든 회귀 테스트와 신규 카드 린터를 통과하면 완료다.
+109KB(825줄) 단일 산문으로 비대해진 `.claude/skills/ec2-review-pack/references/solution-style.md`를 **표준 라이브러리 전용 `registry.json` + 35줄 이하 고정 4칸 원자 서브카드(`cards/*.md`)** 체계로 분리하여, 새 풀이 규칙을 추가·개정하는 작성자(사용자 및 `ec2-update-solution-style`)에게는 스키마 린터로 통제되는 깔끔한 규격을 제공하고, `ec2-review-pack`·`ec2-problem-explain` 서브에이전트들에게는 문항의 물리적 표면 흔적과 워커 역할에 맞는 **문항·역할별 맞춤형 슬라이스 브리프**만 전달한다(실측 2026-12-01: 문항 author 18~39KB, 중간 26KB. 모든 문항에 always·circuit·svg 신호가 켜져 기본만 약 17KB다. 크기 회귀는 대표 문항 예산 테스트—PROFILE 48,000 / MOS DC 캐스코드 author 20,000 / svg 8,000 B—로 막는다). 동시에 `workbook/learning_style.py`가 원본 카드들로부터 기존 경로의 `solution-style.md`를 결정론적으로 컴파일 생성하고 상위 14개 규칙 ID를 유지함으로써, 기존 12개 스크립트·20개 테스트·기발행 21개 복습팩 호환성을 깨뜨리지 않고 모든 회귀 테스트와 신규 카드 린터를 통과하면 완료다.
 
 분류: 아키텍처 (architectural) — 단일 마크다운 파일 파서에 규칙 레지스트리·컴파일러·표면 신호 라우터 하위 시스템을 도입하고 두 스킬의 워커 브리프 주입 계약을 개편함.
 
@@ -26,7 +26,7 @@
 ## 접근 방식 비교
 | 옵션 | 접근 방식 | 장점 | 단점 | 선택 |
 |---|---|---|---|---|
-| A | **컨테이너 외피 컴파일 (`registry.json` + `cards/*.md` → `solution-style.md` 자동 빌드 + 워커 슬라이스 브리프)** | Python 3.10+ 표준 라이브러리만 사용; 기존 12개 스크립트·20개 테스트·심볼릭 링크 금지가 무수정 호환되면서 워커 입력만 3~6KB로 경량화 | 카드 수정 후 `learning_style.py build` 단계 1회 필요 (`lint`/`check_style`로 자동 강제) | ✔ |
+| A | **컨테이너 외피 컴파일 (`registry.json` + `cards/*.md` → `solution-style.md` 자동 빌드 + 워커 슬라이스 브리프)** | Python 3.10+ 표준 라이브러리만 사용; 기존 12개 스크립트·20개 테스트·심볼릭 링크 금지가 무수정 호환되면서 워커 입력만 문항·역할별 슬라이스로 경량화(실측 author 18~39KB, 중간 26KB; 예산 테스트로 회귀 방지) | 카드 수정 후 `learning_style.py build` 단계 1회 필요 (`lint`/`check_style`로 자동 강제) | ✔ |
 | B | **`solution-style.md` 폐지 + 다중 파일 스냅샷 스키마 전면 교체** | 빌드 산출물 파일이 남지 않음 | `manifest.py`, `answer_overlay.py`, `epe_*`, `pack_*` 12개 스크립트와 20개 테스트 픽스처를 전부 재작성해야 하며 구버전 `rerender` 호환 위험 큼 | — |
 | C | **단일 `solution-style.json` 직접 관리** | 파일 1개로 스키마 강제 가능 | LaTeX 수식 백슬래시 이중 이스케이프(`\\frac`, `\\parallel`)로 편집 가독성 붕괴, 단일 거대 파일 문제 미해결 | — |
 
