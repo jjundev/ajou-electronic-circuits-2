@@ -60,28 +60,38 @@ SECTION_CHAPTER = re.compile(r'^\s*(\d+)\.')
 ID_CHAPTER = re.compile(r'^[A-Z]+(\d+)\.')
 DIFF_MIRROR_SECTION = re.compile(r'^\s*9\.[2-5](?!\d)')
 # 첨자·위첨자·식별자 꼬리 숫자($M_1$, $r_{o1}$, $V^2$, M1)는 수치가 아니다.
+# workbook/problem.py의 _states_value/NUMBER_IN_MATH_RE와 같은 일(식 안 실제 수치 판정)을 한다.
+# 한쪽을 바꾸면 다른 쪽도 검토한다.
 NUMERIC_STRIP = re.compile(r'_\{[^{}]*\}|_[A-Za-z0-9]+|\^\{[^{}]*\}|\^[A-Za-z0-9]+|[A-Za-z]\d+')
 NUMERIC_VALUE = re.compile(r'=|%|\\approx|≈|(?<![A-Za-z\\])\d')
 # 그림·식 번호(Fig 9.8, 그림 10.2(a), 식 (9.23))와 줄머리 소문항 번호 "- (1)"도 수치가 아니다.
 NUMERIC_REFERENCE = re.compile(
-    r'(?:\bFig(?:ure)?s?\.?|그림|\bEq(?:uation)?s?\.?|식)[ \t]*\(?\d+(?:\.\d+)*[a-z]?\)?(?:[ \t]*\([a-z]\))?'
+    r'(?:\bFig(?:ure)?s?\.?|그림|\bEq(?:uation)?s?\.?|(?<![가-힣A-Za-z])식)[ \t]*\(?\d+(?:\.\d+)*[a-z]?\)?(?:[ \t]*\([a-z]\))?'
     r'|(?m:^[ \t]*(?:[-*][ \t]*)?\(\d+\))')
 # 그림에만 인쇄된 값: 회로 절의 "수치·면적 라벨 …"(없음 제외)이나 SPICE 소자 값 리터럴(R1 a b 1k)
 CIRCUIT_VALUE_LABEL = re.compile(r'수치·면적 라벨(?![ \t]*없음)')
-SPICE_VALUE = re.compile(r'(?im)^[ \t]*[RCLVI]\S*[ \t]+\S+[ \t]+\S+[ \t]+(?:(?:dc|ac)[ \t]+)?[-+]?\.?\d')
+# 종속 전원: E·G는 노드 4개 뒤, F·H는 노드 2개+감지 전원 뒤에 이득 값이 온다.
+SPICE_VALUE = re.compile(
+    r'(?im)^[ \t]*(?:[RCLVI]\S*(?:[ \t]+\S+){2}[ \t]+(?:(?:dc|ac)[ \t]+)?'
+    r'|[EG]\S*(?:[ \t]+\S+){4}[ \t]+|[FH]\S*(?:[ \t]+\S+){3}[ \t]+)[-+]?\.?\d')
 # 소자 탐지 전에 지우는 그림 표지: 이미지·링크 대상·그림 파일명, "Fig Q5"·"그림 M1"류 그림 번호
 # (기출 그림 id "Q5"를 BJT Q5로, fig-M1.png를 MOS M1로 오인하지 않게)
 MARKDOWN_IMAGE = re.compile(r'!\[[^\]\n]*\]\([^)\n]*\)')
-MARKDOWN_LINK = re.compile(r'\[([^\]\n]*)\]\([^)\n]*\)')
-FIGURE_FILE = re.compile(r'\S+\.(?:png|jpe?g|gif|svg|pdf)\b', re.IGNORECASE)
+# 링크는 대상이 URL·경로(/ 포함)·파일 확장자일 때만 지운다: 수식 $[g_m](r_o\parallel R_D)$는 남긴다.
+MARKDOWN_LINK = re.compile(
+    r'\[([^\]\n]*)\]\((?:[a-z]+://[^)\s]*'
+    r'|[^)\s\\{}$]*(?:/|\.(?:md|html?|png|jpe?g|gif|svg|pdf))[^)\s\\{}$]*)\)')
+# 파일명 앞부분에서 :·괄호·따옴표를 빼 "M1:fig-a.png"의 M1을 함께 지우지 않는다.
+FIGURE_FILE = re.compile(r'[\w./-]+\.(?:png|jpe?g|gif|svg|pdf)\b', re.IGNORECASE)
 FIGURE_LABEL = re.compile(r'(?:\bFig(?:ure)?s?\.?|그림)[ \t]*[A-Za-z]*\d+(?:\.\d+)*')
 # selection 안의 검토 메타데이터(절 이름 목록·검토 상태·해시)는 문항 내용이 아니다.
+# classification_note의 다른 문항 참조(Q4 등)는 bjt를 켤 수 있다. 미탐 0 우선 원칙상 허용한 오탐이다.
 SELECTION_METADATA_KEYS = frozenset({'evidence_sections', 'review_status', 'reviewed_content_sha256'})
 MOS_SPICE = re.compile(r'(?im)^\s*M\S+|\b(?:nmos|pmos)\b')
 BJT_SPICE = re.compile(r'(?im)^\s*Q\S+|\b(?:npn|pnp)\b')
 FREQ_SPICE = re.compile(r'(?im)^\s*C\S+')
-MOS_TEXT = re.compile(r'MOS|NMOS|PMOS|V_\{?(?:GS|TH|ov|DS)|W/L|\\mu_[np]|\bM_?\d|(?i:\b[np]?mos(?:fet)?\b)')
-BJT_TEXT = re.compile(r'BJT|바이폴라|\\beta|V_\{?(?:BE|CB|CE|A)|r_\\pi|\bQ_?\d|(?i:\bbjt\b|bipolar|\bnpn\b|\bpnp\b)')
+MOS_TEXT = re.compile(r'MOS|NMOS|PMOS|V_\{?(?:GS|TH|ov|DS)|W/L|\\mu_[np]|(?<![A-Z])M_?\{?\d|(?i:\b[np]?mos(?:fet)?\b)')
+BJT_TEXT = re.compile(r'BJT|바이폴라|\\beta|V_\{?(?:BE|CB|CE|A)|r_\\pi|(?<![A-Z])Q_?\{?\d|(?i:\bbjt\b|bipolar|\bnpn\b|\bpnp\b)')
 DIFF_MIRROR_TEXT = re.compile(
     r'CMRR|V_\{?(?:CM|id|od)|I_\{?(?:SS|EE|REF|copy)|(?i:차동|differential|거울|mirror)')
 FEEDBACK_TEXT = re.compile(r'A_\{?\\mathrm\{?(?:open|closed)|R_F|(?i:귀환|feedback|loop|루프|레이저)')
