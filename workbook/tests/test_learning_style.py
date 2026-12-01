@@ -626,3 +626,110 @@ def test_cli_build_force_flag(tmp_path):
     forced = subprocess.run(command + ['--force'], capture_output=True, text=True, encoding='utf-8')
     assert forced.returncode == 0, forced.stderr
     assert '손으로 덧붙인 규칙' not in out.read_text(encoding='utf-8')
+
+
+REG = REGISTRY_PATH
+
+
+def _edit_registry(repo, mutate):
+    path = repo / REG
+    data = json.loads(path.read_text(encoding='utf-8'))
+    mutate(data)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
+@pytest.mark.parametrize('mutate, needle', [
+    (lambda d: d['rules'][0].pop('auto_na_signal'), 'auto_na_signal'),
+    (lambda d: d.update(extra=1), '모르는 키'),
+    (lambda d: d['rules'][0].update(note='x'), '모르는 키'),
+    (lambda d: d['rules'][0]['cards'][0].update(weight=1), '모르는 키'),
+    (lambda d: d.update(version_date='2026-02-30'), 'version_date'),
+    (lambda d: d.update(max_card_lines=35.0), 'max_card_lines'),
+    (lambda d: d.update(max_card_lines=True), 'max_card_lines'),
+])
+def test_registry_schema_is_strict(tmp_path, mutate, needle):
+    repo = write_registry_repo(tmp_path)
+    write_compiled_style(repo)
+    _edit_registry(repo, mutate)
+    assert any(needle in e for e in lint_style(repo))
+
+
+def test_lint_rejects_orphan_card_file(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    write_compiled_style(repo)
+    (repo / CARD).with_name('ghost-01.md').write_text('#### ghost-01: x\n', encoding='utf-8', newline='\n')
+    assert any('ghost-01.md' in e and '레지스트리에 없는' in e for e in lint_style(repo))
+
+
+def test_lint_requires_base_signal_card_for_always_on_rule(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    write_compiled_style(repo)
+    _edit_registry(repo, lambda d: d['rules'][0].update(auto_na_signal=None))  # only card has ['numeric']
+    assert any('UNIT-01' in e and 'base 신호' in e for e in lint_style(repo))
+
+
+def test_lint_reports_byte_drift_symlink_missing_and_unreadable(tmp_path, monkeypatch):
+    repo = write_registry_repo(tmp_path)
+    out = write_compiled_style(repo)
+    assert lint_style(repo) == []
+    out.write_bytes(out.read_bytes() + b'x')
+    assert any('직접 고쳤' in e for e in lint_style(repo))
+    out.unlink()
+    assert any('컴파일된 명세 없음' in e for e in lint_style(repo))
+    target = tmp_path / 'elsewhere.md'
+    target.write_text(build_style_markdown(repo), encoding='utf-8', newline='\n')
+    out.symlink_to(target)
+    assert any('심볼릭 링크' in e for e in lint_style(repo))
+    out.unlink()
+    out.write_text(build_style_markdown(repo), encoding='utf-8', newline='\n')
+    real_read_bytes = Path.read_bytes
+
+    def failing_read_bytes(self):  # the container runs as root, so chmod 000 would not block reads
+        if self == out:
+            raise PermissionError('denied')
+        return real_read_bytes(self)
+    monkeypatch.setattr(Path, 'read_bytes', failing_read_bytes)
+    errors = lint_style(repo)  # must not raise OSError
+    assert any('읽을 수 없' in e for e in errors)
+
+
+def test_lint_reports_malformed_registry_json(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    (repo / REG).write_text('{not json', encoding='utf-8', newline='\n')
+    errors = lint_style(repo)
+    assert len(errors) == 1 and '규칙 레지스트리를 읽을 수 없어요' in errors[0]
+
+
+@pytest.mark.parametrize('command', ['lint', 'build'])
+def test_cli_lint_and_build_exit_codes(tmp_path, command):
+    repo = write_registry_repo(tmp_path)
+    script = Path(__file__).resolve().parents[1] / 'learning_style.py'
+
+    def run():
+        return subprocess.run([sys.executable, str(script), command, '--repo', str(repo)],
+                              capture_output=True, text=True, encoding='utf-8')
+    if command == 'lint':
+        write_compiled_style(repo)
+    assert run().returncode == 0
+    (repo / REG).write_text('{not json', encoding='utf-8', newline='\n')
+    failed = run()
+    assert failed.returncode == 1 and 'Traceback' not in failed.stderr
+
+
+def test_build_refusal_mentions_merge_conflict_resolution(tmp_path):
+    repo = write_registry_repo(tmp_path)
+    out = write_compiled_style(repo)
+    out.write_text(out.read_text(encoding='utf-8') + '병합 잔재\n', encoding='utf-8', newline='\n')
+    with pytest.raises(LearningStyleError, match='병합 충돌') as excinfo:
+        write_compiled_style(repo)
+    assert '--force' in str(excinfo.value)
+
+
+def test_write_compiled_style_builds_once(tmp_path, monkeypatch):
+    import learning_style
+    repo = write_registry_repo(tmp_path)
+    calls = []
+    real = learning_style.build_style_markdown
+    monkeypatch.setattr(learning_style, 'build_style_markdown', lambda r: calls.append(r) or real(r))
+    write_compiled_style(repo)
+    assert len(calls) == 1
