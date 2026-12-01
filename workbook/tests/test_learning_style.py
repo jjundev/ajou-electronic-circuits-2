@@ -654,6 +654,17 @@ def test_registry_schema_is_strict(tmp_path, mutate, needle):
     assert any(needle in e for e in lint_style(repo))
 
 
+@pytest.mark.parametrize('mutate', [
+    lambda d: d['rules'][0]['cards'][0].update(file=['cards/x.md']),
+    lambda d: d.update(preamble={}),
+])
+def test_lint_reports_wrong_typed_paths_instead_of_crashing(tmp_path, mutate):
+    repo = write_registry_repo(tmp_path)
+    write_compiled_style(repo)
+    _edit_registry(repo, mutate)
+    assert lint_style(repo)  # schema errors, not TypeError: unhashable
+
+
 def test_lint_rejects_orphan_card_file(tmp_path):
     repo = write_registry_repo(tmp_path)
     write_compiled_style(repo)

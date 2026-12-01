@@ -365,7 +365,7 @@ def test_build_rejects_edited_style_routing(tmp_path):
         build(item, load_fragments(item))
 
 
-@pytest.mark.parametrize('tamper', ['append', 'delete_reviewer', 'extra_file'])
+@pytest.mark.parametrize('tamper', ['append', 'delete_reviewer', 'extra_file', 'drop_routing'])
 def test_build_rejects_tampered_style_brief(tmp_path, tamper):
     from epe_cli import extract, load_run, build, load_fragments
     from epe_types import ExplainError
@@ -380,10 +380,14 @@ def test_build_rejects_tampered_style_brief(tmp_path, tamper):
             out.write('- forged rule\n')
     elif tamper == 'delete_reviewer':
         (briefs / 'reviewer.md').unlink()
+    elif tamper == 'drop_routing':
+        with (briefs / 'p1.md').open('a', encoding='utf-8', newline='\n') as out:
+            out.write('- forged rule\n')
+        (folder / 'style-routing.json').unlink()
     else:
         (briefs / 'p2.md').write_text('stray\n', encoding='utf-8', newline='\n')
     p = item['pack'].problems[0]
     (folder / 'explanations/p1.html').write_text(concise_fragment(p), encoding='utf-8')
-    with pytest.raises(ExplainError, match='style-briefs'):
+    with pytest.raises(ExplainError, match='style-briefs|style-routing'):
         build(item, load_fragments(item))
     assert not (folder / 'review.json').exists()
