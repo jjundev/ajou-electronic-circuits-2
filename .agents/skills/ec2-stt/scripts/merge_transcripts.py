@@ -81,7 +81,7 @@ def discover_part_files(target_dir: str, prefix: str) -> dict[int, list[tuple[st
 
 def load_manifest(manifest_path: str) -> dict[int, dict]:
     """Load segments manifest keyed by part_num."""
-    with open(manifest_path, "r", encoding="utf-8") as f:
+    with open(manifest_path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
     return {int(seg["part_num"]): seg for seg in data.get("segments", [])}
 

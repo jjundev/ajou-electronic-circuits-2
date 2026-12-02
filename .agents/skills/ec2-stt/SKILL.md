@@ -37,11 +37,11 @@ description: "[Gemini Only] Use when transcribing electronic circuits 2 lecture 
    - Whisper, mlx-whisper, faster-whisper 등 외부/로컬 STT 모델을 절대 설치하거나 사용하지 않는다.
    - 오디오를 1fps 블랙 비디오 래퍼(`color=c=black:s=320x240:r=1`)가 포함된 MP4로 변환한 뒤, Gemini의 `read_file` 기능으로 직접 듣고 전사한다.
 
-4. **무음 기반 50초(±12초) 안전 세그먼트 및 1-청크 1-에이전트 원칙**:
-   - **안전 필터 오탐 차단 & 문맥 보존**: 150초 이상 청크는 강의 특유의 반복 추임새("어...", "음...")와 회로 은어("신호가 죽는다", "전압을 때린다")로 인해 Gemini 안전 필터에 빈번히 걸린다. 따라서 기본 목표 길이는 **50초(±12초 무음 구간 탐색, `silencedetect`)**를 표준으로 하여 자연스러운 휴지기에서 분할한다.
-   - **1-청크 1-에이전트(1-Chunk-1-Agent)**: 한 에이전트에게 여러 서브청크를 체이닝하면 Thinking 토큰 오염 및 딴짓(불필요한 진단 루프)이 발생한다. **반드시 서브에이전트 1개당 청크 1개**를 배정한다.
-   - **직소(Direct-to-Disk)**: 서브에이전트는 채팅창이나 Thinking에 전사 텍스트를 일체 출력하지 않고 파일 디스크 쓰기(`write_file`)로만 직소하여 챗 레이어 필터 간섭을 원천 차단한다.
-   - **배치 병렬화**: 503 동시성 부하를 방지하면서도 처리 속도를 유지하기 위해 8개 단위 배치(Batch of 8)로 순차 기동한다.
+4. **무음 기반 120초(±15초) 낙관적 세그먼트 및 `run_workflow` 워커 풀 원칙**:
+   - **낙관적 분할 & 예외 복구**: 150초 이상 청크는 강의 특유의 반복 추임새("어...", "음...")와 회로 은어("신호가 죽는다", "전압을 때린다")로 인해 Gemini 안전 필터 빈도가 높아지지만, 120초 이하 대부분은 정상 통과한다. 따라서 기본 목표 길이는 **120초(±15초 무음 구간 탐색, `silencedetect`)**로 하여 청크 수를 최소화하고, 안전 필터에 걸린 소수 청크만 `--resplit 3`으로 자동 재분할한다.
+   - **1-청크 1-에이전트(1-Chunk-1-Agent)**: 한 에이전트에게 여러 서브청크를 체이닝하면 Thinking 토큰 오염 및 딴짓(불필요한 진단 루프)이 발생한다. **반드시 워커 에이전트 1개당 청크 1개**를 배정한다.
+   - **직소(Direct-to-Disk)**: 워커 에이전트는 채팅창이나 Thinking에 전사 텍스트를 일체 출력하지 않고 `write_file`로만 직소하고 `finish("Done")`만 호출하여 챗 레이어 필터 간섭을 원천 차단한다.
+   - **`run_workflow` 비동기 워커 풀 (`transcribe_workflow.py`)**: 메인 에이전트가 수동으로 `invoke_subagent` 배치를 턴마다 왕복 호출하면 직렬 호출 지연과 배치 tail-latency 대기가 누적된다. `run_workflow`가 `asyncio.Semaphore(12)` 워커 풀로 전체 청크를 한 번에 오케스트레이션하고, 워커 모델은 `"inherit"`을 기본으로 사용한다.
 
 5. **복습팩 파이프라인 연계 안내**:
    - 전사 완료 후 `/ec2-review-pack <MMDD>` 실행을 안내하여 수업 STT $\rightarrow$ 복습팩 생성이 매끄럽게 연결되도록 한다. (자동 실행하지 않고 안내만 출력)
@@ -87,43 +87,43 @@ description: "[Gemini Only] Use when transcribing electronic circuits 2 lecture 
    ```
    - 파일명에서 날짜를 파싱할 수 없는 경우 임의 추측하지 않고 즉시 `--date MMDD` 입력을 안내하고 중단.
 
-2. **무음 기반 50초 세그먼트 분할 및 병렬 MP4 래핑 (`prepare_segments.py`)**:
+2. **무음 기반 120초 세그먼트 분할 및 병렬 MP4 래핑 (`prepare_segments.py`)**:
+   - 기본값은 `--segment-seconds 120 --window-seconds 15 --max-workers 8`이다.
    ```bash
-   DATE=$(python3 -c "import json; print(json.load(open('/tmp/ec2_stt_context.json'))['date'])")
+   DATE=$(python3 -c "import json; print(json.load(open('/tmp/ec2_stt_context.json', encoding='utf-8-sig'))['date'])")
    WORK_DIR="$REPO/STT/_temp_${DATE}"
    mkdir -p "$WORK_DIR"
 
    python3 "$REPO/.agents/skills/ec2-stt/scripts/prepare_segments.py" "<AUDIO_PATH>" \
      --work-dir "$WORK_DIR" \
      --prefix "${DATE} 전회2" \
-     --segment-seconds 50 \
-     --window-seconds 12 \
+     --segment-seconds 120 \
+     --window-seconds 15 \
+     --max-workers 8 \
      --json > "/tmp/ec2_stt_segments.json"
    ```
+   *(Windows PowerShell에서는 `/tmp/...` 대신 `"$env:TEMP\ec2_stt_context.json"`, `"$env:TEMP\ec2_stt_segments.json"` 경로를 사용한다.)*
 
-3. **1-청크 1-에이전트 배치 병렬 기동 (Batch of 8)**:
-   - `/tmp/ec2_stt_segments.json`의 `segments` 목록을 8개씩 묶어 순차적으로 서브에이전트를 기동한다.
-   - 각 서브에이전트는 **오직 1개의 청크 파일**만 담당한다.
-   - `/tmp/ec2_stt_context.json`의 `prompt_guide` 필드를 읽어 아래 프롬프트의 `<PROMPT_GUIDE>` 자리에 그대로 주입한다 (`python3 -c "import json; print(json.load(open('/tmp/ec2_stt_context.json'))['prompt_guide'])"`).
-   - **초경량 Direct-to-Disk 프롬프트**:
-     ```text
-     You are a verbatim STT transcription agent for Electronic Circuits 2 (전자회로2, Prof. Ikjin Kwon).
-     Target video: <WORK_DIR>/<DATE> 전회2_part<NN>_temp.mp4
-     Output file: <WORK_DIR>/<DATE> 전회2_part<NN>.md
-
-     <PROMPT_GUIDE>
-
-     Instructions:
-     1. Call `read_file` on target video.
-     2. Immediately call `write_file` to save ALL spoken Korean words verbatim into the output file (Overwrite=True). Group 2~4 sentences per paragraph.
-     3. Strict Guardrails:
-        - Output the transcript ONLY to disk via write_file; reply ONLY with 'Done'.
-        - Do NOT output transcript text in your chat response.
-        - Do NOT draft or analyze transcripts in thinking tokens.
-        - Do NOT run ffmpeg, ffprobe, audio slicing, or search external tools.
-     ```
-   - **타임스탬프 요청 시 (`--timestamps` / `-t`) 변형**:
-     지침 2에 타임스탬프 형식 지정 (`MM:SS\n발화내용`).
+3. **1-청크 1-에이전트 워커 풀 실행 (`run_workflow` + `transcribe_workflow.py`)**:
+   - 메인 에이전트가 `invoke_subagent`를 수동 배치로 반복 호출하지 않고, `run_workflow` 도구로 `scripts/transcribe_workflow.py`를 **1회** 실행한다.
+   - `transcribe_workflow.py`는 `asyncio.Semaphore(concurrency)`로 동시 실행을 제어하며 1차 병렬 전사를 수행하고, 개별 청크 예외/빈 출력을 격리해 실패분만 자동으로 `prepare_segments.py --resplit <mp3> --parts 3` 후 2차 재전사한다.
+   ```text
+   run_workflow(
+     ScriptPath="<REPO>/.agents/skills/ec2-stt/scripts/transcribe_workflow.py",
+     Description="Parallel STT transcription for <DATE> 전회2",
+     Args={
+       "manifest_path": "<SEGMENTS_JSON_PATH>",
+       "context_path": "<CONTEXT_JSON_PATH>",
+       "model": "inherit",
+       "concurrency": 12,
+       "timestamps": false,
+       "speakers": "",
+       "repo": "<REPO>"
+     }
+   )
+   ```
+   - 타임스탬프 요청 시(`--timestamps` / `-t`): `"timestamps": true` 전달.
+   - 화자 분리 요청 시(`--speakers`): `"speakers": "라벨1: 특징 / 라벨2: 특징"` 전달.
 
 4. **매니페스트 계약 기반 마스터 전사본 병합 및 완전 정리 (`merge_transcripts.py`)**:
    - `--manifest /tmp/ec2_stt_segments.json`의 `start_time`을 기준으로 5분(300초) 단위 `## Part 01`, `## Part 02`... 헤더를 구성하고, 복구 서브청크(`_part16_1.md` 등) 자동 취합 · 누락 파트 검증 · 중간 파일 및 빈 `_temp_` 디렉토리 삭제까지 일괄 수행한다.
@@ -156,7 +156,7 @@ description: "[Gemini Only] Use when transcribing electronic circuits 2 lecture 
 
 ## 🛡️ 안전 필터(Safety Filter) 자동 복구 프로토콜
 
-만약 특정 청크에서 서브에이전트가 안전 필터(`blocked by Gemini's filters`)로 멈출 경우:
+`transcribe_workflow.py`가 1차 패스에서 실패하거나 빈 출력이 나온 청크를 감지하면 자동으로 3분할 재래핑 및 재전사를 수행한다. 수동 복구가 필요한 경우에도 동일하게 처리한다:
 1. **Whisper 등 외부 툴 설치 절대 금지**.
 2. **원커맨드 3분할 재래핑 (`--resplit`)**:
    ```bash
@@ -165,7 +165,7 @@ description: "[Gemini Only] Use when transcribing electronic circuits 2 lecture 
      --parts 3 \
      --json
    ```
-3. 생성된 서브청크(`_partNN_1_temp.mp4` ~ `_partNN_3_temp.mp4`)를 각각 단일 서브에이전트로 전사해 `_partNN_1.md` ~ `_partNN_3.md`로 저장한다. `merge_transcripts.py`가 부모 파트 번호로 자동 취합하므로 수동으로 합칠 필요가 없다.
+3. 생성된 서브청크(`_partNN_1_temp.mp4` ~ `_partNN_3_temp.mp4`)를 각각 단일 워커로 전사해 `_partNN_1.md` ~ `_partNN_3.md`로 저장한다. `merge_transcripts.py`가 부모 파트 번호로 자동 취합하므로 수동으로 합칠 필요가 없다.
 
 ---
 
@@ -173,10 +173,10 @@ description: "[Gemini Only] Use when transcribing electronic circuits 2 lecture 
 
 - [ ] 활성 모델이 Gemini인지 확인 완료 (Gate 0 준수, Claude/GPT 차단).
 - [ ] 오디오 파일명에서 날짜(`MMDD`) 정상 파싱 (실패 시 `--date` 요구).
-- [ ] 무음 기반 50초(±12초) 안전 세그먼트 및 `prepare_segments.py` 고속 병렬 MP4 래핑 완료.
-- [ ] `infer_context.py`의 `prompt_guide`를 모든 서브에이전트 프롬프트에 주입 완료.
+- [ ] 무음 기반 120초(±15초) 낙관적 세그먼트 및 `prepare_segments.py` 고속 병렬 MP4 래핑 완료.
+- [ ] `infer_context.py`의 `prompt_guide`를 `transcribe_workflow.py`의 모든 워커 프롬프트에 주입 완료.
 - [ ] 외부/로컬 모델(Whisper 등) 사용 배제 (네이티브 `read_file` 100% 사용).
-- [ ] 1-청크 1-에이전트 원칙 준수 (서브에이전트 딴짓 및 Thinking 토큰 오염 차단).
+- [ ] `run_workflow` 기반 1-청크 1-에이전트 워커 풀(`concurrency=12`, `model="inherit"`) 및 실패 청크 자동 `--resplit` 복구 준수.
 - [ ] Direct-to-Disk 파일 쓰기로 챗 레이어 안전 필터 간섭 0% 보장.
 - [ ] `--manifest` 계약 기반 병합으로 누락 검증, 5분 단위 `## Part 01` 헤더 규격 저장, 중간 파일 및 `_temp_` 폴더 완전 정리 완료.
 - [ ] 후속 작업으로 `/ec2-review-pack <MMDD>` 안내 메시지 출력.
