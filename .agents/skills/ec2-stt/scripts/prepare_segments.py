@@ -3,7 +3,7 @@
 Prepares audio segments and 1fps black MP4 wrappers for ec2-stt.
 
 Supports:
-1. Silence-aware segmentation (default: 50s target, +/-12s silence search window)
+1. Silence-aware segmentation (default: 120s target, +/-15s silence search window)
    with concurrent 1fps black MP4 wrapping and start_time manifest generation.
 2. One-command resplitting (--resplit) of a safety-filter-blocked MP3 chunk into
    N equal subchunks wrapped in 1fps black MP4s.
@@ -313,9 +313,9 @@ def main():
     parser.add_argument("audio", nargs="?", help="Input audio file path")
     parser.add_argument("--work-dir", help="Directory to save segments")
     parser.add_argument("--prefix", help="Filename prefix (e.g. 1106 전회2)")
-    parser.add_argument("--segment-seconds", type=int, default=50, help="Target segment length in seconds (default: 50)")
-    parser.add_argument("--window-seconds", type=int, default=12, help="Silence search half-window in seconds; 0 disables silence-aware splitting (default: 12)")
-    parser.add_argument("--max-workers", type=int, default=4, help="Max parallel ffmpeg wrapping workers")
+    parser.add_argument("--segment-seconds", type=int, default=120, help="Target segment length in seconds (default: 120)")
+    parser.add_argument("--window-seconds", type=int, default=15, help="Silence search half-window in seconds; 0 disables silence-aware splitting (default: 15)")
+    parser.add_argument("--max-workers", type=int, default=8, help="Max parallel ffmpeg wrapping workers (default: 8)")
     parser.add_argument("--resplit", help="Resplit a single failing MP3 chunk into equal subchunks")
     parser.add_argument("--parts", type=int, default=3, help="Number of subchunks for --resplit (default: 3)")
     parser.add_argument("--json", action="store_true", help="Output result as JSON")
