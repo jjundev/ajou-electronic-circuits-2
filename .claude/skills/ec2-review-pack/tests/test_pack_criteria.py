@@ -188,3 +188,61 @@ def test_cli_criterion_list_and_decide(tmp_path):
     assert run_pack_cli('criterion', 'decide', '--run', run, '--decision', changed).returncode == 1
     data = json.loads(run_pack_cli('criterion', 'list', '--run', run).stdout)
     assert data['counts']['undecided'] == 0 and data['layout_policy']['own_em'] == 0.25
+
+
+# --- final-review fixes ----------------------------------------------------------------------
+LAYOUT_ISSUE = dict(rule='LAYOUT-label-symbol', target='s1-mean', defect="fig-gap 'R1' own", severity='Minor',
+                    owner_task='author-s1', evidence='layout probe: smallest gap 0.28em < 0.3em at 1280-light')
+
+
+@pytest.mark.parametrize('prior', ['open', 'withheld'])
+def test_loosened_policy_rerun_resolves_vanished_layout_finding(tmp_path, monkeypatch, prior):
+    import pack_parallel
+    from pack_criteria import decide_criterion
+    run, pid = proposed_run(tmp_path, kind='probe-gap', rule='LAYOUT-label-symbol', metric='own_em')
+    monkeypatch.setattr(pack_parallel, 'layout_findings', lambda s, n, m: [dict(LAYOUT_ISSUE)])
+    assert pack_parallel.run_action(run, 'structural-precheck')['status'] == 'needs_fix'
+    row, = [r for r in flow.load_state(run)['findings'].values() if r['rule'] == 'LAYOUT-label-symbol']
+    if prior == 'withheld':
+        flow.update_state(run, flow.load_state(run)['revision'],
+                          lambda s: (s['findings'][row['id']].update(status='withheld'), s)[1])
+    decide_criterion(run, decision_file(run, pid))
+    monkeypatch.setattr(pack_parallel, 'layout_findings', lambda s, n, m: [])
+    assert pack_parallel.run_action(run, 'structural-precheck')['status'] == 'done'
+    assert flow.load_state(run)['findings'][row['id']]['status'] == 'resolved'
+
+
+def test_probe_gap_metric_must_be_a_policy_key():
+    from pack_criteria import check_proposals
+    with pytest.raises(flow.FlowError, match='invalid criterion proposal'):
+        check_proposals(review_task('browser-qa'), [proposal(kind='probe-gap', metric='label-symbol own gap')])
+    assert check_proposals(review_task('browser-qa'), [proposal(kind='probe-gap', metric='own_em')])
+    assert check_proposals(review_task('browser-qa'), [proposal(kind='new-criterion', metric='label-label gap')])
+
+
+def test_proposals_need_a_layout_contract_run():
+    from pack_criteria import check_proposals, record_proposals
+    with pytest.raises(flow.FlowError, match='layout_contract'):
+        check_proposals(review_task('content-review'), [proposal()], state={'workflow': 'legacy'})
+    assert check_proposals(review_task('content-review'), [], state={}) == []
+    state = {}
+    record_proposals(state, review_task('content-review'), dict(attempt='a1'))
+    assert state == {}
+
+
+def test_unbound_review_reports_awaiting_bind():
+    import pack_findings
+    with pytest.raises(flow.FlowError, match=r'^awaiting bind: '):
+        pack_findings.check_reviewer({'findings': {}}, {'id': 'style-audit', 'agent_id': None})
+
+
+def test_layout_failure_has_its_own_error_code(tmp_path, monkeypatch):
+    import layout_probe
+    import pack_parallel
+    from test_pack_findings import note_run as make_note_run
+    run, _ = make_note_run.__wrapped__(tmp_path)
+    def broken(*args, **kwargs):
+        raise RuntimeError('Playwright Chromium: not installed')
+    monkeypatch.setattr(layout_probe, 'probe', broken)
+    row = pack_parallel.run_action(run, 'structural-precheck')
+    assert row['status'] == 'failed' and row['error_code'] == 'layout_unavailable'

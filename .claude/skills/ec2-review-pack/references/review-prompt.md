@@ -6,7 +6,7 @@
 
 ## 병렬 RUN의 검토 기록
 
-측정 목록(라벨-도선, 라벨-소자, 겹침)의 수치는 판정하지 않는다. 측정 결과가 화면과 다르면 `probe-gap` 제안, 측정 목록에 없는 수치 기준은 `new-criterion` 제안으로 `## Proposal` 절과 submission `proposals`에 적는다. 수치가 아닌 판단만 Critical·Important·Minor 결함으로 적는다. 이 분류는 개인화 감사(style-audit)와 내용 리뷰(content-review), 화면 검토 모두에 같다. `LAYOUT-label-wire`·`LAYOUT-label-symbol` 규칙으로 결함을 올리면 실행기가 거부한다. `## Proposal` 절은 심각도 절이 아니므로 결함 목록에 섞지 않는다.
+브리프의 RUN에 `layout_contract`가 있으면 아래를 따른다. 측정 목록(라벨-도선, 라벨-소자, 겹침)의 수치는 판정하지 않는다. 측정 결과가 화면과 다르면 `probe-gap` 제안, 측정 목록에 없는 수치 기준은 `new-criterion` 제안으로 `## Proposal` 절과 submission `proposals`에 적는다. `probe-gap`의 `metric`은 다투는 측정의 `layout_policy` 키다: 라벨-도선 `wire_em`(위치 표시 `loc_em`), 자기 소자 `own_em`(화살표 `own_arrow_em`), 다른 소자 `foreign_em`, 겹침 `overlap_em`, 소유 모호 `ambiguous_em`. `layout_contract`가 없는 RUN에는 기계 판정이 없으므로 제안을 내지 않고 라벨 간격도 지금처럼 결함으로 적는다. 수치가 아닌 판단만 Critical·Important·Minor 결함으로 적는다. 이 분류는 개인화 감사(style-audit)와 내용 리뷰(content-review), 화면 검토 모두에 같다. `LAYOUT-label-wire`·`LAYOUT-label-symbol` 규칙으로 결함을 올리면 실행기가 거부한다. `## Proposal` 절은 심각도 절이 아니므로 결함 목록에 섞지 않는다.
 
 브리프에 `workflow=parallel`이 있으면 두 검토자는 각각 `note`의 고정본을 읽고 자기 attempt의 `report`와 `audit_output`에 기록한다. 감사의 모든 토픽에 실제로 바인딩한 검토자 ID를 쓴다. 두 검토가 모두 통과하면 실행기가 근거를 합친다. 적용 표시는 개인화 감사가 확정한다. 내용 리뷰의 표시가 다르면 실행기가 기록만 남기고 발행을 막지 않는다. 규칙 위반이라고 판단하면 표시를 바꾸지 말고 해당 rule ID로 `unresolved` 결함을 올린다. 표시의 뜻과 노트 토픽 기준은 [note-rule-applicability.md](note-rule-applicability.md)를 따른다.
 
