@@ -537,6 +537,9 @@ def blocked_reason(state, tid):
         open_ids = [r['id'] for r in state.get('findings', {}).values() if r['status'] != 'resolved']
         if open_ids:
             return 'blocking findings: ' + ', '.join(open_ids)
+        from pack_criteria import undecided
+        if pending := undecided(state):
+            return 'undecided criterion proposals: ' + ', '.join(pending)
     return None
 
 

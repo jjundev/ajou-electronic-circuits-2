@@ -371,7 +371,7 @@ def owned_submission_path(root, value):
 def submission_fields(root, submission):
     data = obj(submission)
     required = {'status', 'report', 'outputs', 'reviews', 'counts', 'unresolved'}
-    require(required <= data.keys() <= required | {'fix_results', 'reconciliations'},
+    require(required <= data.keys() <= required | {'fix_results', 'reconciliations', 'proposals'},
             'unknown or missing worker submission fields')
     require(isinstance(data['outputs'], list) and isinstance(data['reviews'], list), 'file lists required')
     return dict(data, report=str(owned_submission_path(root, data['report'])),
