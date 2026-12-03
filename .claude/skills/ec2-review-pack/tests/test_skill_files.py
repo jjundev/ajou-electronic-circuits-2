@@ -304,6 +304,32 @@ class TestUnboundedDocs(unittest.TestCase):
         for name in ("runner-contract.md", "delegation.md"):
             self.assertIn("동시 작업자 한도", (SKILL / "references" / name).read_text(encoding="utf-8"))
 
+    LABEL_SYMBOL_RULE = ("라벨과 소자 기호: 자기 소자와 0.3em 이상(화살표 라벨은 0.15em), 다른 소자와 0.6em 이상 "
+                         "띄우고 겹치지 않는다. 어느 소자의 라벨인지 애매하면 `data-label-for`로 소자 id를 적는다. "
+                         "측정과 판정은 structural-precheck가 한다.")
+
+    def test_label_symbol_rule_is_shared(self):
+        refs = SKILL / "references"
+        for rel in ("solution-style/cards/circuit-02-svg-port.md", "content-rules.md", "review-prompt.md",
+                    "execution-guide.md", "solution-style.md"):
+            with self.subTest(file=rel):
+                self.assertIn(self.LABEL_SYMBOL_RULE, (refs / rel).read_text(encoding="utf-8"))
+
+    def test_review_prompt_routes_numbers_to_proposals(self):
+        refs = SKILL / "references"
+        review = (refs / "review-prompt.md").read_text(encoding="utf-8")
+        for token in ("## Proposal", "probe-gap", "new-criterion",
+                      "측정 목록(라벨-도선, 라벨-소자, 겹침)의 수치는 판정하지 않는다."):
+            self.assertIn(token, review)
+        self.assertIn("`proposals`", (refs / "worker-prompt.md").read_text(encoding="utf-8"))
+        runner = (refs / "runner-contract.md").read_text(encoding="utf-8")
+        self.assertIn("criterion list", runner)
+        self.assertIn("criterion decide", runner)
+        self.assertIn("undecided criterion proposals", runner)
+        self.assertIn("메인은 제안을 스스로 결정하지 않는다.",
+                      (refs / "delegation.md").read_text(encoding="utf-8"))
+        self.assertIn("symbol_gaps", (refs / "browser-check.md").read_text(encoding="utf-8"))
+
     def test_summarizers_match_slides_themselves(self):
         refs = SKILL / "references"
         self.assertIn("slides.txt 전체에서 이 날짜 STT가 다룬 강의 블록을 찾아",

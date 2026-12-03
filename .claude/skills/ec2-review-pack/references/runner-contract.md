@@ -112,6 +112,18 @@ build-answers는 RUN 안(`RUN/answers`)에만 쓴다. 실패해도 팩 inventory
 
 child-coordinator가 채택된 설명 조각에서 실제 내용 결함을 찾으면 `needs-fix`로 반환하고 `unresolved`에 노트 검토와 같은 필드 `rule`, `target`, `defect`, `severity`(Critical·Important·Minor), `owner_task`, `evidence`를 적는다. `owner_task`는 결함 `target` 문항의 `explain-author-pN`이다(`explain-author`로 적으면 실행기가 정규화하며, 계약이 없는 RUN은 단일 `explain-author`다). `target`은 선택된 workbook ID(예: `P10.02`), `pN`, `pN:<소문항>` 중 하나여야 하고 그 밖의 값은 `coordinator finding target is not a selected problem`으로 거부된다. 조정자는 `brief['independent']`의 읽기 전용 `adopted/blind-join/<uuid>/independent.json`으로 전체 문항의 독립 풀이를 받고, receipt의 `reviewers.authors[pN]`은 해당 `explain-author-pN`의 에이전트와 같아야 한다. 브리프의 `report.md`에는 심각도 소제목 아래 각 결함을 `- [target] [rule] defect` 한 줄로 적는다. 실행기는 이 결함을 `review_id`가 `child-coordinator`인 `findings`로 기록한다. `input_digest`는 검토한 explain-author 조각 묶음의 다이제스트로, 브리프의 `candidate_digest`와 같다. 메인은 열린 조정자 결함을 모두 한 요청에 담아 `task fix`를 실행한다. 이 요청은 결함 문항의 `explain-author-pN`만 새 attempt로 다시 열고 브리프에 `repair_findings`와 `previous_outputs`를 넣는다. `explain-blind-pN`의 독립 풀이는 그대로 유지하고, 조정자·explain-verify·답안 PDF·발행 검사는 stale로 바꾼다. 수정본이 접수되면 조정자를 새 attempt로 다시 배정한다. 재배정된 조정자는 브리프의 `recheck_findings`마다 `fix_results`에 `finding_id`, `request_id`, `attempt`(해당 `repair_attempt`), `outcome`, `evidence`를 적는다. 미해결 결함은 같은 `rule`·`target`·`defect`로 `unresolved`에 다시 적는다. 서로 다른 두 수정본에서 미해결이면 `withheld`가 된다. 조정자는 모든 설명 작성자(과거 작성자 포함)와 다른 에이전트여야 한다. 이 경로가 생기기 전에 결함 기록 없이 needs_fix로 채택된 조정자는 `next`가 새 attempt로 다시 배정한다. 이때 조정자는 위 형식으로 결함을 다시 제출한다.
 
+### 기준 제안과 사용자 결정
+
+`layout_contract`가 있는 RUN은 시작할 때 `layout_policy`(라벨-도선 `wire_em` 0.6, 위치 표시 `loc_em` 0.25, 자기 소자 `own_em` 0.3, 화살표 `own_arrow_em` 0.15, 다른 소자 `foreign_em` 0.6, 겹침 `overlap_em` 0.05, 소유 모호 `ambiguous_em` 0.1, 화살표 종류 `arrow_kinds`)를 고정한다. 작성자 `task probe`와 structural-precheck가 이 값으로 재고, structural-precheck는 위반을 `LAYOUT-label-wire`·`LAYOUT-label-symbol` 기계 결함으로 올린다. 브라우저를 띄울 수 없으면 structural-precheck는 `layout_unavailable`로 실패한다.
+
+리뷰 receipt의 `proposals`는 `(kind, rule, metric)`별로 하나의 제안으로 합쳐진다. `criterion list --run <RUN>`은 읽기 전용이며 미결 제안(최대 8개), 개수, 현재 `layout_policy`를 낸다. 전체 기록은 run-status.json의 `criterion_proposals`·`criterion_decisions`에 있다. 사용자 답을 받은 메인만 `criterion decide --run <RUN> --decision <절대 JSON>`으로 기록한다.
+
+```json
+{"schema_version":1,"id":"dec-1","run_id":"<RUN UUID>","proposal_id":"prop-…","decision":"adopt","scope":"run","value":0.25,"approved_by":"user","human_request":"<사용자 답 원문>","request_ref":"<대화 위치>","reason":"<한 줄>"}
+```
+
+필드는 정확히 이 11개다. `decision`은 `adopt`·`reject`·`defer`, `scope`는 `run`·`skill`이다. `adopt`+`run`은 제안 `metric`이 `layout_policy`의 수치 키이고 `value`가 0 초과 2 이하일 때만 받으며, 그 값으로 policy를 바꾸고 structural-precheck를 stale로 만든다. 그 밖의 결정은 `value=null`이다. 결정은 `RUN/criteria/<id>.json` 불변 사본으로 남고, 같은 id의 같은 내용은 재사용, 다른 내용은 거부한다. `defer`한 제안만 다시 결정할 수 있다. 결정이 없는 제안이 하나라도 있으면 publish-pack은 `undecided criterion proposals: <id 목록>`으로 차단된다. `defer`는 결정으로 친다.
+
 ## 기존 RUN의 수정·중단·복구
 
 `task fix --run <RUN> --request <절대 JSON>`: `{id,category,items:[{task_id,request_path}],waived?:[{id,reason}]}`. content 요청은 needs_fix인 style-audit·content-review report의 `## Critical`·`## Important`·`## Minor` 아래 `- [<id>]` 결함을 모두 덮어야 한다. 토픽·섹션 ID는 `author-<섹션>`, manifest 문제 ID(노트 밖 `[P12.04]` 포함)는 `selection`, 그 밖은 `scope-final`이 담당이다. 담당 task가 items에 없으면 `content fix misses findings: P12.04→selection`처럼 거부하며 예산을 쓰지 않는다. 일부러 고치지 않는 결함은 `waived`에 이유와 함께 적는다. items에 `pdf-qa`가 있으면 build-answers가 stale이 되어 next가 답안 PDF를 RUN에 다시 빌드한다. category=content 또는 machine_browser. 같은 id 재등록은 중복 차감하지 않는다. 내용 최대 1회, 기계/브라우저 **공통 최대 2회**이며 작성자 수나 release로 늘리지 않는다. 기존 담당자를 재개하고 새 attempt를 사용한다.
