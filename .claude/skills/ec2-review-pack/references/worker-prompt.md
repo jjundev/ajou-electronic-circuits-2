@@ -6,7 +6,7 @@
 
 브리프의 `reference_sections`에 적힌 절과 직접 입력을 읽는다. 풀이 명세는 브리프의 `profile_read`를 따른다. 브리프에 `style_brief`가 있으면(`profile_read: style_brief 필수`) 그 파일을 필수 명세로 전부 읽고, `profile`은 그 브리프에 없는 경계 사례를 대조할 때만 연다. `style_brief` 없이 `profile`만 있으면(`전체 필수`) PROFILE 전체를 읽는다. 둘 다 없는 역할(원문 준비·STT·범위·선발·브라우저·PDF·확인문제·자식 조정)은 풀이 명세를 읽지 않는다. `explain-author`(문항별 `-pN` 포함)는 봉인된 문제와 그림으로 풀이를 작성하며 브리프의 자식 스킬·저작 규칙과 문항별 `style_brief`(`style-briefs/pN.md`, 없으면 `profile`)를 읽는다. `explain-blind`(문항별 `-pN` 포함)는 봉인된 문제와 그림만 연다. `-pN` 작업자는 자기 문항 폴더(`sealed/pN/`)만 연다. 브리프에 `candidate_pack`이 있으면 해당 비공개 후보를 연다. 출력과 보고서는 이 시도 디렉터리에만 쓴다.
 
-작업자가 `submission.json`에 쓰는 필드는 `status`, `report`, `outputs`(파일 경로 배열), `reviews`(검토 파일 경로 배열), `counts`, `unresolved`다. 수정 결과에는 해당하는 `fix_results`와 `reconciliations`도 포함한다. 시도 ID, 입력 목록, 파일 해시는 실행기가 기록한다. 보고서의 차단 지적은 구조화된 unresolved와 하나씩 대응시킨다. 수정 재검토에서는 브리프의 `repair_attempt`, `repair_outputs`, `repair_candidate`와 현재 후보를 각각 확인하고 필요하면 서로 다른 두 화면을 첨부한다.
+작업자가 `submission.json`에 쓰는 필드는 `status`, `report`, `outputs`(파일 경로 배열), `reviews`(검토 파일 경로 배열), `counts`, `unresolved`다. 수정 결과에는 해당하는 `fix_results`와 `reconciliations`도 포함한다. content-review·browser-qa가 done이면 reviews는 비울 수 없다. report와 실제 검토 근거 파일 경로를 넣는다. 시도 ID, 입력 목록, 파일 해시는 실행기가 기록한다. 보고서의 차단 지적은 구조화된 unresolved와 하나씩 대응시킨다. 수정 재검토에서는 브리프의 `repair_attempt`, `repair_outputs`, `repair_candidate`와 현재 후보를 각각 확인하고 필요하면 서로 다른 두 화면을 첨부한다.
 
 `approval_plan`이 있는 통과 제출은 `reviews`에 시도 루트의 `target-reviews.json` 경로를 포함한다. 그 파일은 `pending`의 각 대상 ID를 키로 갖는 JSON 객체다. 실제 검사한 대상에 `status="pass"`와 구체적인 `evidence`를 쓴다. 노트·독립 SVG는 실제 브라우저 엔진·버전·플랫폼을 확인하여 `renderer`에 쓴다. 실행기의 `render_context`와 일치하는 화면만 재사용할 수 있다. `reusable`의 검토자·판정·화면은 실행기가 원래 기록으로 연결한다. 브리프의 재사용 사유와 새 검사 사유를 확인한다.
 
@@ -21,14 +21,14 @@
 반환 전 같은 시도 ID로 아래 명령을 순서대로 실행한다. `<RUN>`은 부모 RUN이고 `<python>`은 브리프의 `python` 값이다.
 
 ```sh
-<python> <SKILL>/scripts/pack_cli.py task probe --run <RUN> --task {task_id} --attempt {attempt}   # author만: status pass 확인
+<python> <SKILL>/scripts/pack_cli.py task probe --run <RUN> --task {task_id} --attempt {attempt}   # `author-<섹션>`만(`explain-author`는 실행하지 않는다): status pass 확인
 <python> <SKILL>/scripts/pack_cli.py task build-receipt --run <RUN> --task {task_id} --attempt {attempt} --submission <submission.json의 절대 경로>
 <python> <SKILL>/scripts/pack_cli.py task check --run <RUN> --task {task_id} --attempt {attempt} --receipt <브리프 receipt의 절대 경로>
 ```
 
 `build-receipt`나 `check`의 reason이 `awaiting bind`로 시작하면 메인의 bind를 기다리는 중이다. 30초 뒤 같은 명령을 다시 실행하고, 최대 10회 뒤에도 같으면 `blocked`로 반환한다.
 
-`task probe`는 author만 실행한다. 브라우저가 없어 `layout.status`가 `unavailable`이어도 구조 진단이 깨끗하면 probe는 pass이고, 노트 전체 화면은 뒤의 browser-qa가 확인한다. 나머지 두 명령이 성공하면 task ID, 상태, receipt 경로와 미해결 사항을 반환한다. 채택은 메인이 한다.
+`task probe`는 `author-<섹션>`만(`explain-author`는 실행하지 않는다) 실행한다. 브라우저가 없어 `layout.status`가 `unavailable`이어도 구조 진단이 깨끗하면 probe는 pass이고, 노트 전체 화면은 뒤의 browser-qa가 확인한다. 나머지 두 명령이 성공하면 task ID, 상태, receipt 경로와 미해결 사항을 반환한다. 채택은 메인이 한다.
 
 ## 기존 브리프의 처음 실행
 

@@ -37,8 +37,8 @@
 - 계약: `<RUN>/manifest.json`의 섹션 `<sid>` — 토픽 id·제목·`required_terms`·`layers`·`supp`가 정확히 여기 적힌 대로여야 한다.
 - 링크: manifest `links` 중 `topic`이 이 섹션에 있는 항목 `<이 섹션의 links 목록>`을 모두 그 토픽 안에 `<a href="…">`로 넣는다. `href`는 글자 그대로 복사(`%20` 포함). 복습문제 PDF 링크만은 `{{PROBLEM_PDF}}`, `{{ANSWER_PDF}}`로 써도 된다(조립 뒤 실제 파일명이 되어 검사를 통과한다).
 - 근거: `<RUN>/summaries/stt-*.md`(해당 날짜), `<RUN>/slides.txt`, 회로를 그릴 토픽은 브리프 inputs의 강의노트 PDF에서 manifest `circuits[].source`의 쪽(글자 추출본에는 회로가 없으므로 쪽을 이미지로 연다), 필요하면 Razavi `<RUN>/repo/교과서/마이크로전자회로/<N>장.pdf` <쪽>과 그 장 문제 md(`<RUN>/repo/교과서/마이크로전자회로/chNN/`, 수치·그림 확인용)
-- 출력: `<RUN>/sections/<sid>.html` **한 파일만**. `<section>`/`<h2>`는 쓰지 않는다(조립기가 감싼다). 임시 파일은 아래 규칙.
-- 임시·보조 파일(스크립트, 초안, 그림 생성 폴더)은 자기 전용 `<RUN>/work/<sid>/` 아래에만 둔다. 저장소(`STT/`, `강의노트/`, `교과서/`, `복습노트/`)와 scratchpad 루트, `/tmp`에는 아무것도 쓰지 않는다. 한글(NFD) 파일명은 복사하거나 이름을 바꾸지 말고 Python `os.listdir` + `unicodedata.normalize('NFC', …)`로 찾아 그 경로로 연다.
+- 출력: 브리프 `required_outputs`의 `sections/<sid>.html` 한 파일만. `<section>`/`<h2>`는 쓰지 않는다(조립기가 감싼다). 임시 파일은 아래 규칙.
+- 임시·보조 파일(스크립트, 초안, 그림 생성 폴더)은 브리프 `allowed_output_roots`의 첫 경로 아래 `work/`에만 둔다. 저장소(`STT/`, `강의노트/`, `교과서/`, `복습노트/`)와 scratchpad 루트, `/tmp`에는 아무것도 쓰지 않는다. 한글(NFD) 파일명은 복사하거나 이름을 바꾸지 말고 Python `os.listdir` + `unicodedata.normalize('NFC', …)`로 찾아 그 경로로 연다.
 - 자기 검사(끝내기 전): 토픽별로 `required_terms`가 모두 문자 그대로 들어갔는지, `$` 짝, `links` 항목이 해당 토픽 안에 있는지, 금지어 `<forbidden 목록>`이 없는지. 금지어는 예고 토픽 `<preview_topic>` 안에서만 허용된다 — 이 토픽에는 예고 제목을 빠뜨리지 말고 쓴다. eli5 레이어마다 문장 수(figcaption 포함)가 3 이하이고, 필요한 용어는 짧게 풀었는지 확인한다. 아래 "이해되는 설명의 순서"에 따라 첫 설명과 작은 예시만으로 다음 상태를 예측할 수 있는지 자기 검사한다. 긴 식·유도는 formal 레이어로 옮긴다. 조각 어디에도 이모지를 쓰지 않았는지. `layers`가 빈 목록이 아닌 토픽마다 마지막에 `<div class="sum" hidden>`이 있고, 그 식·용어가 본문과 같은 표기인지. 아래 "정확히 말하면의 길잡이"대로 formal 소제목 개수, 소제목 구간마다 굵은 결론 하나, 토픽 끝 확인 질문 하나와 그 답, 레이어 안 `<details>` 없음을 확인했는지. 아래 "토픽 회로"대로 manifest의 회로를 모두 그렸고, 글과 회로의 ㉠㉡㉢이 빠짐없이 짝이 맞는지. 그림 설명(글, `aria-label`)이 SVG 클래스의 실제 모양(채움/윤곽)과 맞는지.
 - 보고: 파일 경로, 토픽별 한 줄, 요약에 있었지만 넣지 않은 것과 이유를 현재 생성 브리프의 `report` 경로에 기록한다. 부모에게는 위 800자 이하(개행 포함 Python len) 반환 계약을 따른다.
 ---
