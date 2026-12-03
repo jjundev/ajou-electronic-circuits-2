@@ -223,7 +223,7 @@ class TestHardenedContracts(unittest.TestCase):
                                          "작성자는 인계 전에 `<python> <SKILL>/scripts/pack_cli.py task probe"),
             "references/worker-prompt.md": (
                 "<python> <SKILL>/scripts/pack_cli.py task probe --run <RUN> --task {task_id} --attempt {attempt}"
-                "   # author만: status pass 확인\n<python> <SKILL>/scripts/pack_cli.py task build-receipt",),
+                "   # `author-<섹션>`만(`explain-author`는 실행하지 않는다): status pass 확인\n<python> <SKILL>/scripts/pack_cli.py task build-receipt",),
             "references/problem-explain-integration.md": ("bucket", "폴더 이름", "SVG", "task check"),
             "references/execution-guide.md": ("~/.cache/ec2-review-pack", "재부팅"),
         }
@@ -285,6 +285,24 @@ class TestUnboundedDocs(unittest.TestCase):
         prompt = (SKILL / "references" / "worker-prompt.md").read_text(encoding="utf-8")
         self.assertIn("awaiting bind", prompt)
         self.assertIn("최대 10회", prompt)
+
+    def test_references_do_not_hardcode_parent_run_scratch_or_selection_outputs(self):
+        banned = [r'<RUN>/work/<sid>', r'<RUN>/sections/<sid>\.html',
+                  r'--(catalog|selection)-out\s+"?(<RUN>|\$RUN)']
+        for path in (SKILL / "references").glob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            for pattern in banned:
+                with self.subTest(path=path.name, pattern=pattern):
+                    self.assertIsNone(re.search(pattern, text))
+
+    def test_worker_prompt_names_author_section_and_review_evidence(self):
+        text = (SKILL / "references" / "worker-prompt.md").read_text(encoding="utf-8")
+        self.assertIn("`author-<섹션>`만", text)
+        self.assertIn("reviews는 비울 수 없다", text)
+
+    def test_dispatch_docs_bound_slots_by_host_limit(self):
+        for name in ("runner-contract.md", "delegation.md"):
+            self.assertIn("동시 작업자 한도", (SKILL / "references" / name).read_text(encoding="utf-8"))
 
     def test_summarizers_match_slides_themselves(self):
         refs = SKILL / "references"
