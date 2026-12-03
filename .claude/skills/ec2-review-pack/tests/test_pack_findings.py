@@ -149,7 +149,8 @@ def defect(rule, target='s1-mean'):
                 owner_task='author-s1', evidence='synthetic: source section 1')
 
 
-def submit_review(ctx, tid, findings=(), results=None, reviewer=None, disposition=None, report_text=None, reconciliations=()):
+def submit_review(ctx, tid, findings=(), results=None, reviewer=None, disposition=None, report_text=None, reconciliations=(),
+                  proposals=None):
     run, fixture = ctx
     claim = flow.claim_task(run, tid)
     reviewer = reviewer or 'reviewer-' + tid
@@ -173,7 +174,8 @@ def submit_review(ctx, tid, findings=(), results=None, reviewer=None, dispositio
     receipt.write_text(json.dumps(dict(schema_version=1, run_id=brief['run_id'], task_id=tid,
         attempt=claim['attempt'], status='needs-fix' if findings else 'done', inputs=brief['inputs'],
         outputs=outputs, report=str(report), reviews=[str(report)], counts=dict(targets=brief['targets']),
-        unresolved=list(findings), fix_results=results or [], reconciliations=list(reconciliations))))
+        unresolved=list(findings), fix_results=results or [], reconciliations=list(reconciliations),
+        **({} if proposals is None else dict(proposals=proposals)))))
     return flow.accept_task(run, tid, claim['attempt'], receipt)
 
 

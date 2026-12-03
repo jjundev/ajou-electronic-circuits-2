@@ -577,6 +577,8 @@ def validate_worker(state, task, receipt_path):
     if proof(state, spec) != task['input_version']:
         raise f.FlowError('frozen worker inputs superseded')
     receipt = validate_receipt(state, task, receipt_path)
+    import pack_criteria
+    pack_criteria.check_proposals(task, receipt.get('proposals', []))
     # Never trust worker-supplied approval identities or computed provenance.
     for name in ('fresh_approvals', 'reused_approvals', 'render_environment', 'joined_independent', 'selection_history'):
         receipt.pop(name, None)
@@ -728,6 +730,8 @@ def register_review(state, task, receipt):
         raise f.FlowError('needs-fix requires structured findings')
     findings.adjudicate(state, task['id'], receipt['unresolved'], receipt.get('fix_results', []),
                         receipt.get('reconciliations', []))
+    import pack_criteria
+    pack_criteria.record_proposals(state, task, receipt)
 
 
 def adopt_worker(state, task, receipt):
