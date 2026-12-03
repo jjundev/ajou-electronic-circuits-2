@@ -83,6 +83,8 @@ def parser():
         if name in ('accept','check'): c.add_argument('--receipt',required=True,type=absolute)
         if name=='build-receipt': c.add_argument('--submission',required=True,type=absolute)
         if name=='release': c.add_argument('--reason',required=True)
+    cr=sub.add_parser('criterion'); cs=cr.add_subparsers(dest='criterion_command',required=True)
+    command('list',cs); c=command('decide',cs); c.add_argument('--decision',required=True,type=absolute)
     for name in ('run', 'reconcile'):
         c=command(name); c.add_argument('--action',required=True,choices=ACTIONS)
     command('recover'); command('report')
@@ -109,12 +111,17 @@ def quiet_runtime():
             for fd,original in zip((1,2),saved): os.dup2(original,fd); os.close(original)
 
 
+def read_only_command(a):
+    return (a.command in ('status','next') or getattr(a,'task_command',None) in ('check','probe')
+            or getattr(a,'criterion_command',None)=='list')
+
+
 def count_cli(a):
     import pack_flow as f
     from pack_actions import cli_trace_directory
     if not a.run or not (a.run/'run-status.json').exists():
         return
-    if (a.command in ('status','next') or getattr(a,'task_command',None) in ('check','probe')) and not os.environ.get('EC2_CLI_TRACE_DIR'):
+    if read_only_command(a) and not os.environ.get('EC2_CLI_TRACE_DIR'):
         return
     state = f.load_state(a.run)
     if state.get('workflow') == 'parallel':
@@ -188,6 +195,17 @@ def execute(a):
         elif a.task_command=='release': f.release_task(run,a.task,a.attempt,a.reason)
         elif a.task_command=='authorize-fix': f.authorize_extra_fix(run,a.authorization)
         else: f.request_fixes(run,a.request)
+    elif a.command=='criterion':
+        import pack_criteria
+        if a.criterion_command=='decide': pack_criteria.decide_criterion(run,a.decision)
+        view=pack_criteria.list_criteria(run)
+        proposals=sorted(view['proposals'].values(),key=lambda r:(r['decision'] is not None,r['id']))
+        # Compact: the full proposals, observations and decisions are in run-status.json.
+        return dict(status='ok',layout_policy=view['layout_policy'],
+                    proposals=[{k:r[k] for k in ('id','kind','rule','metric','decision')} for r in proposals[:8]],
+                    counts={'proposals':len(proposals),'undecided':len(pack_criteria.undecided(f.load_state(run))),
+                            'decisions':len(view['decisions'])},
+                    details_path=str(run/'run-status.json')),0
     else:
         import pack_actions as actions
         if a.command in ('run', 'reconcile'):
@@ -232,7 +250,7 @@ def main(argv: list[str] | None=None) -> int:
             default_code = 'validation_failed' if isinstance(exc, (ValueError, OSError)) else 'execution_failed'
             result=dict(status='failed',error_code=getattr(exc, 'error_code', default_code),reason=str(exc)[:240])
         # Read-only queries (status, next, task check/probe) never create logs, including on failure/noisy imports.
-        read_only=a is not None and (a.command in ('status','next') or getattr(a,'task_command',None) in ('check','probe'))
+        read_only=a is not None and read_only_command(a)
         if a is not None and a.run is not None and not read_only and (a.run/'run-status.json').is_file():
             try:
                 noise.flush(); noise.seek(0)

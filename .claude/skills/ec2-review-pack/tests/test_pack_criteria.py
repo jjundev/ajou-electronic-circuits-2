@@ -1,5 +1,6 @@
 """Reviewer criterion proposals: collected per RUN, decided only by the user, and gating publish."""
 import json
+from pathlib import Path
 
 import pytest
 from _util import SCRIPTS  # noqa: F401  (puts scripts on sys.path)
@@ -87,3 +88,103 @@ def test_accepted_review_records_its_proposals(tmp_path):
     pid = proposal_id('new-criterion', 'CIRCUIT-02', 'label-symbol-own')
     assert undecided(state) == [pid]
     assert state['criterion_proposals'][pid]['observations'][0]['review_id'] == 'style-audit'
+
+
+# --- user decisions --------------------------------------------------------------------------
+def proposed_run(tmp_path, **changes):
+    """A parallel RUN whose style-audit proposed one criterion; returns (run, proposal id)."""
+    from test_pack_findings import note_run as make_note_run, submit_review
+    from pack_criteria import proposal_id
+    ctx = make_note_run.__wrapped__(tmp_path)
+    item = proposal(**changes)
+    submit_review(ctx, 'style-audit', proposals=[item])
+    return ctx[0], proposal_id(item['kind'], item['rule'], item['metric'])
+
+
+def decision_file(run, pid, path=None, **changes):
+    data = dict(schema_version=1, id='dec-1', run_id=flow.load_state(run)['run_id'], proposal_id=pid,
+                decision='adopt', scope='run', value=0.25, approved_by='user',
+                human_request='자기 소자 간격은 0.25em으로 해 주세요.', request_ref='chat 2026-12-03',
+                reason='user chose the measured own-symbol gap')
+    data.update(changes)
+    path = path or run/'decision-input.json'
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+    return path
+
+
+def test_decision_requires_exact_user_fields(tmp_path):
+    from pack_criteria import decide_criterion
+    run, pid = proposed_run(tmp_path, metric='own_em')
+    good = json.loads(decision_file(run, pid).read_text(encoding='utf-8'))
+    bad = [{k: v for k, v in good.items() if k != 'reason'}, dict(good, note='x'),
+           dict(good, approved_by='main'), dict(good, run_id='another-run'), dict(good, human_request=' ')]
+    for data in bad:
+        path = run/'bad.json'
+        path.write_text(json.dumps(data), encoding='utf-8')
+        with pytest.raises(flow.FlowError):
+            decide_criterion(run, path)
+    with pytest.raises(flow.FlowError, match='absolute'):
+        decide_criterion(run, Path('relative.json'))
+    assert flow.load_state(run)['criterion_proposals'][pid]['decision'] is None
+
+
+def test_adopt_run_updates_policy_and_stales_precheck(tmp_path):
+    from pack_criteria import decide_criterion
+    run, pid = proposed_run(tmp_path, metric='own_em')
+    state = decide_criterion(run, decision_file(run, pid))
+    assert state['layout_policy']['own_em'] == 0.25
+    assert state['actions']['structural-precheck']['status'] == 'stale'
+    record = state['criterion_decisions']['dec-1']
+    assert record['path'] == str(run/'criteria/dec-1.json') and record['sha256'] == flow._sha(run/'criteria/dec-1.json')
+    assert (record['proposal_id'], record['decision'], record['scope'], record['value']) == (pid, 'adopt', 'run', 0.25)
+    assert state['criterion_proposals'][pid]['decision'] == 'dec-1'
+
+
+def test_adopt_run_rejects_unmeasured_metric_and_bad_value(tmp_path):
+    from pack_criteria import decide_criterion
+    run, pid = proposed_run(tmp_path, metric='label-symbol-own-max')
+    with pytest.raises(flow.FlowError):
+        decide_criterion(run, decision_file(run, pid))
+    state = decide_criterion(run, decision_file(run, pid, scope='skill', value=None))
+    assert state['layout_policy']['own_em'] == 0.3 and 'label-symbol-own-max' not in state['layout_policy']
+    run2, pid2 = proposed_run(tmp_path/'b', metric='own_em')
+    for value in (3, 0, True, '0.2', None):
+        with pytest.raises(flow.FlowError):
+            decide_criterion(run2, decision_file(run2, pid2, value=value))
+    with pytest.raises(flow.FlowError):
+        decide_criterion(run2, decision_file(run2, pid2, decision='reject', value=0.2))
+
+
+def test_defer_can_be_followed_once_and_final_decisions_cannot(tmp_path):
+    from pack_criteria import decide_criterion, undecided
+    run, pid = proposed_run(tmp_path, metric='own_em')
+    state = decide_criterion(run, decision_file(run, pid, decision='defer', value=None))
+    assert undecided(state) == []
+    state = decide_criterion(run, decision_file(run, pid, id='dec-2'))
+    assert state['criterion_proposals'][pid]['decision'] == 'dec-2'
+    with pytest.raises(flow.FlowError, match='already decided'):
+        decide_criterion(run, decision_file(run, pid, id='dec-3', decision='reject', value=None))
+
+
+def test_same_decision_id_is_idempotent_only_for_identical_bytes(tmp_path):
+    from pack_criteria import decide_criterion
+    run, pid = proposed_run(tmp_path, metric='own_em')
+    first = decide_criterion(run, decision_file(run, pid))
+    again = decide_criterion(run, decision_file(run, pid))
+    assert again['criterion_decisions'] == first['criterion_decisions']
+    with pytest.raises(flow.FlowError):
+        decide_criterion(run, decision_file(run, pid, reason='changed after the fact'))
+
+
+def test_cli_criterion_list_and_decide(tmp_path):
+    from cli_runner import run_pack_cli
+    run, pid = proposed_run(tmp_path, metric='own_em')
+    listed = run_pack_cli('criterion', 'list', '--run', run)
+    data = json.loads(listed.stdout)
+    assert listed.returncode == 0 and len(listed.stdout) <= 2000
+    assert data['counts']['undecided'] == 1 and data['proposals'][0]['id'] == pid
+    assert run_pack_cli('criterion', 'decide', '--run', run, '--decision', decision_file(run, pid)).returncode == 0
+    changed = decision_file(run, pid, reason='a different reason')
+    assert run_pack_cli('criterion', 'decide', '--run', run, '--decision', changed).returncode == 1
+    data = json.loads(run_pack_cli('criterion', 'list', '--run', run).stdout)
+    assert data['counts']['undecided'] == 0 and data['layout_policy']['own_em'] == 0.25
