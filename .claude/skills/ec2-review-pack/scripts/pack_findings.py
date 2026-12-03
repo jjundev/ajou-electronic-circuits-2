@@ -72,6 +72,8 @@ def owner_of(item_id: str, manifest: dict) -> str:
 NOTE_REVIEWS = ('style-audit', 'content-review')
 REVIEW_ROLES = (*NOTE_REVIEWS, 'browser-qa', 'standalone-svg-qa', 'pdf-qa')
 MACHINE_REVIEW = 'structural-precheck'
+# Measured by the layout probe under the RUN's layout_policy; only MACHINE_REVIEW reports them.
+MEASURED_RULES = frozenset({'LAYOUT-label-wire', 'LAYOUT-label-symbol'})
 CONFLICT = 'review-join'
 LABEL_ONLY_JOIN = 2  # join_contract from which label-only mismatches are recorded, not routed
 # The child coordinator judges the accepted explanation fragments. Its findings
@@ -192,6 +194,8 @@ def record_findings(state: dict, *, review_id: str, input_digest: str, findings:
     for item in findings:
         if not isinstance(item, dict):
             raise f.FlowError('structured review finding required')
+        if review_id != MACHINE_REVIEW and item.get('rule') in MEASURED_RULES:
+            raise f.FlowError('measured rule belongs to structural-precheck: ' + item['rule'])
         key = finding_key(review_id, item)
         owner = item.get('owner_task')
         if review_id == COORDINATOR and owner == COORDINATOR_OWNER:

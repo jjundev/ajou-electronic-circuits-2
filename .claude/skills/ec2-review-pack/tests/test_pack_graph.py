@@ -296,6 +296,9 @@ def exercise_zero_problem_cli(tmp_path, monkeypatch, scope_change, *, quiz_repai
     shutil.copytree(REPO/'from_the_past/md/_tools', repo/'from_the_past/md/_tools')
     for module in (REPO/'workbook').glob('*.py'):
         shutil.copyfile(module, repo/'workbook'/module.name)
+    # The copied workbook/paths.py serves KaTeX to structural-precheck's layout probe from this repo.
+    vendor = Path('.claude/skills/ec2-problem-explain/assets/vendor')
+    shutil.copytree(REPO/vendor, repo/vendor, dirs_exist_ok=True)
     m = json.loads((fixture/'manifest.json').read_text())
     m.update(range='0909', problems=[], links=[], link_sections=['s2'], selection_policy='exam-first-v2')
     m['sessions'][0].update(date='0909', stt='STT/0909 전회2.md')
