@@ -281,6 +281,11 @@ class TestUnboundedDocs(unittest.TestCase):
         self.assertIn("`layout.status`가 `unavailable`이어도", prompt)
         self.assertIn("browser-qa가 확인한다", prompt)
 
+    def test_worker_prompt_retries_awaiting_bind(self):
+        prompt = (SKILL / "references" / "worker-prompt.md").read_text(encoding="utf-8")
+        self.assertIn("awaiting bind", prompt)
+        self.assertIn("최대 10회", prompt)
+
     def test_summarizers_match_slides_themselves(self):
         refs = SKILL / "references"
         self.assertIn("slides.txt 전체에서 이 날짜 STT가 다룬 강의 블록을 찾아",

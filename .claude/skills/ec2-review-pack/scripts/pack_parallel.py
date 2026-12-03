@@ -668,8 +668,7 @@ def validate_worker(state, task, receipt_path):
         m = manifest.load(root / 'manifest.json', repo=Path(state['repo']))
         check_final_scope(state, m)
     if role in ('explain-author', 'explain-blind'):
-        if not task.get('agent_id'):
-            raise f.FlowError('bound leaf reviewer identity required')
+        f.require_bound(task)
         other = state['tasks'][counterpart(task['id'])]
         if role == 'explain-author' and other['status'] == 'done':
             solved = f._read(output(state, counterpart(task['id']), 'independent.json'))['items']

@@ -26,6 +26,8 @@
 <python> <SKILL>/scripts/pack_cli.py task check --run <RUN> --task {task_id} --attempt {attempt} --receipt <브리프 receipt의 절대 경로>
 ```
 
+`build-receipt`나 `check`의 reason이 `awaiting bind`로 시작하면 메인의 bind를 기다리는 중이다. 30초 뒤 같은 명령을 다시 실행하고, 최대 10회 뒤에도 같으면 `blocked`로 반환한다.
+
 `task probe`는 author만 실행한다. 브라우저가 없어 `layout.status`가 `unavailable`이어도 구조 진단이 깨끗하면 probe는 pass이고, 노트 전체 화면은 뒤의 browser-qa가 확인한다. 나머지 두 명령이 성공하면 task ID, 상태, receipt 경로와 미해결 사항을 반환한다. 채택은 메인이 한다.
 
 ## 기존 브리프의 처음 실행
