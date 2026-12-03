@@ -8,6 +8,7 @@ assembled note, and measured with the layout probe. The result is written to
 from __future__ import annotations
 
 import contextlib
+import functools
 import io
 import json
 from pathlib import Path
@@ -27,15 +28,23 @@ _UNAVAILABLE = re.compile(r"^(No module named '(playwright|browser_runtime|vendo
                           r"|Playwright Chromium: |Google Chrome: )")
 
 
-def run_layout(preview: Path, out: Path):
-    """Run layout_probe on the preview; return (exit_code, report), report={'error': reason} on exit 2."""
+def run_layout(preview: Path, out: Path, policy: dict | None = None):
+    """Run layout_probe on the preview; return (exit_code, report), report={'error': reason} on exit 2.
+
+    With a RUN's layout policy, it is written next to `out` as `<out>.policy.json` and passed as --policy.
+    """
     import layout_probe
+    extra = []
+    if policy is not None:
+        policy_path = out.with_name(out.name + '.policy.json')
+        f._atomic_json(policy_path, policy)
+        extra = ['--policy', str(policy_path)]
     printed = io.StringIO()
     with contextlib.redirect_stdout(printed):
         # A single section of a circuit note may draw no figure; the whole note's browser-qa keeps
         # that guard. Every topic screen is still walked, and any figures it has are measured.
         code = layout_probe.main([str(preview), '--widths', WIDTHS, '--themes', THEMES, '--out', str(out),
-                                  '--allow-no-figures'])
+                                  '--allow-no-figures', *extra])
     if code in (0, 1):
         return code, json.loads(out.read_text(encoding='utf-8')) if out.is_file() else None
     reason = None
@@ -54,7 +63,8 @@ def browser_unavailable(reason) -> bool:
 
 def _defects(report) -> int:
     report = report or {}
-    count = sum(len(c.get('overflow', [])) + len(c.get('label_gaps', [])) for c in report.get('checks', []))
+    count = sum(len(c.get('overflow', [])) + len(c.get('label_gaps', [])) + len(c.get('symbol_gaps', []))
+                for c in report.get('checks', []))
     return count + len(report.get('circuits', []))
 
 
@@ -110,7 +120,10 @@ def fragment_probe(run: Path, task_id: str, attempt: str, *, layout=None) -> dic
     allowed = _assembly_only_links(manifest, sid)
     problems = [dict(code=code, where=sid, detail=detail) for code, detail in sorted(diagnostics)
                 if not _excluded(code, detail, allowed) and fragment_owns(code, detail, own, metadata)]
-    code, report = (layout or run_layout)(preview, out)
+    if layout is None:
+        layout = (functools.partial(run_layout, policy=state['layout_policy'])
+                  if state.get('layout_contract') else run_layout)
+    code, report = layout(preview, out)
     if code in (0, 1):
         if report is not None and not out.is_file():
             f._atomic_json(out, report)

@@ -172,7 +172,7 @@ def test_cli_probe_is_read_only_and_compact(tmp_path, monkeypatch):
     import io, sys
     import pack_cli, pack_probe
     run, tid, attempt = claimed_author(tmp_path, fragment=FIXTURE/'sections/s1.html')
-    monkeypatch.setattr(pack_probe, 'run_layout', CLEAN)
+    monkeypatch.setattr(pack_probe, 'run_layout', lambda html, out, policy=None: CLEAN(html, out))
     before = (run/'run-status.json').read_bytes()
     out = io.StringIO(); monkeypatch.setattr(sys, 'stdout', out)
     code = pack_cli.main(['task', 'probe', '--run', str(run), '--task', tid, '--attempt', attempt])
@@ -323,3 +323,48 @@ def test_probe_still_charges_a_fragment_defect_beside_a_metadata_defect(tmp_path
     result = fragment_probe(run, tid, attempt, layout=CLEAN)
     assert result['status'] == 'defects'
     assert [(p['code'], p['detail']) for p in result['problems']] == [('duplicate-id', 'dup')]
+
+
+def test_parallel_init_sets_layout_policy(tmp_path):
+    from layout_probe import LAYOUT_POLICY_V2
+    from test_pack_graph import parallel
+    _, _, state = parallel(tmp_path / 'p')
+    assert state['layout_contract'] == 1 and state['layout_policy'] == LAYOUT_POLICY_V2
+    assert state['layout_policy'] is not LAYOUT_POLICY_V2
+    from pack_support import make_run
+    repo, _ = make_run(tmp_path / 'l')
+    legacy = flow.init_run(repo, tmp_path / 'legacy', '0909', workflow='legacy', allow_tmp=True)
+    assert 'layout_contract' not in legacy and 'layout_policy' not in legacy
+
+
+def test_probe_passes_run_policy_to_layout(tmp_path, monkeypatch):
+    import pack_probe
+    from layout_probe import LAYOUT_POLICY_V2
+    seen = []
+    def fake(preview, out, policy=None):
+        seen.append(policy)
+        return 0, {'checks': []}
+    monkeypatch.setattr(pack_probe, 'run_layout', fake)
+    run, tid, attempt = claimed_author(tmp_path, fragment=FIXTURE/'sections/s1.html')
+    assert fragment_probe(run, tid, attempt)['status'] == 'pass'
+    assert seen == [LAYOUT_POLICY_V2]
+
+
+def test_probe_counts_symbol_gaps(tmp_path):
+    run, tid, attempt = claimed_author(tmp_path, fragment=FIXTURE/'sections/s1.html')
+    report = {'checks': [{'overflow': [], 'label_gaps': [], 'symbol_gaps': [{'text': 'R1', 'relation': 'own'}]}]}
+    result = fragment_probe(run, tid, attempt, layout=lambda h, o: (0, report))
+    assert result['status'] == 'defects' and result['layout']['defects'] == 1
+
+
+def test_run_layout_writes_and_passes_the_policy(tmp_path, monkeypatch):
+    import layout_probe, pack_probe
+    seen = {}
+    def fake(html, widths, themes, **options):
+        seen.update(options)
+        return {'checks': []}
+    monkeypatch.setattr(layout_probe, 'probe', fake)
+    preview = tmp_path/'preview.html'; preview.write_text('<html></html>', encoding='utf-8')
+    policy = dict(layout_probe.LAYOUT_POLICY_V2, own_em=0.25)
+    assert pack_probe.run_layout(preview, tmp_path/'layout.json', policy=policy)[0] == 0
+    assert seen['policy'] == policy and flow._read(tmp_path/'layout.json.policy.json') == policy
