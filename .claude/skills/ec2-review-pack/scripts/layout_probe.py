@@ -16,6 +16,8 @@ With --policy POLICY.json (a RUN's frozen layout policy, see LAYOUT_POLICY_V2) e
                              nearest; own_arrow_em when that symbol's kind is in arrow_kinds)
               foreign        closer than foreign_em to the nearest other symbol
               keys: svg_id, topic, text, relation, gap_em, min_em, symbol, symbol_id
+              Symbols are checked in every visible top-level SVG, on each topic screen of a circuit note
+              too (the topic walk keeps label_gaps to figure.circuit).
 and wire_em / loc_em replace the label_gaps thresholds; label_gaps items gain topic, gap_em, min_em.
 `topic` is the id of the enclosing article.topic or section[id] (null outside both).
 Without --policy the report is unchanged.
@@ -83,7 +85,12 @@ _MEASURE = r"""
     return out;
   };
   [...document.querySelectorAll('svg')].forEach((svg, si) => {
-    if (!visible(svg) || svg.parentElement?.closest('svg') || !inScope(svg)) return;
+    if (!visible(svg) || svg.parentElement?.closest('svg')) return;
+    // `scope` limits the wire pass only; with a policy every visible top-level SVG is checked for symbols.
+    if (inScope(svg)) measureWires(svg, si);
+    if (policy) measureSymbols(svg, si);
+  });
+  function measureWires(svg, si) {
     const wires = [...svg.querySelectorAll('line, path, polyline')].filter(w => !skip(w) && visible(w) && w.getTotalLength);
     const points = [];
     for (const w of wires) {
@@ -110,7 +117,8 @@ _MEASURE = r"""
         label_gaps.push(item);
       }
     });
-    if (!policy) return;
+  }
+  function measureSymbols(svg, si) {
     const symbols = [...svg.querySelectorAll('[data-symbol]')]
       .filter(s => !s.parentElement.closest('[data-symbol]') && !s.closest('defs, marker, symbol'))
       .map(s => {
@@ -153,7 +161,7 @@ _MEASURE = r"""
       const other = near.find(n => n !== own);
       if (other && other.em < policy.foreign_em) push('foreign', other.s, other.em, policy.foreign_em);
     });
-  });
+  }
   return policy ? {overflow, label_gaps, symbol_gaps} : {overflow, label_gaps};
 }
 """

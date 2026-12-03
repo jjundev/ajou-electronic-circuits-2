@@ -955,3 +955,80 @@ def test_coordinator_owner_routes_target_to_its_problem_author():
     for target in ('p3', 'p0', 'p1:', 'P10.03', 's1-topic', 'p01'):
         with pytest.raises(flow.FlowError, match='coordinator finding target is not a selected problem'):
             coordinator_owner(state, target)
+
+
+# --- measured layout rules belong to structural-precheck ------------------------------------
+def _gap(gap, topic='s1-intro', relation='own', text='R1'):
+    return dict(svg_id='fig', topic=topic, text=text, relation=relation, gap_em=gap, min_em=0.3,
+                symbol='resistor', symbol_id='r1')
+
+
+def test_layout_issues_dedupes_views_and_keeps_numbers_out_of_defect():
+    import re
+    from pack_parallel import layout_issues
+    report = {'checks': [dict(width=1280, theme='light', overflow=[], label_gaps=[], symbol_gaps=[_gap(0.24)]),
+                         dict(width=375, theme='dark', overflow=[], label_gaps=[], symbol_gaps=[_gap(0.21)])]}
+    issue, = layout_issues(report, MANIFEST)
+    assert issue['rule'] == 'LAYOUT-label-symbol' and issue['target'] == 's1-intro'
+    assert issue['defect'] == "fig 'R1' own" and not re.search(r'\d\.\d', issue['defect'])
+    assert issue['owner_task'] == 'author-s1' and issue['severity'] == 'Minor'
+    assert '0.21' in issue['evidence'] and '0.24' not in issue['evidence']
+    assert '1280-light' in issue['evidence'] and '375-dark' in issue['evidence']
+
+
+def test_layout_issues_without_topic_belongs_to_assemble_note():
+    from pack_parallel import layout_issues
+    wire = dict(svg_id='fig', topic=None, text='Vout', gap_px=2.0, min_px=7.8, gap_em=0.15, min_em=0.6)
+    report = {'checks': [dict(width=1280, theme='light', overflow=[], label_gaps=[wire],
+                              symbol_gaps=[_gap(0.0, topic=None, relation='overlap')])]}
+    issues = {i['rule']: i for i in layout_issues(report, MANIFEST)}
+    assert set(issues) == {'LAYOUT-label-wire', 'LAYOUT-label-symbol'}
+    assert all(i['owner_task'] == 'assemble-note' for i in issues.values())
+    assert issues['LAYOUT-label-wire']['defect'] == "fig 'Vout' wire"
+    assert issues['LAYOUT-label-symbol']['severity'] == 'Important'
+
+
+def test_human_review_cannot_report_measured_rule(note_run):
+    with pytest.raises(flow.FlowError, match='measured rule belongs to structural-precheck'):
+        submit_review(note_run, 'style-audit', [defect('LAYOUT-label-symbol')])
+
+
+def test_layout_failure_fails_structural_precheck(note_run, monkeypatch):
+    import layout_probe
+    import pack_parallel
+    run, _ = note_run
+    assert flow.load_state(run)['layout_contract'] == 1
+    def broken(*args, **kwargs):
+        raise RuntimeError('Playwright Chromium: not installed')
+    monkeypatch.setattr(layout_probe, 'probe', broken)
+    row = pack_parallel.run_action(run, 'structural-precheck')
+    assert row['status'] != 'done' and 'layout_unavailable' in row['detail']
+
+
+GAP_FIGURE = ('<figure class="figure"><svg id="fig-gap" width="300" height="120" viewBox="0 0 300 120" role="img" '
+              'aria-label="저항 R1"><g data-symbol="resistor" id="r1"><path d="M100 20v60" stroke="currentColor" '
+              'fill="none"/></g><text x="{x}" y="40" font-size="13" text-anchor="end" textLength="16" '
+              'lengthAdjust="spacingAndGlyphs">R1</text></svg></figure>')
+
+
+def test_symbol_gap_machine_finding_resolves_after_repair(note_run):
+    pytest.importorskip('playwright')
+    from test_pack_graph import cli
+    run, fixture = note_run
+    source = fixture/'sections/s1.html'
+    original = source.read_text(encoding='utf-8')
+    lead = '<p class="lead">평균은 시소의 무게중심이에요.</p>'
+    assert original.count(lead) == 1
+    source.write_text(original.replace(lead, lead + GAP_FIGURE.format(x=98)), encoding='utf-8')
+    flow.update_state(run, flow.load_state(run)['revision'],
+                      lambda s: (s['actions']['assemble-note'].update(status='stale'), s)[1])
+    cli('run', '--run', run, '--action', 'assemble-note')
+    run_pack_cli('run', '--run', run, '--action', 'structural-precheck')
+    state = flow.load_state(run)
+    assert state['actions']['structural-precheck']['status'] == 'needs_fix'
+    rows = [r for r in state['findings'].values() if r['rule'] == 'LAYOUT-label-symbol']
+    assert [(r['owner_task'], r['target'], r['defect']) for r in rows] == [('author-s1', 's1-mean', "fig-gap 'R1' own")]
+    source.write_text(original.replace(lead, lead + GAP_FIGURE.format(x=94)), encoding='utf-8')
+    request_and_repair(note_run, rows, 'spacing')
+    cli('run', '--run', run, '--action', 'structural-precheck')
+    assert flow.load_state(run)['findings'][rows[0]['id']]['status'] == 'resolved'

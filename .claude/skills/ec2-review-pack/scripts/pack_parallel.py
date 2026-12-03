@@ -1098,7 +1098,66 @@ def fragment_owns(code, detail, fragment, metadata):
     return diagnostic_source(code, detail, fragment)
 
 
-def machine_report(state, root, problems, note, manifest, paths=None):
+_LAYOUT_RULES = (('label_gaps', 'LAYOUT-label-wire'), ('symbol_gaps', 'LAYOUT-label-symbol'))
+_LAYOUT_IMPORTANT = ('overlap', 'unknown-owner')
+
+
+def layout_issues(report: dict, manifest: dict) -> list[dict]:
+    """Machine findings for label spacing, one per (rule, target, defect) across all measured views.
+
+    The defect names the label and relation only, so a re-measurement keeps the finding key;
+    gaps and views are evidence.
+    """
+    merged = {}
+    for check in report.get('checks', []):
+        view = f"{check.get('width')}-{check.get('theme')}"
+        for key, rule in _LAYOUT_RULES:
+            for item in check.get(key, []):
+                relation = item.get('relation', 'wire')
+                topic = item.get('topic')
+                target = topic or item['svg_id']
+                defect = f"{item['svg_id']} '{item['text']}' {relation}"
+                row = merged.setdefault((rule, target, defect), dict(
+                    rule=rule, target=target, defect=defect,
+                    severity='Important' if relation in _LAYOUT_IMPORTANT else 'Minor',
+                    owner_task=findings.owner_of(topic, manifest) if topic else 'assemble-note',
+                    gap=None, min=item.get('min_em'), views=[], symbol=item.get('symbol_id')))
+                gap = item.get('gap_em')
+                if gap is not None and (row['gap'] is None or gap < row['gap']):
+                    row['gap'] = gap
+                if view not in row['views']:
+                    row['views'].append(view)
+    issues = []
+    for row in merged.values():
+        if row['gap'] is None:
+            measured = f"data-label-for names no symbol ({row['symbol']})"
+        else:
+            measured = f"smallest gap {row['gap']}em < {row['min']}em" + (
+                f" from {row['symbol']}" if row['symbol'] else '')
+        evidence = f"layout probe: {measured} at {', '.join(row['views'])}"
+        issues.append({k: row[k] for k in ('rule', 'target', 'defect', 'severity', 'owner_task')} | {'evidence': evidence})
+    return issues
+
+
+def layout_findings(state, note: Path, manifest: dict) -> list[dict]:
+    """Measure the assembled note under the RUN's layout policy (layout_contract RUNs only)."""
+    if not state.get('layout_contract'):
+        return []
+    import layout_probe
+    view = None
+    candidate = state['actions'].get('assemble-note', {}).get('candidate_root')
+    if candidate:
+        from pack_paths import PackPaths
+        view = PackPaths(Path(state['repo']), public(state), Path(candidate))
+    try:
+        report = layout_probe.probe(note, [1280, 375], ['light', 'dark'], pack_paths=view,
+                                    policy=state['layout_policy'], require_figures=False)
+    except Exception as exc:
+        raise f.FlowError('layout_unavailable: ' + str(exc)[:240]) from exc
+    return layout_issues(report, manifest)
+
+
+def machine_report(state, root, problems, note, manifest, paths=None, extra=()):
     issues = []
     sections = None
     metadata = None
@@ -1133,6 +1192,7 @@ def machine_report(state, root, problems, note, manifest, paths=None):
         for owner, target in targets:
             issues.append(dict(rule=problem.code, target=target, defect=problem.detail, severity='Important',
                                owner_task=owner, evidence=str(problem)))
+    issues.extend(extra)
     path = root/'check-findings.json'
     f._atomic_json(path, dict(candidate_digest=f._sha(note), findings=issues))
     return {path.name: path}
@@ -1295,7 +1355,7 @@ def execute_action(state, spec, root):
         source = note.read_text(encoding='utf-8')
         m = f._read(output(state, 'scope-final', 'manifest.json'))
         problems = check_note(parse_html(source), m) + check_guide(source, m)
-        files = machine_report(state, root, problems, note, m)
+        files = machine_report(state, root, problems, note, m, extra=layout_findings(state, note, m))
     elif tid == 'candidate-index':
         import problem_index
         data, errors = problem_index.candidate_data(repo, public(state).parent, exclude_range=state['range'])

@@ -351,3 +351,23 @@ def test_items_carry_enclosing_topic_or_section_id(tmp_path):
     _, report = _policy_probe(tmp_path, body)
     topics = {g['svg_id']: g['topic'] for g in report['checks'][0]['symbol_gaps']}
     assert topics == {'f1': 's1-a', 'f2': 'why'}
+
+
+def test_symbol_gap_is_found_outside_circuit_figures_on_a_hidden_topic(tmp_path):
+    note = _note(tmp_path)
+    plain = _fig(RES + _label('R9', 98, 40), 'fig-plain')
+    text = note.read_text(encoding='utf-8')
+    assert text.count('</figcaption></figure>') == 1
+    note.write_text(text.replace('</figcaption></figure>', '</figcaption></figure><figure class="figure">' + plain + '</figure>'),
+                    encoding='utf-8')
+    policy = tmp_path / 'policy.json'
+    policy.write_text(json.dumps(POLICY_V2), encoding='utf-8')
+    out = tmp_path / 'probe.json'
+    p = subprocess.run([sys.executable, str(PROBE), str(note), '--out', str(out), '--widths', '1280', '--themes', 'light',
+                        '--policy', str(policy)], capture_output=True, text=True, encoding='utf-8')
+    assert p.returncode == 1, p.stdout
+    found = {(g['svg_id'], g['topic'], g['text'], g['relation'])
+             for g in json.loads(out.read_text(encoding='utf-8'))['checks'][0]['symbol_gaps']}
+    assert ('fig-plain', 's1-var', 'R9', 'own') in found
+    # wire gaps keep their circuit-figure scope on topic screens
+    assert all(g['svg_id'] != 'fig-plain' for g in json.loads(out.read_text(encoding='utf-8'))['checks'][0]['label_gaps'])
