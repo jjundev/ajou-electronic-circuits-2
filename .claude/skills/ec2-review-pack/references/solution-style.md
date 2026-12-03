@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:6464bce55972fc21e3ab5e71ba05eccbd942967f5d4393f39e80cf926d0400d8 -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:8c17827704f68e5d585909bd933cdbbbef98c9dbce456d0669db9e72cb84d6fa -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -152,6 +152,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
   - 시험전류는 오른쪽→왼쪽. 시험전압 점은 출력 도선의 맨 끝(오른쪽 도선 없음)이고 $V_t(+)$는 그 위, 왼쪽을 향하는 $i_t$ 화살표·라벨은 점 왼쪽에 꼬리 간격을 두고 둔다($v_x/i_x$도 같음).
   - 점은 입력·출력·시험 단자, 이름 붙인 노드, 실제 분기점에만. 접지 기호에 닿는 점, 접지만 표시하는 비분기 단자, 도선 중간 장식 점, 연결 없는 교차에는 찍지 않는다.
   - 라벨의 첨자·극성 포함 글리프 경계는 도선에서 최소 0.6em(약 8px), 가능하면 0.6–1em이며 전압 이름은 노드 바로 곁(더 벌리면 이유 기록). 필요하면 viewBox 여백을 늘린다.
+  - 라벨과 소자 기호: 자기 소자와 0.3em 이상(화살표 라벨은 0.15em), 다른 소자와 0.6em 이상 띄우고 겹치지 않는다. 어느 소자의 라벨인지 애매하면 `data-label-for`로 소자 id를 적는다. 측정과 판정은 structural-precheck가 한다.
   - SVG 안에는 소자 이름·값·제어원 라벨·노드 이름·극성·방향만 둔다. $G_m$ 제목·측정 조건·유도는 figcaption/수식으로 옮기고 `Rout` 같은 제목은 지우되 단락·입력 영점 연결은 그림에 남긴다.
   - 노드 점과 그 전압 이름·극성만 같은 파랑/빨강으로 묶어 신호 경로를 따라 교대한다(같은 노드는 같은 색, 가까운 전압 라벨은 가급적 다른 색, 인접 노드 전부 반대색 채색은 강제 안 함, 도선·소자 라벨·전류·수식은 그대로). SVG에 노드 식별자·색을 적고 PDF `--kind` 색으로 대신하지 않으며 색 없이도 구분되게 한다.
   - 위치 표시 예외: 정리노트·간략 문제설명의 `figure.circuit`에는 본문이 짚는 ㉠㉡㉢㉣(`fig-loc`)을 도선과 0.25em 이상 띄워 둘 수 있다(다른 라벨은 0.6em). 문제설명은 같은 표지 곁에서 그 위치가 첫 식에 주는 영향을 설명하며 답안 PDF 정책은 그대로다.

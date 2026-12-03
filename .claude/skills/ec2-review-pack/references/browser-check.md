@@ -75,7 +75,7 @@ async function panelOverflow() {
 개념 토픽 하나로 넘겨(`location.hash = '#<토픽 id>'`) 오른쪽 "요약" 패널에 그 토픽의 요약이 보이는지 스크린샷으로 확인한다(1280px 이상에서는 패널이 기본으로 열린다).
 
 ## 토픽 회로 (`body[data-circuits]` 노트)
-먼저 `layout_probe.py`의 결과가 현재 노트 해시로 결함 0인지 본다(`circuits`·`label_gaps`·`overflow`, 각 check의 `topic_svgs`가 1 이상). 그다음 회로가 있는 토픽을 모두 화면으로 본다.
+먼저 `layout_probe.py`의 결과가 현재 노트 해시로 결함 0인지 본다(`circuits`·`label_gaps`·`overflow`, `layout_contract` RUN은 `--policy`로 잰 `symbol_gaps`도, 각 check의 `topic_svgs`가 1 이상). 라벨 간격 수치는 structural-precheck가 판정하므로 화면과 측정이 다르면 결함 대신 `probe-gap` 제안으로 적는다. 그다음 회로가 있는 토픽을 모두 화면으로 본다.
 - 1280px(패널 열림·닫힘)과 375px: formal을 끝까지 내리는 동안 회로가 상단 바 아래에 고정되고 식을 가리지 않으며, 글자를 읽을 수 있다.
 - 회로가 둘이면 해당 구간에서 다음 회로로 넘어가고, 앞 회로가 그 아래로 비집고 나오지 않는다.
 - 패널을 여닫아도 회로는 본문에 남고, 패널에는 그 토픽의 요약만 있다. 높이 500px 미만에서는 고정하지 않는다. 인쇄 미리보기에는 모든 회로가 본문 자리에 있다.
