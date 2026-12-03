@@ -123,7 +123,9 @@ def run_in_process(*args, layout=None):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.ExitStack() as stack:
             if layout is not None:
-                stack.enter_context(mock.patch.object(pack_probe, 'run_layout', layout))
+                # `layout` keeps the two-argument form; a layout_contract RUN also passes its policy.
+                stack.enter_context(mock.patch.object(
+                    pack_probe, 'run_layout', lambda preview, out, policy=None: layout(preview, out)))
             stack.enter_context(_like_a_new_process())
             stack.enter_context(contextlib.redirect_stdout(out))
             stack.enter_context(contextlib.redirect_stderr(err))
