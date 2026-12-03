@@ -261,3 +261,93 @@ def test_circuit_stays_pinned_in_the_body(tmp_path):
             assert not [e for e in errors if 'renderMathInElement' not in e and 'katex' not in e.lower()]
         finally:
             browser.close()
+
+
+# --- label-to-symbol gaps under an explicit policy -------------------------------------------
+POLICY_V2 = {"wire_em": 0.6, "loc_em": 0.25, "own_em": 0.3, "own_arrow_em": 0.15, "foreign_em": 0.6,
+             "overlap_em": 0.05, "ambiguous_em": 0.1, "arrow_kinds": ["arrow", "look", "zarrow"]}
+RES = '<g data-symbol="resistor" id="r1"><path d="M100 20v60" stroke="black" fill="none"/></g>'
+
+
+def _fig(inner, sid='fig', w=300, h=200):
+    return f'<svg id="{sid}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg>'
+
+
+def _label(text, x, y=55, extra=''):
+    # textLength pins the advance so both bbox edges are known: [x - 16, x].
+    return (f'<text x="{x}" y="{y}" font-size="13" text-anchor="end" textLength="16" '
+            f'lengthAdjust="spacingAndGlyphs" {extra}>{text}</text>')
+
+
+def _policy_probe(tmp_path, body):
+    policy = tmp_path / 'policy.json'
+    policy.write_text(json.dumps(POLICY_V2), encoding='utf-8')
+    return _probe(tmp_path, body, '--widths', '1280', '--themes', 'light', '--policy', str(policy))
+
+
+def _rel(report, svg_id=None):
+    return sorted((g['text'], g['relation']) for g in report['checks'][0]['symbol_gaps']
+                  if svg_id is None or g['svg_id'] == svg_id)
+
+
+def test_svg_without_symbols_has_no_symbol_gaps(tmp_path):
+    code, report = _policy_probe(tmp_path, SVG.format(y=45))
+    assert code == 1 and all(c['symbol_gaps'] == [] for c in report['checks'])
+    gap = report['checks'][0]['label_gaps'][0]
+    assert gap['topic'] is None and gap['gap_em'] < gap['min_em'] == 0.6
+    _, plain = _probe(tmp_path, SVG.format(y=45), '--widths', '1280', '--themes', 'light')
+    assert all('symbol_gaps' not in c for c in plain['checks'])
+    assert all('topic' not in g for c in plain['checks'] for g in c['label_gaps'])
+
+
+def test_own_symbol_gap_uses_0_3em_and_arrow_0_15em(tmp_path):
+    arrow = '<g data-symbol="arrow" id="a1"><path d="M220 120v40" stroke="black" fill="none"/></g>'
+    body = _fig(RES + _label('R1', 98, 40) + _label('R2', 94, 75) + arrow + _label('Z1', 217, 145))
+    code, report = _policy_probe(tmp_path, body)
+    assert code == 1
+    assert _rel(report) == [('R1', 'own')]
+    item = report['checks'][0]['symbol_gaps'][0]
+    assert item['symbol'] == 'resistor' and item['symbol_id'] == 'r1' and item['min_em'] == 0.3
+    assert item['gap_em'] < 0.3 and item['svg_id'] == 'fig'
+
+
+def test_foreign_symbol_within_0_6em_is_flagged(tmp_path):
+    cap = '<g data-symbol="capacitor" id="c1"><path d="M74 20v60" stroke="black" fill="none"/></g>'
+    _, report = _policy_probe(tmp_path, _fig(RES + cap + _label('R1', 96)))
+    assert _rel(report) == [('R1', 'foreign')]
+    assert report['checks'][0]['symbol_gaps'][0]['symbol_id'] == 'c1'
+
+
+def test_overlap_ambiguous_and_label_for(tmp_path):
+    cap = '<g data-symbol="capacitor" id="c1"><path d="M73.5 20v60" stroke="black" fill="none"/></g>'
+    body = (_fig(RES + '<text x="100" y="55" font-size="13" text-anchor="middle">R1</text>', 'over')
+            + _fig(RES + cap + _label('R1', 95), 'amb')
+            + _fig(RES + cap + _label('R1', 95, extra='data-label-for="r1"'), 'owned'))
+    _, report = _policy_probe(tmp_path, body)
+    assert _rel(report, 'over') == [('R1', 'overlap')]
+    assert _rel(report, 'amb') == [('R1', 'ambiguous')]
+    assert 'ambiguous' not in {r for _, r in _rel(report, 'owned')}
+
+
+def test_label_for_unknown_target(tmp_path):
+    _, report = _policy_probe(tmp_path, _fig(RES + _label('Q1', 250, extra='data-label-for="nope"')))
+    assert _rel(report) == [('Q1', 'unknown-owner')]
+    assert report['checks'][0]['symbol_gaps'][0]['symbol_id'] == 'nope'
+
+
+def test_transformed_group_measured_in_screen_space(tmp_path):
+    inner = RES + _label('R1', 98, 40)
+    _, plain = _policy_probe(tmp_path, _fig(inner))
+    _, moved = _policy_probe(tmp_path, _fig(f'<g transform="translate(40 0) scale(2)">{inner}</g>', w=700, h=400))
+    assert _rel(plain) == _rel(moved) == [('R1', 'own')]
+    a, b = plain['checks'][0]['symbol_gaps'][0], moved['checks'][0]['symbol_gaps'][0]
+    assert abs(a['gap_em'] - b['gap_em']) < 0.02
+
+
+def test_items_carry_enclosing_topic_or_section_id(tmp_path):
+    inner = RES + _label('R1', 98, 40)
+    body = (f'<article class="topic" id="s1-a">{_fig(inner, "f1")}</article>'
+            f'<section id="why">{_fig(inner, "f2")}</section>')
+    _, report = _policy_probe(tmp_path, body)
+    topics = {g['svg_id']: g['topic'] for g in report['checks'][0]['symbol_gaps']}
+    assert topics == {'f1': 's1-a', 'f2': 'why'}

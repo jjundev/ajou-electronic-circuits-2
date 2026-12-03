@@ -6,6 +6,19 @@ Reports two machine-checkable defects that cost browser fix rounds:
               (scrollWidth - clientWidth > 1 px)
   label_gaps  an SVG text label closer than 0.6 em to a wire (line/path/polyline),
               element symbols (.sym, [data-symbol]) and <defs> excluded
+With --policy POLICY.json (a RUN's frozen layout policy, see LAYOUT_POLICY_V2) every check also has
+  symbol_gaps a label too close to an element symbol ([data-symbol] group), one relation per finding:
+              unknown-owner  data-label-for names no [data-symbol] id in the same SVG
+              overlap        closer than overlap_em to any symbol
+              ambiguous      no data-label-for, the two nearest symbols within ambiguous_em of each
+                             other and the second closer than foreign_em
+              own            closer than own_em to its own symbol (data-label-for target, else the
+                             nearest; own_arrow_em when that symbol's kind is in arrow_kinds)
+              foreign        closer than foreign_em to the nearest other symbol
+              keys: svg_id, topic, text, relation, gap_em, min_em, symbol, symbol_id
+and wire_em / loc_em replace the label_gaps thresholds; label_gaps items gain topic, gap_em, min_em.
+`topic` is the id of the enclosing article.topic or section[id] (null outside both).
+Without --policy the report is unchanged.
 Notes built from the circuit template (body data-circuits) are also walked topic by topic:
   overflow    the same boxes on every topic screen
   label_gaps  labels of every figure.circuit (location marks .fig-loc: 0.25 em)
@@ -14,7 +27,7 @@ Notes built from the circuit template (body data-circuits) are also walked topic
               (1280x720 with the panel closed and open, 375x667)
 
 Usage:
-  python3 layout_probe.py NOTE.html [--widths 1280,375] [--themes light,dark] --out probe.json
+  python3 layout_probe.py NOTE.html [--widths 1280,375] [--themes light,dark] [--policy P.json] --out probe.json
 Exit code: 0 no defects, 1 defects found, 2 usage or browser error.
 This is evidence for the reviewer, not a substitute for looking at the screen.
 KaTeX and Pretendard requests to cdn.jsdelivr.net are answered from the repository copy
@@ -33,6 +46,8 @@ from unicodedata import normalize
 REPO = Path(__file__).resolve().parents[4]
 GAP_EM = 0.6
 LOC_GAP_EM = 0.25
+LAYOUT_POLICY_V2 = {"wire_em": 0.6, "loc_em": 0.25, "own_em": 0.3, "own_arrow_em": 0.15, "foreign_em": 0.6,
+                    "overlap_em": 0.05, "ambiguous_em": 0.1, "arrow_kinds": ["arrow", "look", "zarrow"]}
 CIRCUIT_VIEWS = ((1280, 720), (375, 667))
 # The page asked for KaTeX (a script tag) but the library never arrived.
 _KATEX_MISSING = ("() => [...document.scripts].some(s => /katex/i.test(s.src))"
@@ -41,7 +56,7 @@ OVERFLOW_SELECTOR = ('.katex-display, .page-summary, .panel-right .panel-inner, 
                      '.panel-right .sum, .panel-right .katex-display, table')
 
 _MEASURE = r"""
-({selector, gapEm, locGapEm, scope}) => {
+({selector, gapEm, locGapEm, scope, policy}) => {
   const inScope = el => !scope || el.closest(scope);
   const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const name = (el, i) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
@@ -54,7 +69,19 @@ _MEASURE = r"""
   });
   const skip = el => el.closest('.sym, [data-symbol], defs, marker, symbol');
   const rectDistance = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
-  const label_gaps = [];
+  const label_gaps = [], symbol_gaps = [];
+  const round = x => Math.round(x * 1000) / 1000;
+  const topicOf = el => el.closest('article.topic, section[id]')?.id ?? null;
+  const sample = (el, ctm, step) => {
+    let length = 0; try { length = el.getTotalLength(); } catch (e) { return []; }
+    const n = Math.max(2, Math.min(400, Math.ceil(length * (Math.hypot(ctm.a, ctm.b) || 1) / step)));
+    const out = [];
+    for (let k = 0; k <= n; k++) {
+      const p = el.getPointAtLength(length * k / n);
+      out.push(new DOMPoint(p.x, p.y).matrixTransform(ctm));
+    }
+    return out;
+  };
   [...document.querySelectorAll('svg')].forEach((svg, si) => {
     if (!visible(svg) || svg.parentElement?.closest('svg') || !inScope(svg)) return;
     const wires = [...svg.querySelectorAll('line, path, polyline')].filter(w => !skip(w) && visible(w) && w.getTotalLength);
@@ -76,12 +103,58 @@ _MEASURE = r"""
       let gap = Infinity;
       for (const p of points) gap = Math.min(gap, rectDistance(r, p.x, p.y));
       const need = (svg.closest('figure.circuit') && t.classList.contains('fig-loc') ? locGapEm : gapEm) * font;
-      if (gap < need)
-        label_gaps.push({svg_id: svg.id || `svg[${si}]`, text: t.textContent.trim().slice(0, 40),
-                         gap_px: Math.round(gap * 10) / 10, min_px: Math.round(need * 10) / 10});
+      if (gap < need) {
+        const item = {svg_id: svg.id || `svg[${si}]`, text: t.textContent.trim().slice(0, 40),
+                      gap_px: Math.round(gap * 10) / 10, min_px: Math.round(need * 10) / 10};
+        if (policy) Object.assign(item, {topic: topicOf(svg), gap_em: round(gap / font), min_em: need / font});
+        label_gaps.push(item);
+      }
+    });
+    if (!policy) return;
+    const symbols = [...svg.querySelectorAll('[data-symbol]')]
+      .filter(s => !s.parentElement.closest('[data-symbol]') && !s.closest('defs, marker, symbol'))
+      .map(s => {
+        const ink = [];
+        for (const el of s.querySelectorAll('path, line, polyline, polygon, circle, rect, ellipse')) {
+          if (!visible(el) || !el.getTotalLength) continue;
+          const ctm = el.getScreenCTM(); if (ctm) ink.push(...sample(el, ctm, 1.5));
+        }
+        return {el: s, id: s.id || null, kind: s.dataset.symbol, ink};
+      }).filter(s => s.ink.length);
+    [...svg.querySelectorAll('text')].forEach(t => {
+      if (skip(t) || !visible(t) || !t.textContent.trim()) return;
+      const r = t.getBoundingClientRect();
+      const ctm = t.getScreenCTM();
+      const font = parseFloat(getComputedStyle(t).fontSize) * (ctm ? Math.hypot(ctm.a, ctm.b) : 1);
+      const base = {svg_id: svg.id || `svg[${si}]`, topic: topicOf(svg), text: t.textContent.trim().slice(0, 40)};
+      const push = (relation, s, gap, min) => symbol_gaps.push({...base, relation,
+        gap_em: gap === null ? null : round(gap), min_em: min, symbol: s ? s.kind : null,
+        symbol_id: s ? s.id : null});
+      const owner = t.closest('[data-label-for]')?.getAttribute('data-label-for') ?? null;
+      const target = owner === null ? null : symbols.find(s => s.id === owner);
+      if (owner !== null && !target) {
+        symbol_gaps.push({...base, relation: 'unknown-owner', gap_em: null, min_em: null, symbol: null,
+                          symbol_id: owner});
+        return;
+      }
+      if (!symbols.length) return;
+      const near = symbols.map(s => {
+        let d = Infinity;
+        for (const p of s.ink) d = Math.min(d, rectDistance(r, p.x, p.y));
+        return {s, em: d / font};
+      }).sort((a, b) => a.em - b.em);
+      if (near[0].em < policy.overlap_em) return push('overlap', near[0].s, near[0].em, policy.overlap_em);
+      if (!target && near.length > 1 && near[1].em - near[0].em < policy.ambiguous_em
+          && near[1].em < policy.foreign_em)
+        return push('ambiguous', near[0].s, near[0].em, policy.ambiguous_em);
+      const own = target ? near.find(n => n.s === target) : near[0];
+      const ownMin = policy.arrow_kinds.includes(own.s.kind) ? policy.own_arrow_em : policy.own_em;
+      if (own.em < ownMin) push('own', own.s, own.em, ownMin);
+      const other = near.find(n => n !== own);
+      if (other && other.em < policy.foreign_em) push('foreign', other.s, other.em, policy.foreign_em);
     });
   });
-  return {overflow, label_gaps};
+  return policy ? {overflow, label_gaps, symbol_gaps} : {overflow, label_gaps};
 }
 """
 _SHOW_TOPIC = r"""
@@ -145,14 +218,20 @@ def _set_panel(page, open_: bool) -> None:
         page.wait_for_timeout(300)
 
 
-def _walk_topics(page, result: dict) -> int:
+def _measure_args(scope, policy):
+    args = {'selector': OVERFLOW_SELECTOR, 'gapEm': GAP_EM, 'locGapEm': LOC_GAP_EM, 'scope': scope, 'policy': None}
+    if policy:
+        args.update(gapEm=policy['wire_em'], locGapEm=policy['loc_em'], policy=policy)
+    return args
+
+
+def _walk_topics(page, result: dict, policy=None) -> int:
     """Add the defects of every topic screen to `result`; return how many topic SVGs were measured."""
     svgs = 0
     for topic in page.evaluate(_TOPIC_IDS):
         page.evaluate(_SHOW_TOPIC, topic)
         svgs += page.evaluate(_TOPIC_SVGS)
-        found = page.evaluate(_MEASURE, {'selector': OVERFLOW_SELECTOR, 'gapEm': GAP_EM, 'locGapEm': LOC_GAP_EM,
-                                         'scope': 'figure.circuit'})
+        found = page.evaluate(_MEASURE, _measure_args('figure.circuit', policy))
         for key, items in found.items():
             result[key] += [dict(item, topic=topic) for item in items]
     return svgs
@@ -178,7 +257,7 @@ def _circuit_visibility(page, size: tuple[int, int]) -> list[dict]:
 
 
 def probe(html: Path, widths: list[int], themes: list[str], *, pack_paths=None,
-          require_figures: bool = True) -> dict:
+          require_figures: bool = True, policy: dict | None = None) -> dict:
     from playwright.sync_api import sync_playwright
     if str(REPO / 'workbook') not in sys.path:
         sys.path.insert(0, str(REPO / 'workbook'))
@@ -226,11 +305,10 @@ def probe(html: Path, widths: list[int], themes: list[str], *, pack_paths=None,
                     page.evaluate("document.fonts.ready.then(() => null)")
                     if failed_resources:
                         raise RuntimeError('Page resource failed to load: ' + ', '.join(sorted(failed_resources)))
-                    result = page.evaluate(_MEASURE, {'selector': OVERFLOW_SELECTOR, 'gapEm': GAP_EM,
-                                                      'locGapEm': LOC_GAP_EM, 'scope': None})
+                    result = page.evaluate(_MEASURE, _measure_args(None, policy))
                     if page.evaluate("() => 'circuits' in document.body.dataset"):
                         # Every topic screen is still walked; only the whole-note guard is optional.
-                        if not (svgs := _walk_topics(page, result)) and require_figures:
+                        if not (svgs := _walk_topics(page, result, policy)) and require_figures:
                             raise RuntimeError('circuit note: no topic figure was measured')
                         result['topic_svgs'] = svgs
                         if not walked:
@@ -254,6 +332,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--widths', default='1280,375')
     ap.add_argument('--themes', default='light,dark')
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--policy', type=Path, help='JSON layout policy (keys of LAYOUT_POLICY_V2)')
     ap.add_argument('--allow-no-figures', action='store_true',
                     help='a part of a circuit note (one section) may have no topic figure')
     a = ap.parse_args(argv)
@@ -269,13 +348,20 @@ def main(argv: list[str] | None = None) -> int:
             sys.path.append(str(REPO / 'workbook'))
             from pack_paths import PackPaths
             view = PackPaths(a.repo, a.public_pack, a.candidate_pack)
-        report = probe(a.html, widths, themes, pack_paths=view, require_figures=not a.allow_no_figures)
+        policy = None
+        if a.policy:
+            policy = json.loads(a.policy.read_text(encoding='utf-8'))
+            if not isinstance(policy, dict) or set(policy) != set(LAYOUT_POLICY_V2):
+                raise ValueError('policy must have exactly the keys of LAYOUT_POLICY_V2')
+        report = probe(a.html, widths, themes, pack_paths=view, require_figures=not a.allow_no_figures,
+                       policy=policy)
     except Exception as exc:  # browser missing, bad arguments
         print(json.dumps({'status': 'error', 'reason': str(exc)[:240]}, ensure_ascii=False))
         return 2
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    defects = sum(len(c['overflow']) + len(c['label_gaps']) for c in report['checks'])
+    defects = sum(len(c['overflow']) + len(c['label_gaps']) + len(c.get('symbol_gaps', []))
+                  for c in report['checks'])
     defects += len(report.get('circuits', []))
     print(json.dumps({'status': 'pass' if defects == 0 else 'defects', 'defects': defects, 'out': str(a.out)},
                      ensure_ascii=False))
