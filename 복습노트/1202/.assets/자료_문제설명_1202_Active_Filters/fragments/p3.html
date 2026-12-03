@@ -1,0 +1,57 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="포트에서 본 병렬 LC 탱크" data-answer-subpart="main">
+    <svg id="fig-p3-tank" viewBox="0 0 360 190" role="img" aria-label="위 도선과 아래 도선 사이에 인덕터 L1과 커패시터 C1이 나란히 연결돼요. 두 도선은 오른쪽 끝의 두 단자로 이어지고, 그 단자에서 왼쪽으로 들여다본 임피던스가 Z1이에요.">
+      <path class="fig-ink" d="M120 40H290 M120 150H290"/>
+      <path class="fig-ink" d="M120 40V65 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 V150"/>
+      <path class="fig-ink" d="M200 40V90 M188 90H212 M188 100H212 M200 100V150"/>
+      <circle class="fig-dot" cx="200" cy="40" r="3"/>
+      <circle class="fig-dot" cx="200" cy="150" r="3"/>
+      <circle class="fig-ink" cx="293" cy="40" r="3"/>
+      <circle class="fig-ink" cx="293" cy="150" r="3"/>
+      <path class="fig-ink" d="M332 58V82 M332 116V132 M332 58H308 M314 53L308 58L314 63 M332 132H308 M314 127L308 132L314 137"/>
+      <text class="fig-text fig-math" x="332" y="104" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="100" y="100" text-anchor="end">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="222" y="100">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-loc" x="138" y="84" font-size="17">㉠</text>
+      <text class="fig-loc" x="210" y="133" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">같은 두 단자에 병렬로 걸린 $L_1$·$C_1$ 가지</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>가지 임피던스의 병렬</h4>
+    <div data-answer-step="병렬 합성과 단락 판단">
+      <p>$L_1$과 $C_1$이 같은 두 단자 사이에 있으니 $Z_1$은 두 가지 임피던스(branch impedance)의 병렬이에요.</p>
+      <p>$$Z_1=Z_L\parallel Z_C=\frac{Z_LZ_C}{Z_L+Z_C}$$</p>
+      <p>한 가지가 0으로 가고 다른 가지가 크게 남으면 $Z_1\approx$ 작은 가지가 되어, 그 가지가 두 단자를 단락(short)해요.</p>
+    </div>
+    <div data-answer-step="ω=0에서 L1 가지 단락">
+      <p><span class="loc">㉠</span> $L_1$은 전류 변화에만 전압을 만들어서, 변하지 않는 직류(DC)에는 전압이 걸리지 않는 도선이에요.</p>
+      <p>$$Z_L=j\omega L_1\to0\quad(\omega\to0)$$</p>
+      <p>이때 $C_1$ 가지는 $|Z_C|=1/(\omega C_1)\to\infty$로 열려 있어요.</p>
+      <p>$$Z_1\approx Z_L=j\omega L_1\to0$$</p>
+    </div>
+    <div data-answer-step="ω=∞에서 C1 가지 단락">
+      <p><span class="loc">㉡</span> $C_1$ 양단 전압은 순간적으로 바뀌지 못해서, 아주 빠른 신호에서는 양단 전압이 0에 머무는 도선이에요.</p>
+      <p>$$Z_C=\frac{1}{j\omega C_1}\to0\quad(\omega\to\infty)$$</p>
+      <p>이번에는 $L_1$ 가지가 빠른 전류 변화를 막아 $|Z_L|=\omega L_1\to\infty$로 열려 있어요.</p>
+      <p>$$Z_1\approx Z_C=\frac{1}{j\omega C_1}\to0$$</p>
+    </div>
+    <div data-answer-step="정리한 식으로 두 극한 확인">
+      <p>병렬식을 정리하면 두 극한이 한 식에서 함께 보여요.</p>
+      <p>$$Z_1=\frac{j\omega L_1}{1-\omega^2L_1C_1}$$</p>
+      <p>$\omega\to0$이면 분모가 1이라 분자 $j\omega L_1$을 따라 0, $\omega\to\infty$이면 $-\omega^2L_1C_1$이 분모를 지배해 $1/(j\omega C_1)$을 따라 0이에요. 그 사이 $\omega_0=1/\sqrt{L_1C_1}$에서는 분모가 0이라 두 가지 전류가 상쇄되고 $|Z_1|$이 가장 커요(손실 없으면 $\infty$).</p>
+    </div>
+    <div data-answer-final="">
+      <p>손실 없는 이상 $L_1$, $C_1$ 기준으로, $\omega=0$에서는 <strong>㉠ $L_1$이 DC 도선처럼 단락</strong>되고 $\omega=\infty$에서는 <strong>㉡ $C_1$이 고주파 도선처럼 단락</strong>되어 두 단자가 묶이므로 양 끝에서 모두 $Z_1\to0$이에요.</p>
+      <p>$$Z_1\big|_{\omega\to0}\approx j\omega L_1\to0$$</p>
+      <p>$$Z_1\big|_{\omega\to\infty}\approx\frac{1}{j\omega C_1}\to0$$</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">병렬 LC 탱크는 양 끝 주파수에서 한 가지가 단락되어 $Z_1\to0$이에요.</p>
+  <p>$Z_1=\dfrac{j\omega L_1}{1-\omega^2L_1C_1}$</p>
+  <p>$\omega\to0$: $L_1$이 도선, $Z_1\approx j\omega L_1\to0$</p>
+  <p>$\omega\to\infty$: $C_1$이 도선, $Z_1\approx 1/(j\omega C_1)\to0$</p>
+  <p>그 사이 $\omega_0=1/\sqrt{L_1C_1}$에서 $|Z_1|$이 최대예요.</p>
+</div>

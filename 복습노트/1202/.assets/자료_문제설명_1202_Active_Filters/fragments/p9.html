@@ -1,0 +1,55 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="교환 뒤 회로" data-answer-subpart="main">
+    <svg id="fig-p9-swapped" viewBox="0 0 420 205" role="img" aria-label="입력 Vin에서 출력 Vout까지 R1과 C1이 병렬로 연결된 직렬 가지가 있고, 출력 노드와 접지 사이에 L1이 연결돼요.">
+      <path class="fig-ink" d="M40 90H110 M110 48V90 M230 48V90 M110 48H145 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l4 -7 H230"/>
+      <path class="fig-ink" d="M110 90H164 M174 90H380 M164 77V103 M174 77V103"/>
+      <path class="fig-ink" d="M310 90V112 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V178 M298 178H322 M303 184H317 M308 190H312"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="110" cy="90" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="90" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="310" cy="90" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="380" cy="90" r="3.5"/>
+      <text class="fig-text fig-math" x="40" y="74" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="380" y="74" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="169" y="28" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="169" y="124" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="328" y="140">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-loc" x="80" y="52" font-size="17">㉠</text>
+      <text class="fig-loc" x="272" y="142" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">$L_1$과 $C_1$을 맞바꾼 회로: 직렬 가지 $R_1\parallel C_1$, 출력–접지 가지 $L_1$</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>두 가지 임피던스의 분압</h4>
+    <div data-answer-step="직렬 가지 임피던스">
+      <p><span class="loc">㉠</span> 입력과 출력 사이에서 $R_1$과 $C_1$이 병렬이라 한 임피던스(impedance)로 묶어요.</p>
+      <p>$$Z_1=R_1\parallel\frac{1}{sC_1}=\frac{R_1}{1+sR_1C_1}$$</p>
+    </div>
+    <div data-answer-step="출력–접지 가지와 분압">
+      <p><span class="loc">㉡</span> 출력과 접지 사이에는 $L_1$ 하나($Z_2=sL_1$)이고 출력에 부하가 없으니 $Z_1$과 $Z_2$의 분압이에요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{sL_1}{sL_1+Z_1}$$</p>
+    </div>
+    <div data-answer-step="통분한 전달함수">
+      <p>$Z_1$을 넣고 분자·분모에 $1+sR_1C_1$을 곱해 정리해요.</p>
+      <p>$$\begin{aligned}\frac{V_{out}}{V_{in}}&=\frac{sL_1(1+sR_1C_1)}{R_1L_1C_1s^2+L_1s+R_1}\\&=\frac{s\left(s+\frac{1}{R_1C_1}\right)}{s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}}\end{aligned}$$</p>
+    </div>
+    <div data-answer-step="양 끝 주파수의 극한">
+      <p>저주파에서는 $L_1$이 출력을 접지로 단락해 출력이 0으로 가요. 분자의 영점 $s=-1/(R_1C_1)$ 때문에 저역 기울기는 +40이 아니라 +20 dB/dec예요.</p>
+      <p>$$\left.\frac{V_{out}}{V_{in}}\right|_{s\to0}\approx\frac{sL_1}{R_1}\to0$$</p>
+      <p>고주파에서는 $C_1$이 $R_1$을 단락하고 $L_1$은 개방이라 입력이 그대로 출력돼요. 교환 전 회로는 양 끝이 반대(1 → 0)인 저역통과였어요.</p>
+      <p>$$\left.\frac{V_{out}}{V_{in}}\right|_{s\to\infty}\to1$$</p>
+    </div>
+    <div data-answer-final="">
+      <p><strong>답: 고역통과 필터(high-pass filter)</strong>예요. 분모는 2차이고 응답은 아래와 같아요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{s\left(s+\frac{1}{R_1C_1}\right)}{s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}}$$</p>
+      <p>$$\omega_0=\frac{1}{\sqrt{L_1C_1}}$$</p>
+      <p>$$Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$L_1$과 $C_1$을 맞바꾸면 직렬 $R_1\parallel C_1$, 접지 쪽 $L_1$의 분압이 되어 고역통과 필터가 돼요.</p>
+  <p>$$\frac{V_{out}}{V_{in}}=\frac{sL_1}{sL_1+R_1\parallel\frac{1}{sC_1}}$$</p>
+  <p>$\omega\to0$: $L_1$ 단락으로 0, $\omega\to\infty$: $C_1$이 $R_1$을 단락해 1이에요.</p>
+  <p>분자 영점이 $s=0$과 $s=-1/(R_1C_1)$이라 저역 기울기는 +20 dB/dec예요.</p>
+</div>

@@ -1,0 +1,85 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="병렬 RLC 탱크" data-answer-subpart="main">
+    <svg id="fig-p5-tank" viewBox="0 0 360 180" role="img" aria-label="오른쪽 두 단자에서 Z2를 들여다봐요. 위 도선과 아래 도선 사이에 포트에 가까운 순서로 L1, C1, R1 세 가지가 병렬로 연결돼요.">
+      <path class="fig-ink" d="M297 50H60V70l8 5 -16 10 16 10 -16 10 16 10 -16 10 8 5V150H297"/>
+      <path class="fig-ink" d="M220 50V75a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5V150"/>
+      <path class="fig-ink" d="M140 50V94 M126 94H154 M126 106H154 M140 106V150"/>
+      <path class="fig-ink" d="M290 100H264 M270 95L264 100 270 105"/>
+      <circle class="fig-ink" cx="300" cy="50" r="3"/>
+      <circle class="fig-ink" cx="300" cy="150" r="3"/>
+      <circle class="fig-dot" cx="140" cy="50" r="3"/>
+      <circle class="fig-dot" cx="220" cy="50" r="3"/>
+      <circle class="fig-dot" cx="140" cy="150" r="3"/>
+      <circle class="fig-dot" cx="220" cy="150" r="3"/>
+      <text class="fig-text fig-math" x="324" y="105" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="236" y="105">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="116" y="105" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="42" y="105" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-loc" x="175" y="38" font-size="17">㉠</text>
+      <text class="fig-loc" x="160" y="106" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">$R_1$, $L_1$ 고정, $C_1$만 바꾸는 병렬 탱크</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>극점 식에서 궤적으로</h4>
+    <div data-answer-step="병렬 가지의 어드미턴스 합">
+      <p><span class="loc">㉠</span> 세 가지가 같은 두 단자 사이에 병렬이라 어드미턴스(admittance)를 더해요.</p>
+      <p>$$Y_2=\frac{1}{R_1}+\frac{1}{L_1s}+C_1s$$</p>
+      <p>$$Z_2=\frac{1}{Y_2}=\frac{L_1s}{L_1C_1s^2+\frac{L_1}{R_1}s+1}$$</p>
+      <p>분모를 $L_1C_1$로 나누면 극점 방정식이에요. 영점 $s=0$은 $C_1$과 무관해요.</p>
+      <p>$$s^2+\frac{1}{R_1C_1}s+\frac{1}{L_1C_1}=0$$</p>
+      <p>$$s_{1,2}=-\frac{1}{2R_1C_1}\pm\sqrt{\frac{1}{4R_1^2C_1^2}-\frac{1}{L_1C_1}}$$</p>
+    </div>
+    <div data-answer-step="실근과 복소근의 경계">
+      <p><span class="loc">㉡</span> 바뀌는 소자는 $C_1$이에요. 근호 안이 0이 되는 $C_1$에서 두 극점이 만나요.</p>
+      <p>$$C_{1,\mathrm{crit}}=\frac{L_1}{4R_1^2}$$</p>
+      <p>$$s_1=s_2=-\frac{1}{2R_1C_{1,\mathrm{crit}}}=-\frac{2R_1}{L_1}$$</p>
+    </div>
+    <div data-answer-step="작은 C1의 실수 극점">
+      <p>$C_1\lt C_{1,\mathrm{crit}}$이면 두 극점은 음의 실수예요. 근의 합과 곱으로 극한을 읽어요.</p>
+      <p>$$s_1+s_2=-\frac{1}{R_1C_1}$$</p>
+      <p>$$s_1s_2=\frac{1}{L_1C_1}$$</p>
+      <p>$C_1\to0$이면 $C_1$이 열려 한 극점은 $R_1C_1$ 시정수로 멀리 가고, 다른 극점은 $L_1$–$R_1$ 극점에 머물러요.</p>
+      <p>$$s_1\approx-\frac{1}{R_1C_1}\to-\infty$$</p>
+      <p>$$s_2=\frac{s_1s_2}{s_1}\approx\frac{1/(L_1C_1)}{-1/(R_1C_1)}=-\frac{R_1}{L_1}$$</p>
+      <p>$C_1$이 커지면 $s_1$은 $-\infty$에서 오른쪽으로, $s_2$는 $-R_1/L_1$에서 왼쪽으로 움직여 $-2R_1/L_1$에서 만나요.</p>
+    </div>
+    <div data-answer-step="큰 C1의 복소 극점 궤적">
+      <p>$C_1\gt C_{1,\mathrm{crit}}$이면 $s=\sigma\pm j\omega$의 실수부와 크기가 모두 $C_1$로 정해져요.</p>
+      <p>$$\sigma=-\frac{1}{2R_1C_1}$$</p>
+      <p>$$\sigma^2+\omega^2=|s|^2=\frac{1}{L_1C_1}$$</p>
+      <p>첫 식의 $\frac{1}{C_1}=-2R_1\sigma$를 둘째 식에 넣어 $C_1$을 지우면 원이에요.</p>
+      <p>$$\left(\sigma+\frac{R_1}{L_1}\right)^2+\omega^2=\left(\frac{R_1}{L_1}\right)^2$$</p>
+      <p>$C_1\to\infty$이면 $\sigma\to0$, $|s|\to0$이라 두 극점은 원을 따라 원점으로 가고, 원점에서 $j\omega$축에 접하며 다가가요($Q=R_1\sqrt{C_1/L_1}$ 증가).</p>
+    </div>
+    <div data-answer-final="">
+      <figure class="figure">
+        <svg id="fig-p5-locus" viewBox="0 0 420 262" role="img" aria-label="복소평면에서 C1이 0에 가까울 때 한 극점은 음의 무한대, 다른 극점은 마이너스 R1 나누기 L1에 있어요. C1이 커지면 두 극점이 실수축을 따라 마이너스 2R1 나누기 L1에서 만나고, 이후 중심 마이너스 R1 나누기 L1, 반지름 R1 나누기 L1인 원을 위아래로 나눠 따라가 C1이 무한대일 때 원점으로 가요.">
+          <path class="fig-ink" d="M10 130H405 M399 125L405 130 399 135 M360 250V10 M355 16L360 10 365 16"/>
+          <path class="fig-ink" d="M260 126V134"/>
+          <path class="fig-accent" d="M20 130H158 M92 124L100 130 92 136 M260 130H162 M213 124L205 130 213 136"/>
+          <path class="fig-accent" d="M160 130A100 100 0 0 1 360 130 M160 130A100 100 0 0 0 360 130 M252 24L260 30 252 36 M252 224L260 230 252 236"/>
+          <path class="fig-accent" d="M254 124L266 136 M266 124L254 136 M154 124L166 136 M166 124L154 136"/>
+          <circle class="fig-ink" cx="360" cy="130" r="4"/>
+          <text class="fig-text fig-math" x="404" y="120" text-anchor="middle">σ</text>
+          <text class="fig-text fig-math" x="372" y="20">jω</text>
+          <text class="fig-text fig-math" x="24" y="118">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→0</text>
+          <text class="fig-text fig-math" x="272" y="120">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→0</text>
+          <text class="fig-text" x="148" y="116" text-anchor="end">중근</text>
+          <text class="fig-text fig-math" x="370" y="152">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→∞</text>
+          <text class="fig-text fig-math" x="152" y="158" text-anchor="end">−2R<tspan baseline-shift="sub" font-size="78%">1</tspan>/L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <text class="fig-text fig-math" x="260" y="158" text-anchor="middle">−R<tspan baseline-shift="sub" font-size="78%">1</tspan>/L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+        </svg>
+        <figcaption>화살표는 $C_1$이 커지는 방향, ×는 $C_1\to0$의 유한 극점과 중근, ○는 $C_1$과 무관한 영점이에요.</figcaption>
+      </figure>
+      <p><strong>$C_1\lt\frac{L_1}{4R_1^2}$: 두 극점은 음의 실수축 위에 있고, $C_1\to0$에서 $-\infty$와 $-R_1/L_1$에서 출발해 $-2R_1/L_1$로 모여요.</strong></p>
+      <p><strong>$C_1\gt\frac{L_1}{4R_1^2}$: 켤레 복소 극점이 원 $\left(\sigma+\frac{R_1}{L_1}\right)^2+\omega^2=\left(\frac{R_1}{L_1}\right)^2$을 따라 원점으로 가요($C_1\to\infty$).</strong></p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">병렬 탱크 극점은 $s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}=0$이고, $C_1$만 키우면 실수축에서 만난 뒤 원을 따라 원점으로 가요.</p>
+  <p>경계: $C_1=\frac{L_1}{4R_1^2}$에서 중근 $-\frac{2R_1}{L_1}$.</p>
+  <p>작은 $C_1$: $s_1\approx-\frac{1}{R_1C_1}$, $s_2\approx-\frac{R_1}{L_1}$.</p>
+  <p>큰 $C_1$: 중심 $-\frac{R_1}{L_1}$, 반지름 $\frac{R_1}{L_1}$인 원.</p>
+</div>

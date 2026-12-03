@@ -1,0 +1,54 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="Fig 15.30 회로" data-answer-subpart="main">
+    <svg id="fig-p8-rl-series" viewBox="0 0 420 200" role="img" aria-label="입력 Vin에서 R1과 L1이 병렬로 묶인 직렬 가지를 지나 출력 Vout에 이어져요. 출력 노드에서 C1이 접지로 연결돼요.">
+      <path class="fig-ink" d="M40 110H125 M90 110V60H125 M189 60H230V110 M195 110H360 M290 110V150 M290 158V175"/>
+      <path class="fig-ink" d="M125 60l4 -8l8 16l8 -16l8 16l8 -16l8 16l8 -16l8 16l4 -8"/>
+      <path class="fig-ink" d="M125 110a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0"/>
+      <path class="fig-ink" d="M278 150H302 M278 158H302"/>
+      <path class="fig-ink" d="M280 175H300 M284 180H296 M288 185H292"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="110" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="90" cy="110" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="110" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="290" cy="110" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="360" cy="110" r="3.5"/>
+      <text class="fig-text fig-math" x="30" y="115" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="370" y="115" text-anchor="start" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="157" y="38" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="160" y="136" text-anchor="middle">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="312" y="159" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-loc" x="60" y="88" font-size="17">㉠</text>
+      <text class="fig-loc" x="250" y="160" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">Fig 15.30: 직렬 가지 $Z_S=R_1\parallel sL_1$, 분로 $Z_P=1/(sC_1)$</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>직렬 가지가 고주파에서 멈추는 곳</h4>
+    <div data-answer-step="직렬 가지의 고주파 극한">
+      <p><span class="loc">㉠</span> 고주파에서 $sL_1$이 커져 $L_1$은 개방처럼 되고, 직렬 가지(series branch) $Z_S$는 $R_1$에서 더 커지지 않아요. 남는 회로는 $R_1$–$C_1$ 1차 RC 저역 통과(low-pass)예요.</p>
+      <p>$$Z_S=R_1\parallel sL_1=\frac{sL_1R_1}{R_1+sL_1}\ \xrightarrow{\ \omega\to\infty\ }\ R_1$$</p>
+    </div>
+    <div data-answer-step="Fig 15.30 전달함수">
+      <p><span class="loc">㉡</span> 출력에서 접지로 가는 분로(shunt)는 $C_1$ 하나라 $Z_P=1/(sC_1)$로 두고 분압식에서 출발해요.</p>
+      <p>$$H_{30}(s)=\frac{Z_P}{Z_S+Z_P}=\frac{1}{1+sC_1Z_S}$$</p>
+      <p>$$H_{30}(s)=\frac{1+sL_1/R_1}{1+sL_1/R_1+s^2L_1C_1}$$</p>
+      <p>고주파에서는 분자의 $sL_1/R_1$과 분모의 $s^2L_1C_1$만 남아 1차로만 떨어져요.</p>
+      <p>$$|H_{30}(j\omega)|\approx\frac{1}{\omega R_1C_1}\quad(-20\ \mathrm{dB/dec})$$</p>
+    </div>
+    <div data-answer-step="Fig 15.29와의 비교">
+      <p>Fig 15.29는 $L_1$이 직렬이고 $R_1\parallel C_1$이 분로라, 고주파에서 $Z_S=sL_1$은 계속 커지고 $Z_P$는 $1/(sC_1)$로 작아져요.</p>
+      <p>$$H_{29}(s)=\frac{Z_P}{sL_1+Z_P}=\frac{1}{1+sL_1/R_1+s^2L_1C_1}$$</p>
+      <p>$$|H_{29}(j\omega)|\approx\frac{1}{\omega^2L_1C_1}\quad(-40\ \mathrm{dB/dec})$$</p>
+      <p>분모가 같아 두 회로의 극점($\omega_0=1/\sqrt{L_1C_1}$, $Q=R_1\sqrt{C_1/L_1}$)은 같아요. 차이는 Fig 15.30에만 있는 영점(zero) $s=-R_1/L_1$ 하나예요.</p>
+      <p>$$\frac{H_{30}(s)}{H_{29}(s)}=1+\frac{sL_1}{R_1}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p><strong>답:</strong> 두 회로의 극점은 같지만, Fig 15.30은 고주파에서 $L_1$이 개방되어 $R_1C_1$ 1차 저역 통과로 남고 영점 $s=-R_1/L_1$이 생겨요. 그래서 저지 대역(stopband) 감쇠가 $1/(\omega R_1C_1)$($-20$ dB/dec)에 그치고, Fig 15.29는 $1/(\omega^2L_1C_1)$($-40$ dB/dec)로 떨어져요. $\omega\gg R_1/L_1$에서 Fig 15.30의 출력이 약 $\omega L_1/R_1$배 크게 새므로 2차 저역 통과 필터로서 덜 유용해요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">고주파에서 직렬 가지가 계속 커지는지 보면 저역 통과의 감쇠 차수가 보여요.</p>
+  <p>Fig 15.30: $L_1$ 개방 → $Z_S\to R_1$, $|H_{30}|\approx1/(\omega R_1C_1)$ ($-20$ dB/dec)</p>
+  <p>Fig 15.29: $Z_S=sL_1$, $|H_{29}|\approx1/(\omega^2L_1C_1)$ ($-40$ dB/dec)</p>
+  <p>극점은 같고 $H_{30}/H_{29}=1+sL_1/R_1$, 영점 $-R_1/L_1$이 차이예요.</p>
+</div>
