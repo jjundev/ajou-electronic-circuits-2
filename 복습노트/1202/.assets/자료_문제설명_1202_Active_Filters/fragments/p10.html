@@ -1,0 +1,57 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="잘못 구성한 Sallen-Key 회로" data-answer-subpart="main">
+    <svg id="fig-p10-wrong-sk" viewBox="0 0 450 200" role="img" aria-label="입력 V_in이 R1을 거쳐 노드 X로 가고, X에서 C2가 접지로 내려가요. X에서 R2를 거쳐 노드 P가 연산 증폭기의 플러스 입력에 연결돼요. C1은 노드 P와 출력 V_out 사이에 걸려 있고, 출력은 마이너스 입력으로 되돌아가 단위 이득 팔로워를 이뤄요.">
+      <path class="fig-ink" d="M52 126V110H80 M80 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M128 110H172 M172 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M220 110H280"/>
+      <circle class="fig-ink" cx="52" cy="140" r="14"/>
+      <path class="fig-ink" d="M52 154V164 M42 164H62 M46 169H58 M50 174H54"/>
+      <path class="fig-ink" d="M150 110V140 M150 150V170 M140 170H160 M144 175H156 M148 180H152"/>
+      <path class="fig-ink" d="M138 140H162 M138 150H162"/>
+      <path class="fig-ink" d="M244 110V60H286 M296 60H372V130"/>
+      <path class="fig-ink" d="M286 48V72 M296 48V72"/>
+      <path class="fig-ink" d="M280 92V168L350 130Z"/>
+      <path class="fig-ink" d="M350 130H420 M372 130V186H264V150H280"/>
+      <text class="fig-text" x="52" y="137" text-anchor="middle" font-size="11">+</text>
+      <text class="fig-text" x="52" y="151" text-anchor="middle" font-size="11">−</text>
+      <text class="fig-text" x="290" y="115" text-anchor="middle" font-size="13">+</text>
+      <text class="fig-text" x="290" y="155" text-anchor="middle" font-size="13">−</text>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="150" cy="110" r="3.5"/>
+      <circle class="fig-dot" data-node="P" data-node-color="red" cx="244" cy="110" r="3.5"/>
+      <circle class="fig-dot" cx="372" cy="130" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="420" cy="130" r="3.5"/>
+      <text class="fig-text fig-math" x="30" y="145" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="104" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="196" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="170" y="150">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="291" y="36" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="150" y="96" text-anchor="middle" data-node="X" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="236" y="132" text-anchor="end" data-node="P" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">P</tspan></text>
+      <text class="fig-text fig-math" x="420" y="116" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="306" y="50" font-size="17">㉠</text>
+      <text class="fig-loc" x="116" y="152" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">$C_1$이 + 입력 노드 P와 출력 사이에 걸린 원 회로(이상 연산 증폭기)</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>전달 함수와 쓸모없는 이유</h4>
+    <div data-answer-step="C1 양단의 전압과 R2 전류">
+      <p><span class="loc">㉠</span> 출력이 − 입력에 묶인 단위 이득 팔로워(unity-gain buffer)라 $V_{out}=V_P$예요. $C_1$은 같은 전압인 P와 출력 사이에 걸려 전류가 흐르지 않아요.</p>
+      <p>$$I_{C1}=sC_1(V_{out}-V_P)=0$$</p>
+      <p>+ 입력도 전류를 받지 않으니 $R_2$ 전류가 0이고 전압 강하가 없어요.</p>
+      <p>$$I_{R2}=0\ \Rightarrow\ V_P=V_X$$</p>
+    </div>
+    <div data-answer-step="남은 R1–C2 분압">
+      <p><span class="loc">㉡</span> 노드 X에서 빠지는 전류는 $C_2$뿐이라 $R_1$과 $C_2$만의 분압이 남아요.</p>
+      <p>$$\frac{V_X}{V_{in}}=\frac{1/(sC_2)}{R_1+1/(sC_2)}=\frac{1}{1+sR_1C_2}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{V_X}{V_{in}}\cdot\frac{V_P}{V_X}\cdot\frac{V_{out}}{V_P}=\frac{1}{1+sR_1C_2}$$</p>
+      <p>$$\boxed{\frac{V_{out}}{V_{in}}(s)=\frac{1}{1+sR_1C_2}}$$</p>
+      <p><strong>유용하지 않은 이유:</strong> $C_1$과 $R_2$가 전달 함수에서 사라져 극점이 $\omega_p=1/(R_1C_2)$ 하나뿐인 1차 저역 통과(low-pass)예요. 복소 극점이 없어 $Q$나 2차 감쇠(−40 dB/dec)를 만들 수 없고, 수동 $R_1C_2$ 뒤에 버퍼를 단 것과 같아요. 올바른 Sallen-Key는 $C_1$을 $R_1$–$R_2$ 사이 노드 X에서 출력으로 걸어 양귀환(positive feedback)으로 복소 극점을 만들어요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">팔로워 출력과 + 입력 사이에 건 $C_1$은 양단 전압이 같아 전류가 0이라 회로가 1차 RC 저역 통과로 줄어요.</p>
+  <p>$$\frac{V_{out}}{V_{in}}=\frac{1}{1+sR_1C_2}$$</p>
+  <p>$C_1$은 노드 X(두 저항 사이)에서 출력으로 걸어야 복소 극점이 생겨요.</p>
+</div>
