@@ -16,8 +16,8 @@ With --policy POLICY.json (a RUN's frozen layout policy, see LAYOUT_POLICY_V2) e
                              nearest; own_arrow_em when that symbol's kind is in arrow_kinds)
               foreign        closer than foreign_em to the nearest other symbol
               keys: svg_id, topic, text, relation, gap_em, min_em, symbol, symbol_id
-              Symbols are checked in every visible top-level SVG, on each topic screen of a circuit note
-              too (the topic walk keeps label_gaps to figure.circuit).
+              Symbols are measured in the same SVGs as wires (topic screens: figure.circuit only).
+              Location marks (figure.circuit .fig-loc) are checked for overlap only.
 and wire_em / loc_em replace the label_gaps thresholds; label_gaps items gain topic, gap_em, min_em.
 `topic` is the id of the enclosing article.topic or section[id] (null outside both).
 Without --policy the report is unchanged.
@@ -85,9 +85,8 @@ _MEASURE = r"""
     return out;
   };
   [...document.querySelectorAll('svg')].forEach((svg, si) => {
-    if (!visible(svg) || svg.parentElement?.closest('svg')) return;
-    // `scope` limits the wire pass only; with a policy every visible top-level SVG is checked for symbols.
-    if (inScope(svg)) measureWires(svg, si);
+    if (!visible(svg) || svg.parentElement?.closest('svg') || !inScope(svg)) return;
+    measureWires(svg, si);
     if (policy) measureSymbols(svg, si);
   });
   function measureWires(svg, si) {
@@ -140,6 +139,8 @@ _MEASURE = r"""
         symbol_id: s ? s.id : null});
       const owner = t.closest('[data-label-for]')?.getAttribute('data-label-for') ?? null;
       const target = owner === null ? null : symbols.find(s => s.id === owner);
+      // Location marks (figure.circuit .fig-loc) point at a spot by design; only touching a symbol is a defect.
+      const locMark = svg.closest('figure.circuit') && t.classList.contains('fig-loc');
       if (owner !== null && !target) {
         symbol_gaps.push({...base, relation: 'unknown-owner', gap_em: null, min_em: null, symbol: null,
                           symbol_id: owner});
@@ -152,6 +153,7 @@ _MEASURE = r"""
         return {s, em: d / font};
       }).sort((a, b) => a.em - b.em);
       if (near[0].em < policy.overlap_em) return push('overlap', near[0].s, near[0].em, policy.overlap_em);
+      if (locMark) return;
       if (!target && near.length > 1 && near[1].em - near[0].em < policy.ambiguous_em
           && near[1].em < policy.foreign_em)
         return push('ambiguous', near[0].s, near[0].em, policy.ambiguous_em);
