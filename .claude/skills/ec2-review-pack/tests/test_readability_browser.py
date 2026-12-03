@@ -52,6 +52,32 @@ class ReadabilityBrowserTest(unittest.TestCase):
                 browser.close()
 
 
+    def test_widget_svg_rule_skips_katex_svg(self):
+        body = ('<div class="widget"><span class="katex" style="display:inline-block;width:40px;overflow:hidden"><svg id="root" width="400em" height="1.08em"></svg></span>'
+                '<svg id="plot" viewBox="0 0 10 10"></svg></div>')
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                for name in ("ec2-review-pack", "ec2-problem-explain"):
+                    text = (SKILL.parent / name / "assets/note-template.html").read_text(encoding="utf-8")
+                    css = re.search(r"<style>([\s\S]*?)</style>", text).group(1)
+                    with self.subTest(template=name):
+                        page = browser.new_page(viewport={"width": 1280, "height": 900})
+                        page.set_content("<style>" + css + "</style>" + body)
+                        got = page.evaluate('''() => {
+                          const w=document.querySelector('.widget'), cs=getComputedStyle(w);
+                          const content=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+                          const root=document.querySelector('#root');
+                          return {content, plot:document.querySelector('#plot').getBoundingClientRect().width,
+                                  root:root.getBoundingClientRect().width, bg:getComputedStyle(root).backgroundColor};
+                        }''')
+                        self.assertAlmostEqual(got["plot"], got["content"], delta=.5, msg=got)
+                        self.assertEqual(got["bg"], "rgba(0, 0, 0, 0)", msg=got)
+                        self.assertNotAlmostEqual(got["root"], got["content"], delta=.5, msg=got)
+                        page.close()
+            finally:
+                browser.close()
+
     def test_real_summary_labels_equation_tail_and_math_before_subpart(self):
         # Regression: reset selectors used to win over universal sibling selectors.
         body = """<div class="sum"><p class="sum-lead">요약</p><p>첫 판단</p><p>둘째 판단</p>
