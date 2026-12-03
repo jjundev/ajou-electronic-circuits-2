@@ -476,6 +476,17 @@ def _attempt(task, attempt):
         raise FlowError('brief changed after claim')
 
 
+AWAITING_BIND = 'awaiting bind'
+
+
+def require_bound(task: dict) -> str:
+    """The bound agent ID, or an `awaiting bind` error a worker can retry on."""
+    agent = task.get('agent_id')
+    if isinstance(agent, str) and agent.strip():
+        return agent
+    raise FlowError(f"{AWAITING_BIND}: agent ID not bound yet")
+
+
 def bind_task(run: Path, task_id: str, attempt: str, agent_id: str) -> dict:
     def change(state, task):
         _attempt(task, attempt)

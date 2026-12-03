@@ -206,9 +206,10 @@ def blind_run(tmp_path):
     return run, questions
 
 
-def compact(run, tid, reviewer):
+def compact(run, tid, reviewer, bind=True):
     claim = flow.claim_task(run,tid)
-    flow.bind_task(run,tid,claim['attempt'],reviewer)
+    if bind:
+        flow.bind_task(run,tid,claim['attempt'],reviewer)
     brief = flow._read(claim['brief'])
     root = Path(brief['run'])
     report = Path(brief['report'])
@@ -218,6 +219,22 @@ def compact(run, tid, reviewer):
     submission = write(root/'worker.json',dict(status='done',report=str(report),outputs=[],
                        reviews=[str(report),str(decisions)],counts={'targets':brief['targets']},unresolved=[]))
     return brief, decisions, submission
+
+
+def test_require_bound_reports_awaiting_bind():
+    with pytest.raises(flow.FlowError, match=r'^awaiting bind: '):
+        flow.require_bound({'agent_id': None})
+    assert flow.require_bound({'agent_id': 'a1'}) == 'a1'
+
+
+def test_unbound_blind_build_receipt_reports_awaiting_bind(tmp_path):
+    from pack_receipts import build_receipt
+    run, _ = blind_run(tmp_path)
+    brief, decisions, submission = compact(run, 'explain-blind', 'solver', bind=False)
+    write(decisions, {t: dict(status='pass', method='numerical', conclusion=t, evidence='fixture',
+                              residual=0, tolerance=1) for t in brief['approval_plan']['pending']})
+    with pytest.raises(flow.FlowError, match='awaiting bind'):
+        build_receipt(flow.inspect_state(run), 'explain-blind', brief['attempt'], submission)
 
 
 def test_blind_reuse_preserves_solver_and_rejects_unchecked_numerical_solution(tmp_path):

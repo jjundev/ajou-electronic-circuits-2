@@ -494,8 +494,7 @@ def _target_contract(state, task, receipt, *, write):
     require(local_path(root, source.name) == source, 'target reviews outside attempt')
     decisions = obj(source)
     require(set(decisions) == set(plan['pending']), 'submit one actual judgment for every pending target')
-    reviewer = task.get('agent_id')
-    require(isinstance(reviewer, str) and reviewer.strip(), 'bound reviewer required')
+    reviewer = f.require_bound(task)
     frozen, pending = plan['reusable'], plan['pending']
     old = collect_current_reviews(frozen, state.get('approval_ledger', []), run_root=run)
     require(not old['pending'], 'previous approval evidence changed after claim')
