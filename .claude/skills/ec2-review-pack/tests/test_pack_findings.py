@@ -1007,7 +1007,7 @@ def test_layout_failure_fails_structural_precheck(note_run, monkeypatch):
     assert row['status'] != 'done' and 'layout_unavailable' in row['detail']
 
 
-GAP_FIGURE = ('<figure class="figure"><svg id="fig-gap" width="300" height="120" viewBox="0 0 300 120" role="img" '
+GAP_FIGURE = ('<figure class="figure circuit"><svg id="fig-gap" width="300" height="120" viewBox="0 0 300 120" role="img" '
               'aria-label="저항 R1"><g data-symbol="resistor" id="r1"><path d="M100 20v60" stroke="currentColor" '
               'fill="none"/></g><text x="{x}" y="40" font-size="13" text-anchor="end" textLength="16" '
               'lengthAdjust="spacingAndGlyphs">R1</text></svg></figure>')

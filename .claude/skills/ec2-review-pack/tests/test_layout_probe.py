@@ -353,21 +353,33 @@ def test_items_carry_enclosing_topic_or_section_id(tmp_path):
     assert topics == {'f1': 's1-a', 'f2': 'why'}
 
 
-def test_symbol_gap_is_found_outside_circuit_figures_on_a_hidden_topic(tmp_path):
+def _policy_probe_note(tmp_path, note):
+    policy = tmp_path / 'policy.json'
+    policy.write_text(json.dumps(POLICY_V2), encoding='utf-8')
+    out = tmp_path / 'probe.json'
+    p = subprocess.run([sys.executable, str(PROBE), str(note), '--out', str(out), '--widths', '1280', '--themes', 'light',
+                        '--policy', str(policy)], capture_output=True, text=True, encoding='utf-8')
+    assert p.returncode in (0, 1), p.stdout + p.stderr
+    return json.loads(out.read_text(encoding='utf-8'))['checks'][0]
+
+
+def test_symbol_gaps_keep_the_wire_scope_on_topic_screens(tmp_path):
+    # CIRCUIT-02 covers circuit SVGs: on a hidden topic only figure.circuit is measured, as for wires.
     note = _note(tmp_path)
     plain = _fig(RES + _label('R9', 98, 40), 'fig-plain')
     text = note.read_text(encoding='utf-8')
     assert text.count('</figcaption></figure>') == 1
     note.write_text(text.replace('</figcaption></figure>', '</figcaption></figure><figure class="figure">' + plain + '</figure>'),
                     encoding='utf-8')
-    policy = tmp_path / 'policy.json'
-    policy.write_text(json.dumps(POLICY_V2), encoding='utf-8')
-    out = tmp_path / 'probe.json'
-    p = subprocess.run([sys.executable, str(PROBE), str(note), '--out', str(out), '--widths', '1280', '--themes', 'light',
-                        '--policy', str(policy)], capture_output=True, text=True, encoding='utf-8')
-    assert p.returncode == 1, p.stdout
-    found = {(g['svg_id'], g['topic'], g['text'], g['relation'])
-             for g in json.loads(out.read_text(encoding='utf-8'))['checks'][0]['symbol_gaps']}
-    assert ('fig-plain', 's1-var', 'R9', 'own') in found
-    # wire gaps keep their circuit-figure scope on topic screens
-    assert all(g['svg_id'] != 'fig-plain' for g in json.loads(out.read_text(encoding='utf-8'))['checks'][0]['label_gaps'])
+    check = _policy_probe_note(tmp_path, note)
+    found = {(g['svg_id'], g['topic'], g['text'], g['relation']) for g in check['symbol_gaps']}
+    assert ('fig-circuit-v', 's1-var', 'S', 'overlap') in found
+    assert all(g['svg_id'] != 'fig-plain' for g in check['symbol_gaps'] + check['label_gaps'])
+
+
+def test_location_marks_are_checked_only_for_overlap(tmp_path):
+    loc = '<text class="fig-text fig-loc" x="{x}" y="40" font-size="13" text-anchor="end" textLength="16" lengthAdjust="spacingAndGlyphs">{t}</text>'
+    body = ('<figure class="figure circuit">' + _fig(RES + loc.format(x=98, t='㉠') + loc.format(x=108, t='㉡'), 'near')
+            + '</figure>')
+    _, report = _policy_probe(tmp_path, body)
+    assert _rel(report) == [('㉡', 'overlap')]
