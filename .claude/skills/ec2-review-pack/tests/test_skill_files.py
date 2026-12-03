@@ -330,6 +330,15 @@ class TestUnboundedDocs(unittest.TestCase):
                       (refs / "delegation.md").read_text(encoding="utf-8"))
         self.assertIn("symbol_gaps", (refs / "browser-check.md").read_text(encoding="utf-8"))
 
+    def test_number_routing_is_conditional_and_names_policy_keys(self):
+        refs = SKILL / "references"
+        review = (refs / "review-prompt.md").read_text(encoding="utf-8")
+        for token in ("`layout_contract`가 없는 RUN", "`own_em`", "`own_arrow_em`", "`foreign_em`", "`overlap_em`",
+                      "`ambiguous_em`", "`wire_em`"):
+            self.assertIn(token, review)
+        self.assertIn("`layout_contract`가 없는 RUN", (refs / "browser-check.md").read_text(encoding="utf-8"))
+        self.assertIn("`probe-gap`의 `metric`은", (refs / "worker-prompt.md").read_text(encoding="utf-8"))
+
     def test_summarizers_match_slides_themselves(self):
         refs = SKILL / "references"
         self.assertIn("slides.txt 전체에서 이 날짜 STT가 다룬 강의 블록을 찾아",

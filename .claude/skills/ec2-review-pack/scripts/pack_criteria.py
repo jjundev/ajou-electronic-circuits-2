@@ -15,6 +15,8 @@ import pack_flow as f
 
 PROPOSAL_KINDS = ('probe-gap', 'new-criterion')
 PROPOSAL_FIELDS = frozenset({'kind', 'rule', 'metric', 'observed', 'proposed', 'targets', 'evidence'})
+# layout_policy keys a RUN can change; a probe-gap names the one whose measurement it disputes.
+_POLICY_NUMBERS = frozenset({'wire_em', 'loc_em', 'own_em', 'own_arrow_em', 'foreign_em', 'overlap_em', 'ambiguous_em'})
 
 
 def proposal_id(kind: str, rule: str, metric: str) -> str:
@@ -25,27 +27,33 @@ def _text(value) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def check_proposals(task: dict, proposals: object) -> list[dict]:
-    """Validate a receipt's proposals; only review roles may send any."""
+def check_proposals(task: dict, proposals: object, *, state: dict | None = None) -> list[dict]:
+    """Validate a receipt's proposals; only review roles of a layout_contract RUN may send any."""
     import pack_findings as findings
     if proposals is None or proposals == []:
         return []
     if task.get('role') not in findings.LEDGER_REVIEWS:
         raise f.FlowError('proposals only from review roles')
+    if state is not None and not state.get('layout_contract'):
+        raise f.FlowError('proposals need a layout_contract RUN; report label spacing as findings')
     if not isinstance(proposals, list):
         raise f.FlowError('invalid criterion proposal')
     for item in proposals:
         if (not isinstance(item, dict) or set(item) != PROPOSAL_FIELDS or item['kind'] not in PROPOSAL_KINDS
                 or not all(_text(item[k]) for k in PROPOSAL_FIELDS - {'targets'})
                 or not isinstance(item['targets'], list) or not item['targets']
-                or not all(_text(t) for t in item['targets'])):
+                or not all(_text(t) for t in item['targets'])
+                or (item['kind'] == 'probe-gap' and item['metric'] not in _POLICY_NUMBERS)):
             raise f.FlowError('invalid criterion proposal')
     return proposals
 
 
 def record_proposals(state: dict, task: dict, receipt: dict) -> None:
+    items = receipt.get('proposals') or []
+    if not items:
+        return  # RUNs that never receive a proposal keep their state unchanged
     table = state.setdefault('criterion_proposals', {})
-    for item in receipt.get('proposals', []) or []:
+    for item in items:
         pid = proposal_id(item['kind'], item['rule'], item['metric'])
         row = table.setdefault(pid, dict(id=pid, kind=item['kind'], rule=item['rule'], metric=item['metric'],
                                          targets=[], observations=[], decision=None))
@@ -65,7 +73,6 @@ DECISION_FIELDS = frozenset({'schema_version', 'id', 'run_id', 'proposal_id', 'd
 DECISIONS = ('adopt', 'reject', 'defer')
 SCOPES = ('run', 'skill')
 _SAFE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$')
-_POLICY_NUMBERS = frozenset({'wire_em', 'loc_em', 'own_em', 'own_arrow_em', 'foreign_em', 'overlap_em', 'ambiguous_em'})
 
 
 def _check_decision(data: object, state: dict) -> None:

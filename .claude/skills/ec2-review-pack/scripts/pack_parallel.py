@@ -578,7 +578,7 @@ def validate_worker(state, task, receipt_path):
         raise f.FlowError('frozen worker inputs superseded')
     receipt = validate_receipt(state, task, receipt_path)
     import pack_criteria
-    pack_criteria.check_proposals(task, receipt.get('proposals', []))
+    pack_criteria.check_proposals(task, receipt.get('proposals', []), state=state)
     # Never trust worker-supplied approval identities or computed provenance.
     for name in ('fresh_approvals', 'reused_approvals', 'render_environment', 'joined_independent', 'selection_history'):
         receipt.pop(name, None)
@@ -1143,6 +1143,11 @@ def layout_issues(report: dict, manifest: dict) -> list[dict]:
     return issues
 
 
+class LayoutUnavailable(f.FlowError):
+    """structural-precheck could not measure the note in a browser; never a pass."""
+    error_code = 'layout_unavailable'
+
+
 def layout_findings(state, note: Path, manifest: dict) -> list[dict]:
     """Measure the assembled note under the RUN's layout policy (layout_contract RUNs only)."""
     if not state.get('layout_contract'):
@@ -1157,7 +1162,7 @@ def layout_findings(state, note: Path, manifest: dict) -> list[dict]:
         report = layout_probe.probe(note, [1280, 375], ['light', 'dark'], pack_paths=view,
                                     policy=state['layout_policy'], require_figures=False)
     except Exception as exc:
-        raise f.FlowError('layout_unavailable: ' + str(exc)[:240]) from exc
+        raise LayoutUnavailable('layout_unavailable: ' + str(exc)[:240]) from exc
     return layout_issues(report, manifest)
 
 
@@ -1603,7 +1608,8 @@ def run_action(run, tid, *, reconcile=False):
                 outputs = execute_action(state, spec, root)
                 result = dict(status='done', **outputs)
             except Exception as exc:
-                result = dict(status='failed', error_code='execution_failed', detail=str(exc))
+                code = exc.error_code if isinstance(exc, LayoutUnavailable) else 'execution_failed'
+                result = dict(status='failed', error_code=code, detail=str(exc))
             f._atomic_json(root/'stopped.json', dict(result, attempt=attempt, task_id=tid, input_version=state['actions'][tid]['input_version'], completed_at=f.utc_now()))
         return transact(run, commit)['actions'][tid]
 

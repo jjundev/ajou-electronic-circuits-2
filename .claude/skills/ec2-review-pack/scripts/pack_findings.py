@@ -416,9 +416,7 @@ def apply_request(state, request):
 
 
 def check_reviewer(state, task):
-    reviewer = task.get('agent_id')
-    if not isinstance(reviewer, str) or not reviewer.strip():
-        raise f.FlowError('bound reviewer identity required')
+    reviewer = f.require_bound(task)
     repairs = [r for r in state.get('findings', {}).values() if r['review_id'] == task['id'] and r.get('pending_request')]
     authors = [t for r in repairs for t in (state['tasks'][r['owner_task']], repair_record(state, r)) if t]
     if any(t.get('agent_id') == reviewer for t in authors):
@@ -559,6 +557,15 @@ def machine_judgment(state, tid, issues):
                 f"Complete {tid} check passed {row['rule']} for {row['target']}"))
     if issues:
         source.update(status='needs_fix', error_code='structural_findings')
+    # Measured rules have no human judge: a complete re-measurement that no longer reports one
+    # (a loosened layout_policy, or a repair) resolves it, open or withheld, without an owner correction.
+    for r in state.get('findings', {}).values():
+        if (r['review_id'] == tid and r.get('rule') in MEASURED_RULES and r['status'] in ('open', 'withheld')
+                and not r.get('pending_request') and r['id'] not in current):
+            r.update(status='resolved', reconciliation=dict(
+                evidence=f"Complete {tid} re-measurement no longer reports {r['rule']} for {r['target']}",
+                review_attempt=judgment_attempt(state, tid), input_digest=source['candidate_digest'],
+                owner_attempt=state['tasks'].get(r['owner_task'], {}).get('attempt')))
     compared = [dict(finding_id=r['id'], prior_review_attempt=r['review_attempt'],
                      evidence=f"Complete {tid} check passed {r['rule']} for {r['target']}")
                 for r in state.get('findings', {}).values() if r['review_id'] == tid and r['status'] == 'open'
