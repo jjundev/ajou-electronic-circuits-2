@@ -567,6 +567,8 @@ $$Q=\frac{\sqrt{(10\ \mathrm{k\Omega})^2\cdot4}}{20\ \mathrm{k\Omega}}=\frac{20\
 <p>숫자로 보면 $R_1=R_2=10\ \mathrm{k\Omega}$, $C_1=C_2=1\ \mathrm{nF}$, $R_3=R_4$일 때 통과대역 이득은 2이고, $s$ 계수는 기본 SK의 $20\ \mu\mathrm{s}$에서 다음처럼 줄어요.</p>
 $$\begin{aligned}&amp;R_1C_2+R_2C_2-R_1\frac{R_3}{R_4}C_1\\&amp;=10\ \mu\mathrm{s}+10\ \mu\mathrm{s}-10\ \mu\mathrm{s}\\&amp;=10\ \mu\mathrm{s}\end{aligned}$$
 <p><b>저항 비율 $R_3/R_4$만으로 1보다 큰 통과대역 이득을 갖는 SK 필터를 얻어요.</b> 교재 그림 15.34(예제 15.16)의 전달함수와 같은 식이에요. 같은 방식으로 $R$과 $C$의 자리를 바꾸면 이득을 가진 고역 통과 SK가 돼요.</p></div>
+<p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_Sallen_Key_%EC%9D%B4%EB%93%9D%EA%B3%BC_%EA%B7%80%ED%99%98_%EA%B7%BC%EC%82%AC.html">R3/R4 비와 C1 귀환을 직접 바꾸며 단순 K배 근사와 정확 응답의 차이를 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_Sallen_Key_%EC%9D%B4%EB%93%9D%EA%B3%BC_%EA%B7%80%ED%99%98_%EA%B7%BC%EC%82%AC.html" target="_blank" rel="noopener noreferrer">Sallen-Key 이득과 귀환 근사 비교</a>에서 확인해 보세요.</p>
+
 <div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>“이득이 1보다 큰 이득이 아니죠.”</blockquote><p>기본 SK의 단점을 이렇게 짚고, 이득을 얻으려고 저항을 추가로 연결한다고 했어요.</p><blockquote>“앞은 필터 역할을 하고 요거는 증폭기로 쓰겠다는 거죠.”</blockquote><p>$R$, $C$ 부분은 필터를, op amp와 $R_3$, $R_4$는 증폭기를 맡는다는 정리예요.</p></div>
 <div class="layer warn"><span class="layer-title">꼭 기억해요</span><p>$K$가 바꾸는 곳은 두 군데예요. 분자 $1+\frac{R_3}{R_4}$는 통과대역 이득이고, 분모 $s$ 계수의 $-R_1\frac{R_3}{R_4}C_1$은 새로 생긴 항이에요.</p><p>증폭기를 필터 뒤에 따로 붙인 것처럼 이득만 곱해지는 게 아니에요. $C_1$이 $V_{out}$으로 귀환하므로 $K$가 분모의 $s$ 계수까지 바꿔요.</p><p>$K=1+\frac{R_3}{R_4}$이고 $1+\frac{R_4}{R_3}$가 아니에요. $R_3$가 출력–(−) 입력, $R_4$가 (−) 입력–접지 저항이에요.</p></div>
 <div class="quiz after"><p class="q">확인해 봐요. $R_1=R_2=10\ \mathrm{k\Omega}$, $C_1=C_2=1\ \mathrm{nF}$, $R_3=10\ \mathrm{k\Omega}$, $R_4=20\ \mathrm{k\Omega}$이면 통과대역 이득과 분모의 $s$ 계수는 얼마인가요?</p><details><summary>답 보기</summary><p>$K=1+\frac{10}{20}=1.5$예요. $s$ 계수는 $10\ \mu\mathrm{s}+10\ \mu\mathrm{s}-10\ \mu\mathrm{s}\cdot0.5=15\ \mu\mathrm{s}$예요.</p></details></div>
@@ -762,6 +764,8 @@ $$\textstyle V_{out}=\left(1+\frac{R_6}{R_3}\right)\frac{R_5V_{in}+R_4V_X}{R_4+R
 $$\begin{aligned}V_{out}=&amp;\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}\\&amp;-\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}\frac{V_{out}}{sR_1C_1}\\&amp;-\frac{R_6}{R_3}\frac{V_{out}}{s^2R_1R_2C_1C_2}\end{aligned}$$
 <p><b>식은 길어 보여도 가산기 식만 세우면 나머지는 $V_X$, $V_Y$를 대입하는 일이에요.</b> 이 식을 표준형과 맞추는 일은 <a href="#s2-khn-coeff">계수를 맞춰 보면 KHN은 고유 주파수와 Q를 따로 정해요</a>에서 이어가요.</p>
 </div>
+<p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_KHN_%EB%B0%94%EC%9D%B4%EC%BF%BC%EB%93%9C_%EC%A4%91%EC%B2%A9%EA%B3%BC_3%EC%B6%9C%EB%A0%A5_%ED%94%84%EB%A1%9C%EB%B8%8C.html">세 입력을 하나씩 켜며 가상 단락과 중첩 출력을 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_KHN_%EB%B0%94%EC%9D%B4%EC%BF%BC%EB%93%9C_%EC%A4%91%EC%B2%A9%EA%B3%BC_3%EC%B6%9C%EB%A0%A5_%ED%94%84%EB%A1%9C%EB%B8%8C.html" target="_blank" rel="noopener noreferrer">KHN 바이쿼드 중첩과 3출력 프로브</a>에서 직접 확인해 보세요.</p>
+
 <div class="layer prof"><span class="layer-title">교수님 말씀</span>
 <blockquote>식이 복잡하다 해서 이게 뭐 어려운 건 아니고요.</blockquote>
 <p>교수님은 $V_{in}$만 켤 때 칠판의 − 단자 자리를 가리키며 “여기 그라운드가 아니죠”라고 확인하셨어요. 0 V가 되는 것은 $R_3$의 다른 끝($V_Y$)이고, − 단자는 + 단자와 가상 단락으로 묶여 있다는 뜻이에요. 비반전 이득이 기억나지 않으면 − 단자에서 $R_3$ 전류와 $R_6$ 전류가 같다고 놓고 다시 구하면 된다고 하셨어요.</p>
@@ -868,6 +872,8 @@ $$\frac{V_{out}}{V_{in}}=\frac{\alpha s^2}{s^2+\frac{\omega_n}{Q}s+\omega_n^2}$$
 <h4 class="sub">얻는 것과 내주는 것</h4>
 <p>Sallen-Key는 구현이 간단하지만 한 회로에서 저역 통과 또는 고역 통과 하나만 얻어요. KHN은 한 회로에서 세 출력을 모두 얻어요. 대신 op amp가 세 개 필요해요. <b>op amp가 세 개라 면적이 커지고, 전력 소모가 op amp 하나짜리의 세 배가 돼요.</b></p>
 </div>
+<p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_KHN_%EB%B0%94%EC%9D%B4%EC%BF%BC%EB%93%9C_%EC%A4%91%EC%B2%A9%EA%B3%BC_3%EC%B6%9C%EB%A0%A5_%ED%94%84%EB%A1%9C%EB%B8%8C.html">실제 회로 세 출력 노드의 크기와 R5/R4 독립 Q 변화를 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_KHN_%EB%B0%94%EC%9D%B4%EC%BF%BC%EB%93%9C_%EC%A4%91%EC%B2%A9%EA%B3%BC_3%EC%B6%9C%EB%A0%A5_%ED%94%84%EB%A1%9C%EB%B8%8C.html" target="_blank" rel="noopener noreferrer">KHN 바이쿼드 중첩과 3출력 프로브</a>의 3출력 전체 루프 모드에서 추적해 보세요.</p>
+
 <div class="layer prof"><span class="layer-title">교수님 말씀</span>
 <blockquote>전력 소모가 세 배가 되겠죠.</blockquote>
 <p>교수님은 식이 길어 보여도 비반전 단의 이득 $1+\frac{R_6}{R_3}$과 반전 단의 이득 $-\frac{R_6}{R_3}$만 기억하면 되고, 모르겠으면 가상 단락과 가상 접지를 적용해 다시 구하면 된다고 하셨어요. 그리고 “나눠서 생각해 보면 그 할 만하니까 한번 다시 한번 보시길 바랍니다”라고 당부하셨어요.</p>
@@ -921,6 +927,8 @@ $$Z=\frac{R_3}{1+sR_3C_1}$$
 <h4 class="sub">대입해서 $V_{out}$만 남기기</h4>
 <ol class="steps"><li><div class="drow"><div>$$\frac{V_{in}}{R_1}+\frac{V_{out}}{R_2R_4C_2s}=-\frac{1+R_3C_1s}{R_3}V_{out}$$</div><p class="why">KCL의 $V_X$에 $\frac{V_{out}}{R_2C_2s}$ 대입</p></div></li><li><div class="drow"><div>$$\begin{aligned}-\frac{V_{in}}{R_1}=\biggl(&amp;\frac{1}{R_2R_4C_2s}\\&amp;+\frac{1+R_3C_1s}{R_3}\biggr)V_{out}\end{aligned}$$</div><p class="why">$V_{out}$ 항을 오른쪽으로 모음</p></div></li></ol>
 <p><b>이제 $V_{in}$과 $V_{out}$만 남았으니, 역수를 취하면 전달함수가 나와요.</b> 정리는 <a href="#s3-tt-transfer">첫 출력은 대역 통과, 한 번 더 적분하면 저역 통과예요</a>에서 이어가요.</p></div>
+<p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_03_Tow_Thomas_%EA%B7%80%ED%99%98_%EA%B2%B0%EC%84%A0_%EB%B2%A4%EC%B9%98.html">첫 단 R3∥C1 귀환과 −1 반전기 결선을 직접 조립하고 오조립 결과를 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_03_Tow_Thomas_%EA%B7%80%ED%99%98_%EA%B2%B0%EC%84%A0_%EB%B2%A4%EC%B9%98.html" target="_blank" rel="noopener noreferrer">Tow-Thomas 바이쿼드 귀환 결선 벤치</a>에서 확인해 보세요.</p>
+
 <div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>“op amp를 적게 쓰는 게 이제 전류 소모를 줄이는 방법”</blockquote><p>KHN 다음 회로로 넘어가며 교수님이 꺼낸 동기예요. 그래서 가산기와 첫 적분기를 합쳤고, 회로 이름은 두 사람(Tow, Thomas)의 이름을 붙인 거라고 했어요.</p></div>
 <div class="layer warn"><span class="layer-title">꼭 기억해요</span><blockquote>“한 번 더 인버전 시켜줘야 되고”</blockquote><p>−1 반전기는 이득을 바꾸려는 단이 아니라 부호만 맞추는 단이에요. 반전기를 빼고 Y를 바로 $R_4$에 이으면 되돌아가는 신호의 부호가 KHN과 반대가 돼서 앞 회로와 같은 동작이 되지 않아요.</p><p>반전기 때문에 op amp가 다시 하나 필요해지는 문제는 <a href="#s3-tt-design">Tow-Thomas도 고유 주파수와 Q를 따로 맞추고 차동 구조에서 op amp를 줄여요</a>에서 이어서 봐요.</p></div>
 <div class="quiz after"><p class="q">확인해 봐요. −1 반전기를 빼고 Y를 그대로 $R_4$에 연결하면, $V_{out}$에서 $R_4$까지 반전은 몇 번이고 되돌아가는 신호의 부호는 KHN과 같나요?</p><details><summary>답 보기</summary><p>반전 적분기 하나만 거쳐 반전은 1번이에요. $V_Y=-\frac{V_{out}}{R_2C_2s}$로 − 부호가 되돌아가므로 + 부호인 KHN과 반대예요.</p></details></div>
@@ -971,6 +979,8 @@ $$\textstyle\frac{V_{out}}{V_{in}}=-\frac{R_2R_3R_4}{R_1}\cdot\frac{C_2s}{R_2R_3
 <h4 class="sub">세 필터를 나란히 보기</h4>
 <div class="table-wrap"><table><thead><tr><th>필터</th><th>op amp 수</th><th>얻는 출력</th><th>$\omega_n$과 $Q$</th></tr></thead><tbody><tr><td>Sallen-Key</td><td>1개</td><td>저역 통과 또는 고역 통과</td><td>함께 바뀜</td></tr><tr><td>KHN</td><td>3개</td><td>고역·대역·저역 통과</td><td>따로 조절</td></tr><tr><td>Tow-Thomas</td><td>싱글엔디드 3개, 차동 구조 2개</td><td>대역·저역 통과</td><td>따로 조절</td></tr></tbody></table></div>
 <p><b>Tow-Thomas는 고역 통과 출력을 내주는 대신, 차동 구조에서 op amp 수와 전력을 줄여요.</b> 전체 정리는 <a href="#s4-cheatsheet">한눈에 정리</a>에 있어요.</p></div>
+<p class="interactive-note" data-ec2-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_03_Tow_Thomas_%EA%B7%80%ED%99%98_%EA%B2%B0%EC%84%A0_%EB%B2%A4%EC%B9%98.html">R3와 R4를 바꿔 고유 주파수와 Q의 독립 조절 및 대역·저역 통과 출력을 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_03_Tow_Thomas_%EA%B7%80%ED%99%98_%EA%B2%B0%EC%84%A0_%EB%B2%A4%EC%B9%98.html" target="_blank" rel="noopener noreferrer">Tow-Thomas 바이쿼드 귀환 결선 벤치</a>에서 실험해 보세요.</p>
+
 <div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>“인버팅 앰프가 하나가 필요한 단점이 있죠.”</blockquote><p>가산기와 적분기를 합쳐 op amp 하나를 없앴지만, 부호를 맞추는 반전 때문에 실제로는 하나가 다시 필요하다고 짚었어요.</p><blockquote>“차동 구조는 집적회로에 유리하거든요.”</blockquote><p>그래서 차동 구조로 만들면 op amp 수가 실제로 줄어든다고 했어요.</p><blockquote>“실제로 중요한 거는 전달 함수와 필터의 컴포넌트들의 값의 관계”</blockquote><p>Sallen-Key, KHN, Tow-Thomas를 모두 본 뒤 교수님이 이날 수업을 이렇게 정리했어요. 다음 시간에는 중심 주파수와 대역폭 같은 사양에서 소자 값을 정하는 법을 다뤄요.</p></div>
 <div class="layer warn"><span class="layer-title">꼭 기억해요</span><blockquote>“$\omega_n$과 $Q$를 이 각 컴포넌트와 어떻게 매칭이 되는지를 봐야”</blockquote><p>“독립적”은 $R_2$, $R_4$가 $Q$에 영향이 없다는 뜻이 아니에요. $R_2$, $R_4$는 $\frac{1}{Q}$ 식에도 들어 있으니 $\omega_n$을 먼저 $R_2$나 $R_4$로 맞추고, 마지막에 $R_3$로 $Q$만 맞추는 순서로 써요.</p></div>
 <div class="quiz after"><p class="q">확인해 봐요. Tow-Thomas에서 다른 소자는 그대로 두고 $R_3$만 세 배로 키우면 $\omega_n$과 $Q$는 각각 어떻게 되나요?</p><details><summary>답 보기</summary><p>$\omega_n=\frac{1}{\sqrt{R_2R_4C_1C_2}}$에는 $R_3$가 없어 그대로예요. $\frac{1}{Q}\propto\frac{1}{R_3}$이라 $\frac{1}{Q}$이 $\frac13$배가 되어 $Q$는 세 배예요.</p></details></div>
