@@ -1,0 +1,72 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="일반적인 Sallen-Key 회로" data-answer-subpart="main">
+    <svg id="fig-p2-general-sk" viewBox="0 0 480 280" role="img" aria-label="입력 전압원 Vin이 R1을 거쳐 노드 Y, 다시 R2를 거쳐 노드 X로 이어져요. X에서 C2가 접지로 내려가고 X는 연산 증폭기의 + 입력이에요. C1은 노드 Y와 출력 Vout 사이에 걸려 있어요. 출력에서 R3를 거쳐 − 입력 노드로 돌아오고, 그 노드에서 R4가 접지로 내려가 비반전 증폭기를 이뤄요.">
+      <path class="fig-ink" d="M50 136V110H80 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H172 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H300"/>
+      <circle class="fig-ink" cx="50" cy="150" r="14" fill="none"/>
+      <path class="fig-ink" d="M50 164V176 M40 176H60 M44 181H56 M48 186H52"/>
+      <path class="fig-ink" d="M250 110V140 M250 150V176 M240 176H260 M244 181H256 M248 186H252"/>
+      <path class="fig-ink" d="M238 140H262 M238 150H262"/>
+      <path class="fig-ink" d="M150 110V50H270 M280 50H410V130"/>
+      <path class="fig-ink" d="M270 38V62 M280 38V62"/>
+      <path class="fig-ink" d="M300 90V170L370 130Z" fill="none"/>
+      <path class="fig-ink" d="M370 130H448"/>
+      <circle class="fig-ink" cx="451" cy="130" r="3" fill="none"/>
+      <path class="fig-ink" d="M410 130V190H392 l-4 -8 l-8 16 l-8 -16 l-8 16 l-8 -16 l-8 16 l-4 -8 H285 M300 150H285V190"/>
+      <path class="fig-ink" d="M285 190V200 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V256 M275 256H295 M279 261H291 M283 266H287"/>
+      <text class="fig-text" x="50" y="147" text-anchor="middle" font-size="11">+</text>
+      <text class="fig-text" x="50" y="161" text-anchor="middle" font-size="11">−</text>
+      <text class="fig-text" x="311" y="115" text-anchor="middle" font-size="13">+</text>
+      <text class="fig-text" x="311" y="155" text-anchor="middle" font-size="13">−</text>
+      <circle class="fig-dot" data-node="Y" data-node-color="red" cx="150" cy="110" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="250" cy="110" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="410" cy="130" r="3.5"/>
+      <circle class="fig-dot" cx="285" cy="190" r="3"/>
+      <text class="fig-text fig-math" x="28" y="155" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="104" y="92" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="196" y="92" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="150" y="132" text-anchor="middle" data-node="Y" data-node-color="red">Y</text>
+      <text class="fig-text fig-math" x="250" y="96" text-anchor="middle" data-node="X" data-node-color="blue">X</text>
+      <text class="fig-text fig-math" x="228" y="150" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="275" y="28" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="368" y="222" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="266" y="228" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="451" y="114" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="296" y="76" font-size="17">㉠</text>
+      <text class="fig-loc" x="318" y="250" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">$C_1$이 Y와 출력 사이에 걸리고 $R_3$, $R_4$가 이득 $K$를 정하는 원 회로(이상 연산 증폭기)</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>복소 극점 판별</h4>
+    <div data-answer-step="R3, R4가 정하는 이득 K">
+      <p><span class="loc">㉡</span> $R_3$, $R_4$는 비반전 증폭기(non-inverting amplifier)의 분압이라 $K$는 1보다 작아질 수 없어요.</p>
+      <p>$$K=1+\frac{R_3}{R_4}\ge1$$</p>
+    </div>
+    <div data-answer-step="소자값을 같게 둔 분모">
+      <p><span class="loc">㉠</span> $C_1$은 Y를 출력에 묶는 양귀환(positive feedback) 경로라 $s$ 계수(감쇠 항)에서 $(K-1)R_1C_1$을 빼요. $R_1=R_2=R$, $C_1=C_2=C$이면 수동 항 $(R_1+R_2)C_2=2RC$에서 $(K-1)RC$가 빠져요.</p>
+      <p>$$D(s)=R^2C^2s^2+(3-K)RCs+1$$</p>
+      <p>2차 표준형 $s^2/\omega_n^2+s/(\omega_nQ)+1$과 비교해요.</p>
+      <p>$$\omega_n=\frac{1}{RC}$$</p>
+      <p>$$Q=\frac{1}{3-K}$$</p>
+    </div>
+    <div data-answer-step="판별식의 부호">
+      <p>극점이 복소수가 되려면 분모 판별식(discriminant)이 음수여야 해요.</p>
+      <p>$$\Delta=(3-K)^2R^2C^2-4R^2C^2=(K-1)(K-5)R^2C^2$$</p>
+      <p>$\Delta\lt0$은 $1\lt K\lt5$, 곧 $Q\gt1/2$와 같아요. $K=1$(단위 이득 버퍼)이면 $\Delta=0$이라 $D(s)=(1+sRC)^2$, $-1/(RC)$의 실수 중근이에요.</p>
+      <p>극점의 실수부가 $-(3-K)/(2RC)$라 왼쪽 반평면(LHP)에 있으려면 $K\lt3$이어야 해요. $3\le K\lt5$의 복소 극점은 $j\omega$ 축 위나 오른쪽 반평면이라 필터로 쓸 수 없어요.</p>
+    </div>
+    <div data-answer-final="">
+      <p><strong>판별:</strong> $K\gt1$($R_3/R_4\gt0$)이면 복소 극점을 가져요. 정확한 범위는 다음과 같아요.</p>
+      $$1\lt K\lt5\ \Leftrightarrow\ 0\lt\frac{R_3}{R_4}\lt4$$
+      $$s_{p1,2}=\frac{-(3-K)\pm j\sqrt{(K-1)(5-K)}}{2RC}$$
+      <p>안정한 필터로 쓰는 범위는 $1\lt K\lt3$($0\lt R_3/R_4\lt2$)이고, $K=1$이면 $-1/(RC)$ 중근이라 복소 극점이 없어요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$R_1=R_2$, $C_1=C_2$이면 감쇠 항이 $(3-K)RC$가 되어 $K\gt1$일 때만 복소 극점이 생겨요.</p>
+  <p>$$D(s)=R^2C^2s^2+(3-K)RCs+1$$</p>
+  <p>$$Q=\frac{1}{3-K}$$</p>
+  <p>$\Delta\propto(K-1)(K-5)\lt0$ → $1\lt K\lt5$가 복소 극점이고, 안정하려면 $K\lt3$이에요.</p>
+  <p>$K=1$은 $-1/(RC)$ 실수 중근이에요.</p>
+</div>

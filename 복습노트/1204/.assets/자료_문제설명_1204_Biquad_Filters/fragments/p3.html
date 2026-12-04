@@ -1,0 +1,71 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="R3–R4 귀환이 있는 Sallen-Key 회로" data-answer-subpart="main">
+    <svg id="fig-p3-sk-gain" viewBox="0 0 372 276" role="img" aria-label="Sallen-Key 저역 통과 필터. 왼쪽 전압원 V in에서 저항 R 1을 지나 노드 Y, 저항 R 2를 지나 노드 X에 닿고, X가 op amp의 플러스 입력이에요. C 2는 X와 접지 사이, C 1은 Y에서 위로 올라가 출력 V out으로 이어져요. op amp 출력은 R 3을 지나 마이너스 입력 분기점으로 돌아오고, 그 분기점에서 R 4가 접지로 내려가 비반전 증폭기를 이뤄요. 노드 점은 V in과 X가 파랑, Y와 V out이 빨강이에요.">
+      <path class="fig-ink" d="M30 147V120H57 M93 120H130 M166 120H240 M112 120V55H204 M210 55H305V210 M192 120V150 M192 157V178 M292 135H345 M30 173V185"/>
+      <path class="fig-ink" d="M240 150H226V210H250 M286 210H305 M226 210V218 M226 246V254"/>
+      <circle class="fig-ink" cx="30" cy="160" r="13"/>
+      <path class="fig-ink" d="M30 151v6 M27 154h6 M27 166h6"/>
+      <path class="fig-ink" d="M20 185H40 M24 190H36 M27 195H33"/>
+      <path class="fig-ink" d="M57 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
+      <path class="fig-ink" d="M130 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
+      <path class="fig-ink" d="M250 210l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
+      <path class="fig-ink" d="M226 218l-6 3 12 6 -12 6 12 6 -12 6 6 3"/>
+      <path class="fig-ink" d="M204 45V65 M210 45V65"/>
+      <path class="fig-ink" d="M181 150H203 M181 157H203"/>
+      <path class="fig-ink" d="M182 178H202 M186 183H198 M189 188H195"/>
+      <path class="fig-ink" d="M216 254H236 M220 259H232 M223 264H229"/>
+      <path class="fig-ink" d="M240 100L292 135L240 170Z"/>
+      <path class="fig-ink" d="M245 120h8 M249 116v8 M245 150h8"/>
+      <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="30" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="y" data-node-color="red" cx="112" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="x" data-node-color="blue" cx="192" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="305" cy="135" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="345" cy="135" r="3.5"/>
+      <circle class="fig-dot" cx="226" cy="210" r="3"/>
+      <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="30" y="102" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="75" y="98" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" data-node="y" data-node-color="red" x="112" y="146" text-anchor="middle">Y</text>
+      <text class="fig-text fig-math" x="148" y="98" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" data-node="x" data-node-color="blue" x="198" y="108">X</text>
+      <text class="fig-text fig-math" x="207" y="30" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="172" y="168" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="268" y="190" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="210" y="237" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" data-node="vout" data-node-color="red" x="345" y="117" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="258" y="248" font-size="17">㉠</text>
+      <text class="fig-loc" x="232" y="44" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">Fig 15.34 원 회로에서 $R_3=R_4$, $R_1=R_2$, $C_1=C_2$로 둔 상태(이상 op amp)</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>비반전 이득 $K$에서 $Q$와 극점으로</h4>
+    <div data-answer-step="비반전 증폭기 이득 K">
+      <p><span class="loc">㉠</span> 출력이 $R_3$–$R_4$ 분압을 거쳐 − 입력으로 돌아오는 비반전 증폭기(non-inverting amplifier)라 $V_{out}=KV_X$예요. $R_3=R_4$면 이득이 2가 돼요.</p>
+      <p>$$K=1+\frac{R_3}{R_4}=1+1=2$$</p>
+    </div>
+    <div data-answer-step="C1 양귀환으로 줄어든 감쇠와 Q">
+      <p><span class="loc">㉡</span> $C_1$은 노드 Y에 출력 $KV_X$를 되돌리는 양귀환(positive feedback) 경로라 $K$가 클수록 감쇠 항이 줄어요. $R_1=R_2$, $C_1=C_2$에서 이 효과가 식 (15.68)이에요.</p>
+      <p>$$\frac{1}{Q}=3-K=2-\frac{R_3}{R_4}=1$$</p>
+      <p>$$Q=1$$</p>
+    </div>
+    <div data-answer-step="고유 각주파수">
+      <p>같은 값 소자라 근호 안이 완전제곱이 돼요.</p>
+      <p>$$\omega_n=\frac{1}{\sqrt{R_1R_2C_1C_2}}=\frac{1}{R_1C_1}$$</p>
+    </div>
+    <div data-answer-step="2차 분모의 근">
+      <p>분모 $s^2+(\omega_n/Q)s+\omega_n^2=0$의 근이에요. $Q=1&gt;1/2$이라 판별식이 음수여서 켤레 복소 극점이에요.</p>
+      <p>$$s_{1,2}=-\frac{\omega_n}{2Q}\pm j\,\omega_n\sqrt{1-\frac{1}{4Q^2}}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$s_{1,2}=\omega_n\left(-\frac{1}{2}\pm j\frac{\sqrt{3}}{2}\right)=-\frac{1}{2R_1C_1}\pm j\frac{\sqrt{3}}{2R_1C_1}$$</p>
+      <p>$$\boxed{|s_{1,2}|=\omega_n=\frac{1}{R_1C_1}\ [\mathrm{rad/s}]}$$</p>
+      <p>두 극점은 크기 $\omega_n$인 원 위에서 음의 실수축과 $\pm60^\circ$(양의 실수축 기준 $\pm120^\circ$)를 이뤄요. 검산: 두 근의 곱 $|s_{1,2}|^2=\omega_n^2\left(\frac14+\frac34\right)=\omega_n^2$으로 분모의 상수항과 같아요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$R_3=R_4$면 비반전 이득 $K=2$라 $1/Q=2-R_3/R_4=1$이고, 극점은 크기 $\omega_n$인 켤레 복소쌍이에요.</p>
+  <p>$$\omega_n=\frac{1}{R_1C_1}$$</p>
+  <p>$$s_{1,2}=\omega_n\left(-\frac12\pm j\frac{\sqrt3}{2}\right)$$</p>
+  <p>$Q=1&gt;1/2$이면 극점이 실수축을 벗어나 복소 극점이 돼요.</p>
+</div>

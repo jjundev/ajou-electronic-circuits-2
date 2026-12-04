@@ -1,0 +1,92 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="첫 연산증폭기 합산단" data-answer-subpart="1">
+    <svg id="fig-p6-summer" viewBox="0 0 460 236" role="img" aria-label="V_Y는 R3를 거쳐, V_out은 R6를 거쳐 반전 입력 노드 V마이너스에 모여요. V_in은 R4를 거쳐, V_X는 R5를 거쳐 비반전 입력 노드 V플러스에 모여요. 연산증폭기 출력이 V_out이고 R6가 출력에서 반전 입력으로 되돌아가요.">
+      <path class="fig-ink" d="M48 95 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250"/>
+      <path class="fig-ink" d="M48 145 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250"/>
+      <path class="fig-ink" d="M48 195 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H210 V145"/>
+      <path class="fig-ink" d="M210 95 V40 H265 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H360 V120"/>
+      <path class="fig-ink" d="M250 70 V170 L330 120 Z"/>
+      <path class="fig-ink" d="M330 120 H410"/>
+      <circle class="fig-dot" data-node="VY" data-node-color="blue" cx="48" cy="95" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="red" cx="48" cy="145" r="3.5"/>
+      <circle class="fig-dot" data-node="VX" data-node-color="blue" cx="48" cy="195" r="3.5"/>
+      <circle class="fig-dot" data-node="Vminus" data-node-color="red" cx="210" cy="95" r="3.5"/>
+      <circle class="fig-dot" data-node="Vplus" data-node-color="blue" cx="210" cy="145" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="360" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="410" cy="120" r="3.5"/>
+      <text class="fig-text fig-math" x="36" y="100" text-anchor="end" data-node="VY" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+      <text class="fig-text fig-math" x="36" y="150" text-anchor="end" data-node="Vin" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="36" y="200" text-anchor="end" data-node="VX" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="200" y="78" text-anchor="end" data-node="Vminus" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">−</tspan></text>
+      <text class="fig-text fig-math" x="200" y="127" text-anchor="end" data-node="Vplus" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">+</tspan></text>
+      <text class="fig-text fig-math" x="424" y="125" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="120" y="72" text-anchor="middle" data-label-for="R3">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="120" y="122" text-anchor="middle" data-label-for="R4">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="120" y="223" text-anchor="middle" data-label-for="R5">R<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-text fig-math" x="285" y="18" text-anchor="middle" data-label-for="R6">R<tspan baseline-shift="sub" font-size="78%">6</tspan></text>
+      <text class="fig-text" x="262" y="100" text-anchor="middle">−</text>
+      <text class="fig-text" x="262" y="150" text-anchor="middle">+</text>
+      <text class="fig-loc" x="218" y="172" font-size="17">㉠</text>
+      <text class="fig-loc" x="218" y="82" font-size="17">㉡</text>
+      <text class="fig-loc" x="52" y="227" font-size="17">㉢</text>
+      <text class="fig-loc" x="52" y="80" font-size="17">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">첫 연산증폭기 합산단 (V<sub>X</sub>, V<sub>Y</sub>는 두 적분기 출력)</figcaption>
+  </figure>
+  <div data-subpart="1">
+    <h4>(1) 합산단의 $V_{out}$과 대역 통과 전달 함수</h4>
+    <div data-answer-step="두 입력 노드의 분압">
+      <p>원문에 연산증폭기 가정이 없어 이상적 연산증폭기(입력 전류 0, $V_+=V_-$)로 풀어요.</p>
+      <p><span class="loc">㉠</span> 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(중첩)돼요.</p>
+      <p>$$V_+=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>
+      <p><span class="loc">㉡</span> 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.</p>
+      <p>$$V_-=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>
+      <p>$V_+=V_-$를 $V_{out}$에 대해 풀면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합이에요.</p>
+      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+    </div>
+    <div data-answer-step="두 적분기 치환">
+      <p><span class="loc">㉢</span> $V_X$는 $R_1$·$C_1$ 반전 적분기의 출력이라 $V_{out}$을 한 번 적분한 대역 통과(band-pass) 출력이에요.</p>
+      <p>$$V_{out}=-sR_1C_1V_X$$</p>
+      <p><span class="loc">㉣</span> $V_Y$는 $V_X$를 $R_2$·$C_2$ 적분기로 한 번 더 적분한 저역 통과 출력이에요.</p>
+      <p>$$V_Y=-\frac{V_X}{sR_2C_2}$$</p>
+      <p>두 식을 $V_{out}$ 식에 넣고 $V_X$ 항을 모아요.</p>
+      <p>$$-\left(sR_1C_1+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}+\frac{R_6}{R_3}\cdot\frac{1}{sR_2C_2}\right)V_X=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}$$</p>
+      <p>양변에 $s/(R_1C_1)$을 곱하면 $s^2$ 계수가 1인 표준형이 되고, 우변 계수는 $s$ 계수의 $R_5/R_4$배예요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$V_{out}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\frac{R_6}{R_3}V_Y$$</p>
+      <p>$$H_{BP}(s)=\frac{V_X}{V_{in}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}$$</p>
+      <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
+      <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
+    </div>
+  </div>
+  <div data-subpart="2">
+    <h4>(2) $\omega_n=200\ \mathrm{M\,rad/s}$, $Q=4$인 $R_5$, $R_6$</h4>
+    <div data-answer-step="적분기 시정수">
+      <p>$$R_1C_1=R_2C_2=1\ \mathrm{k\Omega}\cdot10\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
+    </div>
+    <div data-answer-step="ωn으로 R6 결정">
+      <p>$\omega_n^2$에는 $R_5$가 없어 $\omega_n$이 $R_6$만 정해요. $R_1C_1=R_2C_2$라 근호가 풀려요.</p>
+      <p>$$\omega_n=\sqrt{\frac{R_6}{R_3}}\cdot\frac{1}{R_1C_1}$$</p>
+      <p>$$\sqrt{\frac{R_6}{R_3}}=\omega_nR_1C_1=200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}=2$$</p>
+      <p>$$R_6=4R_3=4\ \mathrm{k\Omega}$$</p>
+    </div>
+    <div data-answer-step="Q로 R5 결정">
+      <p>$R_6$을 정한 뒤 $\omega_n/Q$ 식의 남은 미지수는 $R_5$뿐이에요. $(R_3+R_6)/R_3=5$를 넣어요.</p>
+      <p>$$\frac{R_4}{R_4+R_5}=\frac{\omega_nR_1C_1}{5Q}=\frac{2}{5\cdot4}=\frac{1}{10}$$</p>
+      <p>$$R_5=9R_4=9\ \mathrm{k\Omega}$$</p>
+      <p>검산: $Q=\omega_nR_1C_1\cdot\frac{R_3}{R_3+R_6}\cdot\frac{R_4+R_5}{R_4}=2\cdot\frac{1}{5}\cdot10=4$로 목표와 같아요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$R_6=4\ \mathrm{k\Omega}$$</p>
+      <p>$$R_5=9\ \mathrm{k\Omega}$$</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">합산단의 두 입력 노드를 각각 분압으로 쓰고, 두 적분기 출력 $V_X$·$V_Y$를 $V_{out}$으로 치환하면 KHN 2차 전달 함수가 나와요.</p>
+  <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+  <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
+  <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
+  <p>설계 순서: $\omega_n$에 $R_5$가 없으니 $\omega_n$으로 $R_6$을 먼저, 그다음 $Q$로 $R_5$를 정해요.</p>
+</div>
