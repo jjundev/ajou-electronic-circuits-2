@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "review_policy_version": "problem-explain-2026-10-21-learning-style",
+  "range": "1204",
+  "slug": "Biquad_Filters",
+  "learning_style": {
+    "path": ".claude/skills/ec2-review-pack/references/solution-style.md",
+    "sha256": "0417ae4f52eba1e25e82056d0228e11142f931f75375328c0b43ee2e8bfe577e",
+    "rule_ids": [
+      "UNIT-01",
+      "CALC-01",
+      "CALC-02",
+      "CIRCUIT-01",
+      "CIRCUIT-02",
+      "GAIN-01",
+      "DEGEN-01",
+      "SCALE-01",
+      "BIAS-01",
+      "NOTATION-01",
+      "EXPLAIN-01",
+      "CORRECT-01",
+      "FREQ-01",
+      "FREQ-02"
+    ]
+  },
+  "input_hash": "763da1ed26715710b6f7ea4eaad7873ad9e8ddac557befdebf5686cebcab48ac",
+  "source_inputs": {
+    "복습노트/1204/.assets/problems.txt": "13360f03ccd8c054a79bc129cbee3a8737a0525bd8f5863f9718bea92c637fe1",
+    "복습노트/1204/.assets/display-titles.json": "aefbb632da666932581c1640f920bb224e7a085a3b4db6b3ed875a49fd1f13be",
+    "복습노트/1204/.assets/selection.json": "ee49410ba2c988e0b8b9cf755d811ec860eeaba82efeda0b4bd59ecfa4215fd8",
+    "from_the_past/md/2021-1_기말/Q6.md": "5ca43f1b5ea09ee8dd5bac2ba86952587a2d259d32c72246e187dd05788fd804",
+    "교과서/마이크로전자회로/ch15/예제/E15.17.md": "3edf588a1dd95c27d6e6d823e826ce490a0993db96cf35aa64f4dded8e1897ab",
+    "교과서/마이크로전자회로/ch15/연습문제/X15.17.md": "3211a8ef0932ce83af7e678e54ee402466781a326b6e047405a819a85f03e740",
+    "교과서/마이크로전자회로/ch15/장말문제/P15.17.md": "187fb582351ceded8704bcf2d5ec25c79d35d5bb1436f21d2d2b95f4d655516b",
+    "교과서/마이크로전자회로/ch15/장말문제/P15.24.md": "a3ca1768eca12cf9e19d9733495694dc0888f7b44a6dda56b2d6804984a87e50",
+    "from_the_past/md/2021-1_기말/Q5.md": "8c0d1f7d2a5939892b15f8e0b54b2f5d716cabbe746c0d69d9ac6bce2f5b4cf5",
+    "교과서/마이크로전자회로/ch15/장말문제/P15.29.md": "a5cc002cde041ee5b8209146a6e0b13ba6d99cf478a4bfc354ed2568b79846c0",
+    "from_the_past/md/2023-1_기말/Q5.md": "0d6f16fb4192bdc57dad8360ef565ef5a027a783ad98bee960165bd7d6fdc942",
+    "교과서/마이크로전자회로/ch15/예제/E15.20.md": "b0a258837788bc181fde148a4cdc7f2bb34dc05a3f6589454cc854e1fbdcb4d2",
+    "교과서/마이크로전자회로/ch15/연습문제/X15.20.md": "d9027c4131fc37b144c7c3c9fc3c9f91a124a17f79e6e644350301e5ea8cd679",
+    "교과서/마이크로전자회로/ch15/장말문제/P15.31.md": "10623141789dc49ca66d70e90993312744febb17123752b38a646b3fa2cf3d83",
+    "교과서/마이크로전자회로/ch15/장말문제/P15.33.md": "2b0625df64eb4a3292fc27001c0af2a756fc3a850c5e9ddfbe57ce87cd012ecf",
+    "from_the_past/md/2021-1_기말/figures/redrawn/fig-Q6.png": "aeac88ab0d2c9225a24d6b8ffb97ec7ecb01724adf8cb0a11324c0f3a96b5b9d",
+    "교과서/마이크로전자회로/ch15/figures/fig15-34.png": "408cb446aa477f531f0d8febb5968008898971b900878d2af4886d3b965f689d",
+    "교과서/마이크로전자회로/ch15/figures/fig15-33.png": "9c8b45264874bd36188c20c8c85a6011516364d40991ba1e1bee7766d0baa0be",
+    "교과서/마이크로전자회로/ch15/figures/fig15-36-a.png": "367e4c549300c8b82dd2d5cb5495e2a59750c793ebf7a72fd46fa0e4122061da",
+    "from_the_past/md/2021-1_기말/figures/redrawn/fig-Q5.png": "17e03a6ec1a75a218b483980bd318fc503b4d78e42744d0179deac2471cf69f2",
+    "교과서/마이크로전자회로/ch15/figures/fig15-36-b.png": "98486b02070206cc1b95165bc6f18949172491873b57af793c18ea4332e909b9",
+    "from_the_past/md/2023-1_기말/figures/redrawn/fig-Q5.png": "952e40a9ae1e448f3e26d997c1f2d54e0b4fb498f4915e6b38a9819e4968799e",
+    "교과서/마이크로전자회로/ch15/figures/fig15-37.png": "c7334d83ae8b09b75ef111c12c8d5c310859bbc77896d52a9e85476c4d610ca7",
+    ".claude/skills/ec2-review-pack/references/solution-style.md": "0417ae4f52eba1e25e82056d0228e11142f931f75375328c0b43ee2e8bfe577e"
+  },
+  "problems": [
+    {
+      "id": "2021-1_기말-Q6",
+      "explanation_id": "p1",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "이득 K를 갖는 Sallen-Key 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"이득 K를 갖는 Sallen-Key 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p1-fig-p1-sallen-key-gain\" viewBox=\"0 0 520 285\" role=\"img\" aria-label=\"입력 전압원 Vin에서 R1을 거쳐 노드 Y, 다시 R2를 거쳐 노드 X로 이어져요. X에서 C2가 접지로 내려가고 X는 op amp의 + 입력이에요. Y에서 C1이 위로 돌아 출력 노드 Vout에 연결돼요. op amp의 − 입력은 R3를 거쳐 출력에, R4를 거쳐 접지에 연결돼요.\">\n      <path class=\"fig-ink\" d=\"M50 134V110H80 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H200 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H335\"/>\n      <circle class=\"fig-ink\" cx=\"50\" cy=\"150\" r=\"16\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M50 166V184 M40 184H60 M44 189H56 M48 194H52\"/>\n      <path class=\"fig-ink\" d=\"M170 110V40H300 M310 40H450V130\"/>\n      <path class=\"fig-accent\" d=\"M300 28V52 M310 28V52\"/>\n      <path class=\"fig-ink\" d=\"M290 110V145 M290 155V180 M280 180H300 M284 185H296 M288 190H292\"/>\n      <path class=\"fig-accent\" d=\"M278 145H302 M278 155H302\"/>\n      <path class=\"fig-ink\" d=\"M335 85V175L405 130Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M405 130H480\"/>\n      <circle class=\"fig-ink\" cx=\"483\" cy=\"130\" r=\"3\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M335 150H320V200H360 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H450V130\"/>\n      <path class=\"fig-ink\" d=\"M320 200V210 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V262 M310 262H330 M314 267H326 M318 272H322\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"red\" cx=\"170\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"blue\" cx=\"290\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"320\" cy=\"200\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"450\" cy=\"130\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"24\" y=\"155\" text-anchor=\"end\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"78\" y=\"142\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">+</text>\n      <text class=\"fig-text fig-math\" x=\"78\" y=\"172\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">−</text>\n      <text class=\"fig-text fig-math\" x=\"108\" y=\"142\" text-anchor=\"middle\" data-label-for=\"R1\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"228\" y=\"142\" text-anchor=\"middle\" data-label-for=\"R2\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"170\" y=\"138\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"red\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"290\" y=\"97\" text-anchor=\"middle\" data-node=\"X\" data-node-color=\"blue\">X</text>\n      <text class=\"fig-text fig-math\" x=\"305\" y=\"16\" text-anchor=\"middle\" data-label-for=\"C1\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"268\" y=\"156\" text-anchor=\"end\" data-label-for=\"C2\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"388\" y=\"230\" text-anchor=\"middle\" data-label-for=\"R3\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"338\" y=\"240\" data-label-for=\"R4\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"346\" y=\"116\" text-anchor=\"middle\">+</text>\n      <text class=\"fig-text fig-math\" x=\"346\" y=\"156\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text fig-math\" x=\"483\" y=\"114\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">R3·R4가 비반전 증폭기를 이루고, C1이 Y와 출력 사이를 잇는 Sallen-Key 회로</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "목표 전달비의 분해",
+          "html": "\n      <p>op amp의 + 입력이 X라서 X 노드를 거쳐 두 인자의 곱으로 나눠요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{V_X}{V_{in}}\\cdot\\frac{V_{out}}{V_X}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "비반전 증폭기 이득 K",
+          "html": "\n      <p> 이상적인 op amp라 − 입력 전압이 $V_X$와 같고, − 입력으로 전류가 들어가지 않아 $R_3$·$R_4$는 출력 전압의 분압기예요. 그래서 $R_3$·$R_4$와 op amp는 비반전 증폭기(non-inverting amplifier)예요.</p>\n      <p>$$V_X=\\frac{R_4}{R_3+R_4}V_{out}$$</p>\n      <p>$$K=\\frac{V_{out}}{V_X}=1+\\frac{R_3}{R_4}\\ [\\mathrm{V/V}]$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "X 노드의 RC 분압",
+          "html": "\n      <p> + 입력으로도 전류가 들어가지 않아 $R_2$를 지난 전류가 모두 $C_2$로 흘러요. Y에서 X까지는 $R_2$–$C_2$ 분압이에요.</p>\n      <p>$$\\frac{V_X}{V_Y}=\\frac{1}{1+sR_2C_2}$$</p>\n      <p>$$V_Y-V_X=sR_2C_2V_X$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "Y 노드 KCL",
+          "html": "\n      <p> Y 노드에서는 $R_1$으로 들어온 전류가 $R_2$와 $C_1$ 두 가지로 나가요. $C_1$의 다른 끝은 접지가 아니라 출력이라 양단 전압이 $V_Y-V_{out}$이에요.</p>\n      <p>$$\\begin{aligned}\\frac{V_{in}-V_Y}{R_1}&amp;=\\frac{V_Y-V_X}{R_2}\\\\&amp;\\quad+sC_1\\left(V_Y-V_{out}\\right)\\end{aligned}$$</p>\n      <p>$V_Y=(1+sR_2C_2)V_X$, $V_{out}=KV_X$를 넣고 양변에 $R_1$을 곱한 뒤 $V_X$로 나눠요.</p>\n      <p>$$\\begin{aligned}\\frac{V_{in}}{V_X}&amp;=1+sR_2C_2+sR_1C_2\\\\&amp;\\quad+sR_1C_1(1+sR_2C_2-K)\\end{aligned}$$</p>\n      <p>이 비를 $D(s)$로 두고 $s$의 차수별로 모아요.</p>\n      <p>$$\\begin{aligned}D(s)&amp;=s^2R_1R_2C_1C_2\\\\&amp;\\quad+s(R_1+R_2)C_2\\\\&amp;\\quad+s(1-K)R_1C_1+1\\end{aligned}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "K를 곱해 전달함수 정리",
+          "html": "\n      <p>$V_{out}/V_X=K$를 곱하고 $1-K=-R_3/R_4$를 넣어요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{V_X}{V_{in}}\\cdot\\frac{V_{out}}{V_X}=\\frac{K}{D(s)}$$</p>\n      <p>검산: $s=0$이면 커패시터가 개방돼 $V_X=V_{in}$이므로 DC 이득이 $K$여야 하고, $D(0)=1$이라 식도 $K$가 돼요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      $$\\frac{V_{out}}{V_{in}}=\\frac{1+\\dfrac{R_3}{R_4}}{D(s)}$$\n      $$\\begin{aligned}D(s)&amp;=s^2R_1R_2C_1C_2\\\\&amp;\\quad+s(R_1+R_2)C_2\\\\&amp;\\quad-s\\frac{R_3}{R_4}R_1C_1+1\\end{aligned}$$\n      <p>분자가 상수라 DC 이득 $1+R_3/R_4$인 2차 low-pass예요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "E15.17",
+      "explanation_id": "p2",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "일반적인 Sallen-Key 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"일반적인 Sallen-Key 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p2-fig-p2-general-sk\" viewBox=\"0 0 480 280\" role=\"img\" aria-label=\"입력 전압원 Vin이 R1을 거쳐 노드 Y, 다시 R2를 거쳐 노드 X로 이어져요. X에서 C2가 접지로 내려가고 X는 연산 증폭기의 + 입력이에요. C1은 노드 Y와 출력 Vout 사이에 걸려 있어요. 출력에서 R3를 거쳐 − 입력 노드로 돌아오고, 그 노드에서 R4가 접지로 내려가 비반전 증폭기를 이뤄요.\">\n      <path class=\"fig-ink\" d=\"M50 136V110H80 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H172 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H300\"/>\n      <circle class=\"fig-ink\" cx=\"50\" cy=\"150\" r=\"14\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M50 164V176 M40 176H60 M44 181H56 M48 186H52\"/>\n      <path class=\"fig-ink\" d=\"M250 110V140 M250 150V176 M240 176H260 M244 181H256 M248 186H252\"/>\n      <path class=\"fig-ink\" d=\"M238 140H262 M238 150H262\"/>\n      <path class=\"fig-ink\" d=\"M150 110V50H270 M280 50H410V130\"/>\n      <path class=\"fig-ink\" d=\"M270 38V62 M280 38V62\"/>\n      <path class=\"fig-ink\" d=\"M300 90V170L370 130Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M370 130H448\"/>\n      <circle class=\"fig-ink\" cx=\"451\" cy=\"130\" r=\"3\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M410 130V190H392 l-4 -8 l-8 16 l-8 -16 l-8 16 l-8 -16 l-8 16 l-4 -8 H285 M300 150H285V190\"/>\n      <path class=\"fig-ink\" d=\"M285 190V200 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V256 M275 256H295 M279 261H291 M283 266H287\"/>\n      <text class=\"fig-text\" x=\"50\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">+</text>\n      <text class=\"fig-text\" x=\"50\" y=\"161\" text-anchor=\"middle\" font-size=\"11\">−</text>\n      <text class=\"fig-text\" x=\"311\" y=\"115\" text-anchor=\"middle\" font-size=\"13\">+</text>\n      <text class=\"fig-text\" x=\"311\" y=\"155\" text-anchor=\"middle\" font-size=\"13\">−</text>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"red\" cx=\"150\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"blue\" cx=\"250\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"410\" cy=\"130\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"285\" cy=\"190\" r=\"3\"/>\n      <text class=\"fig-text fig-math\" x=\"28\" y=\"155\" text-anchor=\"end\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"104\" y=\"92\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"196\" y=\"92\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"150\" y=\"132\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"red\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"250\" y=\"96\" text-anchor=\"middle\" data-node=\"X\" data-node-color=\"blue\">X</text>\n      <text class=\"fig-text fig-math\" x=\"228\" y=\"150\" text-anchor=\"end\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"275\" y=\"28\" text-anchor=\"middle\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"368\" y=\"222\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"266\" y=\"228\" text-anchor=\"end\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"451\" y=\"114\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$C_1$이 Y와 출력 사이에 걸리고 $R_3$, $R_4$가 이득 $K$를 정하는 원 회로(이상 연산 증폭기)</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "R3, R4가 정하는 이득 K",
+          "html": "\n      <p> $R_3$, $R_4$는 비반전 증폭기(non-inverting amplifier)의 분압이라 $K$는 1보다 작아질 수 없어요.</p>\n      <p>$$K=1+\\frac{R_3}{R_4}\\ge1$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "소자값을 같게 둔 분모",
+          "html": "\n      <p> $C_1$은 Y를 출력에 묶는 양귀환(positive feedback) 경로라 $s$ 계수(감쇠 항)에서 $(K-1)R_1C_1$을 빼요. $R_1=R_2=R$, $C_1=C_2=C$이면 수동 항 $(R_1+R_2)C_2=2RC$에서 $(K-1)RC$가 빠져요.</p>\n      <p>$$D(s)=R^2C^2s^2+(3-K)RCs+1$$</p>\n      <p>2차 표준형 $s^2/\\omega_n^2+s/(\\omega_nQ)+1$과 비교해요.</p>\n      <p>$$\\omega_n=\\frac{1}{RC}$$</p>\n      <p>$$Q=\\frac{1}{3-K}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "판별식의 부호",
+          "html": "\n      <p>극점이 복소수가 되려면 분모 판별식(discriminant)이 음수여야 해요.</p>\n      <p>$$\\Delta=(3-K)^2R^2C^2-4R^2C^2=(K-1)(K-5)R^2C^2$$</p>\n      <p>$\\Delta\\lt0$은 $1\\lt K\\lt5$, 곧 $Q\\gt1/2$와 같아요. $K=1$(단위 이득 버퍼)이면 $\\Delta=0$이라 $D(s)=(1+sRC)^2$, $-1/(RC)$의 실수 중근이에요.</p>\n      <p>극점의 실수부가 $-(3-K)/(2RC)$라 왼쪽 반평면(LHP)에 있으려면 $K\\lt3$이어야 해요. $3\\le K\\lt5$의 복소 극점은 $j\\omega$ 축 위나 오른쪽 반평면이라 필터로 쓸 수 없어요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p><strong>판별:</strong> $K\\gt1$($R_3/R_4\\gt0$)이면 복소 극점을 가져요. 정확한 범위는 다음과 같아요.</p>\n      $$1\\lt K\\lt5\\ \\Leftrightarrow\\ 0\\lt\\frac{R_3}{R_4}\\lt4$$\n      $$s_{p1,2}=\\frac{-(3-K)\\pm j\\sqrt{(K-1)(5-K)}}{2RC}$$\n      <p>안정한 필터로 쓰는 범위는 $1\\lt K\\lt3$($0\\lt R_3/R_4\\lt2$)이고, $K=1$이면 $-1/(RC)$ 중근이라 복소 극점이 없어요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "X15.17",
+      "explanation_id": "p3",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "R3–R4 귀환이 있는 Sallen-Key 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"R3–R4 귀환이 있는 Sallen-Key 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p3-fig-p3-sk-gain\" viewBox=\"0 0 372 276\" role=\"img\" aria-label=\"Sallen-Key 저역 통과 필터. 왼쪽 전압원 V in에서 저항 R 1을 지나 노드 Y, 저항 R 2를 지나 노드 X에 닿고, X가 op amp의 플러스 입력이에요. C 2는 X와 접지 사이, C 1은 Y에서 위로 올라가 출력 V out으로 이어져요. op amp 출력은 R 3을 지나 마이너스 입력 분기점으로 돌아오고, 그 분기점에서 R 4가 접지로 내려가 비반전 증폭기를 이뤄요. 노드 점은 V in과 X가 파랑, Y와 V out이 빨강이에요.\">\n      <path class=\"fig-ink\" d=\"M30 147V120H57 M93 120H130 M166 120H240 M112 120V55H204 M210 55H305V210 M192 120V150 M192 157V178 M292 135H345 M30 173V185\"/>\n      <path class=\"fig-ink\" d=\"M240 150H226V210H250 M286 210H305 M226 210V218 M226 246V254\"/>\n      <circle class=\"fig-ink\" cx=\"30\" cy=\"160\" r=\"13\"/>\n      <path class=\"fig-ink\" d=\"M30 151v6 M27 154h6 M27 166h6\"/>\n      <path class=\"fig-ink\" d=\"M20 185H40 M24 190H36 M27 195H33\"/>\n      <path class=\"fig-ink\" d=\"M57 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6\"/>\n      <path class=\"fig-ink\" d=\"M130 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6\"/>\n      <path class=\"fig-ink\" d=\"M250 210l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6\"/>\n      <path class=\"fig-ink\" d=\"M226 218l-6 3 12 6 -12 6 12 6 -12 6 6 3\"/>\n      <path class=\"fig-ink\" d=\"M204 45V65 M210 45V65\"/>\n      <path class=\"fig-ink\" d=\"M181 150H203 M181 157H203\"/>\n      <path class=\"fig-ink\" d=\"M182 178H202 M186 183H198 M189 188H195\"/>\n      <path class=\"fig-ink\" d=\"M216 254H236 M220 259H232 M223 264H229\"/>\n      <path class=\"fig-ink\" d=\"M240 100L292 135L240 170Z\"/>\n      <path class=\"fig-ink\" d=\"M245 120h8 M249 116v8 M245 150h8\"/>\n      <circle class=\"fig-dot\" data-node=\"vin\" data-node-color=\"blue\" cx=\"30\" cy=\"120\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"y\" data-node-color=\"red\" cx=\"112\" cy=\"120\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"x\" data-node-color=\"blue\" cx=\"192\" cy=\"120\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"vout\" data-node-color=\"red\" cx=\"305\" cy=\"135\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"vout\" data-node-color=\"red\" cx=\"345\" cy=\"135\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"226\" cy=\"210\" r=\"3\"/>\n      <text class=\"fig-text fig-math\" data-node=\"vin\" data-node-color=\"blue\" x=\"30\" y=\"102\" text-anchor=\"middle\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"75\" y=\"98\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" data-node=\"y\" data-node-color=\"red\" x=\"112\" y=\"146\" text-anchor=\"middle\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"148\" y=\"98\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" data-node=\"x\" data-node-color=\"blue\" x=\"198\" y=\"108\">X</text>\n      <text class=\"fig-text fig-math\" x=\"207\" y=\"30\" text-anchor=\"middle\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"172\" y=\"168\" text-anchor=\"end\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"268\" y=\"190\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"210\" y=\"237\" text-anchor=\"end\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" data-node=\"vout\" data-node-color=\"red\" x=\"345\" y=\"117\" text-anchor=\"middle\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">Fig 15.34 원 회로에서 $R_3=R_4$, $R_1=R_2$, $C_1=C_2$로 둔 상태(이상 op amp)</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "비반전 증폭기 이득 K",
+          "html": "\n      <p> 출력이 $R_3$–$R_4$ 분압을 거쳐 − 입력으로 돌아오는 비반전 증폭기(non-inverting amplifier)라 $V_{out}=KV_X$예요. $R_3=R_4$면 이득이 2가 돼요.</p>\n      <p>$$K=1+\\frac{R_3}{R_4}=1+1=2$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "C1 양귀환으로 줄어든 감쇠와 Q",
+          "html": "\n      <p> $C_1$은 노드 Y에 출력 $KV_X$를 되돌리는 양귀환(positive feedback) 경로라 $K$가 클수록 감쇠 항이 줄어요. $R_1=R_2$, $C_1=C_2$에서 이 효과가 식 (15.68)이에요.</p>\n      <p>$$\\frac{1}{Q}=3-K=2-\\frac{R_3}{R_4}=1$$</p>\n      <p>$$Q=1$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "고유 각주파수",
+          "html": "\n      <p>같은 값 소자라 근호 안이 완전제곱이 돼요.</p>\n      <p>$$\\omega_n=\\frac{1}{\\sqrt{R_1R_2C_1C_2}}=\\frac{1}{R_1C_1}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "2차 분모의 근",
+          "html": "\n      <p>분모 $s^2+(\\omega_n/Q)s+\\omega_n^2=0$의 근이에요. $Q=1&gt;1/2$이라 판별식이 음수여서 켤레 복소 극점이에요.</p>\n      <p>$$s_{1,2}=-\\frac{\\omega_n}{2Q}\\pm j\\,\\omega_n\\sqrt{1-\\frac{1}{4Q^2}}$$</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p>$$s_{1,2}=\\omega_n\\left(-\\frac{1}{2}\\pm j\\frac{\\sqrt{3}}{2}\\right)=-\\frac{1}{2R_1C_1}\\pm j\\frac{\\sqrt{3}}{2R_1C_1}$$</p>\n      <p>$$\\boxed{|s_{1,2}|=\\omega_n=\\frac{1}{R_1C_1}\\ [\\mathrm{rad/s}]}$$</p>\n      <p>두 극점은 크기 $\\omega_n$인 원 위에서 음의 실수축과 $\\pm60^\\circ$(양의 실수축 기준 $\\pm120^\\circ$)를 이뤄요. 검산: 두 근의 곱 $|s_{1,2}|^2=\\omega_n^2\\left(\\frac14+\\frac34\\right)=\\omega_n^2$으로 분모의 상수항과 같아요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "P15.17",
+      "explanation_id": "p4",
+      "subparts": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        {
+          "subpart": "a",
+          "label": "단위 이득 Sallen-Key 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"단위 이득 Sallen-Key 회로\" data-answer-subpart=\"a\">\n    <svg id=\"p4-fig-p4-sallen-key\" viewBox=\"0 0 450 205\" role=\"img\" aria-label=\"입력 V_in이 R1을 거쳐 노드 Y로, Y에서 R2를 거쳐 노드 X로 가요. X에서 C2가 접지로 내려가고 X는 연산 증폭기의 플러스 입력이에요. C1은 노드 Y와 출력 V_out 사이에 걸려 있고, 출력은 마이너스 입력으로 되돌아가 단위 이득 버퍼를 이뤄요.\">\n      <path class=\"fig-ink\" d=\"M52 126V110H80 M80 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M128 110H172 M172 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M220 110H280\"/>\n      <circle class=\"fig-ink\" cx=\"52\" cy=\"140\" r=\"14\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M52 154V164 M42 164H62 M46 169H58 M50 174H54\"/>\n      <path class=\"fig-ink\" d=\"M240 110V140 M240 150V170 M230 170H250 M234 175H246 M238 180H242\"/>\n      <path class=\"fig-ink\" d=\"M228 140H252 M228 150H252\"/>\n      <path class=\"fig-ink\" d=\"M150 110V60H286 M296 60H372V130\"/>\n      <path class=\"fig-ink\" d=\"M286 48V72 M296 48V72\"/>\n      <path class=\"fig-ink\" d=\"M280 92V168L350 130Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M350 130H420 M372 130V188H266V150H280\"/>\n      <text class=\"fig-text\" x=\"52\" y=\"137\" text-anchor=\"middle\" font-size=\"11\">+</text>\n      <text class=\"fig-text\" x=\"52\" y=\"151\" text-anchor=\"middle\" font-size=\"11\">−</text>\n      <text class=\"fig-text\" x=\"290\" y=\"115\" text-anchor=\"middle\" font-size=\"13\">+</text>\n      <text class=\"fig-text\" x=\"290\" y=\"155\" text-anchor=\"middle\" font-size=\"13\">−</text>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"150\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"red\" cx=\"240\" cy=\"110\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"372\" cy=\"130\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"420\" cy=\"130\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"30\" y=\"145\" text-anchor=\"end\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"104\" y=\"88\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"196\" y=\"88\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"222\" y=\"150\" text-anchor=\"end\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"291\" y=\"36\" text-anchor=\"middle\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"140\" y=\"98\" text-anchor=\"end\" data-node=\"Y\" data-node-color=\"blue\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"248\" y=\"98\" data-node=\"X\" data-node-color=\"red\">X</text>\n      <text class=\"fig-text fig-math\" x=\"420\" y=\"116\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$C_1$이 노드 Y와 출력 사이에 걸린 단위 이득 Sallen-Key(이상 연산 증폭기)</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "a",
+          "label": "전달함수와 두 극점",
+          "html": "\n      <p> 출력이 − 입력에 묶인 단위 이득 버퍼(unity-gain buffer)라 $V_{out}=V_X$예요.</p>\n      <p> + 입력은 전류를 받지 않으니 $R_2$ 전류가 모두 $C_2$로 흘러요.</p>\n      <p>$$\\frac{V_Y-V_X}{R_2}=sC_2V_X$$</p>\n      <p>$$V_Y=\\left(1+sR_2C_2\\right)V_X$$</p>\n      <p> $C_1$ 양단 전압 $V_Y-V_{out}$도 $V_Y-V_X$라 $R_2$와 같아요. Y 노드 KCL에서 $R_1$ 전류가 $R_2$와 $C_1$으로 나뉘어요.</p>\n      <p>$$\\frac{V_{in}-V_Y}{R_1}=\\left(\\frac{1}{R_2}+sC_1\\right)\\left(V_Y-V_X\\right)=\\left(1+sR_2C_1\\right)sC_2V_X$$</p>\n      <p>$V_Y$를 대입해 정리하면 분모 $D(s)$가 나와요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{1}{R_1R_2C_1C_2s^2+\\left(R_1+R_2\\right)C_2s+1}$$</p>\n      <p>$$s_{1,2}=\\frac{-\\left(R_1+R_2\\right)C_2\\pm\\sqrt{\\left(R_1+R_2\\right)^2C_2^2-4R_1R_2C_1C_2}}{2R_1R_2C_1C_2}$$</p>\n      <p>궤적은 근의 합과 곱으로 읽어요. 복소 극점이면 합의 절반이 실수부, 곱이 $|s|^2$예요.</p>\n      <p>$$s_1+s_2=-\\frac{R_1+R_2}{R_1R_2C_1}$$</p>\n      <p>$$s_1s_2=\\frac{1}{R_1R_2C_1C_2}$$</p>\n      <p>근호 안이 음수일 때, 즉 $(R_1+R_2)^2C_2\\lt 4R_1R_2C_1$일 때 복소 극점이에요.</p>\n    "
+        },
+        {
+          "subpart": "a",
+          "label": "R1 양 끝의 극점",
+          "html": "\n      <p>$R_1\\to0$이면 $s^2$ 항이 사라져 극점 하나만 유한하게 남아요.</p>\n      <p>$$R_1\\to0:\\ s=-\\frac{1}{R_2C_2},\\ -\\infty$$</p>\n      <p>$R_1\\to\\infty$이면 $D/R_1\\to R_2C_1C_2s^2+C_2s$예요.</p>\n      <p>$$R_1\\to\\infty:\\ s=0,\\ -\\frac{1}{R_2C_1}$$</p>\n    "
+        },
+        {
+          "subpart": "a",
+          "label": "복소 구간의 원 궤적",
+          "html": "\n      <p>$(R_1+R_2)^2/(R_1R_2)$는 $R_1=R_2$에서 최소 4라서 $C_1\\gt C_2$일 때만 복소 구간이 생겨요.</p>\n      <p>$$\\frac{\\left(R_1+R_2\\right)^2}{R_1R_2}\\lt \\frac{4C_1}{C_2}$$</p>\n      <p>$s=\\sigma+j\\omega$로 두고 합·곱 두 식에서 $1/R_1$을 지워요.</p>\n      <p>$$\\sigma=-\\frac{1}{2C_1}\\left(\\frac{1}{R_1}+\\frac{1}{R_2}\\right)$$</p>\n      <p>$$\\sigma^2+\\omega^2=\\frac{1}{R_1R_2C_1C_2}$$</p>\n      <p>$$\\left(\\sigma+\\frac{1}{R_2C_2}\\right)^2+\\omega^2=\\frac{1}{\\left(R_2C_2\\right)^2}\\left(1-\\frac{C_2}{C_1}\\right)$$</p>\n    "
+        },
+        {
+          "subpart": "a",
+          "label": "s평면 극점 궤적",
+          "html": "<figure class=\"figure\" data-answer-step=\"s평면 극점 궤적\">\n      <svg id=\"p4-svg2-fig-p4-locus-a\" viewBox=\"0 0 490 210\" role=\"img\" aria-label=\"s평면에서 R1이 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R2C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 실축에서 만나고, 중심이 마이너스 1 나누기 R2C2인 원을 위아래로 돌아 다시 실축에서 만난 뒤 하나는 원점, 하나는 마이너스 1 나누기 R2C1로 가요.\">\n        <path class=\"fig-ink\" d=\"M20 105H470 M440 200V10\"/>\n        <path class=\"fig-accent\" d=\"M20 105H200 M280 105H200 M360 105H440 M360 105H320\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M200 105A80 80 0 0 1 360 105 M200 105A80 80 0 0 0 360 105\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M104 99L110 105L104 111 M246 99L240 105L246 111 M274 19L280 25L274 31 M274 179L280 185L274 191 M394 99L400 105L394 111 M346 99L340 105L346 111\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M274 99L286 111 M286 99L274 111\"/>\n        <circle class=\"fig-accent\" cx=\"320\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <circle class=\"fig-accent\" cx=\"440\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <text class=\"fig-text fig-math\" x=\"280\" y=\"132\" text-anchor=\"middle\">−1/R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan>C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"320\" y=\"88\" text-anchor=\"middle\">−1/R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan>C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"124\">0</text>\n        <text class=\"fig-text fig-math\" x=\"474\" y=\"110\">σ</text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"22\">jω</text>\n      </svg>\n      <figcaption>$C_1\\gt C_2$의 개형($C_1=\\frac43C_2$로 그림). ×는 $R_1=0$의 출발점, ○는 $R_1\\to\\infty$의 도착점이에요.</figcaption>\n    </figure>"
+        },
+        {
+          "subpart": "b",
+          "label": "R1과 R2의 대칭",
+          "html": "\n      <p>(a)의 $D(s)$는 $R_1R_2$와 $R_1+R_2$로만 이뤄져 $R_1\\leftrightarrow R_2$를 바꿔도 같아요. (a)의 결과에서 $R_2$ 자리에 $R_1$을 넣어요.</p>\n      <p>$$R_2\\to0:\\ s=-\\frac{1}{R_1C_2},\\ -\\infty$$</p>\n      <p>$$R_2\\to\\infty:\\ s=0,\\ -\\frac{1}{R_1C_1}$$</p>\n      <p>$$\\left(\\sigma+\\frac{1}{R_1C_2}\\right)^2+\\omega^2=\\frac{1}{\\left(R_1C_2\\right)^2}\\left(1-\\frac{C_2}{C_1}\\right)$$</p>\n    "
+        },
+        {
+          "subpart": "b",
+          "label": "s평면 극점 궤적",
+          "html": "<figure class=\"figure\" data-answer-step=\"s평면 극점 궤적\">\n      <svg id=\"p4-svg3-fig-p4-locus-b\" viewBox=\"0 0 490 210\" role=\"img\" aria-label=\"s평면에서 R2가 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R1C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 실축에서 만나고, 중심이 마이너스 1 나누기 R1C2인 원을 위아래로 돌아 다시 실축에서 만난 뒤 하나는 원점, 하나는 마이너스 1 나누기 R1C1로 가요.\">\n        <path class=\"fig-ink\" d=\"M20 105H470 M440 200V10\"/>\n        <path class=\"fig-accent\" d=\"M20 105H200 M280 105H200 M360 105H440 M360 105H320\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M200 105A80 80 0 0 1 360 105 M200 105A80 80 0 0 0 360 105\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M104 99L110 105L104 111 M246 99L240 105L246 111 M274 19L280 25L274 31 M274 179L280 185L274 191 M394 99L400 105L394 111 M346 99L340 105L346 111\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M274 99L286 111 M286 99L274 111\"/>\n        <circle class=\"fig-accent\" cx=\"320\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <circle class=\"fig-accent\" cx=\"440\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <text class=\"fig-text fig-math\" x=\"280\" y=\"132\" text-anchor=\"middle\">−1/R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan>C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"320\" y=\"88\" text-anchor=\"middle\">−1/R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan>C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"124\">0</text>\n        <text class=\"fig-text fig-math\" x=\"474\" y=\"110\">σ</text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"22\">jω</text>\n      </svg>\n      <figcaption>$C_1\\gt C_2$의 개형($C_1=\\frac43C_2$로 그림). ×는 $R_2=0$의 출발점, ○는 $R_2\\to\\infty$의 도착점이에요.</figcaption>\n    </figure>"
+        },
+        {
+          "subpart": "c",
+          "label": "C1 양 끝의 극점",
+          "html": "\n      <p>$C_1$은 $D(s)$의 $s^2$ 계수에만 있어요.</p>\n      <p>$$C_1\\to0:\\ s=-\\frac{1}{\\left(R_1+R_2\\right)C_2},\\ -\\infty$$</p>\n      <p>$C_1\\to\\infty$이면 합과 곱이 모두 0으로 가서 원점의 중근이 돼요.</p>\n      <p>$$C_1\\to\\infty:\\ s_1=s_2\\to0$$</p>\n    "
+        },
+        {
+          "subpart": "c",
+          "label": "원점을 지나는 원",
+          "html": "\n      <p>$C_1$이 경계를 넘으면 복소 극점이에요.</p>\n      <p>$$C_1\\gt \\frac{\\left(R_1+R_2\\right)^2C_2}{4R_1R_2}$$</p>\n      <p>합·곱 두 식에서 $1/C_1=R_1R_2C_2(\\sigma^2+\\omega^2)$로 $C_1$을 지워요.</p>\n      <p>$$\\sigma=-\\frac{R_1+R_2}{2R_1R_2C_1}=-\\frac{\\left(R_1+R_2\\right)C_2}{2}\\left(\\sigma^2+\\omega^2\\right)$$</p>\n      <p>$$\\left(\\sigma+\\frac{1}{\\left(R_1+R_2\\right)C_2}\\right)^2+\\omega^2=\\frac{1}{\\left(R_1+R_2\\right)^2C_2^2}$$</p>\n    "
+        },
+        {
+          "subpart": "c",
+          "label": "s평면 극점 궤적",
+          "html": "<figure class=\"figure\" data-answer-step=\"s평면 극점 궤적\">\n      <svg id=\"p4-svg4-fig-p4-locus-c\" viewBox=\"0 0 490 220\" role=\"img\" aria-label=\"s평면에서 C1이 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R1+R2 곱 C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 그 두 배 지점에서 만나고, 원점을 지나는 원을 위아래로 따라 원점에 중근으로 다가가요.\">\n        <path class=\"fig-ink\" d=\"M20 105H470 M440 210V5\"/>\n        <path class=\"fig-accent\" d=\"M20 105H260 M350 105H260\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M260 105A90 90 0 0 1 440 105 M260 105A90 90 0 0 0 440 105\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M134 99L140 105L134 111 M311 99L305 105L311 111 M344 9L350 15L344 21 M344 189L350 195L344 201\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M344 99L356 111 M356 99L344 111\"/>\n        <circle class=\"fig-accent\" cx=\"440\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <text class=\"fig-text fig-math\" x=\"350\" y=\"134\" text-anchor=\"middle\">−1/(R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan>+R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan>)C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"250\" y=\"134\" text-anchor=\"end\">−2/(R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan>+R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan>)C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"450\" y=\"128\">0</text>\n        <text class=\"fig-text fig-math\" x=\"474\" y=\"98\">σ</text>\n        <text class=\"fig-text fig-math\" x=\"450\" y=\"18\">jω</text>\n      </svg>\n      <figcaption>×는 $C_1=0$의 출발점, ○는 $C_1\\to\\infty$에서 두 극점이 모이는 원점이에요.</figcaption>\n    </figure>"
+        },
+        {
+          "subpart": "d",
+          "label": "고정된 극점 합",
+          "html": "\n      <p>$C_2$는 $s_1+s_2$에 없어요. 그래서 복소 구간의 실수부가 고정돼요.</p>\n      <p>$$\\sigma_0=\\frac{s_1+s_2}{2}=-\\frac{R_1+R_2}{2R_1R_2C_1}$$</p>\n      <p>$C_2\\to0$이면 곱 $s_1s_2$가 무한대라 극점이 $\\sigma_0\\pm j\\infty$에서 출발해요.</p>\n      <p>$C_2\\to\\infty$이면 $D/C_2\\to R_1R_2C_1s^2+(R_1+R_2)s$예요.</p>\n      <p>$$C_2\\to\\infty:\\ s=0,\\ 2\\sigma_0=-\\frac{R_1+R_2}{R_1R_2C_1}$$</p>\n      <p>복소 극점은 $C_2$가 경계보다 작을 때이고, 경계에서 $\\sigma_0$의 중근이에요.</p>\n      <p>$$C_2\\lt \\frac{4R_1R_2C_1}{\\left(R_1+R_2\\right)^2}$$</p>\n    "
+        },
+        {
+          "subpart": "d",
+          "label": "s평면 극점 궤적",
+          "html": "<figure class=\"figure\" data-answer-step=\"s평면 극점 궤적\">\n      <svg id=\"p4-svg5-fig-p4-locus-d\" viewBox=\"0 0 490 210\" role=\"img\" aria-label=\"s평면에서 C2가 커질 때 극점 궤적이에요. 두 극점이 실수부 시그마0인 세로선을 따라 위아래 무한대에서 실축으로 내려와 시그마0에서 만나고, 실축을 따라 하나는 원점, 하나는 2시그마0으로 가요.\">\n        <path class=\"fig-ink\" d=\"M20 105H470 M440 200V10\"/>\n        <path class=\"fig-accent\" d=\"M340 12V198 M340 105H440 M340 105H240\" fill=\"none\"/>\n        <path class=\"fig-accent\" d=\"M334 44L340 50L346 44 M334 166L340 160L346 166 M389 99L395 105L389 111 M291 99L285 105L291 111\" fill=\"none\"/>\n        <circle class=\"fig-accent\" cx=\"240\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <circle class=\"fig-accent\" cx=\"440\" cy=\"105\" r=\"4\" fill=\"none\"/>\n        <text class=\"fig-text fig-math\" x=\"348\" y=\"128\">σ<tspan baseline-shift=\"sub\" font-size=\"78%\">0</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"240\" y=\"128\" text-anchor=\"middle\">2σ<tspan baseline-shift=\"sub\" font-size=\"78%\">0</tspan></text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"124\">0</text>\n        <text class=\"fig-text fig-math\" x=\"474\" y=\"98\">σ</text>\n        <text class=\"fig-text fig-math\" x=\"448\" y=\"22\">jω</text>\n      </svg>\n      <figcaption>$C_2\\to0$에서 $\\sigma_0\\pm j\\infty$로 출발하고, ○는 $C_2\\to\\infty$의 도착점이에요.</figcaption>\n    </figure>"
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "a",
+          "html": "\n      <p>$C_1\\gt C_2$: $-1/(R_2C_2)$에서 왼쪽으로, $-\\infty$에서 오른쪽으로 온 두 극점이 실축에서 만나고, 중심 $-1/(R_2C_2)$·반지름 $\\frac{1}{R_2C_2}\\sqrt{1-C_2/C_1}$인 원을 따라 켤레로 돈 뒤 다시 실축에서 갈라져 $0$과 $-1/(R_2C_1)$로 가요.</p>\n      <p>$$\\text{만나는 점: } s=-\\frac{1}{R_2C_2}\\left(1\\pm\\sqrt{1-\\frac{C_2}{C_1}}\\right)$$</p>\n      <p>$C_1\\le C_2$: 두 극점이 끝까지 실축에 있어요. $-1/(R_2C_2)$는 $0$으로, $-\\infty$에서 온 극점은 $-1/(R_2C_1)$로 가요.</p>\n    "
+        },
+        {
+          "subpart": "b",
+          "html": "\n      <p>$C_1\\gt C_2$: $-1/(R_1C_2)$와 $-\\infty$에서 출발한 두 극점이 실축에서 만나 중심 $-1/(R_1C_2)$·반지름 $\\frac{1}{R_1C_2}\\sqrt{1-C_2/C_1}$인 원을 돈 뒤 $0$과 $-1/(R_1C_1)$로 가요.</p>\n      <p>$$\\text{만나는 점: } s=-\\frac{1}{R_1C_2}\\left(1\\pm\\sqrt{1-\\frac{C_2}{C_1}}\\right)$$</p>\n      <p>$C_1\\le C_2$: 실축에서만 움직여 $-1/(R_1C_2)\\to0$, $-\\infty\\to-1/(R_1C_1)$이에요.</p>\n    "
+        },
+        {
+          "subpart": "c",
+          "html": "\n      <p>$-1/[(R_1+R_2)C_2]$에서 왼쪽으로, $-\\infty$에서 오른쪽으로 온 두 극점이 $s=-2/[(R_1+R_2)C_2]$에서 만나고($Q=\\frac12$), 중심 $-1/[(R_1+R_2)C_2]$·반지름 $1/[(R_1+R_2)C_2]$인 원(원점을 지남)을 따라 켤레로 돌아 원점으로 다가가요.</p>\n      <p>$C_1$이 유한하면 $\\sigma\\lt 0$이라 $Q$가 커져도 극점은 왼쪽 반평면에 있어요.</p>\n    "
+        },
+        {
+          "subpart": "d",
+          "html": "\n      <p>두 극점이 $\\sigma_0\\pm j\\infty$에서 세로선 $\\mathrm{Re}\\{s\\}=\\sigma_0$를 따라 실축으로 내려와 $C_2=4R_1R_2C_1/(R_1+R_2)^2$에서 $\\sigma_0$의 중근이 되고, 그 뒤 실축을 따라 하나는 $0$, 하나는 $2\\sigma_0$로 가요.</p>\n      <p>$$\\sigma_0=-\\frac{R_1+R_2}{2R_1R_2C_1}$$</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "P15.24",
+      "explanation_id": "p5",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "미분기 바이쿼드 블록도",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"미분기 바이쿼드 블록도\" data-answer-subpart=\"main\">\n    <svg id=\"p5-fig-p5-diff-biquad\" viewBox=\"0 34 470 166\" role=\"img\" aria-label=\"입력 V_in이 이득 α 블록을 거쳐 덧셈기의 플러스 입력으로 들어가요. 덧셈기 출력 노드 V_X는 미분기 s/ω_n을 거쳐 노드 V_Y가 되고, 다시 미분기 s/ω_n을 거쳐 맨 오른쪽 출력 V_out이 돼요. V_Y는 1/Q 블록을 거쳐 덧셈기 위쪽 마이너스 입력으로, V_out은 아래쪽 경로로 덧셈기 아래쪽 마이너스 입력으로 되먹여져요.\">\n      <path class=\"fig-ink\" d=\"M22 130H48 M48 110L88 130L48 150Z M88 130H106 M100 125L106 130L100 135\"/>\n      <circle class=\"fig-ink\" cx=\"118\" cy=\"130\" r=\"12\"/>\n      <path class=\"fig-ink\" d=\"M111 130H125 M118 123V137\"/>\n      <path class=\"fig-ink\" d=\"M130 130H178 M172 125L178 130L172 135\"/>\n      <rect class=\"fig-ink\" x=\"178\" y=\"112\" width=\"60\" height=\"36\"/>\n      <path class=\"fig-ink\" d=\"M238 130H295 M289 125L295 130L289 135\"/>\n      <rect class=\"fig-ink\" x=\"295\" y=\"112\" width=\"60\" height=\"36\"/>\n      <path class=\"fig-ink\" d=\"M355 130H448\"/>\n      <path class=\"fig-ink\" d=\"M266 130V60H226 M232 55L226 60L232 65\"/>\n      <rect class=\"fig-ink\" x=\"176\" y=\"46\" width=\"50\" height=\"28\"/>\n      <path class=\"fig-ink\" d=\"M176 60H118V118 M113 112L118 118L123 112\"/>\n      <path class=\"fig-ink\" d=\"M400 130V185H118V142 M113 148L118 142L123 148\"/>\n      <circle class=\"fig-dot\" data-node=\"Vin\" data-node-color=\"red\" cx=\"22\" cy=\"130\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"VX\" data-node-color=\"blue\" cx=\"152\" cy=\"130\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"VY\" data-node-color=\"red\" cx=\"266\" cy=\"130\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"400\" cy=\"130\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"448\" cy=\"130\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"22\" y=\"113\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"152\" y=\"113\" text-anchor=\"middle\" data-node=\"VX\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">X</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"266\" y=\"153\" text-anchor=\"middle\" data-node=\"VY\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">Y</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"448\" y=\"113\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"57\" y=\"135\">α</text>\n      <text class=\"fig-text fig-math\" x=\"208\" y=\"135\" text-anchor=\"middle\">s/ω<tspan baseline-shift=\"sub\" font-size=\"78%\">n</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"325\" y=\"135\" text-anchor=\"middle\">s/ω<tspan baseline-shift=\"sub\" font-size=\"78%\">n</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"201\" y=\"65\" text-anchor=\"middle\">1/Q</text>\n      <text class=\"fig-text fig-math\" x=\"96\" y=\"120\" text-anchor=\"end\">+</text>\n      <text class=\"fig-text fig-math\" x=\"126\" y=\"106\">−</text>\n      <text class=\"fig-text fig-math\" x=\"128\" y=\"162\">−</text>\n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">적분기 대신 미분기 두 개를 쓴 바이쿼드 블록도</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "미분기용으로 나눈 전달 함수",
+          "html": "\n      <p>Fig 15.36(a)는 분자·분모를 $s^2$으로 나눠 $1/s$ 항(적분기)만 남겼어요. 미분기만 쓰려면 반대로 $\\omega_n^2$으로 나눠 $s/\\omega_n$ 항만 남겨요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{\\alpha\\left(s/\\omega_n\\right)^2}{1+\\frac{1}{Q}\\cdot\\frac{s}{\\omega_n}+\\left(s/\\omega_n\\right)^2}$$</p>\n      <p>분모는 덧셈기를 감는 귀환 루프가 되고, 분자의 $(s/\\omega_n)^2$은 출력을 미분기 두 개 뒤에서 꺼낸다는 뜻이에요.</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "덧셈기 노드의 첫 식",
+          "html": "\n      <p> 덧셈기 출력 $V_X$에 미분기 $s/\\omega_n$ 두 개를 직렬로 달고, 첫 미분기 출력 $V_Y$는 $1/Q$배, 두 번째 출력 $V_{out}$은 그대로 빼서 되먹여요.</p>\n      <p>$$V_X=\\alpha V_{in}-\\frac{1}{Q}V_Y-V_{out}$$</p>\n      <p>$$V_Y=\\frac{s}{\\omega_n}V_X$$</p>\n      <p>$$V_{out}=\\frac{s}{\\omega_n}V_Y=\\frac{s^2}{\\omega_n^2}V_X$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "덧셈기 출력의 저역 통과 특성",
+          "html": "\n      <p>$V_Y$, $V_{out}$을 첫 식에 대입해 $V_X$로 모아요.</p>\n      <p>$$V_X\\left(1+\\frac{s}{Q\\omega_n}+\\frac{s^2}{\\omega_n^2}\\right)=\\alpha V_{in}$$</p>\n      <p>$$\\frac{V_X}{V_{in}}=\\frac{\\alpha\\omega_n^2}{s^2+(\\omega_n/Q)s+\\omega_n^2}$$</p>\n      <p>적분기 구현과 반대로 덧셈기 출력 $V_X$는 저역 통과(low-pass)예요. 그래서 출력을 덧셈기가 아니라 끝에서 꺼내야 해요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p> 두 번째 미분기 출력을 $V_{out}$으로 잡으면 식 (15.95)가 돼요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{s^2}{\\omega_n^2}\\cdot\\frac{V_X}{V_{in}}=\\frac{\\alpha s^2}{s^2+(\\omega_n/Q)s+\\omega_n^2}$$</p>\n      <p>블록도: $\\alpha V_{in}$, $-V_Y/Q$, $-V_{out}$을 더하는 덧셈기 → 미분기 $s/\\omega_n$ → 미분기 $s/\\omega_n$ → $V_{out}$이에요. 중간 $V_Y$는 대역 통과(band-pass) 출력이에요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "2021-1_기말-Q5",
+      "explanation_id": "p6",
+      "subparts": [
+        "1",
+        "2"
+      ],
+      "steps": [
+        {
+          "subpart": "1",
+          "label": "첫 연산증폭기 합산단",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"첫 연산증폭기 합산단\" data-answer-subpart=\"1\">\n    <svg id=\"p6-fig-p6-summer\" viewBox=\"0 0 460 236\" role=\"img\" aria-label=\"V_Y는 R3를 거쳐, V_out은 R6를 거쳐 반전 입력 노드 V마이너스에 모여요. V_in은 R4를 거쳐, V_X는 R5를 거쳐 비반전 입력 노드 V플러스에 모여요. 연산증폭기 출력이 V_out이고 R6가 출력에서 반전 입력으로 되돌아가요.\">\n      <path class=\"fig-ink\" d=\"M48 95 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250\"/>\n      <path class=\"fig-ink\" d=\"M48 145 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250\"/>\n      <path class=\"fig-ink\" d=\"M48 195 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H210 V145\"/>\n      <path class=\"fig-ink\" d=\"M210 95 V40 H265 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H360 V120\"/>\n      <path class=\"fig-ink\" d=\"M250 70 V170 L330 120 Z\"/>\n      <path class=\"fig-ink\" d=\"M330 120 H410\"/>\n      <circle class=\"fig-dot\" data-node=\"VY\" data-node-color=\"blue\" cx=\"48\" cy=\"95\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vin\" data-node-color=\"red\" cx=\"48\" cy=\"145\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"VX\" data-node-color=\"blue\" cx=\"48\" cy=\"195\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vminus\" data-node-color=\"red\" cx=\"210\" cy=\"95\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vplus\" data-node-color=\"blue\" cx=\"210\" cy=\"145\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"360\" cy=\"120\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"410\" cy=\"120\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"36\" y=\"100\" text-anchor=\"end\" data-node=\"VY\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">Y</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"36\" y=\"150\" text-anchor=\"end\" data-node=\"Vin\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"36\" y=\"200\" text-anchor=\"end\" data-node=\"VX\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">X</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"200\" y=\"78\" text-anchor=\"end\" data-node=\"Vminus\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">−</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"200\" y=\"127\" text-anchor=\"end\" data-node=\"Vplus\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">+</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"424\" y=\"125\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"120\" y=\"72\" text-anchor=\"middle\" data-label-for=\"R3\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"120\" y=\"122\" text-anchor=\"middle\" data-label-for=\"R4\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"120\" y=\"223\" text-anchor=\"middle\" data-label-for=\"R5\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">5</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"285\" y=\"18\" text-anchor=\"middle\" data-label-for=\"R6\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">6</tspan></text>\n      <text class=\"fig-text\" x=\"262\" y=\"100\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text\" x=\"262\" y=\"150\" text-anchor=\"middle\">+</text>\n      \n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">첫 연산증폭기 합산단 (V<sub>X</sub>, V<sub>Y</sub>는 두 적분기 출력)</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "1",
+          "label": "두 입력 노드의 분압",
+          "html": "\n      <p>원문에 연산증폭기 가정이 없어 이상적 연산증폭기(입력 전류 0, $V_+=V_-$)로 풀어요.</p>\n      <p> 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(중첩)돼요.</p>\n      <p>$$V_+=\\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>\n      <p> 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.</p>\n      <p>$$V_-=\\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>\n      <p>$V_+=V_-$를 $V_{out}$에 대해 풀면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합이에요.</p>\n      <p>$$V_{out}=\\left(1+\\frac{R_6}{R_3}\\right)V_+-\\frac{R_6}{R_3}V_Y$$</p>\n    "
+        },
+        {
+          "subpart": "1",
+          "label": "두 적분기 치환",
+          "html": "\n      <p> $V_X$는 $R_1$·$C_1$ 반전 적분기의 출력이라 $V_{out}$을 한 번 적분한 대역 통과(band-pass) 출력이에요.</p>\n      <p>$$V_{out}=-sR_1C_1V_X$$</p>\n      <p> $V_Y$는 $V_X$를 $R_2$·$C_2$ 적분기로 한 번 더 적분한 저역 통과 출력이에요.</p>\n      <p>$$V_Y=-\\frac{V_X}{sR_2C_2}$$</p>\n      <p>두 식을 $V_{out}$ 식에 넣고 $V_X$ 항을 모아요.</p>\n      <p>$$-\\left(sR_1C_1+\\frac{R_3+R_6}{R_3}\\cdot\\frac{R_4}{R_4+R_5}+\\frac{R_6}{R_3}\\cdot\\frac{1}{sR_2C_2}\\right)V_X=\\frac{R_3+R_6}{R_3}\\cdot\\frac{R_5}{R_4+R_5}V_{in}$$</p>\n      <p>양변에 $s/(R_1C_1)$을 곱하면 $s^2$ 계수가 1인 표준형이 되고, 우변 계수는 $s$ 계수의 $R_5/R_4$배예요.</p>\n    "
+        },
+        {
+          "subpart": "2",
+          "label": "적분기 시정수",
+          "html": "\n      <p>$$R_1C_1=R_2C_2=1\\ \\mathrm{k\\Omega}\\cdot10\\ \\mathrm{pF}=10\\ \\mathrm{ns}$$</p>\n    "
+        },
+        {
+          "subpart": "2",
+          "label": "ωn으로 R6 결정",
+          "html": "\n      <p>$\\omega_n^2$에는 $R_5$가 없어 $\\omega_n$이 $R_6$만 정해요. $R_1C_1=R_2C_2$라 근호가 풀려요.</p>\n      <p>$$\\omega_n=\\sqrt{\\frac{R_6}{R_3}}\\cdot\\frac{1}{R_1C_1}$$</p>\n      <p>$$\\sqrt{\\frac{R_6}{R_3}}=\\omega_nR_1C_1=200\\ \\mathrm{M\\,rad/s}\\cdot10\\ \\mathrm{ns}=2$$</p>\n      <p>$$R_6=4R_3=4\\ \\mathrm{k\\Omega}$$</p>\n    "
+        },
+        {
+          "subpart": "2",
+          "label": "Q로 R5 결정",
+          "html": "\n      <p>$R_6$을 정한 뒤 $\\omega_n/Q$ 식의 남은 미지수는 $R_5$뿐이에요. $(R_3+R_6)/R_3=5$를 넣어요.</p>\n      <p>$$\\frac{R_4}{R_4+R_5}=\\frac{\\omega_nR_1C_1}{5Q}=\\frac{2}{5\\cdot4}=\\frac{1}{10}$$</p>\n      <p>$$R_5=9R_4=9\\ \\mathrm{k\\Omega}$$</p>\n      <p>검산: $Q=\\omega_nR_1C_1\\cdot\\frac{R_3}{R_3+R_6}\\cdot\\frac{R_4+R_5}{R_4}=2\\cdot\\frac{1}{5}\\cdot10=4$로 목표와 같아요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "1",
+          "html": "\n      <p>$$V_{out}=\\frac{R_3+R_6}{R_3}\\cdot\\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\\frac{R_6}{R_3}V_Y$$</p>\n      <p>$$H_{BP}(s)=\\frac{V_X}{V_{in}}=-\\frac{R_5}{R_4}\\cdot\\frac{(\\omega_n/Q)\\,s}{s^2+(\\omega_n/Q)\\,s+\\omega_n^2}$$</p>\n      <p>$$\\omega_n^2=\\frac{R_6}{R_3}\\cdot\\frac{1}{R_1R_2C_1C_2}$$</p>\n      <p>$$\\frac{\\omega_n}{Q}=\\frac{R_3+R_6}{R_3}\\cdot\\frac{R_4}{R_4+R_5}\\cdot\\frac{1}{R_1C_1}$$</p>\n    "
+        },
+        {
+          "subpart": "2",
+          "html": "\n      <p>$$R_6=4\\ \\mathrm{k\\Omega}$$</p>\n      <p>$$R_5=9\\ \\mathrm{k\\Omega}$$</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "P15.29",
+      "explanation_id": "p7",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "R5를 뺀 KHN 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"R5를 뺀 KHN 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p7-fig-p7-khn-no-r5\" viewBox=\"0 0 640 236\" role=\"img\" aria-label=\"입력 V_in이 R4를 거쳐 첫 연산 증폭기 A1의 플러스 입력 노드 P에 연결되고, R5가 빠져 P에는 다른 가지가 없어요. A1의 마이너스 입력 노드 N은 R6를 거쳐 A1 출력 V_out에, R3를 거쳐 맨 오른쪽 적분기 출력 Y에 연결돼요. V_out은 R1과 C1로 된 반전 적분기를 지나 노드 X가 되고, X는 R2와 C2로 된 두 번째 반전 적분기를 지나 Y가 돼요. 두 적분기의 플러스 입력은 접지이고, V_out은 아래쪽 도선으로 오른쪽 출력 단자까지 이어져요.\">\n      <path class=\"fig-ink\" d=\"M34 148H44 M92 148H150\"/>\n      <path class=\"fig-ink\" d=\"M150 116H128V16H416 M464 16H560V164H540\"/>\n      <path class=\"fig-ink\" d=\"M128 70H146 M194 70H222V132\"/>\n      <path class=\"fig-ink\" d=\"M202 132H256 M304 132H330\"/>\n      <path class=\"fig-ink\" d=\"M236 132V222H610\"/>\n      <path class=\"fig-ink\" d=\"M316 132V84H350 M360 84H400V148\"/>\n      <path class=\"fig-ink\" d=\"M330 164H318V178\"/>\n      <path class=\"fig-ink\" d=\"M382 148H418 M466 148H488\"/>\n      <path class=\"fig-ink\" d=\"M474 148V100H508 M518 100H560\"/>\n      <path class=\"fig-ink\" d=\"M488 180H476V192\"/>\n      <g data-symbol=\"resistor\" id=\"p7-R4\"><path class=\"fig-ink\" d=\"M44 148h8l4 -8l8 16l8 -16l8 16l4 -8h8\"/></g>\n      <g data-symbol=\"resistor\" id=\"p7-R6\"><path class=\"fig-ink\" d=\"M146 70h8l4 -8l8 16l8 -16l8 16l4 -8h8\"/></g>\n      <g data-symbol=\"resistor\" id=\"p7-R3\"><path class=\"fig-ink\" d=\"M416 16h8l4 -8l8 16l8 -16l8 16l4 -8h8\"/></g>\n      <g data-symbol=\"resistor\" id=\"p7-R1\"><path class=\"fig-ink\" d=\"M256 132h8l4 -8l8 16l8 -16l8 16l4 -8h8\"/></g>\n      <g data-symbol=\"resistor\" id=\"p7-R2\"><path class=\"fig-ink\" d=\"M418 148h8l4 -8l8 16l8 -16l8 16l4 -8h8\"/></g>\n      <g data-symbol=\"capacitor\" id=\"p7-C1\"><path class=\"fig-ink\" d=\"M350 72V96 M360 72V96\"/></g>\n      <g data-symbol=\"capacitor\" id=\"p7-C2\"><path class=\"fig-ink\" d=\"M508 88V112 M518 88V112\"/></g>\n      <g data-symbol=\"opamp\" id=\"p7-A1\"><path class=\"fig-ink\" d=\"M150 100V164L202 132Z\"/><text class=\"fig-text\" x=\"157\" y=\"120\" text-anchor=\"middle\" font-size=\"13\">−</text><text class=\"fig-text\" x=\"157\" y=\"152\" text-anchor=\"middle\" font-size=\"13\">+</text></g>\n      <g data-symbol=\"opamp\" id=\"p7-A2\"><path class=\"fig-ink\" d=\"M330 116V180L382 148Z\"/><text class=\"fig-text\" x=\"337\" y=\"136\" text-anchor=\"middle\" font-size=\"13\">−</text><text class=\"fig-text\" x=\"337\" y=\"168\" text-anchor=\"middle\" font-size=\"13\">+</text></g>\n      <g data-symbol=\"opamp\" id=\"p7-A3\"><path class=\"fig-ink\" d=\"M488 132V196L540 164Z\"/><text class=\"fig-text\" x=\"495\" y=\"152\" text-anchor=\"middle\" font-size=\"13\">−</text><text class=\"fig-text\" x=\"495\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">+</text></g>\n      <g data-symbol=\"ground\" id=\"p7-G1\"><path class=\"fig-ink\" d=\"M308 178H328 M312 183H324 M316 188H320\"/></g>\n      <g data-symbol=\"ground\" id=\"p7-G2\"><path class=\"fig-ink\" d=\"M466 192H486 M470 197H482 M474 202H478\"/></g>\n      <circle class=\"fig-dot\" data-node=\"Vin\" data-node-color=\"blue\" cx=\"34\" cy=\"148\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"VP\" data-node-color=\"red\" cx=\"112\" cy=\"148\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"VN\" data-node-color=\"blue\" cx=\"128\" cy=\"70\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"222\" cy=\"132\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"236\" cy=\"132\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"316\" cy=\"132\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"red\" cx=\"400\" cy=\"148\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"474\" cy=\"148\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"560\" cy=\"100\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"560\" cy=\"164\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"610\" cy=\"222\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"34\" y=\"128\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"108\" y=\"128\" text-anchor=\"middle\" data-node=\"VP\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">P</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"118\" y=\"100\" text-anchor=\"end\" data-node=\"VN\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">N</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"408\" y=\"130\" data-node=\"X\" data-node-color=\"red\">X</text>\n      <text class=\"fig-text fig-math\" x=\"570\" y=\"169\" data-node=\"Y\" data-node-color=\"blue\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"610\" y=\"203\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"68\" y=\"122\" text-anchor=\"middle\" data-label-for=\"R4\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"170\" y=\"46\" text-anchor=\"middle\" data-label-for=\"R6\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">6</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"440\" y=\"46\" text-anchor=\"middle\" data-label-for=\"R3\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"280\" y=\"108\" text-anchor=\"middle\" data-label-for=\"R1\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"355\" y=\"56\" text-anchor=\"middle\" data-label-for=\"C1\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"442\" y=\"180\" text-anchor=\"middle\" data-label-for=\"R2\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"513\" y=\"72\" text-anchor=\"middle\" data-label-for=\"C2\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$R_5$를 뺀 Fig 15.36(b) KHN 바이쿼드(이상 연산 증폭기). P·N은 A1의 +·− 입력이에요.</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "+ 입력 전압",
+          "html": "\n      <p> $R_5$가 빠지면 A1의 + 입력 노드 P에는 $R_4$만 남아요. 이상 연산 증폭기 입력 전류가 0이라 $R_4$에 전압 강하가 없고, 대역 통과 출력 X를 P로 되돌리던 경로도 사라져요.</p>\n      <p>$$V_P=V_{in}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "− 입력의 중첩과 가상 단락",
+          "html": "\n      <p> − 입력 노드 N은 $R_6$로 $V_{out}$, $R_3$로 $V_Y$에 이어져 두 전압의 중첩(superposition)이에요. 가상 단락(virtual short)으로 $V_N=V_P=V_{in}$이에요.</p>\n      <p>$$V_N=\\frac{R_3V_{out}+R_6V_Y}{R_3+R_6}=V_{in}$$</p>\n      <p>$$V_{out}=\\left(1+\\frac{R_6}{R_3}\\right)V_{in}-\\frac{R_6}{R_3}V_Y$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "두 반전 적분기",
+          "html": "\n      <p> $R_1C_1$, $R_2C_2$ 단은 각각 반전 적분기(inverting integrator)라 부호가 두 번 바뀌어 $V_Y$는 $V_{out}$과 같은 부호예요.</p>\n      <p>$$V_X=-\\frac{V_{out}}{sR_1C_1}$$</p>\n      <p>$$V_Y=-\\frac{V_X}{sR_2C_2}=\\frac{V_{out}}{s^2R_1R_2C_1C_2}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "대입과 정리",
+          "html": "\n      <p>두 반전 적분기에서 얻은 $V_Y$를 − 입력의 중첩과 가상 단락에서 얻은 $V_{out}$ 식에 넣고 $V_{out}$을 모아요.</p>\n      <p>$$V_{out}\\left(1+\\frac{R_6}{R_3}\\cdot\\frac{1}{s^2R_1R_2C_1C_2}\\right)=\\left(1+\\frac{R_6}{R_3}\\right)V_{in}$$</p>\n      <p>$R_4$는 전류가 흐르지 않아 답에서 사라져요. 원래 KHN의 $R_5/(R_4+R_5)$ 분압이 1이 되고, $s$ 항의 $R_4/(R_4+R_5)$ 인자는 0이 된 것과 같아요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p>$$\\frac{V_{out}}{V_{in}}=\\frac{\\left(1+\\dfrac{R_6}{R_3}\\right)s^2}{s^2+\\dfrac{R_6}{R_3}\\cdot\\dfrac{1}{R_1R_2C_1C_2}}$$</p>\n      <p>식 (15.95)의 표준형과 계수를 맞추면 $s^1$ 항이 없으므로 $\\omega_n/Q=0$이에요.</p>\n      <p>$$\\boxed{\\alpha=1+\\frac{R_6}{R_3}}$$</p>\n      <p>$$\\boxed{\\omega_n=\\sqrt{\\frac{R_6}{R_3}\\cdot\\frac{1}{R_1R_2C_1C_2}}}$$</p>\n      <p>$$\\boxed{\\frac{\\omega_n}{Q}=0\\ \\Rightarrow\\ Q\\to\\infty}$$</p>\n      <p><strong>의미:</strong> 감쇠($s$ 항)는 X를 + 입력으로 되돌리던 $R_5$ 경로에서만 생겼어요. 그 경로가 끊겨 극점이 허축 위 $s=\\pm j\\omega_n$에 놓이고, 회로는 $\\omega_n$에서 감쇠 없이 진동할 수 있는 경계 상태예요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "2023-1_기말-Q5",
+      "explanation_id": "p8",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "Tow-Thomas 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"Tow-Thomas 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p8-fig-p8-tow-thomas\" viewBox=\"0 0 680 340\" role=\"img\" aria-label=\"입력 Vin이 R1을 거쳐 첫 op amp의 − 입력 노드로 들어가요. 이 노드와 첫 op amp 출력 Vout 사이에 R3과 C1이 병렬로 걸려 있어요. Vout은 R2를 거쳐 둘째 op amp의 − 입력으로 가고, 그 − 입력과 출력 Y 사이에 C2가 있어요. Y는 이득 −1 반전기를 지나 X가 되고, X는 맨 위 R4를 거쳐 첫 op amp의 − 입력 노드로 돌아와요. 두 op amp의 + 입력은 접지예요. Y에서 아래로 내려간 도선이 맨 오른쪽 출력 단자 V_Y로 이어져요.\">\n      <path class=\"fig-ink\" d=\"M33 210H62 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H180\"/>\n      <path class=\"fig-ink\" d=\"M150 210V40H350 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H605V250\"/>\n      <path class=\"fig-ink\" d=\"M150 90H200 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H280V230\"/>\n      <path class=\"fig-ink\" d=\"M150 150H220 M230 150H280\"/>\n      <path class=\"fig-accent\" d=\"M220 138V162 M230 138V162\"/>\n      <path class=\"fig-ink\" d=\"M180 185V275L250 230Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M180 250H165V272 M155 272H175 M159 277H171 M163 282H167\"/>\n      <path class=\"fig-ink\" d=\"M250 230H310 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H420\"/>\n      <path class=\"fig-ink\" d=\"M390 230V180H450 M460 180H520V250\"/>\n      <path class=\"fig-accent\" d=\"M450 168V192 M460 168V192\"/>\n      <path class=\"fig-ink\" d=\"M420 205V295L490 250Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M420 270H405V292 M395 292H415 M399 297H411 M403 302H407\"/>\n      <path class=\"fig-ink\" d=\"M490 250H545\"/>\n      <path class=\"fig-ink\" d=\"M545 225V275L585 250Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M585 250H605\"/>\n      <path class=\"fig-ink\" d=\"M520 250V320H645\"/>\n      <circle class=\"fig-ink\" cx=\"30\" cy=\"210\" r=\"3\" fill=\"none\"/>\n      <circle class=\"fig-ink\" cx=\"648\" cy=\"320\" r=\"3\" fill=\"none\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"210\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"90\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"150\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"280\" cy=\"150\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"390\" cy=\"230\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"280\" cy=\"230\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"520\" cy=\"250\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"red\" cx=\"605\" cy=\"250\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"30\" y=\"194\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"86\" y=\"238\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"224\" y=\"70\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"225\" y=\"126\" text-anchor=\"middle\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"374\" y=\"18\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"334\" y=\"258\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"455\" y=\"155\" text-anchor=\"middle\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"190\" y=\"215\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text fig-math\" x=\"190\" y=\"255\" text-anchor=\"middle\">+</text>\n      <text class=\"fig-text fig-math\" x=\"430\" y=\"235\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text fig-math\" x=\"430\" y=\"275\" text-anchor=\"middle\">+</text>\n      <text class=\"fig-text fig-math\" x=\"560\" y=\"255\" text-anchor=\"middle\">−1</text>\n      <text class=\"fig-text fig-math\" x=\"290\" y=\"205\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"510\" y=\"278\" text-anchor=\"end\" data-node=\"Y\" data-node-color=\"blue\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"648\" y=\"304\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">Y</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"614\" y=\"236\" data-node=\"X\" data-node-color=\"red\">X</text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">반전기 −1, C<sub>2</sub> 적분기, 첫 op amp의 가상 접지 노드와 출력 단자 V<sub>Y</sub></figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "반전기와 적분기",
+          "html": "\n      <p>구할 출력은 둘째 op amp 출력 $Y$를 맨 오른쪽 단자로 낸 $V_Y$예요. 그림의 $V_{out}$은 첫 op amp 출력이라 중간 노드로만 써요.</p>\n      <p> 이득 $-1$ 반전기(inverter)라 귀환 노드 $X$는 $Y$의 부호만 바꿔요.</p>\n      <p>$$V_X=-V_Y$$</p>\n      <p> 둘째 op amp의 − 입력이 가상 접지라 $R_2$ 전류 $V_{out}/R_2$가 모두 $C_2$로 흘러요. 반전 적분기(integrator)예요.</p>\n      <p>$$V_Y=-\\frac{V_{out}}{sR_2C_2}$$</p>\n      <p>$$V_{out}=-sR_2C_2V_Y$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "가상 접지 노드 KCL",
+          "html": "\n      <p> 첫 op amp의 − 입력도 가상 접지(0 V)라 $R_1$, $R_4$, $R_3$, $C_1$ 네 가지 전류는 각 소자 반대쪽 끝 전압만으로 정해져요. 이 노드로 들어오는 전류의 합이 0이에요.</p>\n      <p>$$\\frac{V_{in}}{R_1}+\\frac{V_X}{R_4}+V_{out}\\left(\\frac{1}{R_3}+sC_1\\right)=0$$</p>\n      <p>반전기 식의 $V_X$와 적분기 식의 $V_{out}$을 넣으면 모든 항이 $V_Y$에 비례해요.</p>\n      <p>$$\\frac{V_{in}}{R_1}-\\frac{V_Y}{R_4}-sR_2C_2V_Y\\left(\\frac{1}{R_3}+sC_1\\right)=0$$</p>\n      <p>$$\\frac{V_{in}}{R_1}=V_Y\\left(s^2R_2C_1C_2+\\frac{sR_2C_2}{R_3}+\\frac{1}{R_4}\\right)$$</p>\n      <p>양변에 $R_4$를 곱해 상수항을 1로 맞춰요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      $$\\frac{V_Y}{V_{in}}(s)=\\frac{R_4/R_1}{s^2R_2R_4C_1C_2+s\\,\\dfrac{R_2R_4C_2}{R_3}+1}$$\n      $$\\frac{V_Y}{V_{in}}(s)=\\frac{1/\\left(R_1R_2C_1C_2\\right)}{s^2+\\dfrac{s}{R_3C_1}+\\dfrac{1}{R_2R_4C_1C_2}}$$\n      <p>분자에 $s$가 없고 분모가 2차라 2차 low-pass예요.</p>\n      <p>검산: $s\\to0$이면 $+R_4/R_1$이에요. DC에서는 $C_2$ 적분기가 $V_{out}=0$을 강제하므로 가상 접지 노드 KCL이 $V_{in}/R_1+V_X/R_4=0$, 즉 $V_X=-(R_4/R_1)V_{in}$이 되고, 반전기를 지난 $V_Y=+(R_4/R_1)V_{in}$과 맞아요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "E15.20",
+      "explanation_id": "p9",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "토우–토마스 루프",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"토우–토마스 루프\" data-answer-subpart=\"main\">\n    <svg id=\"p9-fig-p9-tow-thomas\" viewBox=\"0 0 500 275\" role=\"img\" aria-label=\"입력 V_in이 R1을 거쳐 첫 연산증폭기의 반전 입력에 연결되고, 그 노드와 첫 출력 V_out 사이에 R3와 C1이 병렬로 걸려 있어요. V_out은 R2를 거쳐 둘째 연산증폭기의 반전 입력으로 가고, 그 입력과 출력 Y 사이에 C2가 있어요. Y는 -1 반전기를 지나 X가 되고, X는 R4를 거쳐 첫 연산증폭기의 반전 입력으로 되돌아가요. 두 연산증폭기의 비반전 입력은 접지예요.\">\n      <path class=\"fig-ink\" d=\"M27 200 H55 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6 H130\"/>\n      <path class=\"fig-ink\" d=\"M110 200 V40 H262 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6 H476 V230\"/>\n      <path class=\"fig-ink\" d=\"M110 95 H150 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6 H230 V215\"/>\n      <path class=\"fig-ink\" d=\"M110 150 H165 M175 150 H230 M165 140 V160 M175 140 V160\"/>\n      <polygon class=\"fig-ink\" points=\"130,180 130,250 195,215\"/>\n      <path class=\"fig-ink\" d=\"M130 230 H114 V244 M104 244 H124 M108 249 H120 M112 254 H116\"/>\n      <path class=\"fig-ink\" d=\"M195 215 H270 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6 H330\"/>\n      <path class=\"fig-ink\" d=\"M315 215 V160 H357 M367 160 H410 V230 M357 150 V170 M367 150 V170\"/>\n      <polygon class=\"fig-ink\" points=\"330,195 330,265 390,230\"/>\n      <path class=\"fig-ink\" d=\"M330 245 H312 V258 M302 258 H322 M306 263 H318 M310 268 H314\"/>\n      <path class=\"fig-ink\" d=\"M390 230 H424\"/>\n      <polygon class=\"fig-ink\" points=\"424,210 424,250 462,230\"/>\n      <path class=\"fig-ink\" d=\"M462 230 H476\"/>\n      <circle class=\"fig-dot\" data-node=\"Vin\" data-node-color=\"blue\" cx=\"24\" cy=\"200\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"110\" cy=\"200\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"110\" cy=\"95\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"110\" cy=\"150\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"230\" cy=\"150\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"230\" cy=\"215\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"315\" cy=\"215\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"410\" cy=\"230\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"red\" cx=\"476\" cy=\"230\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"10\" y=\"185\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"236\" y=\"238\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"404\" y=\"252\" data-node=\"Y\" data-node-color=\"blue\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"484\" y=\"240\" data-node=\"X\" data-node-color=\"red\">X</text>\n      <text class=\"fig-text fig-math\" x=\"66\" y=\"182\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"274\" y=\"22\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"162\" y=\"77\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"163\" y=\"128\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"282\" y=\"197\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"354\" y=\"138\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text\" x=\"136\" y=\"204\">−</text>\n      <text class=\"fig-text\" x=\"136\" y=\"235\">+</text>\n      <text class=\"fig-text\" x=\"336\" y=\"219\">−</text>\n      <text class=\"fig-text\" x=\"336\" y=\"250\">+</text>\n      <text class=\"fig-text\" x=\"428\" y=\"234\" font-size=\"11\">−1</text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$V_{out}$(대역통과) → 적분기 $Y$(저역통과) → 반전기 $X$ → $R_4$로 첫 단 입력에 되돌아오는 루프</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "적분기 출력 Y",
+          "html": "\n      <p> 둘째 연산증폭기는 $R_2$로 들어온 전류를 $C_2$에 쌓는 반전 적분기(inverting integrator)예요.</p>\n      <p>$$V_Y=-\\frac{V_{out}}{sR_2C_2}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "반전기 출력 X",
+          "html": "\n      <p> $-1$ 반전기가 부호를 한 번 더 뒤집어 $R_4$ 끝의 전압은 $V_{out}$과 같은 부호예요.</p>\n      <p>$$V_X=-V_Y=\\frac{V_{out}}{sR_2C_2}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "가상 접지 KCL과 전달함수",
+          "html": "\n      <p> 첫 연산증폭기의 반전 입력은 가상 접지(virtual ground)이고 입력 전류가 0이라, $R_1$과 $R_4$로 들어온 전류가 모두 $R_3\\parallel C_1$을 지나 $V_{out}$으로 나가요.</p>\n      <p>$$\\frac{V_{in}}{R_1}+\\frac{V_X}{R_4}+V_{out}\\left(\\frac{1}{R_3}+sC_1\\right)=0$$</p>\n      <p>$V_X$를 대입하고 양변에 $sR_2R_3R_4C_2$를 곱하면 식 (15.114)의 분모가 그대로 나와요.</p>\n      <p>$$\\frac{V_{out}}{V_{in}}=-\\frac{sR_2R_3R_4C_2/R_1}{R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "표준형 계수 비교",
+          "html": "\n      <p>분모를 $R_2R_3R_4C_1C_2$로 나눠 $s^2+(\\omega_n/Q)s+\\omega_n^2$과 계수를 맞춰요.</p>\n      <p>$$s^2+\\frac{1}{R_3C_1}s+\\frac{1}{R_2R_4C_1C_2}$$</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p>$$\\omega_n=\\frac{1}{\\sqrt{R_2R_4C_1C_2}}$$</p>\n      <p>$$Q=\\omega_nR_3C_1=R_3\\sqrt{\\frac{C_1}{R_2R_4C_2}}$$</p>\n      <p><strong>$R_3$는 $\\omega_n$에 없고 $Q$에만 비례해요.</strong> $R_2$(또는 $R_4$)를 바꾸면 $\\omega_n$과 함께 $Q$도 변하므로, 먼저 $R_2$(또는 $R_4$)로 $\\omega_n$을 맞춘 뒤 $R_3$로 $Q$를 맞춰요. 이때 $\\omega_n$은 그대로라 $\\omega_n$과 $Q$를 독립적으로 조절할 수 있어요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "X15.20",
+      "explanation_id": "p10",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "Tow-Thomas 회로의 루프와 입력 저항",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"Tow-Thomas 회로의 루프와 입력 저항\" data-answer-subpart=\"main\">\n    <svg id=\"p10-fig-p10-tow-thomas\" viewBox=\"0 -10 570 285\" role=\"img\" aria-label=\"입력 Vin에서 R1을 거쳐 첫 op amp의 − 입력 노드로 들어가요. 이 노드와 첫 op amp 출력 사이에 R3와 C1이 병렬로 걸리고, 첫 op amp 출력이 Vout이에요. 첫 op amp 출력은 R2를 거쳐 둘째 op amp의 − 입력으로 가고, C2가 그 입력과 출력 Y 사이에 걸려 적분기를 이뤄요. Y는 −1 반전단을 거쳐 X가 되고, X는 R4를 거쳐 첫 op amp의 − 입력 노드로 돌아와요. 두 op amp의 + 입력은 접지예요.\">\n      <path class=\"fig-ink\" d=\"M30 140H70 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H180\"/>\n      <path class=\"fig-ink\" d=\"M160 140V62H186 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H260V160\"/>\n      <path class=\"fig-ink\" d=\"M160 98H206 M214 98H260\"/>\n      <path class=\"fig-accent\" d=\"M206 86V110 M214 86V110\"/>\n      <path class=\"fig-ink\" d=\"M260 62V26H545\"/>\n      <path class=\"fig-ink\" d=\"M180 120V200L240 160Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M180 180H162V195 M152 195H172 M156 200H168 M160 205H164\"/>\n      <path class=\"fig-ink\" d=\"M240 160H272 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H350\"/>\n      <path class=\"fig-ink\" d=\"M335 160V115H377 M385 115H430V180\"/>\n      <path class=\"fig-accent\" d=\"M377 103V127 M385 103V127\"/>\n      <path class=\"fig-ink\" d=\"M350 140V220L410 180Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M350 200H338V213 M328 213H348 M332 218H344 M336 223H340\"/>\n      <path class=\"fig-ink\" d=\"M410 180H450\"/>\n      <path class=\"fig-ink\" d=\"M450 160V200L490 180Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M490 180H515V255H444 l-4 -8 l-8 16 l-8 -16 l-8 16 l-8 -16 l-8 16 l-4 -8 H145V140\"/>\n      <circle class=\"fig-dot\" data-node=\"Vin\" data-node-color=\"blue\" cx=\"30\" cy=\"140\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"145\" cy=\"140\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"160\" cy=\"140\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"160\" cy=\"98\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"260\" cy=\"98\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"260\" cy=\"62\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"260\" cy=\"160\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"335\" cy=\"160\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"blue\" cx=\"430\" cy=\"180\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"red\" cx=\"515\" cy=\"180\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"red\" cx=\"545\" cy=\"26\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"30\" y=\"124\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"94\" y=\"124\" text-anchor=\"middle\" data-label-for=\"R1\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"210\" y=\"47\" text-anchor=\"middle\" data-label-for=\"R3\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"210\" y=\"126\" text-anchor=\"middle\" data-label-for=\"C1\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"296\" y=\"144\" text-anchor=\"middle\" data-label-for=\"R2\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"381\" y=\"96\" text-anchor=\"middle\" data-label-for=\"C2\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"420\" y=\"239\" text-anchor=\"middle\" data-label-for=\"R4\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"188\" y=\"145\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text fig-math\" x=\"188\" y=\"185\" text-anchor=\"middle\">+</text>\n      <text class=\"fig-text fig-math\" x=\"358\" y=\"165\" text-anchor=\"middle\">−</text>\n      <text class=\"fig-text fig-math\" x=\"358\" y=\"205\" text-anchor=\"middle\">+</text>\n      <text class=\"fig-text fig-math\" x=\"465\" y=\"184\" text-anchor=\"middle\" font-size=\"11\">−1</text>\n      <text class=\"fig-text fig-math\" x=\"432\" y=\"201\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"blue\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"523\" y=\"185\" data-node=\"X\" data-node-color=\"red\">X</text>\n      <text class=\"fig-text fig-math\" x=\"545\" y=\"13\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">R3·C1 손실 적분기, R2·C2 적분기, −1 반전단, R4 귀환 저항이 루프를 이루고 R1만 루프 밖 입력 경로에 있는 Tow-Thomas 회로</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "R1은 조건식에 없음",
+          "html": "\n      <p> $R_1$은 $V_{in}$을 첫 op amp의 − 입력으로 넣는 입력 저항이고 루프($R_3$·$C_1$ → $R_2$·$C_2$ → −1 → $R_4$) 밖에 있어요. 그래서 $\\omega_n$과 $Q$ 식에 $R_1$이 없고, $R_1=R_2=R_3$는 실제로는 $R_2=R_3$라는 제약만 남겨요.</p>\n      <p>$$R_1=R_2=R_3\\equiv R$$</p>\n      <p>$$C_1=C_2\\equiv C$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "Q 조건에서 R4 결정",
+          "html": "\n      <p> $C_1=C_2$이면 $1/Q$ 식의 용량비 $C_2/C_1$이 1이 되어, $Q$는 $R_3$가 $\\sqrt{R_2R_4}$의 몇 배인지로만 정해져요.</p>\n      <p>$$\\frac{1}{Q}=\\frac{\\sqrt{R_2R_4}}{R_3}=\\frac{\\sqrt{RR_4}}{R}=\\sqrt{\\frac{R_4}{R}}$$</p>\n      <p> 남은 자유 소자는 루프를 닫는 $R_4$뿐이라 $Q=5$를 $R_4$가 맡아요.</p>\n      <p>$$R_4=\\frac{R}{Q^2}=\\frac{R}{25}$$</p>\n      <p>검산: $R_4$까지 $R$로 같게 두면 $1/Q=1$, 즉 $Q=1$이라 $Q=5$를 만들 수 없어요.</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "ωn 조건에서 RC 결정",
+          "html": "\n      <p>$R_2R_4=R^2/Q^2$를 $\\omega_n$ 식에 넣으면 $RC$ 곱 하나만 정해져요.</p>\n      <p>$$\\omega_n=\\frac{1}{\\sqrt{R_2R_4C_1C_2}}=\\frac{1}{C\\sqrt{RR_4}}=\\frac{Q}{RC}$$</p>\n      <p>$$RC=\\frac{Q}{\\omega_n}=\\frac{5}{2\\pi\\times10^{7}\\ \\mathrm{s^{-1}}}\\approx79.58\\ \\mathrm{ns}$$</p>\n      <p>$R$과 $C$ 중 하나는 자유롭게 골라요. 예를 들어 $C=10\\ \\mathrm{pF}$로 고르면 $R\\approx7.96\\ \\mathrm{k\\Omega}$, $R_4\\approx318.31\\ \\Omega$예요.</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p><strong>가능해요.</strong> $R_1=R_2=R_3=R$, $C_1=C_2=C$로 두고 다음 두 조건을 맞추면 돼요.</p>\n      $$RC=\\frac{Q}{\\omega_n}\\approx79.58\\ \\mathrm{ns}$$\n      $$R_4=\\frac{R}{25}$$\n      <p>단, $R_4$는 $R$과 같을 수 없어요($R_4=R$이면 $Q=1$).</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "P15.31",
+      "explanation_id": "p11",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "C1=C2=0인 Tow-Thomas 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"C1=C2=0인 Tow-Thomas 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p11-fig-p11-tow-thomas-dc\" viewBox=\"0 -4 570 254\" role=\"img\" aria-label=\"입력 Vin이 R1을 거쳐 노드 N에 이어지고 N은 첫째 op amp A1의 − 입력이에요. A1의 + 입력은 접지예요. N에서 위로 올라간 선이 R3를 거쳐 A1의 출력 노드 Vout에, 더 위에서 R4를 거쳐 오른쪽 끝 노드 X에 이어져요. Vout은 R2를 거쳐 둘째 op amp A2의 − 입력에 들어가고 A2의 + 입력은 접지예요. A2의 출력 노드 Y는 −1 반전단을 거쳐 X가 되고, Y에서 아래로 내려간 선이 오른쪽 끝 출력 단자 VY로 나가요. C1과 C2는 0이라 지웠어요.\">\n      <path class=\"fig-ink\" d=\"M43 150H60l4 -8l8 16l8 -16l8 16l4 -8H150\"/>\n      <circle class=\"fig-ink\" cx=\"40\" cy=\"150\" r=\"3\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M110 150V40H294l4 -8l8 16l8 -16l8 16l4 -8H510V180\"/>\n      <path class=\"fig-ink\" d=\"M110 90H159l4 -8l8 16l8 -16l8 16l4 -8H240V165\"/>\n      <path class=\"fig-ink\" d=\"M150 130V200L210 165Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M150 180H135V200 M125 200H145 M129 205H141 M133 210H137\"/>\n      <path class=\"fig-ink\" d=\"M210 165H264l4 -8l8 16l8 -16l8 16l4 -8H340\"/>\n      <path class=\"fig-ink\" d=\"M340 145V215L400 180Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M340 195H328V215 M318 215H338 M322 220H334 M326 225H330\"/>\n      <path class=\"fig-ink\" d=\"M400 180H440 M485 180H510\"/>\n      <path class=\"fig-ink\" d=\"M440 155V205L485 180Z\" fill=\"none\"/>\n      <path class=\"fig-ink\" d=\"M420 180V235H545\"/>\n      <circle class=\"fig-ink\" cx=\"548\" cy=\"235\" r=\"3\" fill=\"none\"/>\n      <circle class=\"fig-dot\" data-node=\"N\" data-node-color=\"red\" cx=\"110\" cy=\"150\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" cx=\"110\" cy=\"90\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"240\" cy=\"165\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"red\" cx=\"420\" cy=\"180\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"blue\" cx=\"510\" cy=\"180\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"40\" y=\"134\" text-anchor=\"middle\" data-node=\"Vin\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"76\" y=\"120\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"119\" y=\"140\" data-node=\"N\" data-node-color=\"red\">N</text>\n      <text class=\"fig-text fig-math\" x=\"175\" y=\"63\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"310\" y=\"13\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"157\" y=\"155\">−</text>\n      <text class=\"fig-text fig-math\" x=\"157\" y=\"185\">+</text>\n      <text class=\"fig-text fig-math\" x=\"170\" y=\"170\">A<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"240\" y=\"192\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"280\" y=\"138\" text-anchor=\"middle\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"347\" y=\"170\">−</text>\n      <text class=\"fig-text fig-math\" x=\"347\" y=\"200\">+</text>\n      <text class=\"fig-text fig-math\" x=\"360\" y=\"185\">A<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"420\" y=\"166\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"red\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"447\" y=\"185\">−1</text>\n      <text class=\"fig-text fig-math\" x=\"519\" y=\"185\" data-node=\"X\" data-node-color=\"blue\">X</text>\n      <text class=\"fig-text fig-math\" x=\"548\" y=\"219\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">Y</tspan></text>\n      \n      \n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$C_1=C_2=0$이라 두 커패시터를 개방해 지운 회로</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "귀환 없는 A2와 Vout=0",
+          "html": "\n      <p> $C_2=0$이면 $R_2$를 받는 둘째 op amp $A_2$에는 자기 귀환이 없어요. 입력 전류가 0이라 $R_2$에도 전류가 없고, $A_2$의 − 입력 전압이 곧 $V_{out}$이에요.</p>\n      <p>$$V_Y=-A_2V_{out}$$</p>\n      <p>$Y$가 유한하므로 $A_2\\to\\infty$에서 $A_1$의 출력이 0으로 눌려요.</p>\n      <p>$$V_{out}=-\\frac{V_Y}{A_2}\\approx0$$</p>\n      <p>루프 전체는 부귀환(negative feedback)이에요. $V_{out}$이 오르면 $Y$는 내려가고 $X$는 올라 $R_4$로 N을 올리니, 반전 입력인 $A_1$이 $V_{out}$을 다시 내려요.</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "R3에 전류가 없음",
+          "html": "\n      <p> $R_3$의 한쪽은 $A_1$의 가상 접지(virtual ground) N, 다른 쪽은 $V_{out}\\approx0$이라 양단 전압이 0이에요.</p>\n      <p>$$I_{R3}=\\frac{V_{out}-V_N}{R_3}\\approx\\frac{0-0}{R_3}=0$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "N에서 R1과 R4의 반전 증폭기",
+          "html": "\n      <p> N에서 X까지 $A_1$, $A_2$, $-1$단을 차례로 지나면 $(-A_1)(-A_2)(-1)=-A_1A_2$인 큰 반전 증폭기 하나예요. 그래서 $R_1$이 입력 저항, $R_4$가 귀환 저항인 반전 증폭기(inverting amplifier)와 같고, $R_1$으로 들어온 전류가 모두 $R_4$로 나가요.</p>\n      <p>$$\\frac{V_{in}-0}{R_1}=\\frac{0-V_X}{R_4}$$</p>\n      <p>$$V_X=-\\frac{R_4}{R_1}V_{in}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "반전단으로 Y 복원",
+          "html": "\n      <p> $-1$ 반전단이 $Y$를 뒤집어 $X$를 만들므로 부호만 되돌리면 돼요.</p>\n      <p>$$V_Y=-V_X=\\frac{R_4}{R_1}V_{in}$$</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p>$$\\frac{V_Y}{V_{in}}=\\frac{R_4}{R_1}\\ [\\mathrm{V/V}]$$</p>\n      <p>$R_2$와 $R_3$에 전류가 흐르지 않아 이득에서 빠지고, $R_1$·$R_4$ 반전 증폭기의 $-R_4/R_1$을 $-1$단이 한 번 더 뒤집어 양의 $R_4/R_1$이 돼요.</p>\n      <p>검산: 저주파($s\\to0$)에서는 커패시터가 개방이라 $C_1=C_2=0$과 같고, 식 (15.114)에 $C_1=C_2=0$을 넣으면 $\\dfrac{R_3R_4/R_1}{R_3}=\\dfrac{R_4}{R_1}$로 같아요.</p>\n    "
+        }
+      ]
+    },
+    {
+      "id": "P15.33",
+      "explanation_id": "p12",
+      "subparts": [
+        "main"
+      ],
+      "steps": [
+        {
+          "subpart": "main",
+          "label": "노턴 등가로 바꾼 회로",
+          "html": "<figure class=\"figure circuit\" data-answer-step=\"노턴 등가로 바꾼 회로\" data-answer-subpart=\"main\">\n    <svg id=\"p12-fig-p12-norton\" viewBox=\"0 0 585 245\" role=\"img\" aria-label=\"입력 전류원 I_in이 접지에서 첫 op amp의 반전 입력 노드로 전류를 넣고, 같은 노드와 접지 사이에 R1이 병렬로 걸려요. 반전 입력 노드와 V_out 사이에 R3와 C1이 병렬로 있고, V_out은 R2를 거쳐 C2 적분기의 반전 입력으로 가서 출력 Y가 돼요. Y는 -1 증폭기를 거쳐 X가 되고, X는 R4를 거쳐 첫 op amp의 반전 입력 노드로 돌아와요. Y에서 아래로 내려온 도선이 맨 오른쪽의 출력 단자 V_Y로 이어져요. 두 op amp의 비반전 입력은 접지예요.\">\n      <path class=\"fig-ink\" d=\"M40 160 V150 H180\"/>\n      <path class=\"fig-ink\" d=\"M430 182 V232 H565\"/>\n      <circle class=\"fig-ink\" cx=\"40\" cy=\"172\" r=\"12\"/>\n      <path class=\"fig-ink\" d=\"M40 178 V164 M35 169 L40 164 L45 169\"/>\n      <path class=\"fig-ink\" d=\"M40 184 V200 M30 200 H50 M34 205 H46 M38 210 H42\"/>\n      <path class=\"fig-danger\" d=\"M100 150 V158 l6 4 -12 6 12 6 -12 6 12 6 -6 4 V200\"/>\n      <path class=\"fig-ink\" d=\"M90 200 H110 M94 205 H106 M98 210 H102\"/>\n      <path class=\"fig-ink\" d=\"M150 150 V36 H310 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l4 -6 H515 V182\"/>\n      <path class=\"fig-ink\" d=\"M150 72 H181 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l4 -6 H260 V166\"/>\n      <path class=\"fig-ink\" d=\"M150 118 H200 M210 118 H260 M200 110 V126 M210 110 V126\"/>\n      <polygon class=\"fig-ink\" points=\"180,136 180,196 232,166\"/>\n      <path class=\"fig-ink\" d=\"M180 182 H170 V200 M160 200 H180 M164 205 H176 M168 210 H172\"/>\n      <path class=\"fig-ink\" d=\"M232 166 H276 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l4 -6 H360\"/>\n      <path class=\"fig-ink\" d=\"M340 166 V124 H380 M390 124 H430 V182 M380 116 V132 M390 116 V132\"/>\n      <polygon class=\"fig-ink\" points=\"360,152 360,212 412,182\"/>\n      <path class=\"fig-ink\" d=\"M360 198 H350 V212 M340 212 H360 M344 217 H356 M348 222 H352\"/>\n      <path class=\"fig-ink\" d=\"M412 182 H450 M488 182 H515\"/>\n      <polygon class=\"fig-ink\" points=\"450,162 450,202 488,182\"/>\n      <circle class=\"fig-dot\" cx=\"100\" cy=\"150\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"150\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"118\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"150\" cy=\"72\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"260\" cy=\"118\" r=\"3\"/>\n      <circle class=\"fig-dot\" cx=\"340\" cy=\"166\" r=\"3\"/>\n      <circle class=\"fig-dot\" data-node=\"Vout\" data-node-color=\"blue\" cx=\"260\" cy=\"166\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"red\" cx=\"430\" cy=\"182\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"X\" data-node-color=\"blue\" cx=\"515\" cy=\"182\" r=\"3.5\"/>\n      <circle class=\"fig-dot\" data-node=\"Y\" data-node-color=\"red\" cx=\"565\" cy=\"232\" r=\"3.5\"/>\n      <text class=\"fig-text fig-math\" x=\"57\" y=\"177\" data-label-for=\"Iin\">I<tspan baseline-shift=\"sub\" font-size=\"78%\">in</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"112\" y=\"180\" data-label-for=\"R1\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"334\" y=\"22\" text-anchor=\"middle\" data-label-for=\"R4\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">4</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"205\" y=\"58\" text-anchor=\"middle\" data-label-for=\"R3\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">3</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"205\" y=\"100\" text-anchor=\"middle\" data-label-for=\"C1\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">1</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"300\" y=\"152\" text-anchor=\"middle\" data-label-for=\"R2\">R<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"385\" y=\"108\" text-anchor=\"middle\" data-label-for=\"C2\">C<tspan baseline-shift=\"sub\" font-size=\"78%\">2</tspan></text>\n      <text class=\"fig-text\" x=\"185\" y=\"155\" font-size=\"12\">−</text>\n      <text class=\"fig-text\" x=\"185\" y=\"187\" font-size=\"12\">+</text>\n      <text class=\"fig-text\" x=\"365\" y=\"171\" font-size=\"12\">−</text>\n      <text class=\"fig-text\" x=\"365\" y=\"203\" font-size=\"12\">+</text>\n      <text class=\"fig-text\" x=\"454\" y=\"187\" font-size=\"12\">−1</text>\n      <text class=\"fig-text fig-math\" x=\"260\" y=\"190\" text-anchor=\"middle\" data-node=\"Vout\" data-node-color=\"blue\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">out</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"421\" y=\"207\" text-anchor=\"end\" data-node=\"Y\" data-node-color=\"red\">Y</text>\n      <text class=\"fig-text fig-math\" x=\"565\" y=\"220\" text-anchor=\"middle\" data-node=\"Y\" data-node-color=\"red\">V<tspan baseline-shift=\"sub\" font-size=\"78%\">Y</tspan></text>\n      <text class=\"fig-text fig-math\" x=\"523\" y=\"187\" data-node=\"X\" data-node-color=\"blue\">X</text>\n      \n      \n    </svg>\n    <figcaption class=\"circuit-state\">$V_{in}$과 직렬 $R_1$을 노턴 등가로 바꾼 회로</figcaption>\n  </figure>"
+        },
+        {
+          "subpart": "main",
+          "label": "입력의 노턴 변환",
+          "html": "\n      <p> $V_{in}$과 직렬 $R_1$을 노턴 등가(Norton equivalent)로 바꾸면 전류원 $I_{in}$과 병렬 $R_1$이 돼요.</p>\n      <p>$$I_{in}=\\frac{V_{in}}{R_1}$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "가상 접지에 걸린 병렬 R1",
+          "html": "\n      <p> 병렬 $R_1$은 첫 op amp의 반전 입력(가상 접지, $V_-=0$)과 접지 사이에 걸려 양단 전압이 0이에요. 전류가 흐르지 않으니 회로에서 지워져요. 이 노드가 가상 접지가 아니었다면 $R_1$이 노드를 로딩해 극점이 바뀌었을 거예요.</p>\n      <p>$$I_{R_1}=\\frac{V_-}{R_1}=0$$</p>\n    "
+        },
+        {
+          "subpart": "main",
+          "label": "전류 입력 기준 전달함수",
+          "html": "\n      <p>반전 입력 노드로 들어오는 전류는 $I_{in}$ 하나이고, 나가는 전류는 $R_4$와 $R_3\\parallel C_1$ 가지예요. 적분기와 반전기에서 $V_{out}=-sR_2C_2V_Y$, $V_X=-V_Y$를 대입해요.</p>\n      <p>$$I_{in}=\\frac{V_Y}{R_4}+sR_2C_2V_Y\\left(sC_1+\\frac{1}{R_3}\\right)$$</p>\n      <p>$$\\frac{V_Y}{I_{in}}=\\frac{R_3R_4}{R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3}$$</p>\n      <p>분모는 $R_2,R_3,R_4,C_1,C_2$만으로 정해지고 $R_1$이 없어요.</p>\n      <p>$$\\omega_0=\\frac{1}{\\sqrt{R_2R_4C_1C_2}}$$</p>\n      <p>$$Q=R_3\\sqrt{\\frac{C_1}{R_2R_4C_2}}$$</p>\n    "
+        }
+      ],
+      "answers": [
+        {
+          "subpart": "main",
+          "html": "\n      <p>$R_1$은 주입 전류의 크기만 $1/R_1$배로 정하는 앞단 인자예요.</p>\n      <p>$$\\frac{V_Y}{V_{in}}=\\frac{1}{R_1}\\cdot\\frac{V_Y}{I_{in}}$$</p>\n      <p>$$\\left.\\frac{V_Y}{V_{in}}\\right|_{s=0}=\\frac{R_4}{R_1}$$</p>\n      <p>∴ $R_1$을 바꾸면 저주파 이득 $R_4/R_1$만 달라지고, $\\omega_0$·$Q$를 정하는 나머지 망은 $R_1$을 보지 못하므로 주파수 응답의 모양은 그대로예요.</p>\n    "
+        }
+      ]
+    }
+  ],
+  "assets": {}
+}

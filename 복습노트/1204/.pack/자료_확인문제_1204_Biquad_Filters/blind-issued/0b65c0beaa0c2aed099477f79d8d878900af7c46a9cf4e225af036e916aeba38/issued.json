@@ -1,0 +1,262 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "title": "이득 단을 단 SK의 분모 계수",
+      "format": "short",
+      "stem_html": "<p>그림은 Sallen-Key 저역 통과 필터의 버퍼를 비반전 증폭기로 바꾼 회로예요. $R_3$는 출력과 (−) 입력 사이, $R_4$는 (−) 입력과 접지 사이 저항이고 op amp는 이상적이에요.</p><p>$R_1=20\\ \\mathrm{k\\Omega}$, $R_2=10\\ \\mathrm{k\\Omega}$, $C_1=1\\ \\mathrm{nF}$, $C_2=2\\ \\mathrm{nF}$, $R_3=6\\ \\mathrm{k\\Omega}$, $R_4=10\\ \\mathrm{k\\Omega}$이에요. 전달함수를 $\\frac{V_{out}}{V_{in}}=\\frac{K}{as^2+bs+1}$ 꼴로 쓸 때 $b$는 몇 μs인가요?</p><p>μs 단위의 숫자만 입력해요.</p>",
+      "figure_svg": "<svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"통과대역 이득 Sallen-Key 저역 통과 회로. V_in에서 R1, R2가 직렬로 노드 Y와 X를 잇고, C1은 Y에서 출력 V_out으로 되돌아가며, C2는 X와 접지 사이에 있어요. X는 op amp의 + 입력이고, R3는 출력과 − 입력 사이, R4는 − 입력과 접지 사이에 있어요.\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 80H60 M100 80H160 M200 80H280 M140 80V30H250 M258 30H390V170H340 M300 170H262 M340 95H404\" /><rect x=\"60\" y=\"72\" width=\"40\" height=\"16\" /><rect x=\"160\" y=\"72\" width=\"40\" height=\"16\" /><rect x=\"300\" y=\"162\" width=\"40\" height=\"16\" /><rect x=\"254\" y=\"184\" width=\"16\" height=\"30\" /><path d=\"M250 18V42 M258 18V42\" /><path d=\"M240 80V118 M228 118H252 M228 126H252 M240 126V150 M228 150H252 M233 155H247 M237 160H243\" /><path d=\"M280 62V128L340 95Z\" /><path d=\"M280 110H262V184 M262 214V222 M250 222H274 M255 227H269 M259 232H265\" /></g><g fill=\"currentColor\"><circle cx=\"40\" cy=\"80\" r=\"4\" /><circle cx=\"140\" cy=\"80\" r=\"4\" /><circle cx=\"240\" cy=\"80\" r=\"4\" /><circle cx=\"390\" cy=\"95\" r=\"4\" /><circle cx=\"262\" cy=\"170\" r=\"4\" /><circle cx=\"408\" cy=\"95\" r=\"4\" /></g><g fill=\"currentColor\" font-size=\"15\" text-anchor=\"middle\"><text x=\"26\" y=\"64\">V<tspan font-size=\"11\" dy=\"4\">in</tspan></text><text x=\"80\" y=\"64\">R<tspan font-size=\"11\" dy=\"4\">1</tspan></text><text x=\"180\" y=\"64\">R<tspan font-size=\"11\" dy=\"4\">2</tspan></text><text x=\"254\" y=\"12\">C<tspan font-size=\"11\" dy=\"4\">1</tspan></text><text x=\"216\" y=\"128\">C<tspan font-size=\"11\" dy=\"4\">2</tspan></text><text x=\"320\" y=\"156\">R<tspan font-size=\"11\" dy=\"4\">3</tspan></text><text x=\"290\" y=\"204\">R<tspan font-size=\"11\" dy=\"4\">4</tspan></text><text x=\"412\" y=\"80\">V<tspan font-size=\"11\" dy=\"4\">out</tspan></text><text x=\"152\" y=\"100\">Y</text><text x=\"228\" y=\"70\">X</text><text x=\"290\" y=\"85\" font-size=\"16\">+</text><text x=\"290\" y=\"115\" font-size=\"16\">−</text></g></svg>"
+    },
+    {
+      "id": "q2",
+      "title": "발진 경계에 놓이는 이득",
+      "format": "short",
+      "stem_html": "<p>통과대역 이득 $K=1+\\frac{R_3}{R_4}$를 갖는 Sallen-Key 저역 통과 필터의 분모는 $R_1R_2C_1C_2s^2+\\left[(R_1+R_2)C_2+(1-K)R_1C_1\\right]s+1$이에요.</p><p>$R_1=10\\ \\mathrm{k\\Omega}$, $R_2=20\\ \\mathrm{k\\Omega}$, $C_1=2\\ \\mathrm{nF}$, $C_2=1\\ \\mathrm{nF}$일 때, 극점이 $j\\omega$ 축 위에 놓이는 $K$는 얼마인가요?</p><p>숫자만 입력해요(단위 V/V는 쓰지 않아요).</p>"
+    },
+    {
+      "id": "q3",
+      "title": "적분기를 고르는 까닭",
+      "format": "mcq",
+      "stem_html": "<p>2차 고역 통과 전달함수 $\\frac{V_{out}}{V_{in}}=\\frac{\\alpha s^2}{s^2+\\frac{\\omega_n}{Q}s+\\omega_n^2}$의 양변을 $s^2$로 나눠 $V_{out}=\\alpha V_{in}-\\frac{\\omega_n}{Q}\\frac{1}{s}V_{out}-\\frac{\\omega_n^2}{s^2}V_{out}$로 바꿨어요.</p><p>수업에서 2차 필터를 미분기가 아니라 이 식처럼 적분기로 구현하는 이유로 든 것은 무엇인가요?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "미분기로는 2차 전달함수를 아예 만들 수 없어요."
+        },
+        {
+          "id": "B",
+          "text": "적분기의 이득은 주파수에 비례해 커져서 통과대역 이득을 쉽게 얻어요."
+        },
+        {
+          "id": "C",
+          "text": "적분기는 op amp 없이 $R$과 $C$만으로 만들 수 있어 전력이 들지 않아요."
+        },
+        {
+          "id": "D",
+          "text": "미분기는 이득이 $s$에 비례해 주파수가 높을수록 커지므로 고주파 노이즈를 증폭해요."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "가산기 단자를 고르는 기준",
+      "format": "mcq",
+      "stem_html": "<p>블록도의 두 적분기를 op amp 반전 적분기로, 덧셈을 op amp 가산기로 옮겼어요. 가산기 출력 $V_{out}$이 첫 적분기로, 첫 적분기 출력 X가 둘째 적분기로 들어가요.</p><p>X는 가산기의 (+) 단자로, 둘째 적분기 출력 Y는 (−) 단자로 들어가요. Y만 (−) 단자로 넣는 이유로 옳은 것은?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "반전 적분기를 한 번 지난 X는 − 부호, 두 번 지난 Y는 + 부호예요. 둘 다 빼는 항이 되려면 Y만 반전 입력으로 넣어야 해요."
+        },
+        {
+          "id": "B",
+          "text": "Y는 두 번 적분해 크기가 작으니 반전 증폭으로 키우려고요."
+        },
+        {
+          "id": "C",
+          "text": "X와 Y는 부호가 같아서 어느 단자에 넣든 같고, 배선 편의로 나눈 거예요."
+        },
+        {
+          "id": "D",
+          "text": "블록도에서 셋째 항만 빼는 항이고 둘째 항은 더하는 항이라서요."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "첫 적분기 출력의 계수",
+      "format": "short",
+      "stem_html": "<p>KHN 바이쿼드에서 가산기 출력 $V_{out}$이 $R_1$을 지나 첫 반전 적분기(귀환 $C_1$)로 들어가 노드 X가 되고, X가 $R_2$를 지나 둘째 반전 적분기(귀환 $C_2$)로 들어가 노드 Y가 돼요. 두 적분기의 (+) 단자는 접지예요.</p><p>$R_1C_1=0.25\\ \\mathrm{ms}$, $R_2C_2=2\\ \\mathrm{ms}$일 때 $V_X=\\frac{c}{s}V_{out}$로 쓰면 $c$는 얼마인가요?</p><p>단위 $\\mathrm{s^{-1}}$은 빼고 부호를 포함한 숫자만 입력해요.</p>"
+    },
+    {
+      "id": "q6",
+      "title": "V_X가 받는 몫",
+      "format": "short",
+      "stem_html": "<p>그림은 KHN의 가산기만 떼어 낸 회로예요. $V_Y$는 $R_3$를 지나 (−) 단자로, $V_{in}$은 $R_4$, $V_X$는 $R_5$를 지나 (+) 단자로 들어가고, 귀환 저항은 $R_6$이에요. op amp는 이상적이에요.</p><p>$R_3=10\\ \\mathrm{k\\Omega}$, $R_6=20\\ \\mathrm{k\\Omega}$, $R_4=10\\ \\mathrm{k\\Omega}$, $R_5=40\\ \\mathrm{k\\Omega}$일 때 출력을 $V_{out}=aV_{in}+bV_X+cV_Y$로 쓰면 $b$는 얼마인가요?</p><p>숫자만 입력해요.</p>",
+      "figure_svg": "<svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"KHN 가산기. V_Y는 R3를 지나 op amp의 − 단자로, V_in은 R4를, V_X는 R5를 지나 + 단자로 들어가고, 출력 V_out에서 − 단자로 R6가 귀환해요.\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 75H80 M130 75H230 M200 75V30H235 M285 30H350V100 M310 100H368\" /><path d=\"M54 125H80 M130 125H230 M54 175H80 M130 175H170V125\" /><rect x=\"80\" y=\"67\" width=\"50\" height=\"16\" /><rect x=\"80\" y=\"117\" width=\"50\" height=\"16\" /><rect x=\"80\" y=\"167\" width=\"50\" height=\"16\" /><rect x=\"235\" y=\"22\" width=\"50\" height=\"16\" /><path d=\"M230 60V140L310 100Z\" /></g><g fill=\"currentColor\"><circle cx=\"50\" cy=\"75\" r=\"4\" /><circle cx=\"50\" cy=\"125\" r=\"4\" /><circle cx=\"50\" cy=\"175\" r=\"4\" /><circle cx=\"200\" cy=\"75\" r=\"4\" /><circle cx=\"170\" cy=\"125\" r=\"4\" /><circle cx=\"350\" cy=\"100\" r=\"4\" /><circle cx=\"372\" cy=\"100\" r=\"4\" /></g><g fill=\"currentColor\" font-size=\"15\" text-anchor=\"middle\"><text x=\"24\" y=\"80\">V<tspan font-size=\"11\" dy=\"4\">Y</tspan></text><text x=\"24\" y=\"130\">V<tspan font-size=\"11\" dy=\"4\">in</tspan></text><text x=\"24\" y=\"180\">V<tspan font-size=\"11\" dy=\"4\">X</tspan></text><text x=\"105\" y=\"60\">R<tspan font-size=\"11\" dy=\"4\">3</tspan></text><text x=\"105\" y=\"110\">R<tspan font-size=\"11\" dy=\"4\">4</tspan></text><text x=\"105\" y=\"160\">R<tspan font-size=\"11\" dy=\"4\">5</tspan></text><text x=\"260\" y=\"15\">R<tspan font-size=\"11\" dy=\"4\">6</tspan></text><text x=\"372\" y=\"86\">V<tspan font-size=\"11\" dy=\"4\">out</tspan></text><text x=\"241\" y=\"80\" font-size=\"16\">−</text><text x=\"241\" y=\"130\" font-size=\"16\">+</text></g></svg>"
+    },
+    {
+      "id": "q7",
+      "title": "한 입력만 켰을 때 반전 단자",
+      "format": "mcq",
+      "stem_html": "<p>KHN 가산기($V_Y$는 $R_3$를 지나 (−) 단자로, $V_{in}$은 $R_4$, $V_X$는 $R_5$를 지나 (+) 단자로, 귀환 저항 $R_6$)를 중첩의 원리로 풀어요.</p><p>$V_X=V_Y=0$으로 두고 $V_{in}$만 켰을 때, op amp의 (−) 단자 전압은 얼마인가요? op amp는 이상적이에요.</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "0 V예요. $V_Y=0$이라 (−) 단자가 접지되기 때문이에요."
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{R_4}{R_4+R_5}V_{in}$이에요."
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{R_5}{R_4+R_5}V_{in}$이에요."
+        },
+        {
+          "id": "D",
+          "text": "$\\left(1+\\frac{R_6}{R_3}\\right)\\frac{R_5}{R_4+R_5}V_{in}$이에요."
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Q만 옮기는 손잡이",
+      "format": "mcq",
+      "stem_html": "<p>KHN 바이쿼드(가산기 입력 저항 $R_3$·$R_4$·$R_5$, 귀환 $R_6$, 적분기 $R_1C_1$·$R_2C_2$)에서 다른 값은 그대로 두고 하나만 바꿔, 고유 주파수 $\\omega_n$은 그대로 둔 채 $Q$만 바꾸려고 해요.</p><p>무엇을 바꾸면 되나요?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "$R_6/R_3$ 비를 바꿔요."
+        },
+        {
+          "id": "B",
+          "text": "$R_4$와 $R_5$의 비를 바꿔요."
+        },
+        {
+          "id": "C",
+          "text": "$C_1$을 바꿔요."
+        },
+        {
+          "id": "D",
+          "text": "$R_1$과 $R_2$를 같은 비율로 함께 키워요."
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "목표 Q를 맞추는 저항 비",
+      "format": "short",
+      "stem_html": "<p>KHN 바이쿼드에서 $R_6=4R_3$, $R_1C_1=R_2C_2$로 정했어요. 수업에서 정리한 계수 대응을 써서 $Q=2$가 되게 하려면 $R_5/R_4$는 얼마여야 하나요?</p><p>숫자만 입력해요.</p>"
+    },
+    {
+      "id": "q10",
+      "title": "대역 통과를 뽑는 노드",
+      "format": "mcq",
+      "stem_html": "<p>KHN 바이쿼드에는 가산기 출력 $V_{out}$, 첫 반전 적분기 출력 X, 둘째 반전 적분기 출력 Y가 있어요.</p><p>이 회로에서 대역 통과 응답을 얻으려면 어느 노드를 출력으로 쓰나요?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "가산기 출력 $V_{out}$이에요."
+        },
+        {
+          "id": "B",
+          "text": "둘째 적분기 출력 Y예요."
+        },
+        {
+          "id": "C",
+          "text": "첫 적분기 출력 X예요."
+        },
+        {
+          "id": "D",
+          "text": "세 노드의 분모가 같으니 어느 노드든 응답 종류가 같아요."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "Tow-Thomas에 반전기를 넣는 까닭",
+      "format": "mcq",
+      "stem_html": "<p>Tow-Thomas 바이쿼드는 KHN의 가산기와 첫 적분기를 귀환 $R_3\\parallel C_1$을 단 op amp 하나로 합쳐요. 그 출력이 둘째 반전 적분기를 지나 Y가 되고, Y가 같은 저항 두 개로 만든 −1 반전기를 지나 X가 되어 $R_4$로 첫 op amp에 되돌아가요.</p><p>이 −1 반전기를 넣는 이유로 옳은 것은?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "가산기와 첫 적분기를 합치면서 되돌림 경로의 반전이 한 번 줄어, 되돌아가는 신호의 부호를 KHN처럼 +로 맞추려고요."
+        },
+        {
+          "id": "B",
+          "text": "통과대역 이득을 키우려고 넣는 증폭 단이에요."
+        },
+        {
+          "id": "C",
+          "text": "사라진 고역 통과 출력을 되살리려고 넣어요."
+        },
+        {
+          "id": "D",
+          "text": "반전기가 없으면 첫 op amp의 (−) 단자에 직류 경로가 없어서 넣어요."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "title": "Tow-Thomas에 없는 출력",
+      "format": "mcq",
+      "stem_html": "<p>Tow-Thomas 바이쿼드는 첫 op amp 출력과 둘째 적분기 출력 Y에서 각각 필터 응답을 얻지만, KHN과 달리 고역 통과 출력은 얻지 못해요.</p><p>그 이유로 옳은 것은?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "귀환 $R_3\\parallel C_1$의 $R_3$가 고주파 신호를 막기 때문이에요."
+        },
+        {
+          "id": "B",
+          "text": "−1 반전기가 고역 통과 성분을 상쇄하기 때문이에요."
+        },
+        {
+          "id": "C",
+          "text": "op amp 수가 줄어 대역폭이 모자라기 때문이에요."
+        },
+        {
+          "id": "D",
+          "text": "가산기와 첫 적분기가 op amp 하나로 합쳐져, 적분 전 신호가 나오던 가산기 출력 노드가 없어졌기 때문이에요."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "title": "고유 주파수에서 대역 통과 크기",
+      "format": "short",
+      "stem_html": "<p>Tow-Thomas 첫 op amp 출력의 전달함수는 $\\frac{V_{out}}{V_{in}}=-\\frac{R_2R_3R_4C_2s}{R_1R_2R_3R_4C_1C_2s^2+R_1R_2R_4C_2s+R_1R_3}$이고, $\\omega_n=\\frac{1}{\\sqrt{R_2R_4C_1C_2}}$이에요.</p><p>$R_1=10\\ \\mathrm{k\\Omega}$, $R_2=R_4=20\\ \\mathrm{k\\Omega}$, $R_3=50\\ \\mathrm{k\\Omega}$, $C_1=C_2=1\\ \\mathrm{nF}$일 때 $s=j\\omega_n$에서 $\\left|\\frac{V_{out}}{V_{in}}\\right|$은 얼마인가요?</p><p>V/V 단위의 숫자만 입력해요.</p>"
+    },
+    {
+      "id": "q14",
+      "title": "고유 주파수를 올린 뒤 Q 되돌리기",
+      "format": "short",
+      "stem_html": "<p>Tow-Thomas 바이쿼드에서 $\\omega_n=\\frac{1}{\\sqrt{R_2R_4C_1C_2}}$, $\\frac{1}{Q}=\\frac{1}{R_3}\\sqrt{\\frac{R_2R_4C_2}{C_1}}$이에요.</p><p>$R_2$를 원래의 $\\frac14$로 줄여 $\\omega_n$을 2배로 올렸어요. 다른 소자는 그대로 두고 $R_3$만 바꿔 $Q$를 처음 값으로 되돌리려면 $R_3$를 원래의 몇 배로 해야 하나요?</p><p>배수를 소수로 입력해요.</p>"
+    },
+    {
+      "id": "q15",
+      "title": "싱글엔디드 Tow-Thomas의 op amp 수",
+      "format": "mcq",
+      "stem_html": "<p>Tow-Thomas 바이쿼드를 싱글엔디드 회로로 만들 때 필요한 op amp 수와 그 이유로 옳은 것은?</p>",
+      "options": [
+        {
+          "id": "A",
+          "text": "2개예요. 가산기와 첫 적분기를 하나로 합쳤기 때문이에요."
+        },
+        {
+          "id": "B",
+          "text": "3개예요. 가산기는 없앴지만 부호를 맞출 −1 반전기가 하나 더 필요해요."
+        },
+        {
+          "id": "C",
+          "text": "1개예요. 손실 적분기 하나가 더하기와 두 번의 적분을 모두 해요."
+        },
+        {
+          "id": "D",
+          "text": "4개예요. KHN의 op amp 세 개에 반전기가 더해져요."
+        }
+      ]
+    }
+  ],
+  "items": {
+    "q1": "e613e419b2cbb19ccd101d1c5b766b5c8c79b9b0f5c735f450b49ec0ea6aeb9b",
+    "q2": "20ca4a9ae9a50578d72f3f9b5f3c5fb155dded098ceb99fa7ef0f2f6f300d57c",
+    "q3": "61e0bab874025a5b52520cd54d65bcb17f4a8d488745d6cebf69396fe89eb123",
+    "q4": "68676988ec93ef33068a5ea9dc515de3e81e1635baa8e9dcafbfaecb109581d0",
+    "q5": "4558b8b6f663628e7328622a4f556dd3d66b6c8a134f41a1eff2fa7915ebc717",
+    "q6": "d8107a4608c50cb38ad7d4267b65a63f8a133c905a2604bf56016d5345eac94b",
+    "q7": "0a931650a1dcbb5dbbf5ad4a1860f2a03fcaa3e88f0bc75b0d78b31b6b7195b8",
+    "q8": "824342c280b6955872ff631e05f40a91914f08ec53eb792181e168e793fa2b67",
+    "q9": "4c43388a1f31b8431a53bbbd6f1af1848a153eab9ec01feea90c631008f11477",
+    "q10": "f753f8c799d35e6973f5ff4c50f4de7c4b55611684af8918368ce0f5510d9c76",
+    "q11": "146ecacaa3ae68841426c8cb6dff3e1eb8a2d82e5c9113daf58f33cb7d4ce082",
+    "q12": "b3fe8cd8f50d2df79f33a50a8df07c5abcbb0b8c47ca4f2c1c2e8ca09e583fc1",
+    "q13": "ee74f666986e08a45003c08d94991836a2aebf989d2e6dff06c859347322f469",
+    "q14": "54bc771df8b242e11a3c12e2a6318daeb9f74e96f1b1135926a1a7747bd8bbc2",
+    "q15": "c5d81a7d2ef249d954dd638c6577e8a1a41b1ecfa7e1b3f955e4b0bafabaf68a"
+  },
+  "files": {
+    "q1.svg": "7b49e9594c2a6d0eda2c8e281679c1f3a0cafd208171098c57838303ddb35428",
+    "q6.svg": "7452481402dede3237674c5479219687dd4bbbadd57efa628fb7e63c25aa10b5",
+    "문제.md": "dd0ad8c3cb777d63bd63684b8a7456a628a338f9438c647d95ad75ef1a997043"
+  }
+}

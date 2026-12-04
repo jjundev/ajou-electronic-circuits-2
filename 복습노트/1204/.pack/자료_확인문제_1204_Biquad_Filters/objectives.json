@@ -1,0 +1,106 @@
+{
+  "range": "1204",
+  "slug": "Biquad_Filters",
+  "objectives": [
+    {
+      "id": "o1",
+      "topic_id": "s0-sk-gain",
+      "concept": "SK 버퍼를 R3·R4 비반전 증폭기로 바꾸면 통과대역 이득 K=1+R3/R4가 생기고 분모 s 계수에 (1−K)R1C1 항이 붙음",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s25",
+        "stt": "Part 01 L23–Part 02 L51 통과대역 이득 SK 절: '이득이 1보다 큰 이득이 아니죠'(Part 01, L23)로 R3·R4 추가, 가상 단락으로 K 유도, '앞은 필터 역할을 하고 요거는 증폭기로'(Part 02, L240)"
+      }
+    },
+    {
+      "id": "o2",
+      "topic_id": "s0-sk-q",
+      "concept": "K를 키우면 ωn은 그대로이고 s 계수만 줄어 Q가 커지며, s 계수가 0 이하가 되는 K부터 발진",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s25",
+        "stt": "Part 01 L47–L51·Part 02 L230–L244: K가 너무 크면 s 계수가 0이 되어 극점이 jω 축, 더 커지면 우반면으로 가 발진, 슬라이드 ★ 생각해 볼 질문"
+      }
+    },
+    {
+      "id": "o3",
+      "topic_id": "s1-biquad-idea",
+      "concept": "2차 전달함수를 s²로 나눠 출력=입력×α+출력의 한 번·두 번 적분으로 바꾸고, 미분기 대신 적분기를 쓰는 이유",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s26",
+        "stt": "Part 03 L248–Part 04 L278 적분기 기반 바이쿼드 절: '고주파 노이즈가 증폭이 되기 때문에 미분기로서 회로를 잘 구현하지 않아요'(Part 03, L252)와 블록도 피드백 루프"
+      }
+    },
+    {
+      "id": "o4",
+      "topic_id": "s1-realization",
+      "concept": "반전 적분기 두 개의 부호(X는 −, Y는 +)와 그래서 Y만 가산기 (−) 단자로 들어가는 연결",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s27",
+        "stt": "Part 04 L280–Part 05 L310 회로 구현 절: 셋째 신호만 다른 단자로 들어가는 이유는 부호가 반대(Part 04, L284), 적분기 식은 가상 접지 전류 같음에서(Part 05, L308)"
+      }
+    },
+    {
+      "id": "o5",
+      "topic_id": "s2-khn-superposition",
+      "concept": "KHN 가산기를 입력 하나씩 켜는 중첩으로 풀기: (+) 입력은 분압×비반전 이득, V_Y는 반전 이득",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s28",
+        "stt": "Part 05 L312–Part 07 L372 KHN 가산기 절: V_in만 켤 때 '여기 그라운드가 아니죠'(Part 05, L320), 비반전 이득 1+R6/R3 유도(Part 06, L336–L340)"
+      }
+    },
+    {
+      "id": "o6",
+      "topic_id": "s2-khn-coeff",
+      "concept": "KHN 계수 맞추기: ωn은 R3·R6·R1R2C1C2, Q는 R4/R5 비로 따로 정하고 ωn/Q 식에 (1+R6/R3) 인수를 붙임",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s29",
+        "stt": "Part 07 L374–Part 08 L406 계수 대응 절: 교재 식에 (1+R6/R3)가 빠진 오식 지적(Part 07, L382), ωn과 Q 독립 설계(Part 08, L402–L406)"
+      }
+    },
+    {
+      "id": "o7",
+      "topic_id": "s2-khn-outputs",
+      "concept": "KHN의 세 노드 출력: 가산기 출력 HPF, 한 번 적분한 X는 BPF, 두 번 적분한 Y는 LPF (분모 공통)",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s30",
+        "stt": "Part 09 L410–Part 10 L448 KHN 다기능성 절: '요게 사실 이 필터의 가장 큰 장점'(Part 09, L418), op amp 세 개로 전력 세 배(Part 09, L422)"
+      }
+    },
+    {
+      "id": "o8",
+      "topic_id": "s3-tt-structure",
+      "concept": "Tow-Thomas는 R3∥C1 귀환으로 가산기와 첫 적분기를 합치고, 줄어든 반전 한 번을 −1 반전기로 보충",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s31",
+        "stt": "Part 10 L450–Part 11 L488 Tow-Thomas 구조 절: op amp를 적게 쓰려 가산기와 첫 적분기를 합침(Part 10, L450), 한 번 더 인버전 필요(Part 11, L478–L486)"
+      }
+    },
+    {
+      "id": "o9",
+      "topic_id": "s3-tt-transfer",
+      "concept": "Tow-Thomas 첫 op amp 출력은 BPF, 한 번 더 적분한 Y는 LPF이고 HPF 출력은 없음",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s32–s33",
+        "stt": "Part 12 L492–Part 13 L530 Tow-Thomas 전달함수 절: 역수를 취해 대역 통과 식, 둘째 적분기 이득을 곱해 저역 통과, '하이패스 필터는 얻을 수 없죠'"
+      }
+    },
+    {
+      "id": "o10",
+      "topic_id": "s3-tt-design",
+      "concept": "Tow-Thomas에서 ωn은 R2·R4, Q는 R3로 맞추고, 싱글엔디드 3개·차동 구조 2개의 op amp 수",
+      "source": {
+        "date": "1204",
+        "slide": "L07 s32, s34",
+        "stt": "Part 13 L532–L544: 반전기 때문에 인버팅 앰프가 하나 필요(L532), 차동 구조로 op amp 하나 줄임(L534), ωn과 Q를 컴포넌트와 매칭(L536), 차동 구조는 집적회로에 유리(L544)"
+      }
+    }
+  ]
+}

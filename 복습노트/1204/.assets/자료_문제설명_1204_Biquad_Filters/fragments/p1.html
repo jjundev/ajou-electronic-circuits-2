@@ -1,0 +1,82 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="이득 K를 갖는 Sallen-Key 회로" data-answer-subpart="main">
+    <svg id="fig-p1-sallen-key-gain" viewBox="0 0 520 285" role="img" aria-label="입력 전압원 Vin에서 R1을 거쳐 노드 Y, 다시 R2를 거쳐 노드 X로 이어져요. X에서 C2가 접지로 내려가고 X는 op amp의 + 입력이에요. Y에서 C1이 위로 돌아 출력 노드 Vout에 연결돼요. op amp의 − 입력은 R3를 거쳐 출력에, R4를 거쳐 접지에 연결돼요.">
+      <path class="fig-ink" d="M50 134V110H80 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H200 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H335"/>
+      <circle class="fig-ink" cx="50" cy="150" r="16" fill="none"/>
+      <path class="fig-ink" d="M50 166V184 M40 184H60 M44 189H56 M48 194H52"/>
+      <path class="fig-ink" d="M170 110V40H300 M310 40H450V130"/>
+      <path class="fig-accent" d="M300 28V52 M310 28V52"/>
+      <path class="fig-ink" d="M290 110V145 M290 155V180 M280 180H300 M284 185H296 M288 190H292"/>
+      <path class="fig-accent" d="M278 145H302 M278 155H302"/>
+      <path class="fig-ink" d="M335 85V175L405 130Z" fill="none"/>
+      <path class="fig-ink" d="M405 130H480"/>
+      <circle class="fig-ink" cx="483" cy="130" r="3" fill="none"/>
+      <path class="fig-ink" d="M335 150H320V200H360 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H450V130"/>
+      <path class="fig-ink" d="M320 200V210 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V262 M310 262H330 M314 267H326 M318 272H322"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="red" cx="170" cy="110" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="290" cy="110" r="3.5"/>
+      <circle class="fig-dot" cx="320" cy="200" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="450" cy="130" r="3.5"/>
+      <text class="fig-text fig-math" x="24" y="155" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="78" y="142" text-anchor="middle" data-node="Vin" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="78" y="172" text-anchor="middle" data-node="Vin" data-node-color="blue">−</text>
+      <text class="fig-text fig-math" x="108" y="142" text-anchor="middle" data-label-for="R1">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="228" y="142" text-anchor="middle" data-label-for="R2">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="170" y="138" text-anchor="middle" data-node="Y" data-node-color="red">Y</text>
+      <text class="fig-text fig-math" x="290" y="97" text-anchor="middle" data-node="X" data-node-color="blue">X</text>
+      <text class="fig-text fig-math" x="305" y="16" text-anchor="middle" data-label-for="C1">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="268" y="156" text-anchor="end" data-label-for="C2">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="388" y="230" text-anchor="middle" data-label-for="R3">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="338" y="240" data-label-for="R4">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="346" y="116" text-anchor="middle">+</text>
+      <text class="fig-text fig-math" x="346" y="156" text-anchor="middle">−</text>
+      <text class="fig-text fig-math" x="483" y="114" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="380" y="181" font-size="17">㉠</text>
+      <text class="fig-loc" x="304" y="136" font-size="17">㉡</text>
+      <text class="fig-loc" x="180" y="94" font-size="17">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">R3·R4가 비반전 증폭기를 이루고, C1이 Y와 출력 사이를 잇는 Sallen-Key 회로</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>전달함수 $V_{out}/V_{in}$</h4>
+    <div data-answer-step="목표 전달비의 분해">
+      <p>op amp의 + 입력이 X라서 X 노드를 거쳐 두 인자의 곱으로 나눠요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{V_X}{V_{in}}\cdot\frac{V_{out}}{V_X}$$</p>
+    </div>
+    <div data-answer-step="비반전 증폭기 이득 K">
+      <p><span class="loc">㉠</span> 이상적인 op amp라 − 입력 전압이 $V_X$와 같고, − 입력으로 전류가 들어가지 않아 $R_3$·$R_4$는 출력 전압의 분압기예요. 그래서 $R_3$·$R_4$와 op amp는 비반전 증폭기(non-inverting amplifier)예요.</p>
+      <p>$$V_X=\frac{R_4}{R_3+R_4}V_{out}$$</p>
+      <p>$$K=\frac{V_{out}}{V_X}=1+\frac{R_3}{R_4}\ [\mathrm{V/V}]$$</p>
+    </div>
+    <div data-answer-step="X 노드의 RC 분압">
+      <p><span class="loc">㉡</span> + 입력으로도 전류가 들어가지 않아 $R_2$를 지난 전류가 모두 $C_2$로 흘러요. Y에서 X까지는 $R_2$–$C_2$ 분압이에요.</p>
+      <p>$$\frac{V_X}{V_Y}=\frac{1}{1+sR_2C_2}$$</p>
+      <p>$$V_Y-V_X=sR_2C_2V_X$$</p>
+    </div>
+    <div data-answer-step="Y 노드 KCL">
+      <p><span class="loc">㉢</span> Y 노드에서는 $R_1$으로 들어온 전류가 $R_2$와 $C_1$ 두 가지로 나가요. $C_1$의 다른 끝은 접지가 아니라 출력이라 양단 전압이 $V_Y-V_{out}$이에요.</p>
+      <p>$$\begin{aligned}\frac{V_{in}-V_Y}{R_1}&=\frac{V_Y-V_X}{R_2}\\&\quad+sC_1\left(V_Y-V_{out}\right)\end{aligned}$$</p>
+      <p>$V_Y=(1+sR_2C_2)V_X$, $V_{out}=KV_X$를 넣고 양변에 $R_1$을 곱한 뒤 $V_X$로 나눠요.</p>
+      <p>$$\begin{aligned}\frac{V_{in}}{V_X}&=1+sR_2C_2+sR_1C_2\\&\quad+sR_1C_1(1+sR_2C_2-K)\end{aligned}$$</p>
+      <p>이 비를 $D(s)$로 두고 $s$의 차수별로 모아요.</p>
+      <p>$$\begin{aligned}D(s)&=s^2R_1R_2C_1C_2\\&\quad+s(R_1+R_2)C_2\\&\quad+s(1-K)R_1C_1+1\end{aligned}$$</p>
+    </div>
+    <div data-answer-step="K를 곱해 전달함수 정리">
+      <p>$V_{out}/V_X=K$를 곱하고 $1-K=-R_3/R_4$를 넣어요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{V_X}{V_{in}}\cdot\frac{V_{out}}{V_X}=\frac{K}{D(s)}$$</p>
+      <p>검산: $s=0$이면 커패시터가 개방돼 $V_X=V_{in}$이므로 DC 이득이 $K$여야 하고, $D(0)=1$이라 식도 $K$가 돼요.</p>
+    </div>
+    <div data-answer-final="">
+      $$\frac{V_{out}}{V_{in}}=\frac{1+\dfrac{R_3}{R_4}}{D(s)}$$
+      $$\begin{aligned}D(s)&=s^2R_1R_2C_1C_2\\&\quad+s(R_1+R_2)C_2\\&\quad-s\frac{R_3}{R_4}R_1C_1+1\end{aligned}$$
+      <p>분자가 상수라 DC 이득 $1+R_3/R_4$인 2차 low-pass예요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$R_3$·$R_4$ 비반전 증폭기로 $V_{out}=KV_X$, X의 RC 분압을 Y 노드 KCL에 넣어 정리해요.</p>
+  <p>$$K=1+\frac{R_3}{R_4}$$</p>
+  <p>$$H(s)=\frac{K}{D(s)}$$</p>
+  <p>$$\begin{aligned}D(s)&=s^2R_1R_2C_1C_2\\&\quad+s(R_1+R_2)C_2\\&\quad+s(1-K)R_1C_1+1\end{aligned}$$</p>
+  <p>$C_1$은 출력에 걸려 있어 Y 노드 KCL에서 양단 전압이 $V_Y-V_{out}$이에요.</p>
+</div>
