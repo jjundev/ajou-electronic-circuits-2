@@ -1,0 +1,139 @@
+{
+  "source_sha256": "eabb8a46465cd0026dccc385edf852f30c84f673a65b50a74458d5a0e378b909",
+  "archetype": "bench",
+  "evidence_sections": [
+    "s2-divider",
+    "s2-lpf",
+    "s2-hpf",
+    "s2-bpf"
+  ],
+  "gates": {
+    "machine": "pass",
+    "numeric_independent": "pass",
+    "probe": "pass",
+    "browser": "pass"
+  },
+  "probe_summary": {
+    "checks": 100,
+    "defect_count": 0,
+    "blocked_requests": []
+  },
+  "numeric_independent_cases": [
+    {
+      "case": "lpf_default",
+      "ok": true,
+      "h_exp": 1.0,
+      "h_got": 1.0,
+      "abs_err": 0.0
+    },
+    {
+      "case": "lpf_low_w",
+      "ok": true,
+      "h_exp": 1.005,
+      "h_got": 1.005,
+      "abs_err": 1e-05
+    },
+    {
+      "case": "hpf_default",
+      "ok": true,
+      "h_exp": 1.0,
+      "h_got": 1.0,
+      "abs_err": 0.0
+    },
+    {
+      "case": "hpf_q05",
+      "ok": true,
+      "h_exp": 0.5,
+      "h_got": 0.5,
+      "abs_err": 0.0
+    },
+    {
+      "case": "hpf_hi_w",
+      "ok": true,
+      "h_exp": 1.0095,
+      "h_got": 1.01,
+      "abs_err": 0.00047
+    },
+    {
+      "case": "bpf_res",
+      "ok": true,
+      "h_exp": 1.0,
+      "h_got": 1.0,
+      "abs_err": 0.0
+    },
+    {
+      "case": "bpf_off",
+      "ok": true,
+      "h_exp": 0.0208,
+      "h_got": 0.021,
+      "abs_err": 0.00017
+    },
+    {
+      "case": "bpf_bad_short_s",
+      "ok": true,
+      "h_exp": 1.0,
+      "h_got": 1.0,
+      "abs_err": 0.0
+    },
+    {
+      "case": "bpf_bad_short_p",
+      "ok": true,
+      "h_exp": 0.0,
+      "h_got": 0.0,
+      "abs_err": 0.0
+    },
+    {
+      "case": "bpf_singular",
+      "ok": true,
+      "singular": true
+    }
+  ],
+  "browser_evidence": {
+    "lab": 2,
+    "url": "http://127.0.0.1:3880/2/preview.html",
+    "browser": "playwright-chromium",
+    "fallback_reason": "iab 도구 미제공 세션 (Playwright 폴백)",
+    "viewports_themes": [
+      {
+        "viewport": "1440x900",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "1440x900",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      }
+    ],
+    "interactions": {
+      "predict_verified": "대역 통과 필터를 만들 때 직렬 자리 \n𝑍\n𝑆\nZ\nS\n\t​\n\n에 \n𝑅\n1\nR\n1\n\t​\n\n 대신 도선(단락)을 꽂고 접지 쪽에 \n𝐿\n1\n∥\n𝐶\n1\nL\n1\n\t​\n\n∥C\n1\n\t​\n\n 탱크를 두면 \n𝜔\n=\n20\n Mrad/",
+      "right_panel_closed_ok": true,
+      "port_popover_open_close": true,
+      "singular_diagnosis": true
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "pass": true
+  },
+  "findings_and_fixes": [
+    "초기 프로브에서 발견된 수식 오버플로를 aligned 2줄 분리로 수정 후 전 게이트 재통과"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "source_sha256": "8f05dd5ca66812d936949c8f5ab0d7e9a83a1091bcbf55015fd863438314597a",
+  "archetype": "probe",
+  "evidence_sections": [
+    "s3-sk-intuition",
+    "s3-sk-kcl"
+  ],
+  "gates": {
+    "machine": "pass",
+    "numeric_independent": "pass",
+    "probe": "pass",
+    "browser": "pass"
+  },
+  "probe_summary": {
+    "checks": 60,
+    "defect_count": 0,
+    "blocked_requests": []
+  },
+  "numeric_independent_cases": [
+    {
+      "case": "default_q1",
+      "ok": true,
+      "h_exp": 1.0,
+      "h_got": 1.0,
+      "vy_exp": 1.118,
+      "vy_got": 1.118
+    },
+    {
+      "case": "butterworth",
+      "ok": true,
+      "h_exp": 0.7042,
+      "h_got": 0.704,
+      "vy_exp": 0.8637,
+      "vy_got": 0.864
+    },
+    {
+      "case": "peaking_q2",
+      "ok": true,
+      "h_exp": 2.0,
+      "h_got": 2.0,
+      "vy_exp": 2.0616,
+      "vy_got": 2.062
+    },
+    {
+      "case": "dc_like",
+      "ok": true,
+      "h_exp": 1.005,
+      "h_got": 1.005,
+      "vy_exp": 1.0062,
+      "vy_got": 1.006
+    },
+    {
+      "case": "hi_w",
+      "ok": true,
+      "h_exp": 0.01,
+      "h_got": 0.01,
+      "vy_exp": 0.0512,
+      "vy_got": 0.051
+    },
+    {
+      "case": "min_c1",
+      "ok": true,
+      "h_exp": 0.7526,
+      "h_got": 0.753,
+      "vy_exp": 0.8414,
+      "vy_got": 0.841
+    },
+    {
+      "case": "c1_open",
+      "ok": true,
+      "h_exp": 0.8944,
+      "h_got": 0.894,
+      "vy_exp": 0.922,
+      "vy_got": 0.922
+    }
+  ],
+  "browser_evidence": {
+    "lab": 3,
+    "url": "http://127.0.0.1:3880/3/preview.html",
+    "browser": "playwright-chromium",
+    "fallback_reason": "iab 도구 미제공 세션 (Playwright 폴백)",
+    "viewports_themes": [
+      {
+        "viewport": "1440x900",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "1440x900",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      }
+    ],
+    "interactions": {
+      "predict_verified": "𝑅\n1\n=\n𝑅\n2\n=\n10\n k\nΩ\nR\n1\n\t​\n\n=R\n2\n\t​\n\n=10 kΩ, \n𝐶\n1\n=\n16\n nF\nC\n1\n\t​\n\n=16 nF, \n𝐶\n2\n=\n1\n nF\nC\n2\n\t​\n\n=1 nF(\n𝑄\n=\n2\nQ=2)인 Salle",
+      "right_panel_closed_ok": true,
+      "elem_toggle_c1": true,
+      "causal_pulse": true
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "pass": true
+  },
+  "findings_and_fixes": [
+    "초기 프로브에서 발견된 수식 오버플로를 정규형 3줄 aligned로 수정 후 전 게이트 재통과"
+  ]
+}

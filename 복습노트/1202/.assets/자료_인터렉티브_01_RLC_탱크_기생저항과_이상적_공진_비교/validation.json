@@ -1,0 +1,147 @@
+{
+  "source_sha256": "b34f28a701ce126cea3110923bbc094d4b8ef35c87fece42d1b1cc44a6b295cc",
+  "archetype": "approx",
+  "evidence_sections": [
+    "s1-lc-tank",
+    "s1-rlc-tank"
+  ],
+  "gates": {
+    "machine": "pass",
+    "numeric_independent": "pass",
+    "probe": "pass",
+    "browser": "pass"
+  },
+  "probe_summary": {
+    "checks": 56,
+    "defect_count": 0,
+    "blocked_requests": []
+  },
+  "numeric_independent_cases": [
+    {
+      "case": "default_res",
+      "ok": true,
+      "z_exp_ohm": 10000.0,
+      "z_got": "10.00 kΩ",
+      "rel_err": 0.0,
+      "phase_exp": -0.0,
+      "phase_got": "0.0°",
+      "errPct_exp": 100.0,
+      "errPct_got": 100
+    },
+    {
+      "case": "preset_half",
+      "ok": true,
+      "z_exp_ohm": 665.19,
+      "z_got": "665.2 Ω",
+      "rel_err": 1.5e-05,
+      "phase_exp": 86.19,
+      "phase_got": "86.2°",
+      "errPct_exp": 0.2,
+      "errPct_got": 0.2
+    },
+    {
+      "case": "preset_highq",
+      "ok": true,
+      "z_exp_ohm": 20000.0,
+      "z_got": "20.00 kΩ",
+      "rel_err": 0.0,
+      "phase_exp": -0.0,
+      "phase_got": "0.0°",
+      "errPct_exp": 100.0,
+      "errPct_got": 100
+    },
+    {
+      "case": "ext_min",
+      "ok": true,
+      "z_exp_ohm": 313.095,
+      "z_got": "313.1 Ω",
+      "rel_err": 1.6e-05,
+      "phase_exp": 71.75,
+      "phase_got": "71.8°",
+      "errPct_exp": 5.3,
+      "errPct_got": 5.3
+    },
+    {
+      "case": "ext_max",
+      "ok": true,
+      "z_exp_ohm": 374.971,
+      "z_got": "375.0 Ω",
+      "rel_err": 7.8e-05,
+      "phase_exp": -89.28,
+      "phase_got": "-89.3°",
+      "errPct_exp": 0.0,
+      "errPct_got": 0
+    },
+    {
+      "case": "r1_off_half",
+      "ok": true,
+      "z_exp_ohm": 666.667,
+      "z_got": "666.7 Ω",
+      "rel_err": 5e-05,
+      "phase_exp": 90.0,
+      "phase_got": "90.0°",
+      "errPct_exp": 0.0,
+      "errPct_got": 0
+    },
+    {
+      "case": "r1_off_res",
+      "ok": true,
+      "z_exp_ohm": 100000000.0,
+      "z_got": "100.00 MΩ",
+      "rel_err": 0.0,
+      "phase_exp": -0.0,
+      "phase_got": "0.0°",
+      "errPct_exp": 0.0,
+      "errPct_got": 0
+    }
+  ],
+  "browser_evidence": {
+    "lab": 1,
+    "url": "http://127.0.0.1:3880/1/preview.html",
+    "browser": "playwright-chromium",
+    "fallback_reason": "iab 도구 미제공 세션 (Playwright 폴백)",
+    "viewports_themes": [
+      {
+        "viewport": "1440x900",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "1440x900",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "light",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": "375x812",
+        "theme": "dark",
+        "horizontal_scroll_px": 0,
+        "console_errors": 0,
+        "page_errors": 0
+      }
+    ],
+    "interactions": {
+      "predict_verified": "𝐿\n1\n=\n1\n mH\nL\n1\n\t​\n\n=1 mH, \n𝐶\n1\n=\n1\n nF\nC\n1\n\t​\n\n=1 nF 탱크에 병렬 기생저항 \n𝑅\n1\n=\n10\n k\nΩ\nR\n1\n\t​\n\n=10 kΩ이 있을 때, 공진 주파수 \n𝜔\n𝑛\n=\n1\n ",
+      "right_panel_closed_ok": true,
+      "elem_toggle_r1": true,
+      "causal_pulse": true,
+      "approx_plot_paths": true
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "pass": true
+  },
+  "findings_and_fixes": [
+    "초기 프로브에서 발견된 수식 오버플로와 vt 라벨 간격(11.7px < 12.5px)을 aligned 2줄 분리와 y=54 이동으로 수정 후 전 게이트 재통과"
+  ]
+}
