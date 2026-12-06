@@ -70,38 +70,40 @@ $$
 K=\frac{V_{out}}{V_X}=1+\frac{R_3}{R_4}\ [\mathrm{V/V}]
 $$
 
-㉡ + 입력으로도 전류가 들어가지 않아 $R_2$를 지난 전류가 모두 $C_2$로 흘러요. Y에서 X까지는 $R_2$–$C_2$ 분압이에요.
+선형 회로이므로 기준 노드를 $V_X=1$로 두면 $V_{out}=K$이고, 목표 전달함수는 $\dfrac{V_{out}}{V_{in}}=\dfrac{K}{V_{in}}$이에요.
+
+㉡ + 입력으로도 전류가 들어가지 않아 $R_2$를 지난 전류가 모두 $C_2$로 흘러요. X 노드 KCL에 $V_X=1$을 넣어요.
 
 $$
-\frac{V_X}{V_Y}=\frac{1}{1+sR_2C_2}
+\frac{V_Y-1}{R_2}=sC_2
 $$
 
 $$
-V_Y-V_X=sR_2C_2V_X
+V_Y=1+sR_2C_2
 $$
 
-㉢ Y 노드에서는 $R_1$으로 들어온 전류가 $R_2$와 $C_1$ 두 가지로 나가요. $C_1$의 다른 끝은 접지가 아니라 출력이라 양단 전압이 $V_Y-V_{out}$이에요.
+㉢ Y 노드 KCL에서는 $R_1$으로 들어온 전류가 $R_2$와 $C_1$ 두 가지로 나가요. $C_1$의 다른 끝은 출력($V_{out}=K$)이라 양단 전압이 $V_Y-K$예요.
 
 $$
-\begin{aligned}\frac{V_{in}-V_Y}{R_1}&=\frac{V_Y-V_X}{R_2}\\&\quad+sC_1\left(V_Y-V_{out}\right)\end{aligned}
+\frac{V_{in}-V_Y}{R_1}=\frac{V_Y-1}{R_2}+sC_1\left(V_Y-K\right)
 $$
 
-$V_Y=(1+sR_2C_2)V_X$, $V_{out}=KV_X$를 넣고 양변에 $R_1$을 곱한 뒤 $V_X$로 나눠요.
+앞에서 구한 $\dfrac{V_Y-1}{R_2}=sC_2$와 $V_Y=1+sR_2C_2$를 그대로 넣고 양변에 $R_1$을 곱해요.
 
 $$
-\begin{aligned}\frac{V_{in}}{V_X}&=1+sR_2C_2+sR_1C_2\\&\quad+sR_1C_1(1+sR_2C_2-K)\end{aligned}
+\begin{aligned}V_{in}&=(1+sR_2C_2)+sR_1C_2\\&\quad+sR_1C_1\bigl((1-K)+sR_2C_2\bigr)\end{aligned}
 $$
 
-이 비를 $D(s)$로 두고 $s$의 차수별로 모아요.
+$V_{in}$이 곧 분모 $D(s)$예요. $s$의 차수별로 모아요.
 
 $$
-\begin{aligned}D(s)&=s^2R_1R_2C_1C_2\\&\quad+s(R_1+R_2)C_2\\&\quad+s(1-K)R_1C_1+1\end{aligned}
+\begin{aligned}D(s)=V_{in}&=s^2R_1R_2C_1C_2\\&\quad+s(R_1+R_2)C_2\\&\quad+s(1-K)R_1C_1+1\end{aligned}
 $$
 
-$V_{out}/V_X=K$를 곱하고 $1-K=-R_3/R_4$를 넣어요.
+$V_{out}/V_{in}=K/V_{in}=K/D(s)$에 $1-K=-R_3/R_4$를 넣어요.
 
 $$
-\frac{V_{out}}{V_{in}}=\frac{V_X}{V_{in}}\cdot\frac{V_{out}}{V_X}=\frac{K}{D(s)}
+\frac{V_{out}}{V_{in}}=\frac{K}{V_{in}}=\frac{K}{D(s)}
 $$
 
 검산: $s=0$이면 커패시터가 개방돼 $V_X=V_{in}$이므로 DC 이득이 $K$여야 하고, $D(0)=1$이라 식도 $K$가 돼요.
@@ -118,7 +120,7 @@ $$
 
 **페이지 요약**
 
-$R_3$·$R_4$ 비반전 증폭기로 $V_{out}=KV_X$, X의 RC 분압을 Y 노드 KCL에 넣어 정리해요.
+$V_X=1$, $V_{out}=K$로 기준을 두고 X·Y 노드 KCL을 차례로 정리하면 $V_{in}$이 곧 분모 $D(s)$예요.
 
 $$
 K=1+\frac{R_3}{R_4}
@@ -325,28 +327,28 @@ P15.17 · 장말문제 15.17
 
 #### (a) $R_1$을 0에서 $\infty$까지
 
-㉠ 출력이 − 입력에 묶인 단위 이득 버퍼(unity-gain buffer)라 $V_{out}=V_X$예요.
+㉠ 출력이 − 입력에 묶인 단위 이득 버퍼(unity-gain buffer)라 $V_{out}=V_X$예요. 선형 회로이므로 $V_X=V_{out}=1$로 두면 $V_{out}/V_{in}=1/V_{in}$이에요.
 
-㉡ + 입력은 전류를 받지 않으니 $R_2$ 전류가 모두 $C_2$로 흘러요.
-
-$$
-\frac{V_Y-V_X}{R_2}=sC_2V_X
-$$
+㉡ + 입력은 전류를 받지 않으니 X 노드 KCL에서 $R_2$ 전류가 모두 $C_2$로 흘러요.
 
 $$
-V_Y=\left(1+sR_2C_2\right)V_X
+\frac{V_Y-1}{R_2}=sC_2 \quad\Rightarrow\quad V_Y=1+sR_2C_2
 $$
 
-㉢ $C_1$ 양단 전압 $V_Y-V_{out}$도 $V_Y-V_X$라 $R_2$와 같아요. Y 노드 KCL에서 $R_1$ 전류가 $R_2$와 $C_1$으로 나뉘어요.
+㉢ Y 노드 KCL에서 $R_1$ 전류가 $R_2$와 $C_1$으로 나뉘어요. $(V_Y-1)/R_2=sC_2$와 $V_Y-1=sR_2C_2$를 그대로 넣어요.
 
 $$
-\frac{V_{in}-V_Y}{R_1}=\left(\frac{1}{R_2}+sC_1\right)\left(V_Y-V_X\right)=\left(1+sR_2C_1\right)sC_2V_X
+\frac{V_{in}-V_Y}{R_1}=sC_2+sC_1\left(V_Y-1\right)=sC_2+s^2R_2C_1C_2
 $$
 
-$V_Y$를 대입해 정리하면 분모 $D(s)$가 나와요.
+양변에 $R_1$을 곱해 $V_{in}$을 정리하면 분모 $D(s)$가 나와요.
 
 $$
-\frac{V_{out}}{V_{in}}=\frac{1}{R_1R_2C_1C_2s^2+\left(R_1+R_2\right)C_2s+1}
+V_{in}=R_1R_2C_1C_2s^2+\left(R_1+R_2\right)C_2s+1
+$$
+
+$$
+\frac{V_{out}}{V_{in}}=\frac{1}{V_{in}}=\frac{1}{R_1R_2C_1C_2s^2+\left(R_1+R_2\right)C_2s+1}
 $$
 
 $$
@@ -671,25 +673,27 @@ $$
 V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y
 $$
 
-㉢ $V_X$는 $R_1$·$C_1$ 반전 적분기의 출력이라 $V_{out}$을 한 번 적분한 대역 통과(band-pass) 출력이에요.
+선형 회로이므로 맨 뒤 저역 통과 출력 노드를 $V_Y=1$로 두면 분수 $1/(sRC)$ 없이 거꾸로 올라갈 수 있어요.
+
+㉣ $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력이라 $V_X=-sR_2C_2V_Y$예요.
 
 $$
-V_{out}=-sR_1C_1V_X
+V_X=-sR_2C_2
 $$
 
-㉣ $V_Y$는 $V_X$를 $R_2$·$C_2$ 적분기로 한 번 더 적분한 저역 통과 출력이에요.
+㉢ $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력이라 $V_{out}=-sR_1C_1V_X$예요.
 
 $$
-V_Y=-\frac{V_X}{sR_2C_2}
+V_{out}=s^2R_1R_2C_1C_2
 $$
 
-두 식을 $V_{out}$ 식에 넣고 $V_X$ 항을 모아요.
+$V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 그대로 대입해 $V_{in}$을 정리해요.
 
 $$
--\left(sR_1C_1+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}+\frac{R_6}{R_3}\cdot\frac{1}{sR_2C_2}\right)V_X=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}
+s^2R_1R_2C_1C_2+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\,sR_2C_2+\frac{R_6}{R_3}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}
 $$
 
-양변에 $s/(R_1C_1)$을 곱하면 $s^2$ 계수가 1인 표준형이 되고, 우변 계수는 $s$ 계수의 $R_5/R_4$배예요.
+양변을 $R_1R_2C_1C_2$로 나눈 뒤 $H_{BP}(s)=V_X/V_{in}=-sR_2C_2/V_{in}$을 구하면 $s^2$ 계수가 1인 표준형이 돼요.
 
 $$
 V_{out}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\frac{R_6}{R_3}V_Y
@@ -749,7 +753,7 @@ $$
 
 **페이지 요약**
 
-합산단의 두 입력 노드를 각각 분압으로 쓰고, 두 적분기 출력 $V_X$·$V_Y$를 $V_{out}$으로 치환하면 KHN 2차 전달 함수가 나와요.
+합산단의 두 입력 노드를 분압으로 쓰고, $V_Y=1$로 두어 적분기 $V_X$·$V_{out}$을 역방향 대입하면 분수 없이 KHN 전달 함수가 나와요.
 
 $$
 V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y
@@ -806,23 +810,23 @@ $$
 V_{out}=\left(1+\frac{R_6}{R_3}\right)V_{in}-\frac{R_6}{R_3}V_Y
 $$
 
-㉢ $R_1C_1$, $R_2C_2$ 단은 각각 반전 적분기(inverting integrator)라 부호가 두 번 바뀌어 $V_Y$는 $V_{out}$과 같은 부호예요.
+㉢ 선형 회로이므로 $V_Y=1$로 두고 $R_2C_2$, $R_1C_1$ 반전 적분기(inverting integrator)를 거꾸로 올라가면 분수 없이 표현돼요.
 
 $$
-V_X=-\frac{V_{out}}{sR_1C_1}
+V_X=-sR_2C_2
 $$
 
 $$
-V_Y=-\frac{V_X}{sR_2C_2}=\frac{V_{out}}{s^2R_1R_2C_1C_2}
+V_{out}=-sR_1C_1V_X=s^2R_1R_2C_1C_2
 $$
 
-두 반전 적분기에서 얻은 $V_Y$를 − 입력의 중첩과 가상 단락에서 얻은 $V_{out}$ 식에 넣고 $V_{out}$을 모아요.
+$V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 넣어 $V_{in}$을 구해요.
 
 $$
-V_{out}\left(1+\frac{R_6}{R_3}\cdot\frac{1}{s^2R_1R_2C_1C_2}\right)=\left(1+\frac{R_6}{R_3}\right)V_{in}
+s^2R_1R_2C_1C_2+\frac{R_6}{R_3}=\left(1+\frac{R_6}{R_3}\right)V_{in}
 $$
 
-$R_4$는 전류가 흐르지 않아 답에서 사라져요. 원래 KHN의 $R_5/(R_4+R_5)$ 분압이 1이 되고, $s$ 항의 $R_4/(R_4+R_5)$ 인자는 0이 된 것과 같아요.
+목표 전달함수는 $\dfrac{V_{out}}{V_{in}}=\dfrac{s^2R_1R_2C_1C_2}{V_{in}}$이에요. $R_4$는 전류가 흐르지 않아 답에서 사라져요. 원래 KHN의 $R_5/(R_4+R_5)$ 분압이 1이 되고, $s$ 항의 $R_4/(R_4+R_5)$ 인자는 0이 된 것과 같아요.
 
 $$
 \frac{V_{out}}{V_{in}}=\frac{\left(1+\dfrac{R_6}{R_3}\right)s^2}{s^2+\dfrac{R_6}{R_3}\cdot\dfrac{1}{R_1R_2C_1C_2}}
@@ -886,22 +890,18 @@ $\alpha=1+R_6/R_3$, $\omega_n^2=\dfrac{R_6}{R_3R_1R_2C_1C_2}$, $Q\to\infty$(허�
 
 #### 전달함수 $V_Y/V_{in}(s)$
 
-구할 출력은 둘째 op amp 출력 $Y$를 맨 오른쪽 단자로 낸 $V_Y$예요. 그림의 $V_{out}$은 첫 op amp 출력이라 중간 노드로만 써요.
+구할 출력은 둘째 op amp 출력 $Y$를 맨 오른쪽 단자로 낸 $V_Y$예요. 선형 회로이므로 기준을 $V_Y=1$로 두면 $V_Y/V_{in}=1/V_{in}$이에요.
 
 ㉠ 이득 $-1$ 반전기(inverter)라 귀환 노드 $X$는 $Y$의 부호만 바꿔요.
 
 $$
-V_X=-V_Y
+V_X=-V_Y=-1
 $$
 
-㉡ 둘째 op amp의 − 입력이 가상 접지라 $R_2$ 전류 $V_{out}/R_2$가 모두 $C_2$로 흘러요. 반전 적분기(integrator)예요.
+㉡ 둘째 op amp의 − 입력이 가상 접지라 $R_2$ 전류 $V_{out}/R_2$가 모두 $C_2$로 흘러요. 반전 적분기(integrator)에서 $V_Y=1$을 넣어요.
 
 $$
-V_Y=-\frac{V_{out}}{sR_2C_2}
-$$
-
-$$
-V_{out}=-sR_2C_2V_Y
+V_{out}=-sR_2C_2V_Y=-sR_2C_2
 $$
 
 ㉢ 첫 op amp의 − 입력도 가상 접지(0 V)라 $R_1$, $R_4$, $R_3$, $C_1$ 네 가지 전류는 각 소자 반대쪽 끝 전압만으로 정해져요. 이 노드로 들어오는 전류의 합이 0이에요.
@@ -910,17 +910,17 @@ $$
 \frac{V_{in}}{R_1}+\frac{V_X}{R_4}+V_{out}\left(\frac{1}{R_3}+sC_1\right)=0
 $$
 
-반전기 식의 $V_X$와 적분기 식의 $V_{out}$을 넣으면 모든 항이 $V_Y$에 비례해요.
+$V_X=-1$, $V_{out}=-sR_2C_2$를 그대로 넣으면 바로 $V_{in}$이 정리돼요.
 
 $$
-\frac{V_{in}}{R_1}-\frac{V_Y}{R_4}-sR_2C_2V_Y\left(\frac{1}{R_3}+sC_1\right)=0
+\frac{V_{in}}{R_1}-\frac{1}{R_4}-sR_2C_2\left(\frac{1}{R_3}+sC_1\right)=0
 $$
 
 $$
-\frac{V_{in}}{R_1}=V_Y\left(s^2R_2C_1C_2+\frac{sR_2C_2}{R_3}+\frac{1}{R_4}\right)
+\frac{V_{in}}{R_1}=s^2R_2C_1C_2+\frac{sR_2C_2}{R_3}+\frac{1}{R_4}
 $$
 
-양변에 $R_4$를 곱해 상수항을 1로 맞춰요.
+양변에 $R_4$를 곱해 상수항을 1로 맞춘 뒤 $V_Y/V_{in}=1/V_{in}$을 취해요.
 
 $$
 \frac{V_Y}{V_{in}}(s)=\frac{R_4/R_1}{s^2R_2R_4C_1C_2+s\,\dfrac{R_2R_4C_2}{R_3}+1}
@@ -936,7 +936,7 @@ $$
 
 **페이지 요약**
 
-반전기 $V_X=-V_Y$와 적분기 $V_{out}=-sR_2C_2V_Y$를 첫 op amp의 가상 접지 KCL에 넣으면 2차 low-pass가 나와요.
+$V_Y=1$로 두고 $V_X=-1$, $V_{out}=-sR_2C_2$를 첫 단 가상 접지 KCL에 넣으면 $1/V_{in}$이 2차 low-pass예요.
 
 $$
 \frac{V_{in}}{R_1}+\frac{V_X}{R_4}+V_{out}\left(\frac{1}{R_3}+sC_1\right)=0
@@ -973,16 +973,18 @@ E15.20 · 예제 15.20
 
 #### 루프를 따라 첫 단 가상 접지까지
 
-㉠ 둘째 연산증폭기는 $R_2$로 들어온 전류를 $C_2$에 쌓는 반전 적분기(inverting integrator)예요.
+선형 회로이므로 기준을 $V_Y=1$로 두면 $1/(sR_2C_2)$ 분수 없이 첫 단 KCL로 올라갈 수 있어요.
+
+㉠ 둘째 연산증폭기는 $R_2$로 들어온 전류를 $C_2$에 쌓는 반전 적분기(inverting integrator)라 $V_{out}=-sR_2C_2V_Y$예요.
 
 $$
-V_Y=-\frac{V_{out}}{sR_2C_2}
+V_{out}=-sR_2C_2
 $$
 
-㉡ $-1$ 반전기가 부호를 한 번 더 뒤집어 $R_4$ 끝의 전압은 $V_{out}$과 같은 부호예요.
+㉡ $-1$ 반전기가 부호를 뒤집어 $R_4$ 끝의 전압은 $-1$이에요.
 
 $$
-V_X=-V_Y=\frac{V_{out}}{sR_2C_2}
+V_X=-V_Y=-1
 $$
 
 ㉢ 첫 연산증폭기의 반전 입력은 가상 접지(virtual ground)이고 입력 전류가 0이라, $R_1$과 $R_4$로 들어온 전류가 모두 $R_3\parallel C_1$을 지나 $V_{out}$으로 나가요.
@@ -991,10 +993,14 @@ $$
 \frac{V_{in}}{R_1}+\frac{V_X}{R_4}+V_{out}\left(\frac{1}{R_3}+sC_1\right)=0
 $$
 
-$V_X$를 대입하고 양변에 $sR_2R_3R_4C_2$를 곱하면 식 (15.114)의 분모가 그대로 나와요.
+$V_X=-1$, $V_{out}=-sR_2C_2$를 넣고 양변에 $R_3R_4$를 곱하면 식 (15.114)의 분모가 바로 나와요.
 
 $$
-\frac{V_{out}}{V_{in}}=-\frac{sR_2R_3R_4C_2/R_1}{R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3}
+\frac{R_3R_4}{R_1}V_{in}=R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3
+$$
+
+$$
+\frac{V_{out}}{V_{in}}=\frac{-sR_2C_2}{V_{in}}=-\frac{sR_2R_3R_4C_2/R_1}{R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3}
 $$
 
 #### 분모를 표준형과 비교
@@ -1017,7 +1023,7 @@ $$
 
 **페이지 요약**
 
-적분기·반전기로 $V_X=V_{out}/(sR_2C_2)$를 얻고 첫 단 가상 접지 KCL로 분모를 세우면 $R_3$는 $Q$에만 들어가요.
+$V_Y=1$로 두고 $V_X=-1$, $V_{out}=-sR_2C_2$를 첫 단 가상 접지 KCL에 넣으면 $R_3$는 $Q$에만 들어가요.
 
 $$
 \omega_n=\frac{1}{\sqrt{R_2R_4C_1C_2}}

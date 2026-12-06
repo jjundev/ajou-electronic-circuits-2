@@ -917,31 +917,33 @@ $C_1$은 노드 X(두 저항 사이)에서 출력으로 걸어야 복소 극점�
 
 #### (1) 전달함수 $V_{out}/V_{in}$
 
-㉠ 출력이 − 입력에 바로 연결된 단위 이득 버퍼(unity-gain buffer)라 $V_P=V_{out}$이고, 이상적인 op amp의 + 입력으로는 전류가 들어가지 않아요.
+㉠ 출력이 − 입력에 바로 연결된 단위 이득 버퍼(unity-gain buffer)라 $V_P=V_{out}$이고, 이상적인 op amp의 + 입력으로는 전류가 들어가지 않아요. 선형 회로이므로 기준을 $V_P=V_{out}=1$로 두면 $V_{out}/V_{in}=1/V_{in}$이에요.
 
-㉡ 그래서 P 노드에서는 $C_2$를 지난 전류가 모두 $R_1$으로 흘러요.
-
-$$
-sC_2\left(V_X-V_{out}\right)=\frac{V_{out}}{R_1}
-$$
+㉡ P 노드 KCL에서 $C_2$를 지난 전류가 모두 $R_1$으로 흘러요.
 
 $$
-V_X-V_{out}=\frac{V_{out}}{sR_1C_2}
+sC_2\left(V_X-1\right)=\frac{1}{R_1}
 $$
 
-㉢ X 노드에서 $C_1$으로 들어오는 전류가 $C_2$와 $R_2$로 나가는 전류의 합이에요. 두 가지 모두 양단 전압이 $V_X-V_{out}$이에요.
-
 $$
-sC_1\left(V_{in}-V_X\right)=\left(sC_2+\frac{1}{R_2}\right)\left(V_X-V_{out}\right)
+V_X=1+\frac{1}{sR_1C_2}
 $$
 
-$V_X=V_{out}+\dfrac{V_{out}}{sR_1C_2}$를 대입하면 모든 항이 $V_{out}$에 비례해요.
+㉢ X 노드 KCL에서 $C_1$으로 들어오는 전류가 $C_2$와 $R_2$로 나가는 전류의 합이에요. $C_2$ 전류 $1/R_1$과 $V_X-1=1/(sR_1C_2)$를 그대로 대입해요.
 
 $$
-sC_1V_{in}=V_{out}\left(sC_1+\frac{C_1}{R_1C_2}+\frac{1}{R_1}+\frac{1}{sR_1R_2C_2}\right)
+sC_1\left(V_{in}-V_X\right)=\frac{1}{R_1}+\frac{V_X-1}{R_2}=\frac{1}{R_1}+\frac{1}{sR_1R_2C_2}
 $$
 
-양변에 $sR_1R_2C_2$를 곱해 정리해요.
+$V_X=1+\dfrac{1}{sR_1C_2}$를 넘겨 정리한 뒤 양변에 $sR_1R_2C_2$를 곱해요.
+
+$$
+sC_1V_{in}=sC_1+\frac{C_1+C_2}{R_1C_2}+\frac{1}{sR_1R_2C_2}
+$$
+
+$$
+s^2R_1R_2C_1C_2\,V_{in}=s^2R_1R_2C_1C_2+sR_2\left(C_1+C_2\right)+1
+$$
 
 $$
 \frac{V_{out}}{V_{in}}=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2\left(C_1+C_2\right)+1}

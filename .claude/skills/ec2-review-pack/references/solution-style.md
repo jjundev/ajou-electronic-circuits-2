@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:8c17827704f68e5d585909bd933cdbbbef98c9dbce456d0669db9e72cb84d6fa -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:97c5db355e006cc342797cafeaffbc9c2df0a9312c645c5bdbc02d191b41df70 -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -65,9 +65,21 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
   - ✅ $\frac{I_{copy}}{I_{REF}}=\frac{1+\lambda V_{DS,copy}}{1+\lambda V_{DS,REF}}$ → $\varepsilon=\frac{I_{copy}}{I_{REF}}-1$
 - **검수:** 전류비와 루프 전압을 함께 세웠고 $\varepsilon$의 부호·분모가 맞는가?
 
+#### calc-01-unit-node-kcl: 기준 노드 1 정규화 역방향 KCL
+- **조건:** 2차 이상 능동 필터(Sallen-Key, Tow-Thomas, KHN 등)처럼 다중 노드·귀환 연립으로 전달함수 $V_{out}/V_{in}$을 구하는 선형 회로 문항. 단순 1단 분압·반전이나 퇴화 회로는 기존 짧은 식을 유지한다.
+- **규칙:** 선형 회로의 비율을 구하므로 출력 쪽 기준 노드($V_X=1$ 또는 $V_Y=1$)를 $1$로 정규화해 $V_{in}$을 분모 다항식으로 직접 뽑아낸다.
+  - 비반전 증폭기 이득 $K=1+R_3/R_4$ 같은 단별 상수는 중간에 전개하지 않고 마지막 줄에서만 대입한다.
+  - 오른쪽(출력 쪽) 노드 KCL·적분기 식부터 왼쪽(입력 쪽) 노드 KCL로 거꾸로 올라가며, 앞 단계에서 구한 전류와 노드 전압을 그대로 대입해 분수 중첩($1/(sRC)$ 등)을 없앤다.
+  - 노드 $Y$ KCL은 들어오는 전류와 나가는 전류 방향을 일관되게 쓰되, $I_1=I_2+I_3$처럼 유출 방향($V_Y-V_{out}$)으로 묶어 이항 시 부호 실수를 줄인다.
+- **패턴:**
+  - ❌ $V_X$를 매 항에 달고 $V_X/V_Y=1/(1+sR_2C_2)$ 분수식을 Y 노드 KCL에 그대로 대입하거나 $K=1+R_3/R_4$를 중간에 전개
+  - ✅ $V_X=1$, $V_{out}=K$로 두고 X KCL($\frac{V_Y-1}{R_2}=sC_2\Rightarrow V_Y=1+sR_2C_2$) → Y KCL($\frac{V_{in}-V_Y}{R_1}=sC_2+sC_1(V_Y-K)$)로 $V_{in}$ 정리 뒤 $H(s)=K/V_{in}$
+- **검수:** 기준 노드 $=1$ 정규화와 $K$ 정의를 명시하고, 역방향 KCL 대입에 분수 중첩이 없으며, $s=0$(DC) 극한 검산과 일치하는가?
+
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-22-clean-circuit-solving.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-22-0918-0923-handwritten.md)
+- [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-06-unit-node-kcl.md)
 
 ### CALC-02: 분수와 반올림
 
