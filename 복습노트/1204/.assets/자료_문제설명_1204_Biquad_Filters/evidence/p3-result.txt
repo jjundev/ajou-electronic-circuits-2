@@ -1,0 +1,22 @@
+=== P3: KHN Biquad Band-Pass Filter Derivation & Design (2021-1 Final Q5) ===
+--- Part (1) ---
+Vout(Vin, Vx, Vy) = R4*Vx*(R3 + R6)/(R3*(R4 + R5)) + R5*Vin*(R3 + R6)/(R3*(R4 + R5)) - R6*Vy/R3
+  Coeff of Vin    = R5*(R3 + R6)/(R3*(R4 + R5))
+  Coeff of Vx     = R4*(R3 + R6)/(R3*(R4 + R5))
+  Coeff of Vy     = -R6/R3
+Band-pass Vx/Vin (factored) = (-C2*R2*R5*s*(R3 + R6)) / (C1*C2*R1*R2*R3*s**2*(R4 + R5) + C2*R2*R4*s*(R3 + R6) + R6*(R4 + R5))
+Band-pass Vx/Vin (monic)    = (-R5*s*(R3 + R6)/(C1*R1*R3*(R4 + R5))) / (s**2 + R4*s*(R3 + R6)/(C1*R1*R3*(R4 + R5)) + R6/(C1*C2*R1*R2*R3))
+Check HP Vout/Vin        = C1*C2*R1*R2*R5*s**2*(R3 + R6)/(C1*C2*R1*R2*R3*R4*s**2 + C1*C2*R1*R2*R3*R5*s**2 + C2*R2*R3*R4*s + C2*R2*R4*R6*s + R4*R6 + R5*R6)
+Check LP Vy/Vin          = R5*(R3 + R6)/(C1*C2*R1*R2*R3*R4*s**2 + C1*C2*R1*R2*R3*R5*s**2 + C2*R2*R3*R4*s + C2*R2*R4*R6*s + R4*R6 + R5*R6)
+wn^2                     = R6/(C1*C2*R1*R2*R3)
+wn                       = sqrt(R6)/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2)*sqrt(R3))
+wn/Q                     = R4*(R3 + R6)/(C1*R1*R3*(R4 + R5))
+Q                        = sqrt(C1)*sqrt(R1)*sqrt(R3)*sqrt(R6)*(R4 + R5)/(sqrt(C2)*sqrt(R2)*R4*(R3 + R6))
+BP peak gain at j*wn     = -R5/R4
+--- Part (2) ---
+R6 (exact) = 4000 Ohm = 4 kOhm
+R5 (exact) = 9000 Ohm = 9 kOhm
+Verify wn  = 200000000 rad/s (200 M rad/s)
+Verify Q   = 4
+Verify BP gain at j*wn = -9
+Numerical H_bp(s) = -450000000*s/(s**2 + 50000000*s + 40000000000000000)

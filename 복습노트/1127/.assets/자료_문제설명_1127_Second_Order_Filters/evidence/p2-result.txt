@@ -1,8 +1,14 @@
-Summing-node KCL: -V_in*(C_1*s + 1/R_1) - V_out*(C_2*s + 1/R_2) = 0
-H(s) = -R_2*(C_1*R_1*s + 1)/(R_1*(C_2*R_2*s + 1))
-H(s) = K(1+s/omega_z)/(1+s/omega_p)
-K = -R_2/R_1 ; omega_z = 1/(C_1*R_1) ; omega_p = 1/(C_2*R_2)
-Actual roots are negatives of the positive break frequencies, except when canceled.
-|H(j omega)| = |K| sqrt[(1+(omega/omega_z)^2)/(1+(omega/omega_p)^2)].
-Phase = pi + atan(omega/omega_z) - atan(omega/omega_p) modulo 2 pi.
-DC = -R_2/R_1 ; high-frequency = -C_1/C_2
+=== P2 (E15.09 / Fig. 15.18(a) Active Inverting RC Filter) ===
+H_finite(s)          = -A0*R2*(C1*R1*s + 1)/(A0*C2*R1*R2*s + A0*R1 + C1*R1*R2*s + C2*R1*R2*s + R1 + R2)
+H_ideal(s) [A0->inf] = -R2*(C1*R1*s + 1)/(R1*(C2*R2*s + 1))
+H_ideal(s) [canon]   = -(R2/R1) * (1 + s*R1*C1) / (1 + s*R2*C2)
+H_ideal(s) [pz]      = -(C1/C2) * (s + 1/(R1*C1)) / (s + 1/(R2*C2))
+DC gain H(0)         = -R2/R1
+HF gain H(inf)       = -C1/C2
+Zero s_z             = -1/(C1*R1)  (omega_z = 1/(C1*R1))
+Pole s_p             = -1/(C2*R2)  (omega_p = 1/(C2*R2))
+Finite-A0 zero       = -1/(C1*R1) (unchanged)
+Finite-A0 pole       = -(A0*R1 + R1 + R2)/(R1*R2*(A0*C2 + C1 + C2))
+H_ideal(j*omega)     = -(R2/R1) * (1 + j*omega*R1*C1) / (1 + j*omega*R2*C2) [verified == R2*(-C1*R1*omega + I)/(R1*(C2*R2*omega - I))]
+|H_ideal(j*omega)|^2 = R2**2*(C1**2*R1**2*omega**2 + 1)/(R1**2*(C2**2*R2**2*omega**2 + 1))
+Numerical check (A0=1e9 vs ideal) max residual = 3.000e-08 (PASS)

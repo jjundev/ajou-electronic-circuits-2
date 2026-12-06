@@ -133,7 +133,7 @@
     .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
     .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
     .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .widget svg:not(.katex svg) { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
     .readout { font-size: var(--fs-small); margin-top: var(--s2); }
     .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
     .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
@@ -517,6 +517,8 @@
     .math-row.math-pan::-webkit-scrollbar { display:none; }
     .math-pan-hint { display:block; margin:var(--s1) 0 var(--s3); color:var(--ink-2); font:var(--fs-small)/1.5 var(--font); }
     table { display:block; max-width:100%; overflow-x:auto; }
+    .table-wrap > table { display:table; width:100%; overflow-x:visible; }
+    .table-wrap > table caption { caption-side:top; text-align:left; color:var(--ink-2); font-weight:600; padding:0 0 var(--s2); }
     img, svg { max-width:100%; height:auto; }
     /* 회로는 참조하는 해설 구간 안에서만 고정 */
     .layer .circuit svg { max-width: 420px; }
@@ -588,7 +590,7 @@
         </div>
         <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. R_F 귀환 증폭기 두 개(BJT, MOS)의 감지·반송 방식</a></li><li><a href="#p2">P2. 전류 입력 귀환 증폭기 네 개의 감지·반송 방식</a></li><li><a href="#p3">P3. 능동 부하 차동쌍과 저항 분배기 귀환의 극성</a></li><li><a href="#p4">P4. R1을 M1 드레인에 연결했을 때의 귀환 극성</a></li><li><a href="#p5">P5. 두 단 CS 증폭기와 소스 귀환 분배기의 극성</a></li><li><a href="#p6">P6. 둘째 단을 CG 단으로 바꿨을 때의 귀환 극성</a></li><li><a href="#p7">P7. CS 단과 귀환 트랜지스터의 극성</a></li><li><a href="#p8">P8. R_S 입력 귀환 단 네 개의 귀환 극성</a></li><li><a href="#p9">P9. 귀환 증폭기 열여섯 개의 귀환 극성</a></li></ul></nav>
+        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. 소스 폴로어를 PMOS CS 단으로 바꾼 귀환 증폭기의 정궤환 증명과 루프 이득</a></li></ul></nav>
       </div>
     </aside>
     <aside class="panel panel-prob" id="panel-prob" aria-labelledby="panel-prob-title">
@@ -620,591 +622,280 @@
       <h1>전자회로2 복습 1113 문제설명</h1>
       <p>회로와 첫 식을 짚고 핵심 계산으로 답을 구해요.</p>
     </div>
-<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. R_F 귀환 증폭기 두 개(BJT, MOS)의 감지·반송 방식</h3><p class="panel-meta">P12.21 · 장말문제 12.21 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a), (b) 각 증폭기의 감지 방식과 반송 방식</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/8e70e99aec661c2d-fig12-88.png" alt="그림 P12.21"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.88.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 302 182" role="img" aria-label="(a)의 BJT 베이스와 컬렉터 사이에 귀환 저항이 달리고 입력 전류원이 베이스에 연결된 공통 이미터 회로."><path class="fig-ink" d="M58 104h91 M58 104V130 M58 150v12 M95 104V68h31l3-5 5 10 5-10 5 10 5-10 3 5h30 M182 68h79 M182 68v22l-17 12 M165 92v24 M149 104h16 M165 107l17 14v23 M182 68v-8 M182 28v-7 M168 21h28"/><circle class="fig-ink" cx="58" cy="140" r="10"/><path class="fig-ink" d="M58 146v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M49 162h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M173 144h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M182 28v3l-5 3 10 5 -10 5 10 5 -10 5 5 3v3"/><text class="fig-text fig-math" x="192" y="48">R<tspan baseline-shift="sub" font-size="78%">C</tspan></text><path class="fig-ink" d="M174 119l8 2 -3 -7"/><text class="fig-text fig-math" x="202" y="24">V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text><text class="fig-text fig-math" x="110" y="58">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="197" y="109">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="31" y="143">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="95" cy="104" r="3.3" data-node="B" data-node-color="blue"/><text class="fig-text fig-math" x="89" y="125" data-node="B" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">B</tspan></text><circle class="fig-dot" cx="261" cy="68" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="247" y="54" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="182" cy="68" r="3.3" data-node="out" data-node-color="red"/><text class="fig-loc" x="233" y="87" font-size="17">㉠</text><text class="fig-loc" x="103" y="95" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">(a) 공통 이미터 단. (b)에서도 같은 귀환 저항의 양 끝을 따라가요.</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>귀환 저항의 두 끝</h4>
-<div data-answer-step="출력 접점과 입력 접점">
-<p><span class="loc">㉠</span> (a) $R_F$의 한쪽 끝은 $Q_1$ 컬렉터의 출력 노드에서 갈라져요. (b)에서는 $M_3$ 소스의 출력 노드에서 갈라져요. 두 경우 모두 출력 전류의 경로가 그대로 이어져요.</p>
-<p><span class="loc">㉡</span> 다른 쪽 끝은 (a)의 베이스, (b)의 $M_1$ 게이트에서 입력 전류원과 만나요. (b)에서 꼬리 전류원 도선과의 교차점에는 접속점이 없어요.</p>
-</div>
-<div data-answer-final="">
-<p>(a), (b) 모두 출력 전압을 병렬로 감지하고, 입력 전류원과 같은 노드에 전류를 병렬로 반송해요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">$R_F$의 출력 쪽 끝은 출력 전압을 읽고, 입력 쪽 끝은 입력 전류원과 한 노드에서 만나요.</p>
-</div>
-</article><article class="topic" id="p2"><h3>P2. 전류 입력 귀환 증폭기 네 개의 감지·반송 방식</h3><p class="panel-meta">P12.20 · 장말문제 12.20 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(d) 각 증폭기의 감지 방식과 반송 방식</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/7f164869d6296646-fig12-87.png" alt="그림 P12.20"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.87.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(a)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(a) 회로: 공통 소스 M1과 NMOS 소스 팔로워 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 소스가 입력 노드 X에 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(a)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
-<circle class="fig-ink" cx="25" cy="150" r="10"/>
-<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
-<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="160" y="84" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(a) $M_2$가 NMOS 소스 팔로워로 게이트에서 $v_{out}$을 감지해 소스로 $X$에 반송</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(b)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(b) 회로: 공통 소스 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 드레인이 입력 노드 X에 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(b)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
-<circle class="fig-ink" cx="25" cy="150" r="10"/>
-<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
-<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="160" y="84" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(b) $M_2$가 PMOS로 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(c)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(c) 회로: 공통 소스 M1과 소스 입력 PMOS 반송 트랜지스터 M2. M2의 게이트는 V_b로 고정되고 소스가 출력 v_out에 연결돼 드레인으로 X에 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(c)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
-<circle class="fig-ink" cx="25" cy="150" r="10"/>
-<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
-<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/>
-<path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/>
-<circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/>
-<text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
-<text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="145" y="45" font-size="17">㉡</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(c) $M_2$가 바이어스된 게이트의 PMOS로 소스에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p2-cases" data-circuit-state="(d)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(d) 회로: 공통 게이트 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M1은 소스로 X의 신호를 받고, M2는 게이트로 v_out을 감지해 드레인으로 X에 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(d)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M25 119h57 M25 119v21 M25 160v8"/>
-<circle class="fig-ink" cx="25" cy="150" r="10"/>
-<path class="fig-ink" d="M25 156v-12m-3 4 3 -4 3 4"/>
-<path class="fig-ink" d="M16 168h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="7" y="132">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/>
-<path class="fig-ink" d="M209 99h12 M184 109v10H82"/>
-<text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/>
-<text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="150" y="84" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(d) 순방향 $M_1$이 공통 게이트이고, PMOS $M_2$가 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>반송 트랜지스터의 두 단자</h4>
-<div data-answer-step="각 회로의 감지 단자와 반송 단자">
-<p><span class="loc">㉠</span> (a)는 $M_2$의 게이트로 출력을 받아 소스로 $X$에 전류를 보내요. (b)와 (d)는 게이트로 출력을 받아 드레인으로 $X$에 전류를 보내요. (d)에서는 순방향 $M_1$의 입력만 소스로 바뀌어요.</p>
-<p><span class="loc">㉡</span> (c)는 바이어스된 게이트 대신 <strong>소스</strong>가 출력에 붙어요. $M_2$ 가지가 출력 노드에서 갈라지므로 이 가지가 받아들이는 전압은 $v_{out}$이에요. 드레인은 입력 전류원과 같은 $X$에 붙어요.</p>
-</div>
-<div data-answer-final="">
-<p>(a)–(d) 모두 출력 전압을 병렬로 감지하고 입력 노드에 전류를 병렬로 반송해요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">(c)는 소스에 전류가 흘러도 출력에 병렬로 달려 있어 전압을 감지해요.</p>
-<p>반송 쪽에서는 네 회로 모두 $M_2$ 전류가 입력 전류원과 같은 노드에서 합쳐져요.</p>
-</div>
-</article><article class="topic" id="p3"><h3>P3. 능동 부하 차동쌍과 저항 분배기 귀환의 극성</h3><p class="panel-meta">E12.12 · 예제 12.12 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>입력 $v_{in}$은 $M_1$ 게이트</li><li>소자 값은 주어지지 않음 (답은 정성적 판정)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>귀환의 극성 (부귀환인지 정귀환인지)</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/ab255774050829bf-fig12-28.png" alt="그림 E12.12"></figure></div><details class="original" data-original-problem="p3"><summary>원문 보기</summary><p>그림 12.28의 회로에서 귀환의 극성을 결정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg id="p3-fig-circuit-s3-polarity-ex1" viewBox="12 0 318 214" role="img" aria-label="PMOS 전류 거울 M3, M4를 부하로 둔 NMOS 차동쌍 M1, M2와 꼬리 전류원 ISS. 출력 Vout을 R1과 R2로 나눈 VX가 M2 게이트로 돌아가요."><g data-symbol="pmos"><path class="fig-ink" d="M130 29V59M126 26V62M126 32H104M126 56H104M114 27l6 5 -6 5"/></g><g data-symbol="pmos"><path class="fig-ink" d="M180 29V59M184 26V62M184 32H206M184 56H206M196 27l-6 5 6 5"/></g><g data-symbol="nmos"><path class="fig-ink" d="M78 113V143M82 110V146M82 116H104M82 140H104M92 135l6 5 -6 5"/></g><g data-symbol="nmos"><path class="fig-ink" d="M232 113V143M228 110V146M228 116H206M228 140H206M218 135l-6 5 6 5"/></g><path class="fig-ink" d="M92 14L236 14 M104 14L104 32 M206 14L206 32 M130 44L180 44 M155 44L155 72L104 72 M104 56L104 116 M206 56L206 116 M104 140L104 156L206 156L206 140 M155 156L155 167 M155 191L155 198 M36 128L78 128"/><g data-symbol="part"><path class="fig-ink" d="M145 198h20M149 203h12M152 208h6"/></g><g data-symbol="source"><circle class="fig-ink" cx="155" cy="179" r="12"/><path class="fig-ink" d="M155 171V187m-5 -6l5 6 5 -6"/></g><circle class="fig-dot" data-node-color="blue" cx="236" cy="14" r="3.5"/><text class="fig-text fig-math" text-anchor="start" x="246" y="19" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><circle class="fig-dot" data-node-color="blue" cx="104" cy="72" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="155" cy="44" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="36" cy="128" r="3.5"/><text class="fig-text fig-math" text-anchor="middle" x="36" y="110" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" text-anchor="end" x="92" y="49">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text><text class="fig-text fig-math" text-anchor="start" x="218" y="49">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text><text class="fig-text fig-math" text-anchor="start" x="114" y="133">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="end" x="196" y="133">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="start" x="176" y="184">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text><circle class="fig-dot" data-node-color="blue" cx="155" cy="156" r="3.5"/><path class="fig-ink" d="M206 88L306 88 M272 88L272 90 M272 126L272 136 M272 172L272 180 M232 128L272 128"/><g data-symbol="part"><path class="fig-ink" d="M272 90l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M272 136l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M262 180h20M266 185h12M269 190h6"/></g><circle class="fig-dot" data-node-color="red" cx="206" cy="88" r="3.5"/><circle class="fig-dot" data-node-color="red" cx="272" cy="88" r="3.5"/><circle class="fig-dot" data-node-color="red" cx="306" cy="88" r="3.5"/><text class="fig-text fig-math" text-anchor="middle" x="306" y="70" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" data-node-color="blue" cx="272" cy="128" r="3.5"/><text class="fig-text fig-math" text-anchor="start" x="286" y="133" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text><text class="fig-text fig-math" text-anchor="start" x="288" y="112">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="288" y="160">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><g data-symbol="arrow"><path class="fig-accent" d="M98 90L104 99L110 90"/></g><text class="fig-text fig-math" text-anchor="end" x="92" y="100">I<tspan baseline-shift="sub" font-size="78%">D1</tspan></text><g data-symbol="arrow"><path class="fig-accent" d="M200 98L206 107L212 98"/></g><text class="fig-text fig-math" text-anchor="end" x="194" y="108">I<tspan baseline-shift="sub" font-size="78%">D2</tspan></text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="58" y="150">㉠</text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="234" y="79">㉡</text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="248" y="150">㉢</text></svg>
-<figcaption class="circuit-state">전류 거울 부하 차동쌍의 오른쪽 드레인에서 분압기로 되먹임해요.</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>오른쪽 드레인에서 되돌아오는 변화</h4>
-<div data-answer-step="오른쪽 드레인과 차동 입력의 부호">
-<p><span class="loc">㉠</span> $v_{in}$이 오르면 꼬리 전류가 $M_1$ 쪽으로 옮겨가요. <span class="loc">㉡</span> 오른쪽 출력에서 $M_4$가 공급하는 전류는 늘고 $M_2$가 빼는 전류는 줄어 $v_{out}$이 올라요.</p>
-<p><span class="loc">㉢</span> 출력이 오르면 분압된 $v_X$도 올라요.</p>
-$$\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{out}$$
-</div>
-<div data-answer-final="">
-<p>$v_X$는 $M_2$ 게이트에 돌아와 차동 입력 $v_{in}-v_X$의 증가를 줄여요. 따라서 부귀환이에요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">오른쪽 드레인 전압이 오르면 분압된 신호가 반대쪽 입력 $M_2$ 게이트를 올려 차동 입력의 변화를 줄여요.</p>
-</div>
-</article><article class="topic" id="p4"><h3>P4. R1을 M1 드레인에 연결했을 때의 귀환 극성</h3><p class="panel-meta">X12.12 · 연습문제 12.12 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>예제 12.12와 같은 회로: Fig 12.28 (능동 부하 차동쌍 $M_1$–$M_4$, 꼬리 전류원 $I_{SS}$, $R_1$–$R_2$ 분배기, 가운데 노드 $X$가 $M_2$ 게이트로)</li><li>바뀐 점: $R_1$의 위 단자가 $M_2$의 드레인(출력 $v_{out}$) 대신 $M_1$의 드레인(그림의 n1, $M_3$ 다이오드 연결 노드)에 연결됨</li><li>소자 값은 주어지지 않음 (답은 정성적 판정)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>귀환의 극성</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/ab255774050829bf-fig12-28.png" alt="그림 X12.12"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>$R_1$의 위 단자가 $M_2$의 드레인 대신 $M_1$의 드레인에 연결되었다고 가정하라. 귀환의 극성을 결정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 440 305" role="img" aria-label="연습문제 12.12의 바뀐 회로. 위쪽 V DD 레일에 PMOS M3과 M4의 소스가 붙어 있어요. 두 PMOS 게이트는 가로선으로 이어지고, 그 선에서 내려온 도선이 M3 드레인 노드 V D1에 닿아 M3이 다이오드 연결이에요. M3 드레인 V D1 아래에 NMOS M1이 있고, M1 게이트는 왼쪽 입력 v in에 연결돼요. 오른쪽 열은 M4 드레인이 출력 노드 v out이고, 그 아래에 NMOS M2가 있으며, v out은 오른쪽 출력 단자로만 나가요. M1과 M2의 소스는 아래 가로선에서 만나 꼬리 전류원 I SS를 거쳐 접지로 가요. V D1 노드에서 오른쪽으로 나온 도선이 가운데의 R1 위 단자로 가고, R1 아래 노드 X에서 R2가 접지로 내려가며, X는 오른쪽으로 M2 게이트에 연결돼요.">
-        <g fill="none" stroke-width="2">
-          <path class="fig-ink" d="M110 30H330"/>
-          <path class="fig-ink" d="M130 30V50H142M130 80H142M130 80V150"/>
-          <path class="fig-ink" d="M142 46V84M148 50V80"/>
-          <circle class="fig-ink" cx="152" cy="65" r="4"/>
-          <path class="fig-ink" d="M156 65H264"/>
-          <circle class="fig-ink" cx="268" cy="65" r="4"/>
-          <path class="fig-ink" d="M272 50V80M278 46V84"/>
-          <path class="fig-ink" d="M290 30V50H278M278 80H290V150"/>
-          <path class="fig-ink" d="M180 65V100H130"/>
-          <path class="fig-ink" d="M180 100H220V114l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3V167"/>
-          <path class="fig-ink" d="M220 167V173l6 2.5l-12 5l12 5l-12 5l12 5l-12 5l6 2.5V207"/>
-          <path class="fig-ink" d="M210 207H230M214 212H226M218 217H222"/>
-          <path class="fig-ink" d="M220 167H272"/>
-          <path class="fig-ink" d="M130 150H118M130 184H118M118 146V188M112 150V184M112 167H50"/>
-          <path class="fig-ink" d="M290 150H278M290 184H278M278 146V188M272 150V184"/>
-          <path class="fig-ink" d="M130 184V240H290V184"/>
-          <path class="fig-ink" d="M210 240V252M210 278V285"/>
-          <circle class="fig-ink" cx="210" cy="265" r="13"/>
-          <path class="fig-ink" d="M210 257V273M205 268L210 273L215 268"/>
-          <path class="fig-ink" d="M200 285H220M204 290H216M208 295H212"/>
-          <path class="fig-ink" d="M290 110H400"/>
-        </g>
-        <circle class="fig-dot" data-node-id="p4-vin" data-node-color="blue" cx="50" cy="167" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-vd1" data-node-color="red" cx="130" cy="100" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-vd1" data-node-color="red" cx="180" cy="100" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-vd1" data-node-color="red" cx="180" cy="65" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-x" data-node-color="blue" cx="220" cy="167" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-tail" data-node-color="red" cx="210" cy="240" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-vout" data-node-color="blue" cx="290" cy="110" r="4"/>
-        <circle class="fig-dot" data-node-id="p4-vout" data-node-color="blue" cx="400" cy="110" r="4"/>
-        <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-          <text class="fig-text fig-math" x="340" y="35">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-          <text class="fig-text fig-math" x="120" y="70" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
-          <text class="fig-text fig-math" x="300" y="70">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
-          <text class="fig-text fig-math" x="140" y="172">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-math" x="300" y="172">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p4-vin" data-node-color="blue" x="50" y="150" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p4-vd1" data-node-color="red" x="120" y="105" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">D1</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p4-x" data-node-color="blue" x="204" y="172" text-anchor="end">X</text>
-          <text class="fig-text fig-math" data-node-id="p4-vout" data-node-color="blue" x="400" y="93" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-          <text class="fig-text fig-math" x="236" y="136">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-math" x="236" y="194">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-          <text class="fig-text fig-math" x="232" y="270">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
-        </g>
-      <text class="fig-loc" x="143" y="127" font-size="17">㉠</text><text class="fig-loc" x="183" y="194" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">분압기의 위 끝을 왼쪽 드레인으로 옮긴 회로</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>왼쪽 드레인을 감지할 때</h4>
-<div data-answer-step="이동한 분압기의 위 끝">
-<p><span class="loc">㉠</span> $v_{in}$이 오르면 $M_1$의 전류가 늘어 다이오드 연결 $M_3$에 더 큰 $V_{SG3}$가 필요해요. 따라서 $M_1$의 드레인 전압 $v_{D1}$은 내려가요.</p>
-<p><span class="loc">㉡</span> 분압기가 이제 왼쪽 드레인을 읽으므로 $M_2$ 게이트 전압도 내려가요.</p>
-$$\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{D1}$$
-</div>
-<div data-answer-final="">
-<p>$v_X$가 내려가면 $v_{in}-v_X$가 더 커져요. 처음의 전류 이동을 강화하므로 정귀환이에요.</p>
-</div>
-</div>
+<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 소스 폴로어를 PMOS CS 단으로 바꾼 귀환 증폭기의 정궤환 증명과 루프 이득</h3><p class="panel-meta">P12.28 · 장말문제 12.28 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>참고 회로 (문제 12.27의 Fig 12.92): 같은 차동 쌍·전류 거울 부하 뒤에 NMOS 소스 폴로어 $M_5$ (드레인 $V_{DD}$, 게이트 = $M_4$ 드레인, 소스 = $V_{out}$, 전류원 부하)</li><li>이 증폭기는 잘 동작하지 않음</li><li>소자 값은 주어지지 않음 (답은 $g_m$, $r_O$의 식으로)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a) 귀환이 정귀환임을 관찰로 증명</li><li>(b) $M_2$의 게이트에서 루프를 끊고 루프 이득을 구해 귀환이 정귀환임을 증명</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/d9240b3677090ce1-fig12-93.png" alt="그림 P12.28"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>An adventurous student replaces the NMOS source follower in Fig. 12.92 with a PMOS common-source stage (Fig. 12.93). Unfortunately, the amplifier does not operate well.</p><p>(a) Prove by inspection that the feedback is positive.</p><p>(b) Breaking the loop at the gate of $M_2$, determine the loop gain and prove that the feedback is positive.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-circuit-group="loop-view" data-circuit-state="(a) 폐루프 원 회로" data-answer-step="폐루프 신호 경로와 단위 귀환선" data-answer-subpart="a">
+    <svg viewBox="0 0 560 348" role="img" aria-label="Fig. 12.93 폐루프 원 회로: 전류 거울 M3-M4를 부하로 갖는 NMOS 차동쌍 M1-M2의 출력 노드 X가 반전 PMOS 공통 소스 출력단 M5의 게이트를 구동하고, 출력 Vout이 반전 입력 M2의 게이트로 직접 귀환한다.">
+      <path class="fig-ink" d="M118 38H454 M136 38V72 M260 38V72 M436 38V125"/>
+      <text class="fig-text fig-math" x="260" y="18" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 72H156 M143 68L149 72L143 76 M136 98H156 M156 69V101 M160 72V98"/>
+      <text class="fig-text fig-math" x="116" y="89" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+
+      
+      <path class="fig-ink" d="M260 72H240 M253 68L247 72L253 76 M260 98H240 M240 69V101 M236 72V98"/>
+      <text class="fig-text fig-math" x="278" y="89" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 98V178 M160 85H236 M180 85V126H136"/>
+      <circle class="fig-dot" cx="136" cy="126" r="3.5" data-node="n1" data-node-color="red"/>
+      <circle class="fig-dot" cx="180" cy="85" r="3.5" data-node="n1" data-node-color="red"/>
+      <text class="fig-text fig-math" x="208" y="61" text-anchor="middle" data-node="n1" data-node-color="red">n<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 178H116 M136 204H116 M123 200L129 204L123 208 M116 175V207 M112 178V204"/>
+      <text class="fig-text fig-math" x="152" y="195" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      
+      <path class="fig-ink" d="M260 178H280 M260 204H280 M273 200L267 204L273 208 M280 175V207 M284 178V204"/>
+      <text class="fig-text fig-math" x="244" y="195" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 204V238H260V204 M198 238V274 M198 306V322 M186 322h24 m-20 5h16 m-12 5h8"/>
+      <circle class="fig-dot" cx="198" cy="238" r="3.5" data-node="P" data-node-color="red"/>
+      <circle class="fig-ink" cx="198" cy="290" r="16"/>
+      <path class="fig-ink" d="M198 281v18 m-4 -5 4 5 4 -5"/>
+      <text class="fig-text fig-math" x="198" y="216" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <text class="fig-text fig-math" x="226" y="294" text-anchor="start">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
+
+      
+      <path class="fig-ink" d="M70 191H112"/>
+      <circle class="fig-dot" cx="70" cy="191" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="49" y="195" text-anchor="end" data-node="vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+
+      
+      <path class="fig-ink" d="M260 98V178 M260 138H412"/>
+      <circle class="fig-dot" cx="260" cy="138" r="3.5" data-node="X" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="326" y="123" text-anchor="middle" data-node="X" data-node-color="blue">X</text>
+      <text class="fig-loc" x="362" y="123" text-anchor="middle" font-size="17">㉠</text>
+
+      
+      <path class="fig-ink" d="M436 125H416 M429 121L423 125L429 129 M436 151H416 M416 122V154 M412 125V151"/>
+      <text class="fig-text fig-math" x="452" y="142" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-loc" x="468" y="168" text-anchor="middle" font-size="17">㉡</text>
+
+      
+      <path class="fig-ink" d="M436 151V274 M436 191H494 M436 214H312V191H284 M372 209L364 214L372 219"/>
+      <circle class="fig-dot" cx="436" cy="191" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="436" cy="214" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="494" cy="191" r="3.5" data-node="vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="512" y="195" text-anchor="start" data-node="vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="368" y="244" text-anchor="middle" font-size="17">㉢</text>
+
+      
+      <circle class="fig-ink" cx="436" cy="290" r="16"/>
+      <path class="fig-ink" d="M436 281v18 m-4 -5 4 5 4 -5 M436 306V322 M424 322h24 m-20 5h16 m-12 5h8"/>
+    </svg>
+    <figcaption class="circuit-state">(a) 폐루프 원 회로 ($V_{in}\to M_1$ 입력, $M_3$–$M_4$ 거울, 반전 PMOS CS $M_5$, $V_{out}\to M_2$ 단위 귀환)</figcaption>
+  </figure>
+
+  <figure class="figure circuit" data-circuit-group="loop-view" data-circuit-state="(b) M2 게이트 루프 절단" data-answer-step="M2 게이트 루프 절단 시험 회로" data-answer-subpart="b">
+    <svg viewBox="0 0 560 348" role="img" aria-label="M2 게이트에서 루프를 절단한 소신호 시험 회로: Vin과 VDD를 소신호 접지로 두고 M2 게이트의 주입 노드 M에 Vtest를 인가하며, 개방된 M5 드레인 관측 노드 N에서 VN을 측정한다.">
+      <path class="fig-ink" d="M118 38H454 M136 38V72 M260 38V72 M436 38V125"/>
+      <text class="fig-text fig-math" x="244" y="18" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> = 0</text>
+      <text class="fig-muted" x="252" y="18" text-anchor="start">(AC 접지)</text>
+
+      
+      <path class="fig-ink" d="M136 72H156 M143 68L149 72L143 76 M136 98H156 M156 69V101 M160 72V98"/>
+      <text class="fig-text fig-math" x="116" y="89" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+
+      
+      <path class="fig-ink" d="M260 72H240 M253 68L247 72L253 76 M260 98H240 M240 69V101 M236 72V98"/>
+      <text class="fig-text fig-math" x="278" y="89" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 98V178 M160 85H236 M180 85V126H136"/>
+      <circle class="fig-dot" cx="136" cy="126" r="3.5" data-node="n1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="180" cy="85" r="3.5" data-node="n1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="208" y="61" text-anchor="middle" data-node="n1" data-node-color="blue">n<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      
+      <path class="fig-ink" d="M132 148L136 156L140 148"/>
+      <text class="fig-text fig-math" x="112" y="158" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">d1</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 178H116 M136 204H116 M123 200L129 204L123 208 M116 175V207 M112 178V204 M112 191H78V220 M66 220h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-text fig-math" x="60" y="195" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan> = 0</text>
+      <text class="fig-text fig-math" x="152" y="195" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      
+      <path class="fig-ink" d="M256 154L260 162L264 154"/>
+      <text class="fig-text fig-math" x="236" y="162" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">d2</tspan></text>
+
+      
+      <path class="fig-ink" d="M260 178H280 M260 204H280 M273 200L267 204L273 208 M280 175V207 M284 178V204"/>
+      <text class="fig-text fig-math" x="244" y="195" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+      
+      <path class="fig-ink" d="M136 204V238H260V204 M198 238V274 M198 306V322 M186 322h24 m-20 5h16 m-12 5h8"/>
+      <circle class="fig-dot" cx="198" cy="238" r="3.5" data-node="P" data-node-color="red"/>
+      <circle class="fig-ink" cx="198" cy="290" r="16"/>
+      <path class="fig-ink" d="M198 281v18 m-4 -5 4 5 4 -5"/>
+      <text class="fig-text fig-math" x="198" y="216" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <text class="fig-text fig-math" x="226" y="286" text-anchor="start">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
+      <text class="fig-muted" x="226" y="309" text-anchor="start">AC 개방</text>
+
+      
+      <path class="fig-ink" d="M284 191H334V220"/>
+      <circle class="fig-dot" cx="334" cy="191" r="3.5" data-node="M" data-node-color="blue"/>
+      <circle class="fig-accent" cx="334" cy="236" r="16"/>
+      <path class="fig-accent" d="M330 229h8 M334 225v8 M330 245h8"/>
+      <path class="fig-ink" d="M334 252V272 M322 272h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-text fig-math" x="334" y="172" text-anchor="middle" data-node="M" data-node-color="blue">M</text>
+      <text class="fig-text fig-math" x="365" y="240" text-anchor="start" data-node="M" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+
+      
+      <text class="fig-loc" x="385" y="192" text-anchor="middle" font-size="17">㉣</text>
+
+      
+      <path class="fig-ink" d="M260 98V178 M260 138H412"/>
+      <circle class="fig-dot" cx="260" cy="138" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="326" y="123" text-anchor="middle" data-node="X" data-node-color="red">X</text>
+      <text class="fig-loc" x="362" y="123" text-anchor="middle" font-size="17">㉠</text>
+
+      
+      <path class="fig-ink" d="M436 125H416 M429 121L423 125L429 129 M436 151H416 M416 122V154 M412 125V151"/>
+      <text class="fig-text fig-math" x="452" y="142" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-loc" x="468" y="168" text-anchor="middle" font-size="17">㉡</text>
+
+      
+      <path class="fig-ink" d="M436 151V274 M436 191H496"/>
+      <circle class="fig-dot" cx="436" cy="191" r="3.5" data-node="N" data-node-color="blue"/>
+      <circle class="fig-dot" cx="496" cy="191" r="3.5" data-node="N" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="514" y="195" text-anchor="start" data-node="N" data-node-color="blue">N</text>
+      <text class="fig-text fig-math" x="496" y="220" text-anchor="middle" data-node="N" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="496" y="244" text-anchor="middle" data-node="N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+      <text class="fig-text fig-math" x="496" y="268" text-anchor="middle" data-node="N" data-node-color="blue">−</text>
+
+      
+      <circle class="fig-ink" cx="436" cy="290" r="16"/>
+      <path class="fig-ink" d="M436 281v18 m-4 -5 4 5 4 -5 M436 306V322 M424 322h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-muted" x="468" y="295" text-anchor="start">AC 개방</text>
+    </svg>
+    <figcaption class="circuit-state">(b) $M_2$ 게이트 루프 절단 시험 회로 ($V_{in}=0$ 접지, $M$에 $V_{\mathrm{test}}$ 인가, 개방된 $N$에서 $V_N$ 관측)</figcaption>
+  </figure>
+
+  <div data-subpart="a">
+    <h4>(a) 관찰(inspection)을 통한 정귀환 증명</h4>
+    <div class="step" data-answer-step="회로 구조와 전류 경로 확인">
+      <p>모든 트랜지스터는 포화 영역에서 동작하며 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 일정한 직류 전류를 흘린다고 두어요. 입력 $V_{in}$은 $M_1$ 게이트에, 출력 $V_{out}$은 귀환선<span class="loc">㉢</span>을 통해 $M_2$ 게이트에 연결돼요.</p>
+    </div>
+    <div class="step" data-answer-step="M2 게이트 출발 일주 극성 추적">
+      <p>$V_{in}$을 고정한 채 잡음 등으로 $M_2$ 게이트 전압이 $\Delta V_{G2} \gt 0$만큼 올라갔다고 두어요.</p>
+      <p>$V_{G2}\uparrow$이면 $M_2$ 드레인 전류 $I_{D2}\uparrow$가 되고, 꼬리 전류 합 $I_{D1}+I_{D2}=I_{SS}$가 일정하므로 $I_{D1}\downarrow$가 돼요. 전류 거울 $M_3$–$M_4$가 $I_{D1}\downarrow$를 복사해 $|I_{D4}|\downarrow$로 줄어들고 $M_2$는 더 많이 끌어내리므로, 차동쌍 출력 노드 $X$<span class="loc">㉠</span>에서 전류가 빠져나가 $V_X\downarrow$로 내려가요.</p>
+      <p>PMOS 공통 소스(CS) 출력단 $M_5$<span class="loc">㉡</span>에서 $V_{SG5}=V_{DD}-V_X$이므로 $V_X\downarrow$는 $V_{SG5}\uparrow$와 $|I_{D5}|\uparrow$를 만들어요. 아래쪽 정전류원이 일정한 전류를 뽑아가므로 남은 여분 전류가 출력 노드를 충전해 $V_{out}\uparrow$로 올라가요.</p>
+      <p>출력 $V_{out}$이 귀환선<span class="loc">㉢</span>으로 $M_2$ 게이트에 직접 묶여 있으므로, 되돌아온 변화 $V_{out}\uparrow$가 처음 변동 $\Delta V_{G2}\uparrow$와 같은 방향으로 작용해 변동을 증폭해요.</p>
+    </div>
+    <div class="step" data-answer-step="루프 반전 횟수와 입력 기준 검증">
+      <p>신호 반전 수로 세어도 $M_2$ 게이트 $\to X$ (1회 반전)와 $X\to V_{out}$ (PMOS CS $M_5$, 1회 반전)를 합쳐 루프 안에 반전이 총 2회(짝수 번) 있어서 일주 위상이 $360^\circ$ 동상이 돼요. 입력 $V_{in}\uparrow$에서 출발해 비교하면 $V_X\uparrow$까지는 비반전 출력단(NMOS 소스 팔로워 $M_5$)을 쓴 경우와 같지만, 여기서는 반전 PMOS CS $M_5$<span class="loc">㉡</span> 때문에 $V_{out}\downarrow$가 되므로 $M_2$ 게이트<span class="loc">㉢</span>로 돌아온 $V_{out}\downarrow$가 차동 입력 $V_{in}-V_{G2}$를 줄이지 않고 오히려 더 벌려 변화를 부추겨요.</p>
+    </div>
+    <p class="verdict-card" data-answer-final="">$M_2$ 게이트의 증가분($\Delta V_{G2}\gt 0$)이 노드 $X$<span class="loc">㉠</span>와 반전 PMOS 공통 소스단 $M_5$<span class="loc">㉡</span>를 거쳐 두 번 반전된 뒤 귀환선<span class="loc">㉢</span>을 통해 같은 부호($\Delta V_{out}\gt 0$)로 되돌아와 초기 변동을 강화하므로, 이 회로는 <b>정귀환(positive feedback)</b>이에요.</p>
+  </div>
+
+  <div data-subpart="b">
+    <h4>(b) $M_2$ 게이트 루프 절단과 소신호 루프 이득</h4>
+    <div class="step" data-answer-step="소신호 가정과 절단점 시험 설정">
+      <p>회로 해석에 필요한 소신호 가정을 먼저 고정해요. 모든 트랜지스터는 포화 영역에 있고 채널 길이 변조가 존재한다고 두며($\lambda \gt 0$, $r_{ON},r_{OP}\lt\infty$, 참고로 $\lambda=0$이면 루프 이득이 $\infty$로 발산), 대칭 차동쌍 $M_1, M_2$에 $g_{m1}=g_{m2}=g_{mN}$·$r_{O1}=r_{O2}=r_{ON}$을, 대칭 전류 거울 $M_3, M_4$에 $g_{m3}=g_{m4}=g_{mP}$·$r_{O3}=r_{O4}=r_{OP}$를 둬요. 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 이상적이므로 소신호 개방이고, $g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하되 먼저 정확한 비근사 식부터 유도해요.</p>
+      <p>입력 $V_{in}=0$ 소신호 접지로 두고 $M_2$ 게이트에서 루프를 절단해요<span class="loc">㉣</span>. 저주파에서 MOS 게이트 전류는 $0$($R_{in,M2}=\infty$)이므로 레플리카 부하(replica loading) 없이 절단해도 출력단 부하 조건이 변하지 않아요. 주입 노드 $M$($M_2$ 게이트)에 시험 전압 $V_{\mathrm{test}}$를 인가하고 개방된 관측 노드 $N$($M_5$ 드레인)의 전압 $V_N$을 구해요.</p>
+    </div>
+    <div class="step" data-answer-step="1단(M→X) 단위노드 KCL 전압비">
+      <p>그림 (b)의 화살표 방향대로 $M_1, M_2$ 드레인으로 흘러 들어가는 소신호 전류 $i_{d1}, i_{d2}$를 적어요($v_{G1}=0$, $v_{G2}=V_{\mathrm{test}}$).</p>
+      $$i_{d1}=-g_{mN}v_P+\frac{v_{n1}-v_P}{r_{ON}}$$
+      $$i_{d2}=g_{mN}(V_{\mathrm{test}}-v_P)+\frac{v_X-v_P}{r_{ON}}$$
+      <p>이상적 꼬리 전류원 $I_{SS}$는 소신호 개방이므로 꼬리 노드 $P$의 KCL을 세우고, 위 두 식의 차에서 $v_P$를 소거해요.</p>
+      $$i_{d1}+i_{d2}=0$$
+      $$i_{d1}-i_{d2}=-g_{mN}V_{\mathrm{test}}+\frac{v_{n1}-v_X}{r_{ON}}$$
+      <p>전류 거울 PMOS $M_3, M_4$의 소스는 $V_{DD}=0$ 소신호 접지이고 게이트가 공통으로 노드 $n_1$에 묶여 있으므로 제어 전압은 같고, 각 트랜지스터의 소스에서 드레인으로 흐르는 가지 전류 $i_{sd3}, i_{sd4}$는 다음과 같아요.</p>
+      $$v_{sg3}=v_{sg4}=0-v_{n1}=-v_{n1}$$
+      $$i_{sd3}=g_{mP}v_{sg3}-\frac{v_{n1}}{r_{OP}}=-\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}$$
+      $$i_{sd4}=g_{mP}v_{sg4}-\frac{v_X}{r_{OP}}=-g_{mP}v_{n1}-\frac{v_X}{r_{OP}}$$
+      <p>거울 노드 $n_1$의 KCL ($i_{d1}-i_{sd3}=0$)과 차동쌍 출력 노드 $X$<span class="loc">㉠</span>의 KCL ($i_{d2}-i_{sd4}=0$)을 각각 적어요.</p>
+      $$i_{d1}+\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}=0$$
+      $$i_{d2}+g_{mP}v_{n1}+\frac{v_X}{r_{OP}}=0$$
+      <p>$n_1$과 $X$의 두 KCL 식을 더하면 $i_{d1}+i_{d2}=0$이 소거돼 $v_{n1}$을 $v_X$로 풀 수 있어요.</p>
+      $$\left(2g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}+\frac{v_X}{r_{OP}}=0$$
+      $$v_{n1}=-\frac{v_X}{2g_{mP}r_{OP}+1}$$
+      <p>$i_{d1}=-i_{d2}$이므로 $i_{d1}-i_{d2}=-2i_{d2}$이고, 여기에 $X$ 노드 KCL의 $i_{d2}=-g_{mP}v_{n1}-v_X/r_{OP}$를 대입해요.</p>
+      $$\begin{aligned}
+      2g_{mP}v_{n1}+\frac{2v_X}{r_{OP}} &amp;= -g_{mN}V_{\mathrm{test}} \\
+      &amp;\quad +\frac{v_{n1}-v_X}{r_{ON}}
+      \end{aligned}$$
+      <p>위 식에 $v_{n1}=-\dfrac{v_X}{2g_{mP}r_{OP}+1}$을 넣고 $v_X$ 항을 왼쪽으로 모아요.</p>
+      $$\begin{aligned}
+      \Bigl(&amp;-\frac{2g_{mP}}{2g_{mP}r_{OP}+1}+\frac{2}{r_{OP}} \\
+      &amp;+\frac{1}{(2g_{mP}r_{OP}+1)r_{ON}}+\frac{1}{r_{ON}}\Bigr)v_X \\
+      &amp;= -g_{mN}V_{\mathrm{test}}
+      \end{aligned}$$
+      <p>앞의 두 항과 뒤의 두 항을 각각 통분해요.</p>
+      $$\begin{aligned}
+      \Bigl[&amp;\frac{2(g_{mP}r_{OP}+1)}{r_{OP}(2g_{mP}r_{OP}+1)} \\
+      &amp;+\frac{2(g_{mP}r_{OP}+1)}{r_{ON}(2g_{mP}r_{OP}+1)}\Bigr]v_X \\
+      &amp;= -g_{mN}V_{\mathrm{test}}
+      \end{aligned}$$
+      <p>$\dfrac{1}{r_{OP}}+\dfrac{1}{r_{ON}}=\dfrac{1}{{(r_{ON}\parallel r_{OP})}}$로 묶어요.</p>
+      $$\frac{2(g_{mP}r_{OP}+1)}{2g_{mP}r_{OP}+1}\cdot\frac{v_X}{{(r_{ON}\parallel r_{OP})}}=-g_{mN}V_{\mathrm{test}}$$
+      <p>양변을 나눠 1단($M\to X$) 정확한 전압비를 얻어요.</p>
+      $$\begin{aligned}
+      \frac{v_X}{V_{\mathrm{test}}} &amp;= -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+      &amp;\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0
+      \end{aligned}$$
+      <p>이제 기본 근사 $g_{mP}r_{OP}\gg 1$을 적용하면 $\dfrac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\approx 1$이 돼요.</p>
+      $$\frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\lt 0$$
+    </div>
+    <div class="step" data-answer-step="2단(X→N) PMOS 공통 소스단 전압비">
+      <p>출력단 PMOS 공통 소스 $M_5$<span class="loc">㉡</span>의 소스는 $V_{DD}=0$ 소신호 접지이므로 제어 전압은 $v_{sg5}=-v_X$이고, 출력 정전류원과 개방 단자 $N$으로는 전류가 흐르지 않으므로 $M_5$ 가지 전류와 노드 $N$의 KCL을 세워요.</p>
+      $$i_{sd5}=g_{m5}v_{sg5}-\frac{V_N}{r_{O5}}=-g_{m5}v_X-\frac{V_N}{r_{O5}}=0$$
+      $$g_{m5}v_X+\frac{V_N}{r_{O5}}=0$$
+      <p>2단($X\to N$) 전압비를 구하면 음의 부호를 가져요.</p>
+      $$\frac{V_N}{v_X}=-g_{m5}r_{O5}\lt 0$$
+    </div>
+    <div class="step" data-answer-step="루프 이득 정의와 부호 판정">
+      <p>음귀환 기준 루프 이득 $LG=-V_N/V_{\mathrm{test}}$를 $M$에서 $N$까지 부호 있는 두 노드 전압비의 곱으로 먼저 쓰고, 정의의 마이너스를 곱 앞에 한 번 붙여요.</p>
+      $$LG=-\frac{V_N}{V_{\mathrm{test}}}=-\left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right)$$
+      <p>앞에서 구한 두 음의 전압비를 대입해요.</p>
+      $$\begin{aligned}
+      LG &amp;= -\Bigl(-g_{mN}{(r_{ON}\parallel r_{OP})}\Bigr) \\
+      &amp;\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)} \\
+      &amp;\quad\times (-g_{m5}r_{O5})
+      \end{aligned}$$
+      <p>부호를 정리하면 전체 루프 이득의 정확한 비근사 식이 음수가 돼요.</p>
+      $$\begin{aligned}
+      LG &amp;= -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5} \\
+      &amp;\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0
+      \end{aligned}$$
+      <p>$g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하면 다음 식이 돼요.</p>
+      $$LG\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0$$
+      <p>마이너스를 뺀 일주 전압 전달비 자체는 두 음수 비의 곱이므로 양수예요.</p>
+      $$\begin{aligned}
+      \frac{V_N}{V_{\mathrm{test}}} &amp;= \left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right) \\
+      &amp;\approx +g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\gt 0
+      \end{aligned}$$
+      <p>따라서 $LG \lt 0$($V_N/V_{\mathrm{test}} \gt 0$)이므로 루프 전달함수 분모 $1+LG=1-V_N/V_{\mathrm{test}}$의 귀환 신호가 $V_{\mathrm{test}}$와 동상으로 더해져 정귀환이 증명돼요.</p>
+    </div>
+    <p class="verdict-card" data-answer-final="">$M_2$ 게이트에서 루프를 끊은 소신호 루프 이득은 $g_{mP}r_{OP}\gg 1$ 근사 아래 $LG=-\frac{V_N}{V_{\mathrm{test}}}$ $\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0$ (비근사 식은 $-g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}$ $\times\frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0$, 일주 전달비 $\frac{V_N}{V_{\mathrm{test}}}\gt 0$)이므로, <b>루프 이득이 음수(귀환 전압이 동상)인 정귀환</b>임을 증명해요.</p>
+  </div>
 </div>
 <div class="sum" hidden="">
-<p class="sum-lead">분압기가 연결된 왼쪽 드레인은 입력 증가에 대해 내려가요.</p>
-<p>반대쪽 게이트로 낮아진 전압이 돌아와 차동 입력을 더 키워요.</p>
-</div>
-</article><article class="topic" id="p5"><h3>P5. 두 단 CS 증폭기와 소스 귀환 분배기의 극성</h3><p class="panel-meta">E12.13 · 예제 12.13 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>입력 $v_{in}$은 $M_1$ 게이트</li><li>소자 값은 주어지지 않음 (답은 정성적 판정)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>귀환의 극성</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/8bf74234a7afe374-fig12-29.png" alt="그림 E12.13"></figure></div><details class="original" data-original-problem="p5"><summary>원문 보기</summary><p>그림 12.29의 회로에서 귀환의 극성을 결정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg id="p5-fig-circuit-s3-polarity-ex2" viewBox="0 0 324 240" role="img" aria-label="공통 소스 두 단. M1의 드레인 A가 M2 게이트를 구동하고, M2 드레인이 출력이에요. 출력에서 RF1과 RF2로 나눈 노드 X가 M1 소스로 돌아가요."><g data-symbol="nmos"><path class="fig-ink" d="M78 129V159M82 126V162M82 132H104M82 156H104M92 151l6 5 -6 5"/></g><g data-symbol="nmos"><path class="fig-ink" d="M174 71V101M178 68V104M178 74H200M178 98H200M188 93l6 5 -6 5"/></g><path class="fig-ink" d="M92 14L224 14 M104 14L104 24 M104 60L104 132 M104 86L174 86 M200 14L200 18 M200 54L200 74 M200 62L300 62 M200 98L200 122 M262 62L262 100 M262 136L262 184 M262 220L262 224 M104 156L104 178L262 178 M34 144L78 144"/><g data-symbol="part"><path class="fig-ink" d="M104 24l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M200 18l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M190 122h20M194 127h12M197 132h6"/></g><g data-symbol="part"><path class="fig-ink" d="M262 100l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M262 184l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M252 224h20M256 229h12M259 234h6"/></g><circle class="fig-dot" data-node-color="red" cx="224" cy="14" r="3.5"/><text class="fig-text fig-math" text-anchor="start" x="234" y="19" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><circle class="fig-dot" data-node-color="blue" cx="34" cy="144" r="3.5"/><text class="fig-text fig-math" text-anchor="middle" x="34" y="126" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" data-node-color="red" cx="104" cy="86" r="3.5"/><text class="fig-text fig-math" text-anchor="end" x="92" y="91" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">A</tspan></text><circle class="fig-dot" data-node-color="blue" cx="200" cy="62" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="262" cy="62" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="300" cy="62" r="3.5"/><text class="fig-text fig-math" text-anchor="middle" x="300" y="44" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" data-node-color="red" cx="262" cy="178" r="3.5"/><text class="fig-text fig-math" text-anchor="start" x="276" y="183" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text><text class="fig-text fig-math" text-anchor="end" x="90" y="47">R<tspan baseline-shift="sub" font-size="78%">D1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="214" y="42">R<tspan baseline-shift="sub" font-size="78%">D2</tspan></text><text class="fig-text fig-math" text-anchor="start" x="114" y="149">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="212" y="91">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="start" x="276" y="123">R<tspan baseline-shift="sub" font-size="78%">F1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="276" y="208">R<tspan baseline-shift="sub" font-size="78%">F2</tspan></text><g data-symbol="arrow"><path class="fig-accent" d="M98 106L104 115L110 106"/></g><text class="fig-text fig-math" text-anchor="start" x="114" y="117">I<tspan baseline-shift="sub" font-size="78%">D1</tspan></text><g data-symbol="arrow"><path class="fig-accent" d="M194 104L200 113L206 104"/></g><text class="fig-text fig-math" text-anchor="start" x="210" y="116">I<tspan baseline-shift="sub" font-size="78%">D2</tspan></text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="56" y="166">㉠</text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="140" y="77">㉡</text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="240" y="84">㉢</text><text class="fig-text fig-loc" font-size="17" text-anchor="middle" x="226" y="200">㉣</text></svg>
-<figcaption class="circuit-state">공통 소스 두 단과 $M_1$ 소스에 연결된 귀환 분압기</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>두 번의 반전과 소스 반송</h4>
-<div data-answer-step="출력까지의 변화">
-<p><span class="loc">㉠</span> $v_{in}$이 올라 $M_1$의 전류가 늘면 <span class="loc">㉡</span> 첫째 단 드레인 $A$는 내려가요. $A$가 $M_2$ 게이트를 내리므로 <span class="loc">㉢</span> 둘째 단 출력은 올라가요.</p>
-<p><span class="loc">㉣</span> 출력에서 $M_1$ 소스로 이어진 분압기가 소스 전압 $v_X$를 올려요.</p>
-</div>
-<div data-answer-final="">
-<p>$v_{GS1}=v_{in}-v_X$에서 소스 전압 상승은 처음의 게이트 전압 상승을 상쇄해요. 따라서 부귀환이에요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">공통 소스 두 단을 지나면 출력은 입력과 같은 방향으로 변해요.</p>
-<p>그 전압을 첫째 단 소스에 돌려주면 $v_{GS1}$의 변화가 줄어요.</p>
-</div>
-</article><article class="topic" id="p6"><h3>P6. 둘째 단을 CG 단으로 바꿨을 때의 귀환 극성</h3><p class="panel-meta">X12.13 · 연습문제 12.13 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p6"><div class="layer formal" data-source-problem="p6"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>예제 12.13과 같은 회로: Fig 12.29 (두 단 증폭기 $M_1$–$R_{D1}$, $M_2$–$R_{D2}$, 출력 $v_{out}$에서 $R_{F1}$–$R_{F2}$ 분배기, 가운데 노드 $X$가 $M_1$ 소스)</li><li>바뀐 점: $M_2$가 CG 단 — 소스가 노드 $A$에, 게이트가 바이어스 전압에 연결</li><li>$M_2$의 드레인은 그대로 $R_{D2}$와 출력 $v_{out}$에 연결</li><li>소자 값은 주어지지 않음 (답은 정성적 판정)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>귀환의 극성</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/8bf74234a7afe374-fig12-29.png" alt="그림 X12.13"></figure></div><details class="original" data-original-problem="p6"><summary>원문 보기</summary><p>$M_2$가 CG 단으로 바뀌었을 때, 다시 말하면 소스가 노드 $A$에 연결되고 게이트가 바이어스 전압에 연결되었을 때 위의 예제를 다시 풀어라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 460 300" role="img" aria-label="V_DD 레일에 R_D1과 R_D2가 매달려 있어요. R_D1 아래 노드 A는 M1 드레인에 붙고, 오른쪽으로 나간 도선이 아래로 돌아 M2 소스에 붙어요. M1 게이트는 왼쪽 입력 v_in에, M1 소스는 아래 도선을 따라 오른쪽 노드 X에 붙어요. M2 게이트는 고정 바이어스 V_b 단자에, M2 드레인은 R_D2 아래 노드에 붙고 그 노드는 오른쪽으로 분배기 위쪽 접속점을 지나 맨 오른쪽 출력 v_out 단자로 이어져요. 분배기는 v_out 접속점에서 R_F1, 노드 X, R_F2를 거쳐 접지로 내려가요.">
-        <path class="fig-ink" d="M110 30 H300"/>
-        <text class="fig-text fig-math" x="310" y="35">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-        <path class="fig-ink" d="M130 30 v10 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 v10"/>
-        <text class="fig-text fig-math" x="148" y="70">R<tspan baseline-shift="sub" font-size="78%">D1</tspan></text>
-        <path class="fig-ink" d="M130 98 V172"/>
-        <path class="fig-ink" d="M130 172 H116 M116 166 V214 M116 208 H130"/>
-        <path class="fig-ink" d="M108 172 V208 M62 190 H108"/>
-        <text class="fig-text fig-math" x="138" y="195">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="62" cy="190" r="3.5"/>
-        <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="50" y="194" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-        <path class="fig-ink" d="M130 130 H180 V240 H270"/>
-        <circle class="fig-dot" data-node="A" data-node-color="red" cx="130" cy="130" r="3.5"/>
-        <text class="fig-text fig-math" data-node="A" data-node-color="red" x="118" y="134" text-anchor="end">A</text>
-        <path class="fig-ink" d="M270 30 v10 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 v10"/>
-        <text class="fig-text fig-math" x="288" y="70">R<tspan baseline-shift="sub" font-size="78%">D2</tspan></text>
-        <path class="fig-ink" d="M270 98 V150"/>
-        <path class="fig-ink" d="M270 150 H256 M256 144 V192 M256 186 H270 M270 186 V240"/>
-        <path class="fig-ink" d="M248 150 V186 M248 168 H214"/>
-        <circle class="fig-ink" cx="210" cy="168" r="4"/>
-        <text class="fig-text fig-math" x="210" y="148" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
-        <text class="fig-text fig-math" x="278" y="173">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <path class="fig-ink" d="M270 120 H440"/>
-        <circle class="fig-dot" data-node="vout" data-node-color="blue" cx="270" cy="120" r="3.5"/>
-        <circle class="fig-dot" data-node="vout" data-node-color="blue" cx="400" cy="120" r="3.5"/>
-        <circle class="fig-dot" data-node="vout" data-node-color="blue" cx="440" cy="120" r="3.5"/>
-        <text class="fig-text fig-math" data-node="vout" data-node-color="blue" x="452" y="102" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-        <path class="fig-ink" d="M400 120 v10 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 v10"/>
-        <text class="fig-text fig-math" x="418" y="160">R<tspan baseline-shift="sub" font-size="78%">F1</tspan></text>
-        <path class="fig-ink" d="M400 188 V200"/>
-        <path class="fig-ink" d="M130 208 V262 H360 V200 H400"/>
-        <circle class="fig-dot" data-node="X" data-node-color="red" cx="400" cy="200" r="3.5"/>
-        <text class="fig-text fig-math" data-node="X" data-node-color="red" x="412" y="205">X</text>
-        <path class="fig-ink" d="M400 200 v10 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 v10"/>
-        <text class="fig-text fig-math" x="418" y="240">R<tspan baseline-shift="sub" font-size="78%">F2</tspan></text>
-        <path class="fig-ink" d="M400 268 v8 M390 276 H410 M394 281 H406 M398 286 H402"/>
-      <text class="fig-loc" x="133" y="160" font-size="17">㉠</text><text class="fig-loc" x="366" y="215" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">둘째 단의 게이트를 고정하고, 첫째 단 드레인 $A$를 둘째 단 소스에 연결한 회로</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>둘째 단을 공통 게이트로 바꿀 때</h4>
-<div data-answer-step="소스 입력의 전달 부호">
-<p><span class="loc">㉠</span> $v_{in}$이 오르면 $M_1$ 전류가 늘고 $v_A$가 내려가요. $A$는 이제 게이트가 고정된 $M_2$의 <strong>소스</strong>예요. 소스가 내려가면 $v_{GS2}$가 커지고 $R_{D2}$의 전압 강하가 늘어 $v_{out}$도 내려가요.</p>
-<p><span class="loc">㉡</span> 출력의 하강이 분압기를 거쳐 $M_1$의 소스 전압 $v_X$를 내려요.</p>
-</div>
-<div data-answer-final="">
-<p>$v_{GS1}=v_{in}-v_X$가 더 커져 처음의 전류 증가를 키우므로 정귀환이에요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">공통 게이트인 둘째 단은 소스 전압의 하강을 같은 방향으로 출력에 전달해요.</p>
-<p>내려간 전압이 첫째 단 소스로 돌아와 게이트–소스 전압을 더 키워요.</p>
-</div>
-</article><article class="topic" id="p7"><h3>P7. CS 단과 귀환 트랜지스터의 극성</h3><p class="panel-meta">E12.14 · 예제 12.14 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>소자 값은 주어지지 않음 (답은 정성적 판정)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>귀환의 극성</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/7e6cea94861ee400-fig12-30.png" alt="그림 E12.14"></figure></div><details class="original" data-original-problem="p7"><summary>원문 보기</summary><p>그림 12.30의 회로에서 귀환의 극성을 결정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 420 300" role="img" aria-label="그림 12.30을 다시 그린 회로. 왼쪽 입력 전류원 I in은 아래가 접지이고 위로 노드 X에 전류를 넣어요. 노드 X는 오른쪽으로 M1 게이트에 연결되고 아래로 M2 드레인에 연결돼요. M1은 소스가 접지이고 드레인이 R D1을 거쳐 V DD에 연결되며, 그 드레인 노드가 오른쪽 출력 V out이에요. V out 도선은 오른쪽에서 갈라져 아래로 내려가 왼쪽으로 꺾여 M2 게이트에 연결돼요. M2는 소스가 접지예요. R D1에는 아래로 흐르는 I D1, X에서 M2 드레인으로는 아래로 흐르는 I D2가 표시돼 있어요.">
-        <g fill="none" stroke-width="2">
-          <path class="fig-ink" d="M215 30H245"/>
-          <path class="fig-ink" d="M230 30v12l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-          <path class="fig-ink" d="M230 100V128H218"/>
-          <path class="fig-ink" d="M230 110H370"/>
-          <path class="fig-ink" d="M218 122V158"/>
-          <path class="fig-ink" d="M210 124V156"/>
-          <path class="fig-ink" d="M150 140H210"/>
-          <path class="fig-ink" d="M218 152H230V175"/>
-          <path class="fig-ink" d="M223 148L229 152L223 156"/>
-          <path class="fig-ink" d="M220 175H240M224 180H236M228 185H232"/>
-          <circle class="fig-ink" cx="70" cy="190" r="13"/>
-          <path class="fig-ink" d="M70 198V182M65 187L70 182L75 187"/>
-          <path class="fig-ink" d="M70 177V140H150"/>
-          <path class="fig-ink" d="M70 203V218"/>
-          <path class="fig-ink" d="M60 218H80M64 223H76M68 228H72"/>
-          <path class="fig-ink" d="M150 140V228H162"/>
-          <path class="fig-ink" d="M162 222V254"/>
-          <path class="fig-ink" d="M170 224V252"/>
-          <path class="fig-ink" d="M162 248H150V270"/>
-          <path class="fig-ink" d="M157 244L151 248L157 252"/>
-          <path class="fig-ink" d="M140 270H160M144 275H156M148 280H152"/>
-          <path class="fig-ink" d="M170 238H330V110"/>
-          <path class="fig-ink" d="M144 178L150 186L156 178"/>
-          <path class="fig-ink" d="M206 52V76M201 70L206 76L211 70"/>
-        </g>
-        <circle class="fig-dot" data-node-id="p7-x" data-node-color="blue" cx="150" cy="140" r="4"/>
-        <circle class="fig-dot" data-node-id="p7-vout" data-node-color="red" cx="230" cy="110" r="4"/>
-        <circle class="fig-dot" data-node-id="p7-vout" data-node-color="red" cx="330" cy="110" r="4"/>
-        <circle class="fig-dot" data-node-id="p7-vout" data-node-color="red" cx="370" cy="110" r="4"/>
-        <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-          <text class="fig-text fig-math" x="256" y="35">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-          <text class="fig-text fig-math" x="249" y="70">R<tspan baseline-shift="sub" font-size="78%">D1</tspan></text>
-          <text class="fig-text fig-math" x="198" y="69" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">D1</tspan></text>
-          <text class="fig-text fig-math" x="240" y="146">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-math" x="140" y="244" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-          <text class="fig-text fig-math" x="48" y="195" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <text class="fig-text fig-math" x="162" y="188">I<tspan baseline-shift="sub" font-size="78%">D2</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p7-x" data-node-color="blue" x="150" y="123" text-anchor="middle">X</text>
-          <text class="fig-text fig-math" data-node-id="p7-vout" data-node-color="red" x="384" y="115">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-        </g>
-      <text class="fig-loc" x="105" y="126" font-size="17">㉠</text><text class="fig-loc" x="309" y="136" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">출력 전압이 $M_2$ 게이트를 구동하고 드레인 전류가 입력 노드에서 빠져나가요.</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>입력에서 빠지는 전류의 변화</h4>
-<div data-answer-step="입력 전류 변화가 한 바퀴 도는 방향">
-<p><span class="loc">㉠</span> $i_{in}$이 늘어 $v_X$가 올라가면 $M_1$의 드레인 전류가 늘어요. <span class="loc">㉡</span> $R_{D1}$의 전압 강하가 커지면서 $v_{out}$이 내려가요.</p>
-<p>$v_{out}$은 소스가 접지된 $M_2$의 게이트 전압이에요. 이 전압이 내려가면 $M_2$가 $X$에서 빼는 전류도 줄어요.</p>
-</div>
-<div data-answer-final="">
-<p>$X$에서 빠지는 전류가 줄면 $v_X$는 더 올라가요. 돌아온 변화가 처음의 $v_X$ 상승을 키우므로 정귀환이에요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">출력이 내려가면 $M_2$가 입력에서 빼는 전류가 줄어 처음의 입력 전압 상승을 강화해요.</p>
-</div>
-</article><article class="topic" id="p8"><h3>P8. R_S 입력 귀환 단 네 개의 귀환 극성</h3><p class="panel-meta">P12.22 · 장말문제 12.22 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><h4>주어진 조건</h4><div data-source-field="conditions"></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(d) 각 단의 귀환 극성 (부귀환인지 정귀환인지)</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/ebf1de46ec9b36dd-fig12-89.png" alt="그림 P12.22"></figure></div><details class="original" data-original-problem="p8"><summary>원문 보기</summary><p>Determine the polarity of feedback in each of the stages illustrated in Fig. 12.89.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(a)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(a) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, NMOS 소스 팔로워 M2가 v_out에서 X로 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(a)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
-<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
-<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M88 69l-4 3 4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(a) 공통 소스 $M_1$ + NMOS 소스 팔로워 $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(b)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(b) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(b)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
-<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
-<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(b) 공통 소스 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 증가 → 정귀환)</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(c)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(c) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 소스 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(c)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
-<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
-<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-<path class="fig-ink" d="M184 89H172 M184 109H172 M172 86v26 M168 88v22 M168 99h-9 M178 106l4 3 -4 3"/>
-<path class="fig-ink" d="M159 99H143v20H82 M184 109v25"/>
-<path class="fig-ink" d="M175 134h18 m-15 4h12 m-9 4h6"/>
-<text class="fig-text fig-math" x="194" y="104">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<path class="fig-ink" d="M82 68H94 M82 88H94 M94 65v26 M98 67v22 M98 78h9 M84 65l4 3 -4 3"/>
-<path class="fig-ink" d="M82 68v-6h102 M82 88v31 M107 78h16"/>
-<circle class="fig-dot" cx="123" cy="78" r="3.3" data-node="bias" data-node-color="blue"/>
-<text class="fig-text fig-math" x="118" y="101" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
-<text class="fig-text fig-math" x="51" y="85">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="132" y="135" font-size="17">㉠</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(c) 공통 소스 $M_1$ + 소스 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
-</figure>
-<figure class="figure circuit" data-circuit-group="p8-cases" data-circuit-state="(d)">
-<svg viewBox="0 0 360 202" role="img" aria-label="(d) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 게이트 M1 소스에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.">
-<g transform="translate(52 18)">
-<text class="fig-text fig-math" x="4" y="17">(d)</text>
-<path class="fig-ink" d="M80 19H195 M184 19v8 M184 47v42 M184 62h52"/>
-<circle class="fig-ink" cx="184" cy="37" r="10"/>
-<path class="fig-ink" d="M184 31v12m-3 -4 3 4 3 -4"/>
-<text class="fig-text fig-math" x="126" y="3">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-<path class="fig-ink" d="M82 119v21 M82 160v8"/>
-<circle class="fig-ink" cx="82" cy="150" r="10"/>
-<path class="fig-ink" d="M82 144v12m-3 -4 3 4 3 -4"/>
-<path class="fig-ink" d="M73 168h18 m-15 4h12 m-9 4h6"/>
-<path class="fig-ink" d="M12 119h13l2 -4 4 8 4 -8 4 8 4 -8 4 8 3 -4h32"/>
-<circle class="fig-dot" cx="12" cy="119" r="3.3" data-node="vin" data-node-color="red"/>
-<text class="fig-text fig-math" x="6" y="107" data-node="vin" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-<text class="fig-text fig-math" x="29" y="142">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
-<path class="fig-ink" d="M184 89H196 M184 109H196 M196 86v26 M200 88v22 M200 99h9 M190 106l-4 3 4 3"/>
-<path class="fig-ink" d="M209 99h12 M184 109v10H82"/>
-<text class="fig-text fig-math" x="200" y="123">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-<circle class="fig-dot" cx="221" cy="99" r="3.3" data-node="bias" data-node-color="blue"/>
-<text class="fig-text fig-math" x="217" y="87" data-node="bias" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text>
-<path class="fig-ink" d="M82 52H94 M82 72H94 M94 49v26 M98 51v22 M98 62h9 M84 49l4 3 -4 3"/>
-<path class="fig-ink" d="M82 19v33 M82 72v47 M107 62h77"/>
-<text class="fig-text fig-math" x="48" y="72">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-<circle class="fig-dot" cx="82" cy="119" r="3.3" data-node="X" data-node-color="blue"/>
-<text class="fig-text fig-math" x="91" y="137" data-node="X" data-node-color="blue">X</text>
-<circle class="fig-dot" cx="236" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-text fig-math" x="224" y="50" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-<circle class="fig-dot" cx="184" cy="62" r="3.3" data-node="out" data-node-color="red"/>
-<text class="fig-loc" x="157" y="82" font-size="17">㉡</text>
-</g>
-</svg>
-<figcaption class="circuit-state">(d) 공통 게이트 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>처음 올린 입력 노드로 돌아오는 변화</h4>
-<div data-answer-step="공통 소스 첫째 단 (a)–(c)">
-<p><span class="loc">㉠</span> $R_S$를 통해 $v_X$를 올리면 (a)–(c)의 $M_1$ 게이트가 올라가 $v_{out}$은 내려가요. 이제 $M_2$가 $X$에 넣는 전류를 비교해요.</p>
-<p>(a) 소스 팔로워의 게이트가 내려가 $X$에 넣는 전류가 줄어요.</p>
-<p>(b) PMOS의 게이트가 내려가 $v_{SG2}$가 커져요. $X$에 넣는 전류도 늘어요.</p>
-<p>(c) 게이트가 고정된 PMOS의 소스가 내려가 $v_{SG2}$가 작아져요. $X$에 넣는 전류가 줄어요.</p>
-</div>
-<div data-answer-step="공통 게이트 첫째 단 (d)">
-<p><span class="loc">㉡</span> (d)는 $X$가 $M_1$ 소스여서 $v_X$ 상승이 $v_{GS1}$을 낮추고 $v_{out}$을 올려요. PMOS $M_2$의 게이트가 오르면 $X$에 넣는 전류가 줄어요.</p>
-</div>
-<div data-answer-final="">
-<p>(a), (c), (d)는 $X$를 다시 낮추는 <strong>부귀환</strong>이에요. (b)는 $X$를 더 올리는 <strong>정귀환</strong>이에요.</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">$X$를 올린 뒤 $M_2$가 $X$로 공급하는 전류를 추적해요.</p>
-<p>그 전류가 증가하면 정귀환, 감소하면 부귀환이에요.</p>
-</div>
-</article><article class="topic" id="p9"><h3>P9. 귀환 증폭기 열여섯 개의 귀환 극성</h3><p class="panel-meta">P12.24 · 장말문제 12.24 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p9"><div class="layer formal" data-source-problem="p9"><h4>주어진 조건</h4><div data-source-field="conditions"></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>각 회로의 귀환 극성 (부귀환인지 정귀환인지)</li></ul></div><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/77804bf74233a04a-fig12-85.png" alt="그림 P12.24"></figure><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/2eab9383a45bbf2f-fig12-86.png" alt="그림 P12.24"></figure><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/7f164869d6296646-fig12-87.png" alt="그림 P12.24"></figure><figure><img src=".assets/figures_문제설명_1113_Voltage_Voltage_Feedback/8e70e99aec661c2d-fig12-88.png" alt="그림 P12.24"></figure></div><details class="original" data-original-problem="p9"><summary>원문 보기</summary><p>Determine the polarity of feedback in the circuits depicted in Figs. 12.85–12.88.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 327 204" role="img" aria-label="그림 12.85(e)의 차동쌍. M2의 드레인에서 분압기가 출력을 감지해 M2 게이트로 반송한다."><path class="fig-ink" d="M82 16h174 M88 16v53 M88 89v45h111V89 M150 134v18 M150 172v9 M199 16v13 M199 49v20 M199 58h94 M257 58v8 M257 98v20 M257 118v13 M257 163v8 M224 79h17v39h16 M19 79h44"/><circle class="fig-ink" cx="150" cy="162" r="10"/><path class="fig-ink" d="M150 156v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M141 181h18 m-15 4h12 m-9 4h6"/><circle class="fig-ink" cx="199" cy="39" r="10"/><path class="fig-ink" d="M199 33v12m-3 -4 3 4 3 -4"/><path class="fig-ink" d="M88 69H76 M88 89H76 M76 66v26 M72 68v22 M72 79h-9 M82 86l4 3 -4 3"/><path class="fig-ink" d="M199 69H211 M199 89H211 M211 66v26 M215 68v22 M215 79h9 M205 86l-4 3 4 3"/><path class="fig-ink" d="M257 66v3l-5 3 10 5 -10 5 10 5 -10 5 5 3v3"/><text class="fig-text fig-math" x="267" y="86">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M257 131v3l-5 3 10 5 -10 5 10 5 -10 5 5 3v3"/><text class="fig-text fig-math" x="267" y="151">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><path class="fig-ink" d="M248 171h18 m-15 4h12 m-9 4h6"/><text class="fig-text fig-math" x="261" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><text class="fig-text fig-math" x="100" y="103">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="157" y="100">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="167" y="169">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text><circle class="fig-dot" cx="19" cy="79" r="3.3" data-node="in" data-node-color="blue"/><text class="fig-text fig-math" x="8" y="66" data-node="in" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="293" cy="58" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="284" y="44" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="257" cy="118" r="3.3" data-node="F" data-node-color="blue"/><text class="fig-text fig-math" x="265" y="108" data-node="F" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">F</tspan></text><circle class="fig-dot" cx="199" cy="58" r="3.2" data-node="out" data-node-color="red"/><circle class="fig-dot" cx="257" cy="58" r="3.2" data-node="out" data-node-color="red"/><circle class="fig-dot" cx="150" cy="134" r="3.2"/><text class="fig-loc" x="216" y="104" font-size="17">㉠</text></svg>
-<figcaption class="circuit-state">그림 12.85(e). 오른쪽 게이트로 되돌아온 전압이 차동쌍의 처음 전류 변화를 키우는지 확인해요.</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>그림마다 한 노드를 정해 극성 판정</h4>
-<div data-answer-step="그림 12.85 · 차동쌍의 오른쪽 게이트">
-<p><span class="loc">㉠</span> $v_{in}$을 올리면 꼬리 전류가 $M_1$ 쪽으로 옮겨가 $I_{D2}$가 줄고 오른쪽 드레인 전압이 올라요. 귀환이 $M_2$ 게이트를 올리면 $I_{D2}$가 회복되고, 내리면 더 줄어요.</p>
-<p>(a), (d)의 소스 팔로워와 (e)의 저항 분압기는 오른쪽 게이트를 올려요. (b), (c)의 PMOS 공통 소스 단은 게이트를 내려요. (f)도 $M_4$의 전류가 줄면 $M_3$의 복사 전류와 $R_1$의 전압이 줄어 게이트가 내려가요.</p>
-</div>
-<div data-answer-step="그림 12.86 · 공통 게이트 단의 게이트">
-<p>$M_1$ 소스의 입력 전압을 올리면 $v_{GS1}$과 $I_{D1}$이 줄고 드레인 전압은 올라요. (a)의 소스 팔로워는 $M_1$ 게이트를 올려 $v_{GS1}$을 회복시켜요. (b), (c)의 PMOS 공통 소스 단은 게이트를 내려요. (d)도 줄어든 $I_{D1}$을 거울이 복사해 게이트를 내려요.</p>
-</div>
-<div data-answer-step="그림 12.87 · 입력 노드로 공급하는 전류">
-<p>$X$가 올라가면 (a)–(c)의 순방향 공통 소스 단은 출력을 내려요. (a) 소스 팔로워와 (c) 게이트 고정 PMOS는 $X$에 넣는 전류를 줄이고, (b) 게이트가 내려간 PMOS는 늘려요. (d)의 공통 게이트 단은 출력을 올리므로 반송 PMOS가 $X$에 넣는 전류가 줄어요.</p>
-</div>
-<div data-answer-step="그림 12.88 · 귀환 저항이 되돌리는 전류">
-<p>입력 노드를 올리면 (a)의 공통 이미터 단은 출력을 내려 $R_F$가 입력으로 보내는 전류를 줄여요. (b)는 $M_2$의 전류가 줄고 오른쪽 드레인과 $M_3$ 소스가 올라, $R_F$가 입력으로 보내는 전류를 늘려요.</p>
-</div>
-<div data-answer-final="">
-<p><strong>12.85</strong>　부귀환 (a), (d), (e) · 정귀환 (b), (c), (f)</p>
-<p><strong>12.86</strong>　부귀환 (a) · 정귀환 (b), (c), (d)</p>
-<p><strong>12.87</strong>　부귀환 (a), (c), (d) · 정귀환 (b)</p>
-<p><strong>12.88</strong>　부귀환 (a) · 정귀환 (b)</p>
-</div>
-</div>
-</div>
-<div class="sum" hidden="">
-<p class="sum-lead">먼저 입력 변화가 만든 전류나 노드 전압 하나를 고르고, 루프를 한 바퀴 돈 뒤 같은 양의 변화 방향을 비교해요.</p>
-<p>처음 변화를 줄이면 부귀환, 키우면 정귀환이에요.</p>
+  <p class="sum-lead">Fig. 12.93은 반전 PMOS 공통 소스 출력단 $M_5$ 때문에 루프 반전이 두 번 일어나 정귀환이 되는 회로예요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">1단 전압비 ($M\to X$, 근사 전)</span>$$\begin{aligned}
+\frac{v_X}{V_{\mathrm{test}}} &amp;= -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+&amp;\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}
+\end{aligned}$$</li>
+    <li><span class="eq-name">1단 전압비 ($g_{mP}r_{OP}\gg 1$)</span>$$\frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}$$</li>
+    <li><span class="eq-name">2단 전압비 ($X\to N$)</span>$$\frac{V_N}{v_X}=-g_{m5}r_{O5}$$</li>
+    <li><span class="eq-name">루프 이득 ($M_2$ 절단, $g_{mP}r_{OP}\gg 1$)</span>$$\begin{aligned}
+LG &amp;= -\frac{V_N}{V_{\mathrm{test}}} \\
+&amp;\approx -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+&amp;\quad\times g_{m5}r_{O5}\lt 0
+\end{aligned}$$</li>
+  </ul>
+  <div class="summary-group">
+    <p>$M_2$ 게이트가 올라가면 노드 $X$가 내려가고 PMOS $M_5$가 출력을 다시 올려 동상 귀환을 만들어요.</p>
+    <p>$M_2$ 게이트는 저주파 전류가 $0$이므로 레플리카 부하 없이 절단할 수 있어요.</p>
+    <p>두 반전 단의 곱으로 $V_N/V_{\mathrm{test}}\gt 0$이 되어 루프 이득 $LG=-V_N/V_{\mathrm{test}}\lt 0$인 정귀환이 성립해요.</p>
+  </div>
 </div>
 </article></section>
   </main>

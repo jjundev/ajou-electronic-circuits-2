@@ -1,9 +1,12 @@
-Output KCL: V_out*(C_2*s + 1/R_2) + (-V_in + V_out)*(C_1*s + 1/R_1) = 0
-H(s) = R_2*(C_1*R_1*s + 1)/(C_1*R_1*R_2*s + C_2*R_1*R_2*s + R_1 + R_2)
-H(s) = K(1+s/omega_z)/(1+s/omega_p)
-K = R_2/(R_1 + R_2) ; omega_z = 1/(C_1*R_1) ; omega_p = (1/R_2 + 1/R_1)/(C_1 + C_2)
-Actual roots are negatives of the positive break frequencies, except when canceled.
-|H(j omega)| = K sqrt[(1+(omega/omega_z)^2)/(1+(omega/omega_p)^2)].
-Phase = atan(omega/omega_z) - atan(omega/omega_p).
-DC = R_2/(R_1 + R_2) ; high-frequency = C_1/(C_1 + C_2)
-For omega>0, the squared-magnitude derivative has the sign of omega_p-omega_z.
+=== P1 (E15.08 / Fig. 15.17(a) Passive RC Filter) ===
+H(s) [rational]      = R2*(C1*R1*s + 1)/(C1*R1*R2*s + C2*R1*R2*s + R1 + R2)
+H(s) [DC-gain form]  = (R2/(R1+R2)) * (1 + s*R1*C1) / (1 + s*(R1||R2)*(C1+C2))
+H(s) [HF-gain form]  = (C1/(C1+C2)) * (s + 1/(R1*C1)) / (s + (R1+R2)/(R1*R2*(C1+C2)))
+DC gain H(0)         = R2/(R1 + R2)
+HF gain H(inf)       = C1/(C1 + C2)
+Zero s_z             = -1/(C1*R1)  (omega_z = 1/(C1*R1))
+Pole s_p             = -(R1 + R2)/(R1*R2*(C1 + C2))  (omega_p = (R1 + R2)/(R1*R2*(C1 + C2)))
+omega_p - omega_z    = (C1*R1 - C2*R2)/(C1*R1*R2*(C1 + C2))
+H(j*omega)           = R2*(I*C1*R1*omega + 1)/(I*R1*R2*omega*(C1 + C2) + R1 + R2)
+|H(j*omega)|^2       = R2**2*(C1**2*R1**2*omega**2 + 1)/(C1**2*R1**2*R2**2*omega**2 + 2*C1*C2*R1**2*R2**2*omega**2 + C2**2*R1**2*R2**2*omega**2 + R1**2 + 2*R1*R2 + R2**2)
+Numerical check max residual = 2.776e-17 (PASS)

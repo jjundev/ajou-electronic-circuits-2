@@ -1,6 +1,16 @@
-Zout: (C_mu*s + C_pi*s + 1/r_pi + 1/R_B)/((C_mu*s + 1/R_B)*(C_pi*s + gm + 1/r_pi))
-Pole corners: 1/(C_mu*R_B) (gm + 1/r_pi)/C_pi
-Zero corner: (1/r_pi + 1/R_B)/(C_mu + C_pi)
-Zout(0): (R_B + r_pi)/(gm*r_pi + 1) Zout(inf): 0
-HF coefficient s*Zout: (C_mu*R_B*r_pi + C_pi*R_B*r_pi)/(C_mu*C_pi*R_B*r_pi)
-Magnitude asymptotes start flat. Add 20 dB/dec at the zero and subtract 20 dB/dec at each pole in actual corner order; end at -20 dB/dec.
+=== P3 (P11.50) MOS Cascode Poles with Parasitic R_p via Miller's Theorem ===
+R_X = R_p || (1/g_m2) = R_p/(R_p*g_m2 + 1)
+Low-freq stage-1 gain A_v1 = V_X / V_G1 = -R_p*g_m1/(R_p*g_m2 + 1)
+C_in (Miller) = C_GD1*(R_p*g_m1/(R_p*g_m2 + 1) + 1) + C_GS1
+C_X  (Miller) = C_DB1 + C_GD1*(1 + (R_p*g_m2 + 1)/(R_p*g_m1)) + C_GS2 + C_SB2
+C_out = C_DB2 + C_GD2
+omega_p1 (input, Miller) = (R_p*g_m2 + 1)/(R_S*(C_GD1*(R_p*g_m1 + R_p*g_m2 + 1) + C_GS1*(R_p*g_m2 + 1)))
+omega_p2 (node X, Miller) = g_m1*(R_p*g_m2 + 1)/(C_GD1*(R_p*g_m1 + R_p*g_m2 + 1) + R_p*g_m1*(C_DB1 + C_GS2 + C_SB2))
+  [Note: R_X * C_X = C_GD1/g_m1 + R_p*(C_DB1 + C_GD1 + C_GS2 + C_SB2)/(R_p*g_m2 + 1)]
+omega_p3 (output, exact)  = 1/(R_D*(C_DB2 + C_GD2))
+DC voltage gain A_v0 = -R_D*R_p*g_m1*g_m2/(R_p*g_m2 + 1)
+Exact G1-X OCTC b1 = (C_DB1*R_p + C_GD1*R_S*R_p*g_m1 + C_GD1*R_S*R_p*g_m2 + C_GD1*R_S + C_GD1*R_p + C_GS1*R_S*R_p*g_m2 + C_GS1*R_S + C_GS2*R_p + C_SB2*R_p)/(R_p*g_m2 + 1)
+Miller (1/wp1 + 1/wp2) - Exact b1 = C_GD1/g_m1
+--- Numerical Cross-check (RS=500, RD=1.5k, Rp=1k, gm1=gm2=5mS, Cgs=60fF, Cgd=10fF, Cdb=Csb=15fF) ---
+Miller poles (rad/s): wp1=2.5532e+10, wp2=5.3571e+10, wp3=2.6667e+10
+Exact poles  (rad/s): w_low=2.3690e+10, w_high=7.3411e+10, wp3=2.6667e+10

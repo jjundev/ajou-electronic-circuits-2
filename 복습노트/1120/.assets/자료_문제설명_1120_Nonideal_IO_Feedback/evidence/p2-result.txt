@@ -1,8 +1,35 @@
-With S=R1+R2, Z=RD||S, k=R2/S, A0=gm Z, D=1+kA0. Av=A0/D, Rin0=1/gm, Rout0=Z, Rin=D/gm, Rout=Z/D. Gate-side R1||R2 takes no current. General result sidesteps wording ambiguity.
-K = R2/(R1 + R2)
-Aopen = gm/(1/(R1 + R2) + 1/RD)
-Rin_open = 1/gm
-Rout_open = 1/(1/(R1 + R2) + 1/RD)
-Aclosed = gm/((R2*gm/((R1 + R2)*(1/(R1 + R2) + 1/RD)) + 1)*(1/(R1 + R2) + 1/RD))
-Rin_closed = (R2*gm/((R1 + R2)*(1/(R1 + R2) + 1/RD)) + 1)/gm
-Rout_closed = 1/((R2*gm/((R1 + R2)*(1/(R1 + R2) + 1/RD)) + 1)*(1/(R1 + R2) + 1/RD))
+=== P2 (P12.42): Bipolar Common-Base Stage with Divider Feedback ===
+Circuit: NPN Q1 (CB, VA=oo, 1 << beta < oo), collector load RC, divider R1-R2 from Vout to GND, tap to base.
+
+[1] 6-step Open-loop & Feedback Factor (rpi = beta/gm):
+  RB = R1||R2 = R1*R2/(R1 + R2)
+  RL = RC||(R1+R2) = RC*(R1 + R2)/(R1 + R2 + RC)
+  Av_open         = RC*beta*gm*(R1 + R2)**2/((R1 + R2 + RC)*(R1*R2*gm + R1*beta + R2*beta))
+  Rin_open(exact) = (R1*R2*gm + R1*beta + R2*beta)/(gm*(R1 + R2)*(beta + 1))
+  Rin_open(1<<b)  = 1/gm + (R1||R2)/beta = (R1*R2*gm + R1*beta + R2*beta)/(beta*gm*(R1 + R2))
+  Rout_open       = RC*(R1 + R2)/(R1 + R2 + RC)
+  K               = R2/(R1 + R2)
+  Loop gain T     = R2*RC*beta*gm*(R1 + R2)/((R1 + R2 + RC)*(R1*R2*gm + R1*beta + R2*beta))
+
+[2] 6-step Closed-loop parameters:
+  Av_closed             = RC*beta*gm*(R1 + R2)**2/(R1**2*R2*gm + R1**2*beta + R1*R2**2*gm + R1*R2*RC*beta*gm + R1*R2*RC*gm + 2*R1*R2*beta + R1*RC*beta + R2**2*RC*beta*gm + R2**2*beta + R2*RC*beta)
+  Rin_closed (with b+1) = (R1**2*R2*gm + R1**2*beta + R1*R2**2*gm + R1*R2*RC*beta*gm + R1*R2*RC*gm + 2*R1*R2*beta + R1*RC*beta + R2**2*RC*beta*gm + R2**2*beta + R2*RC*beta)/(gm*(R1 + R2)*(beta + 1)*(R1 + R2 + RC))
+  Rin_closed (1<<beta)  = 1/gm + (R1||R2)/beta + RC*R2/(RC+R1+R2) = (R2*RC*beta*gm*(R1 + R2) + (R1*R2*gm + beta*(R1 + R2))*(R1 + R2 + RC))/(beta*gm*(R1 + R2)*(R1 + R2 + RC))
+  Rout_closed           = RC||(R1+R2)||[((R1+R2)/R2)*(1/gm + (R1||R2)/beta)] = RC*(R1 + R2)*(R1*R2*gm + R1*beta + R2*beta)/(R1**2*R2*gm + R1**2*beta + R1*R2**2*gm + R1*R2*RC*beta*gm + R1*R2*RC*gm + 2*R1*R2*beta + R1*RC*beta + R2**2*RC*beta*gm + R2**2*beta + R2*RC*beta)
+
+[3] Exact KCL/KVL comparison (feedforward K*ib included):
+  Av_closed_exact   = RC*gm*(R1*beta + R2*beta + R2)/(R1*R2*gm + R1*beta + R2*RC*beta*gm + R2*RC*gm + R2*beta + RC*beta)
+  Rin_closed_exact  = (R1*R2*gm + R1*beta + R2*RC*beta*gm + R2*RC*gm + R2*beta + RC*beta)/(gm*(beta + 1)*(R1 + R2 + RC))
+  Rout_closed_exact = RC*(R1*R2*gm + R1*beta + R2*beta)/(R1*R2*gm + R1*beta + R2*RC*beta*gm + R2*RC*gm + R2*beta + RC*beta)
+  Identity verified: Exact KCL replaces beta -> (beta + K) in gain/Rout and uses (beta + 1) in Rin.
+  Under 1 << beta, beta + K ~ beta and beta + 1 ~ beta, so Exact KCL converges to 6-step solution.
+
+[4] Asymptotic check (beta -> oo with gm fixed, recovers MOSFET P1):
+  Av_closed(beta->oo)   = RC*gm*(R1 + R2)/(R1 + R2*RC*gm + R2 + RC)
+  Rin_closed(beta->oo)  = (R1 + R2*RC*gm + R2 + RC)/(gm*(R1 + R2 + RC))
+  Rout_closed(beta->oo) = RC*(R1 + R2)/(R1 + R2*RC*gm + R2 + RC)
+
+[5] Numerical sanity check (gm=40mS, rpi=2.5k, beta=100, RC=2k, R1=3k, R2=1k):
+  Av_closed:   6step=3.644647, exact=3.645455, rel_err=2.215418e-04
+  Rin_closed:  6step(1<<b)=365.833333, 6step(b+1)=362.211221, exact=363.036304, rel_err(1<<b)=7.704545e-03
+  Rout_closed: 6step=118.451025, exact=118.181818, rel_err=2.277904e-03

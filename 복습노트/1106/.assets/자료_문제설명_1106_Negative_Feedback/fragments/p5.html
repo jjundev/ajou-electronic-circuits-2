@@ -1,39 +1,298 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="fig-circuit-noninverting-feedback" viewBox="0 0 330 226" role="img" aria-label="입력 X는 op-amp의 더하기 입력에 걸려요. 출력 Y의 전압을 R1과 R2가 나누고 그 중간 전압 X F가 빼기 입력으로 돌아와요.">
-        <path class="fig-ink" d="M50 63H105 M86 87H105 M163 75H286 M222 75V99 M222 128V153H86V87 M222 153V167 M222 196V210"/>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M105 42V108L163 75Z"/>
-          <text class="fig-text fig-math" x="117" y="67" text-anchor="middle" font-size="12">+</text>
-          <text class="fig-text fig-math" x="117" y="91" text-anchor="middle" font-size="12">−</text>
-          <text class="fig-text fig-math" x="138" y="79" text-anchor="middle" font-size="13">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 99l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 167l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M213 210h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <circle class="fig-dot" cx="47" cy="63" r="3" data-node-color="red" data-node-id="p5-in"/>
-        <circle class="fig-dot" cx="289" cy="75" r="3" data-node-color="blue" data-node-id="p5-out"/>
-        <circle class="fig-dot" cx="222" cy="75" r="3.2" data-node-color="blue" data-node-id="p5-out"/>
-        <circle class="fig-dot" cx="222" cy="153" r="3.2" data-node-color="red" data-node-id="p5-feedback"/>
-        <text class="fig-text fig-math" x="248" y="117" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="248" y="189" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="36" y="45" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p5-in">X</text>
-        <text class="fig-text fig-math" x="293" y="57" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p5-out">Y</text>
-        <text class="fig-text fig-math" x="192" y="139" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p5-feedback">X<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-
-
-        <text class="fig-text fig-loc" x="155" y="174" text-anchor="middle" font-size="17">㉠</text>
-      </svg><figcaption class="circuit-state">출력 $Y$를 분배한 전압이 반전 입력으로 돌아가는 비반전 증폭기예요.</figcaption></figure>
-<div data-subpart="main"><h4>출력과 분배점의 피크 진폭</h4><div data-answer-step="귀환율"><p><span class="loc">㉠</span> 반전 입력이 전류를 끌지 않으므로 $R_2$ 양단의 귀환 전압은 출력 진폭의 $K$배예요.</p>$$K=R_2/(R_1+R_2)=1/8$$
-</div><div data-answer-step="폐루프 이득"><p>증폭기는 입력과 분배점 전압의 차를 증폭해요.</p>$$Y=A_1(X-KY)$$
-$$G=Y/X=A_1/(1+KA_1)=1000/127$$
-</div><div data-answer-final=""><p>입력 피크 진폭 $2\,\mathrm{mV}$에 이득을 곱하고, 분배점에는 $K$를 한 번 더 곱해요.</p>$$Y_{\mathrm{pk}}=G X_{\mathrm{pk}}=(2000/127)\,\mathrm{mV}\approx15.75\,\mathrm{mV}$$
-$$X_{F,\mathrm{pk}}=K Y_{\mathrm{pk}}=(250/127)\,\mathrm{mV}\approx1.97\,\mathrm{mV}$$
-</div></div>
+<figure class="figure circuit" data-circuit-group="loop-break" data-circuit-case="(a)" data-answer-step="(a) 개루프 시험 회로" data-answer-subpart="main">
+  <svg viewBox="0 0 510 272" role="img" aria-label="회로 (a)에서 X를 0으로 두고 연산증폭기 출력을 N과 M으로 끊어 M에 V_test를 건 개루프 시험 회로예요.">
+    <g class="fig-ink">
+      <path d="M85 48H46V58"/>
+      <path d="M175 68H222"/>
+      <path d="M292 68H396V92"/>
+      <path d="M396 140V182"/>
+      <path d="M396 230V246"/>
+      <path d="M396 162H316"/>
+      <path d="M254 162H62V88H85"/>
+      <path d="M292 68V84"/>
+      <path d="M292 112V126"/>
+    </g>
+    <g data-symbol="gnd-x" class="fig-ink">
+      <path d="M35 58H57M39 63H53M43 68H49"/>
+    </g>
+    <g data-symbol="amp" class="fig-ink">
+      <polygon points="85,22 85,114 175,68"/>
+      <path d="M91 48h8M95 44v8M91 88h8"/>
+    </g>
+    <g data-symbol="Vtest" class="fig-accent">
+      <circle cx="292" cy="98" r="14"/>
+      <path d="M292 88v6M289 91h6M289 105h6"/>
+    </g>
+    <g data-symbol="gnd-vt" class="fig-ink">
+      <path d="M281 126H303M285 131H299M289 136H295"/>
+    </g>
+    <g data-symbol="R1" class="fig-ink">
+      <path d="M396 92v3l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v9"/>
+    </g>
+    <g data-symbol="R2" class="fig-ink">
+      <path d="M396 182v3l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v9"/>
+    </g>
+    <g data-symbol="gnd-r2" class="fig-ink">
+      <path d="M385 246H407M389 251H403M393 256H399"/>
+    </g>
+    <g data-symbol="K" class="fig-ink">
+      <polygon points="316,134 316,190 254,162"/>
+    </g>
+    <circle class="fig-dot" cx="222" cy="68" r="3.5" data-node="p5a-N" data-node-color="blue"/>
+    <circle class="fig-dot" cx="292" cy="68" r="3.5" data-node="p5a-M" data-node-color="red"/>
+    <circle class="fig-dot" cx="396" cy="162" r="3.5" data-node="p5a-V1" data-node-color="blue"/>
+    <circle class="fig-dot" cx="62" cy="88" r="3.5" data-node="p5a-vm" data-node-color="red"/>
+    <text class="fig-text fig-math" x="62" y="34" text-anchor="middle">X <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="124" y="72" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="222" y="48" text-anchor="middle" data-node="p5a-N" data-node-color="blue">N</text>
+    <text class="fig-text fig-math" x="222" y="94" text-anchor="middle" data-node="p5a-N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+    <text class="fig-text fig-math" x="292" y="48" text-anchor="middle" data-node="p5a-M" data-node-color="red">M</text>
+    <text class="fig-text fig-math" x="316" y="102" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+    <text class="fig-text fig-math" x="414" y="122" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="414" y="166" text-anchor="start" data-node="p5a-V1" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="414" y="212" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+    <text class="fig-text fig-math" x="294" y="167" text-anchor="middle">K</text>
+    <text class="fig-text fig-math" x="46" y="102" text-anchor="end" data-node="p5a-vm" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">−</tspan></text>
+    <text class="fig-loc" x="322" y="52" font-size="16" text-anchor="middle">㉠</text>
+    <text class="fig-loc" x="192" y="52" font-size="16" text-anchor="middle">㉡</text>
+  </svg>
+  <figcaption class="circuit-state">(a)의 개루프 시험 회로: $M$에 걸린 $V_{\mathrm{test}}$가 분압기와 블록 $K$를 지나 반전 단자 $v_-$를 거쳐 $N$으로 돌아와요.</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="loop-break" data-circuit-case="(b)" data-answer-step="(b) 개루프 시험 회로" data-answer-subpart="main">
+  <svg viewBox="0 0 540 300" role="img" aria-label="회로 (b)에서 X를 0으로 두고 연산증폭기 출력을 N과 M으로 끊어 M_3와 R_D를 지나 비반전 단자로 돌아오는 개루프 시험 회로예요.">
+    <g data-symbol="vdd" class="fig-ink">
+      <path d="M332 108H378" stroke-width="3"/>
+    </g>
+    <g class="fig-ink">
+      <path d="M85 48H46V58"/>
+      <path d="M175 68H222"/>
+      <path d="M292 68H460V116"/>
+      <path d="M460 164V234"/>
+      <path d="M460 278V282"/>
+      <path d="M374 222H460"/>
+      <path d="M354 108V122"/>
+      <path d="M354 166V212"/>
+      <path d="M354 232V282"/>
+      <path d="M354 186H62V88H85"/>
+      <path d="M292 68V84"/>
+      <path d="M292 112V126"/>
+    </g>
+    <g data-symbol="gnd-x" class="fig-ink">
+      <path d="M35 58H57M39 63H53M43 68H49"/>
+    </g>
+    <g data-symbol="amp" class="fig-ink">
+      <polygon points="85,22 85,114 175,68"/>
+      <path d="M91 48h8M91 88h8M95 84v8"/>
+    </g>
+    <g data-symbol="Vtest" class="fig-accent">
+      <circle cx="292" cy="98" r="14"/>
+      <path d="M292 88v6M289 91h6M289 105h6"/>
+    </g>
+    <g data-symbol="gnd-vt" class="fig-ink">
+      <path d="M281 126H303M285 131H299M289 136H295"/>
+    </g>
+    <g data-symbol="RD" class="fig-ink">
+      <path d="M354 122v2l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v8"/>
+    </g>
+    <g data-symbol="M3" class="fig-ink">
+      <path d="M374 212V232"/>
+      <path d="M367 209V235"/>
+      <path d="M367 212H354"/>
+      <path d="M367 232H354"/>
+      <polygon fill="currentColor" stroke="none" points="355,232 363,228 363,236"/>
+    </g>
+    <g data-symbol="gnd-m3" class="fig-ink">
+      <path d="M343 282H365M347 287H361M351 292H357"/>
+    </g>
+    <g data-symbol="R1" class="fig-ink">
+      <path d="M460 116v2l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v12"/>
+    </g>
+    <g data-symbol="R2" class="fig-ink">
+      <path d="M460 234v2l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v6"/>
+    </g>
+    <g data-symbol="gnd-r2" class="fig-ink">
+      <path d="M449 282H471M453 287H467M457 292H463"/>
+    </g>
+    <circle class="fig-dot" cx="222" cy="68" r="3.5" data-node="p5b-N" data-node-color="blue"/>
+    <circle class="fig-dot" cx="292" cy="68" r="3.5" data-node="p5b-M" data-node-color="red"/>
+    <circle class="fig-dot" cx="460" cy="222" r="3.5" data-node="p5b-vg3" data-node-color="blue"/>
+    <circle class="fig-dot" cx="354" cy="186" r="3.5" data-node="p5b-vd3" data-node-color="red"/>
+    <text class="fig-text fig-math" x="62" y="34" text-anchor="middle">X <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="124" y="72" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="222" y="48" text-anchor="middle" data-node="p5b-N" data-node-color="blue">N</text>
+    <text class="fig-text fig-math" x="222" y="94" text-anchor="middle" data-node="p5b-N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+    <text class="fig-text fig-math" x="292" y="48" text-anchor="middle" data-node="p5b-M" data-node-color="red">M</text>
+    <text class="fig-text fig-math" x="268" y="102" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+    <text class="fig-text fig-math" x="388" y="112" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="372" y="148" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+    <text class="fig-text fig-math" x="334" y="168" text-anchor="end" data-node="p5b-vd3" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">d3</tspan></text>
+    <text class="fig-text fig-math" x="336" y="226" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+    <text class="fig-text fig-math" x="478" y="144" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="478" y="226" text-anchor="start" data-node="p5b-vg3" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g3</tspan></text>
+    <text class="fig-text fig-math" x="478" y="260" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+    <text class="fig-loc" x="322" y="52" font-size="16" text-anchor="middle">㉠</text>
+    <text class="fig-loc" x="192" y="52" font-size="16" text-anchor="middle">㉡</text>
+  </svg>
+  <figcaption class="circuit-state">(b)의 개루프 시험 회로: $M$의 $V_{\mathrm{test}}$가 $R_1$–$R_2$ 분압기와 공통 소스 단 $M_3$를 지나 비반전 입력으로 돌아와요.</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="loop-break" data-circuit-case="(c)" data-answer-step="(c) 개루프 시험 회로" data-answer-subpart="main">
+  <svg viewBox="0 0 510 300" role="img" aria-label="회로 (c)에서 X를 0으로 두고 연산증폭기 출력을 끊어 M에 건 V_test가 M_3 게이트로 바로 들어가는 개루프 시험 회로예요.">
+    <g data-symbol="vdd" class="fig-ink">
+      <path d="M332 108H378" stroke-width="3"/>
+    </g>
+    <g class="fig-ink">
+      <path d="M85 48H46V58"/>
+      <path d="M175 68H222"/>
+      <path d="M292 68H456V222H374"/>
+      <path d="M354 108V122"/>
+      <path d="M354 166V212"/>
+      <path d="M354 232V282"/>
+      <path d="M354 186H62V88H85"/>
+      <path d="M292 68V84"/>
+      <path d="M292 112V126"/>
+    </g>
+    <g data-symbol="gnd-x" class="fig-ink">
+      <path d="M35 58H57M39 63H53M43 68H49"/>
+    </g>
+    <g data-symbol="amp" class="fig-ink">
+      <polygon points="85,22 85,114 175,68"/>
+      <path d="M91 48h8M91 88h8M95 84v8"/>
+    </g>
+    <g data-symbol="Vtest" class="fig-accent">
+      <circle cx="292" cy="98" r="14"/>
+      <path d="M292 88v6M289 91h6M289 105h6"/>
+    </g>
+    <g data-symbol="gnd-vt" class="fig-ink">
+      <path d="M281 126H303M285 131H299M289 136H295"/>
+    </g>
+    <g data-symbol="RD" class="fig-ink">
+      <path d="M354 122v2l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v8"/>
+    </g>
+    <g data-symbol="M3" class="fig-ink">
+      <path d="M374 212V232"/>
+      <path d="M367 209V235"/>
+      <path d="M367 212H354"/>
+      <path d="M367 232H354"/>
+      <polygon fill="currentColor" stroke="none" points="355,232 363,228 363,236"/>
+    </g>
+    <g data-symbol="gnd-m3" class="fig-ink">
+      <path d="M343 282H365M347 287H361M351 292H357"/>
+    </g>
+    <circle class="fig-dot" cx="222" cy="68" r="3.5" data-node="p5c-N" data-node-color="blue"/>
+    <circle class="fig-dot" cx="292" cy="68" r="3.5" data-node="p5c-M" data-node-color="red"/>
+    <circle class="fig-dot" cx="354" cy="186" r="3.5" data-node="p5c-vd3" data-node-color="blue"/>
+    <text class="fig-text fig-math" x="62" y="34" text-anchor="middle">X <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="124" y="72" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="222" y="48" text-anchor="middle" data-node="p5c-N" data-node-color="blue">N</text>
+    <text class="fig-text fig-math" x="222" y="94" text-anchor="middle" data-node="p5c-N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+    <text class="fig-text fig-math" x="292" y="48" text-anchor="middle" data-node="p5c-M" data-node-color="red">M</text>
+    <text class="fig-text fig-math" x="268" y="102" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+    <text class="fig-text fig-math" x="388" y="112" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="372" y="148" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+    <text class="fig-text fig-math" x="334" y="168" text-anchor="end" data-node="p5c-vd3" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">d3</tspan></text>
+    <text class="fig-text fig-math" x="336" y="226" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+    <text class="fig-loc" x="322" y="52" font-size="16" text-anchor="middle">㉠</text>
+    <text class="fig-loc" x="192" y="52" font-size="16" text-anchor="middle">㉡</text>
+  </svg>
+  <figcaption class="circuit-state">(c)의 개루프 시험 회로: $M$의 $V_{\mathrm{test}}$가 $M_3$ 게이트에 바로 들어가 드레인 $v_{d3}$에서 비반전 입력으로 돌아와요.</figcaption>
+</figure>
+<figure class="figure circuit" data-circuit-group="loop-break" data-circuit-case="(d)" data-answer-step="(d) 개루프 시험 회로" data-answer-subpart="main">
+  <svg viewBox="0 0 510 272" role="img" aria-label="회로 (d)에서 X를 0으로 두고 연산증폭기 출력을 끊어 M에 건 V_test가 소스 팔로워 M_1을 구동하는 개루프 시험 회로예요.">
+    <g data-symbol="vdd" class="fig-ink">
+      <path d="M366 26H404" stroke-width="3"/>
+    </g>
+    <g class="fig-ink">
+      <path d="M85 48H46V58"/>
+      <path d="M175 68H222"/>
+      <path d="M292 68H366"/>
+      <path d="M386 26V58"/>
+      <path d="M386 78V178"/>
+      <path d="M386 226V242"/>
+      <path d="M386 162H62V88H85"/>
+      <path d="M292 68V84"/>
+      <path d="M292 112V126"/>
+    </g>
+    <g data-symbol="gnd-x" class="fig-ink">
+      <path d="M35 58H57M39 63H53M43 68H49"/>
+    </g>
+    <g data-symbol="amp" class="fig-ink">
+      <polygon points="85,22 85,114 175,68"/>
+      <path d="M91 48h8M95 44v8M91 88h8"/>
+    </g>
+    <g data-symbol="Vtest" class="fig-accent">
+      <circle cx="292" cy="98" r="14"/>
+      <path d="M292 88v6M289 91h6M289 105h6"/>
+    </g>
+    <g data-symbol="gnd-vt" class="fig-ink">
+      <path d="M281 126H303M285 131H299M289 136H295"/>
+    </g>
+    <g data-symbol="M1" class="fig-ink">
+      <path d="M366 58V78"/>
+      <path d="M373 55V81"/>
+      <path d="M373 58H386"/>
+      <path d="M373 78H386"/>
+      <polygon fill="currentColor" stroke="none" points="385,78 377,74 377,82"/>
+    </g>
+    <g data-symbol="R2" class="fig-ink">
+      <path d="M386 178v2l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3v10"/>
+    </g>
+    <g data-symbol="gnd-r2" class="fig-ink">
+      <path d="M375 242H397M379 247H393M383 252H389"/>
+    </g>
+    <circle class="fig-dot" cx="222" cy="68" r="3.5" data-node="p5d-N" data-node-color="blue"/>
+    <circle class="fig-dot" cx="292" cy="68" r="3.5" data-node="p5d-M" data-node-color="red"/>
+    <circle class="fig-dot" cx="386" cy="162" r="3.5" data-node="p5d-Y" data-node-color="blue"/>
+    <text class="fig-text fig-math" x="62" y="34" text-anchor="middle">X <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="124" y="72" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="222" y="48" text-anchor="middle" data-node="p5d-N" data-node-color="blue">N</text>
+    <text class="fig-text fig-math" x="222" y="94" text-anchor="middle" data-node="p5d-N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+    <text class="fig-text fig-math" x="292" y="48" text-anchor="middle" data-node="p5d-M" data-node-color="red">M</text>
+    <text class="fig-text fig-math" x="316" y="102" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+    <text class="fig-text fig-math" x="414" y="30" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> <tspan class="fig-muted">(0)</tspan></text>
+    <text class="fig-text fig-math" x="402" y="72" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-text fig-math" x="404" y="166" text-anchor="start" data-node="p5d-Y" data-node-color="blue">Y (v<tspan baseline-shift="sub" font-size="78%">Y</tspan>)</text>
+    <text class="fig-text fig-math" x="404" y="206" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+    <text class="fig-loc" x="322" y="52" font-size="16" text-anchor="middle">㉠</text>
+    <text class="fig-loc" x="192" y="52" font-size="16" text-anchor="middle">㉡</text>
+  </svg>
+  <figcaption class="circuit-state">(d)의 개루프 시험 회로: $M$의 $V_{\mathrm{test}}$가 소스 팔로워 $M_1$의 게이트를 구동하고, 소스 출력 $Y$가 반전 단자로 돌아와요.</figcaption>
+</figure>
+<div data-subpart="main">
+  <h4>시험점 M에서 출발해 출력 N까지 돌아오는 루프 이득</h4>
+  <div data-answer-step="루프 절단점과 부호 규칙">
+    <p>모든 회로에서 외부 입력을 $X=0$으로 두고 연산증폭기 출력 직후를 끊어요. 연산증폭기의 입력저항은 $\infty$이고 출력저항은 $0$이므로, 끊은 지점의 <span class="loc">㉠</span> 다음 단 쪽 노드 $M$에 시험 전압원 $V_{\mathrm{test}}$를 걸고 <span class="loc">㉡</span> 연산증폭기 출력 쪽 열린 노드 $N$에서 전압 $V_N$을 읽어도 부하 조건이 변하지 않아요.</p>
+    <p>반전 루프(negative feedback)의 루프 이득은 $T = -V_N/V_{\mathrm{test}}$로 정의하고, $M$에서 $N$까지 지나는 각 단의 전압비를 순서대로 곱한 뒤 전체 앞에 마이너스를 붙여 계산해요. 마지막 연산증폭기 단의 비는 신호가 반전 입력($-$)으로 들어오면 $-A_1$, 비반전 입력($+$)으로 들어오면 $+A_1$이에요.</p>
+  </div>
+  <div data-answer-step="(a)~(d) 단계별 전달비 계산">
+    <p>(a) $V_{\mathrm{test}}$가 저항 분압기($R_1, R_2$)를 거쳐 노드 $V_1$을 만들고, 귀환 블록 $K$를 지나 연산증폭기 반전 입력 $v_-$로 돌아와요.</p>
+    $$\frac{V_1}{V_{\mathrm{test}}} = \frac{R_2}{R_1 + R_2}$$
+    $$\frac{v_-}{V_1} = K$$
+    $$\frac{V_N}{v_-} = -A_1$$
+    <p>(b) 분압기 출력 $v_{g3}$가 공통 소스 증폭기 $M_3$의 게이트를 구동해요. 게이트 전류가 $0$이므로 무부하 분압비가 성립하고, $\lambda=0$에서 공통 소스 이득은 $-g_m R_D$이며 드레인 $v_{d3}$가 연산증폭기 비반전 입력($+$)으로 들어가요.</p>
+    $$\frac{v_{g3}}{V_{\mathrm{test}}} = \frac{R_2}{R_1 + R_2}$$
+    $$\frac{v_{d3}}{v_{g3}} = -g_m R_D$$
+    $$\frac{V_N}{v_{d3}} = +A_1$$
+    <p>(c) $V_{\mathrm{test}}$가 분압기 없이 $M_3$ 게이트를 직접 구동하고($v_{g3} = V_{\mathrm{test}}$), 공통 소스 출력 $v_{d3}$가 비반전 입력($+$)으로 들어가요.</p>
+    $$\frac{v_{d3}}{V_{\mathrm{test}}} = -g_m R_D$$
+    $$\frac{V_N}{v_{d3}} = +A_1$$
+    <p>(d) $V_{\mathrm{test}}$가 소스 팔로워(source follower) $M_1$의 게이트를 구동해요. $\lambda=0$이고 몸체 효과를 생략할 때, 게이트를 $0$으로 두고 소스 노드 $Y$에서 보면 위쪽 $M_1$ 소스의 $1/g_m$과 아래쪽 $R_2$가 병렬이에요.</p>
+    $$R_Y = \frac{1}{g_m} \parallel R_2 = \frac{R_2}{1 + g_m R_2}$$
+    <p>따라서 $M_1$의 소스 팔로워 이득은 비반전이고, 출력 $Y$가 연산증폭기의 반전 입력($-$)으로 돌아와요.</p>
+    $$\frac{v_Y}{V_{\mathrm{test}}} = +g_m R_Y = \frac{g_m R_2}{1 + g_m R_2}$$
+    $$\frac{V_N}{v_Y} = -A_1$$
+  </div>
+  <div data-answer-final="">
+    <p>각 단의 전압비 연쇄 곱 앞에 마이너스를 붙여 (a)–(d) 네 회로의 루프 이득을 구해요.</p>
+    $$-\frac{V_N}{V_{\mathrm{test}}}\Big|_{(a)} = -\left(\frac{V_1}{V_{\mathrm{test}}}\right)\left(\frac{v_-}{V_1}\right)\left(\frac{V_N}{v_-}\right) = -\left(\frac{R_2}{R_1 + R_2}\right)K(-A_1) = K A_1 \frac{R_2}{R_1 + R_2}\quad[\mathrm{V/V}]$$
+    $$-\frac{V_N}{V_{\mathrm{test}}}\Big|_{(b)} = -\left(\frac{v_{g3}}{V_{\mathrm{test}}}\right)\left(\frac{v_{d3}}{v_{g3}}\right)\left(\frac{V_N}{v_{d3}}\right) = -\left(\frac{R_2}{R_1 + R_2}\right)(-g_m R_D)(+A_1) = g_m R_D A_1 \frac{R_2}{R_1 + R_2}\quad[\mathrm{V/V}]$$
+    $$-\frac{V_N}{V_{\mathrm{test}}}\Big|_{(c)} = -\left(\frac{v_{d3}}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_{d3}}\right) = -(-g_m R_D)(+A_1) = g_m R_D A_1\quad[\mathrm{V/V}]$$
+    $$-\frac{V_N}{V_{\mathrm{test}}}\Big|_{(d)} = -\left(\frac{v_Y}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_Y}\right) = -\left(\frac{g_m R_2}{1 + g_m R_2}\right)(-A_1) = A_1 g_m R_Y = \frac{A_1 g_m R_2}{1 + g_m R_2}\quad[\mathrm{V/V}]$$
+  </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">출력 진폭에는 폐루프 이득을, 귀환 진폭에는 출력에서 본 분배비를 적용해요.</p><p>$X_{F,\mathrm{pk}}$가 입력 피크 진폭보다 조금 작은 것은 두 입력 사이에 유한한 오차가 남기 때문이에요.</p></div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">외부 입력 $X=0$에서 연산증폭기 출력 직후를 끊어 시험점 $M$에 $V_{\mathrm{test}}$를 걸고 열린 출력 $N$에서 $V_N$을 읽어요.</p>
+  <p>$M$부터 $N$까지 각 단의 전압비를 연쇄 곱한 뒤 앞에 마이너스를 붙여 루프 이득 $-V_N/V_{\mathrm{test}}$를 구해요.</p>
+  <p>(a)와 (d)는 연산증폭기 반전 입력에서 부호가 뒤집히고, (b)와 (c)는 공통 소스 단 $M_3$에서 부호가 뒤집혀요.</p>
+  <p>그 결과 네 회로 모두 양의 루프 이득을 얻어 전체가 음성 귀환(negative feedback)으로 동작해요.</p>
+</div>

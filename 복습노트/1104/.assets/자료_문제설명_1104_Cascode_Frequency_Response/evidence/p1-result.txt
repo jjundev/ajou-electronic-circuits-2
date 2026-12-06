@@ -1,3 +1,14 @@
-Input grounded; CS drain is shunted by ro1||ro2.
-Zout: (Cgs3*ro1*ro2*s/(ro1 + ro2) + 1)/(Cgs3*s + gm3)
-Zout(0): 1/gm3 Zout(inf): ro1*ro2/(ro1 + ro2)
+=== P1 (E11.24) Output Impedance of CS + Source Follower ===
+R_A = r_O1 || r_O2 = r_O1*r_O2/(r_O1 + r_O2)
+V_G / V_t = C_GS3*r_O1*r_O2*s/(C_GS3*r_O1*r_O2*s + r_O1 + r_O2)
+Z_out(s) [primary, g_mb3=0] = (C_GS3*r_O1*r_O2*s + r_O1 + r_O2)/((r_O1 + r_O2)*(C_GS3*s + g_m3))
+Symbolic verification diff (Zout_primary - Zout_expected) = 0
+Zero angular frequency omega_z = (r_O1 + r_O2)/(C_GS3*r_O1*r_O2)
+Pole angular frequency omega_p = g_m3/C_GS3
+DC limit Z_out(0) = 1/g_m3
+HF limit Z_out(oo) = r_O1*r_O2/(r_O1 + r_O2)
+Active-inductor equivalent: R1 = 1/g_m3, R2 = (g_m3*r_O1*r_O2 - r_O1 - r_O2)/(g_m3*(r_O1 + r_O2)), L_eq = C_GS3*(g_m3*r_O1*r_O2 - r_O1 - r_O2)/(g_m3**2*(r_O1 + r_O2))
+General expression with body effect (g_mb3 != 0): Z_out(s) = (C_GS3*r_O1*r_O2*s + r_O1 + r_O2)/(C_GS3*g_mb3*r_O1*r_O2*s + C_GS3*r_O1*s + C_GS3*r_O2*s + g_m3*r_O1 + g_m3*r_O2 + g_mb3*r_O1 + g_mb3*r_O2)
+--- Numerical Sanity Check (r_O1=r_O2=20kOhm, gm3=2mS, C_GS3=50fF) ---
+R_A = 10000.00 Ohm, Z_out(0) = 500.00 Ohm, Z_out(oo) = 10000.00 Ohm
+f_z = 318.310 MHz, f_p = 6.366 GHz

@@ -1,19 +1,275 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 302 182" role="img" aria-label="(a)의 BJT 베이스와 컬렉터 사이에 귀환 저항이 달리고 입력 전류원이 베이스에 연결된 공통 이미터 회로."><path class="fig-ink" d="M58 104h91 M58 104V130 M58 150v12 M95 104V68h31l3-5 5 10 5-10 5 10 5-10 3 5h30 M182 68h79 M182 68v22l-17 12 M165 92v24 M149 104h16 M165 107l17 14v23 M182 68v-8 M182 28v-7 M168 21h28"/><circle class="fig-ink" cx="58" cy="140" r="10"/><path class="fig-ink" d="M58 146v-12m-3 4 3 -4 3 4"/><path class="fig-ink" d="M49 162h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M173 144h18 m-15 4h12 m-9 4h6"/><path class="fig-ink" d="M182 28v3l-5 3 10 5 -10 5 10 5 -10 5 5 3v3"/><text class="fig-text fig-math" x="192" y="48" >R<tspan baseline-shift="sub" font-size="78%">C</tspan></text><path class="fig-ink" d="M174 119l8 2 -3 -7"/><text class="fig-text fig-math" x="202" y="24" >V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text><text class="fig-text fig-math" x="110" y="58" >R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="197" y="109" >Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="31" y="143" >i<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="95" cy="104" r="3.3" data-node="B" data-node-color="blue"/><text class="fig-text fig-math" x="89" y="125" data-node="B" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">B</tspan></text><circle class="fig-dot" cx="261" cy="68" r="3.3" data-node="out" data-node-color="red"/><text class="fig-text fig-math" x="247" y="54" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="182" cy="68" r="3.3" data-node="out" data-node-color="red"/><text class="fig-loc" x="233" y="87" font-size="17">㉠</text><text class="fig-loc" x="103" y="95" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">(a) 공통 이미터 단. (b)에서도 같은 귀환 저항의 양 끝을 따라가요.</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>귀환 저항의 두 끝</h4>
-<div data-answer-step="출력 접점과 입력 접점">
-<p><span class="loc">㉠</span> (a) $R_F$의 한쪽 끝은 $Q_1$ 컬렉터의 출력 노드에서 갈라져요. (b)에서는 $M_3$ 소스의 출력 노드에서 갈라져요. 두 경우 모두 출력 전류의 경로가 그대로 이어져요.</p>
-<p><span class="loc">㉡</span> 다른 쪽 끝은 (a)의 베이스, (b)의 $M_1$ 게이트에서 입력 전류원과 만나요. (b)에서 꼬리 전류원 도선과의 교차점에는 접속점이 없어요.</p>
-</div>
-<div data-answer-final="">
-<p>(a), (b) 모두 출력 전압을 병렬로 감지하고, 입력 전류원과 같은 노드에 전류를 병렬로 반송해요.</p>
-</div>
-</div>
+  <figure class="figure circuit" data-circuit-group="loop-view" data-circuit-state="(a) 폐루프 원 회로" data-answer-step="폐루프 신호 경로와 단위 귀환선" data-answer-subpart="a">
+    <svg viewBox="0 0 560 348" role="img" aria-label="Fig. 12.93 폐루프 원 회로: 전류 거울 M3-M4를 부하로 갖는 NMOS 차동쌍 M1-M2의 출력 노드 X가 반전 PMOS 공통 소스 출력단 M5의 게이트를 구동하고, 출력 Vout이 반전 입력 M2의 게이트로 직접 귀환한다.">
+      <path class="fig-ink" d="M118 38H454 M136 38V72 M260 38V72 M436 38V125"/>
+      <text class="fig-text fig-math" x="260" y="18" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+
+      <!-- PMOS M3 (diode-connected, gate right) -->
+      <path class="fig-ink" d="M136 72H156 M143 68L149 72L143 76 M136 98H156 M156 69V101 M160 72V98"/>
+      <text class="fig-text fig-math" x="116" y="89" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+
+      <!-- PMOS M4 (gate left) -->
+      <path class="fig-ink" d="M260 72H240 M253 68L247 72L253 76 M260 98H240 M240 69V101 M236 72V98"/>
+      <text class="fig-text fig-math" x="278" y="89" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+
+      <!-- Node n1 (Red dots & label, fig-ink wires) -->
+      <path class="fig-ink" d="M136 98V178 M160 85H236 M180 85V126H136"/>
+      <circle class="fig-dot" cx="136" cy="126" r="3.5" data-node="n1" data-node-color="red"/>
+      <circle class="fig-dot" cx="180" cy="85" r="3.5" data-node="n1" data-node-color="red"/>
+      <text class="fig-text fig-math" x="208" y="61" text-anchor="middle" data-node="n1" data-node-color="red">n<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      <!-- NMOS M1 (gate left) -->
+      <path class="fig-ink" d="M136 178H116 M136 204H116 M123 200L129 204L123 208 M116 175V207 M112 178V204"/>
+      <text class="fig-text fig-math" x="152" y="195" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      <!-- NMOS M2 (gate right) -->
+      <path class="fig-ink" d="M260 178H280 M260 204H280 M273 200L267 204L273 208 M280 175V207 M284 178V204"/>
+      <text class="fig-text fig-math" x="244" y="195" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+      <!-- Tail node P and ISS -->
+      <path class="fig-ink" d="M136 204V238H260V204 M198 238V274 M198 306V322 M186 322h24 m-20 5h16 m-12 5h8"/>
+      <circle class="fig-dot" cx="198" cy="238" r="3.5" data-node="P" data-node-color="red"/>
+      <circle class="fig-ink" cx="198" cy="290" r="16"/>
+      <path class="fig-ink" d="M198 281v18 m-4 -5 4 5 4 -5"/>
+      <text class="fig-text fig-math" x="198" y="216" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <text class="fig-text fig-math" x="226" y="294" text-anchor="start">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
+
+      <!-- Node Vin (Blue dot & label, fig-ink wire) -->
+      <path class="fig-ink" d="M70 191H112"/>
+      <circle class="fig-dot" cx="70" cy="191" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="49" y="195" text-anchor="end" data-node="vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+
+      <!-- Node X (Blue dot & label, fig-ink wire) -->
+      <path class="fig-ink" d="M260 98V178 M260 138H412"/>
+      <circle class="fig-dot" cx="260" cy="138" r="3.5" data-node="X" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="326" y="123" text-anchor="middle" data-node="X" data-node-color="blue">X</text>
+      <text class="fig-loc" x="362" y="123" text-anchor="middle" font-size="17">㉠</text>
+
+      <!-- PMOS M5 (gate left) -->
+      <path class="fig-ink" d="M436 125H416 M429 121L423 125L429 129 M436 151H416 M416 122V154 M412 125V151"/>
+      <text class="fig-text fig-math" x="452" y="142" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-loc" x="468" y="168" text-anchor="middle" font-size="17">㉡</text>
+
+      <!-- Node Vout and feedback return (Red dots & label, fig-ink wires) -->
+      <path class="fig-ink" d="M436 151V274 M436 191H494 M436 214H312V191H284 M372 209L364 214L372 219"/>
+      <circle class="fig-dot" cx="436" cy="191" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="436" cy="214" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="494" cy="191" r="3.5" data-node="vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="512" y="195" text-anchor="start" data-node="vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="368" y="244" text-anchor="middle" font-size="17">㉢</text>
+
+      <!-- Output ideal bias current source -->
+      <circle class="fig-ink" cx="436" cy="290" r="16"/>
+      <path class="fig-ink" d="M436 281v18 m-4 -5 4 5 4 -5 M436 306V322 M424 322h24 m-20 5h16 m-12 5h8"/>
+    </svg>
+    <figcaption class="circuit-state">(a) 폐루프 원 회로 ($V_{in}\to M_1$ 입력, $M_3$–$M_4$ 거울, 반전 PMOS CS $M_5$, $V_{out}\to M_2$ 단위 귀환)</figcaption>
+  </figure>
+
+  <figure class="figure circuit" data-circuit-group="loop-view" data-circuit-state="(b) M2 게이트 루프 절단" data-answer-step="M2 게이트 루프 절단 시험 회로" data-answer-subpart="b">
+    <svg viewBox="0 0 560 348" role="img" aria-label="M2 게이트에서 루프를 절단한 소신호 시험 회로: Vin과 VDD를 소신호 접지로 두고 M2 게이트의 주입 노드 M에 Vtest를 인가하며, 개방된 M5 드레인 관측 노드 N에서 VN을 측정한다.">
+      <path class="fig-ink" d="M118 38H454 M136 38V72 M260 38V72 M436 38V125"/>
+      <text class="fig-text fig-math" x="244" y="18" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> = 0</text>
+      <text class="fig-muted" x="252" y="18" text-anchor="start">(AC 접지)</text>
+
+      <!-- PMOS M3 -->
+      <path class="fig-ink" d="M136 72H156 M143 68L149 72L143 76 M136 98H156 M156 69V101 M160 72V98"/>
+      <text class="fig-text fig-math" x="116" y="89" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+
+      <!-- PMOS M4 -->
+      <path class="fig-ink" d="M260 72H240 M253 68L247 72L253 76 M260 98H240 M240 69V101 M236 72V98"/>
+      <text class="fig-text fig-math" x="278" y="89" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+
+      <!-- Node n1 (Blue dots & label, fig-ink wires) -->
+      <path class="fig-ink" d="M136 98V178 M160 85H236 M180 85V126H136"/>
+      <circle class="fig-dot" cx="136" cy="126" r="3.5" data-node="n1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="180" cy="85" r="3.5" data-node="n1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="208" y="61" text-anchor="middle" data-node="n1" data-node-color="blue">n<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      <!-- id1 reference arrow -->
+      <path class="fig-ink" d="M132 148L136 156L140 148"/>
+      <text class="fig-text fig-math" x="112" y="158" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">d1</tspan></text>
+
+      <!-- NMOS M1 and grounded Vin=0 -->
+      <path class="fig-ink" d="M136 178H116 M136 204H116 M123 200L129 204L123 208 M116 175V207 M112 178V204 M112 191H78V220 M66 220h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-text fig-math" x="60" y="195" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan> = 0</text>
+      <text class="fig-text fig-math" x="152" y="195" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+      <!-- id2 reference arrow -->
+      <path class="fig-ink" d="M256 154L260 162L264 154"/>
+      <text class="fig-text fig-math" x="236" y="162" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">d2</tspan></text>
+
+      <!-- NMOS M2 -->
+      <path class="fig-ink" d="M260 178H280 M260 204H280 M273 200L267 204L273 208 M280 175V207 M284 178V204"/>
+      <text class="fig-text fig-math" x="244" y="195" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+      <!-- Tail node P and ISS (AC open) -->
+      <path class="fig-ink" d="M136 204V238H260V204 M198 238V274 M198 306V322 M186 322h24 m-20 5h16 m-12 5h8"/>
+      <circle class="fig-dot" cx="198" cy="238" r="3.5" data-node="P" data-node-color="red"/>
+      <circle class="fig-ink" cx="198" cy="290" r="16"/>
+      <path class="fig-ink" d="M198 281v18 m-4 -5 4 5 4 -5"/>
+      <text class="fig-text fig-math" x="198" y="216" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <text class="fig-text fig-math" x="226" y="286" text-anchor="start">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
+      <text class="fig-muted" x="226" y="309" text-anchor="start">AC 개방</text>
+
+      <!-- Injection node M and Vtest source (circle/polarity fig-accent) -->
+      <path class="fig-ink" d="M284 191H334V220"/>
+      <circle class="fig-dot" cx="334" cy="191" r="3.5" data-node="M" data-node-color="blue"/>
+      <circle class="fig-accent" cx="334" cy="236" r="16"/>
+      <path class="fig-accent" d="M330 229h8 M334 225v8 M330 245h8"/>
+      <path class="fig-ink" d="M334 252V272 M322 272h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-text fig-math" x="334" y="172" text-anchor="middle" data-node="M" data-node-color="blue">M</text>
+      <text class="fig-text fig-math" x="365" y="240" text-anchor="start" data-node="M" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+
+      <!-- Loop break mark -->
+      <text class="fig-loc" x="385" y="192" text-anchor="middle" font-size="17">㉣</text>
+
+      <!-- Node X (Red dot & label, fig-ink wires) -->
+      <path class="fig-ink" d="M260 98V178 M260 138H412"/>
+      <circle class="fig-dot" cx="260" cy="138" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="326" y="123" text-anchor="middle" data-node="X" data-node-color="red">X</text>
+      <text class="fig-loc" x="362" y="123" text-anchor="middle" font-size="17">㉠</text>
+
+      <!-- PMOS M5 -->
+      <path class="fig-ink" d="M436 125H416 M429 121L423 125L429 129 M436 151H416 M416 122V154 M412 125V151"/>
+      <text class="fig-text fig-math" x="452" y="142" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-loc" x="468" y="168" text-anchor="middle" font-size="17">㉡</text>
+
+      <!-- Return node N (Blue dots & labels, fig-ink wires) -->
+      <path class="fig-ink" d="M436 151V274 M436 191H496"/>
+      <circle class="fig-dot" cx="436" cy="191" r="3.5" data-node="N" data-node-color="blue"/>
+      <circle class="fig-dot" cx="496" cy="191" r="3.5" data-node="N" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="514" y="195" text-anchor="start" data-node="N" data-node-color="blue">N</text>
+      <text class="fig-text fig-math" x="496" y="220" text-anchor="middle" data-node="N" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="496" y="244" text-anchor="middle" data-node="N" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+      <text class="fig-text fig-math" x="496" y="268" text-anchor="middle" data-node="N" data-node-color="blue">−</text>
+
+      <!-- Output ideal bias current source (AC open) -->
+      <circle class="fig-ink" cx="436" cy="290" r="16"/>
+      <path class="fig-ink" d="M436 281v18 m-4 -5 4 5 4 -5 M436 306V322 M424 322h24 m-20 5h16 m-12 5h8"/>
+      <text class="fig-muted" x="468" y="295" text-anchor="start">AC 개방</text>
+    </svg>
+    <figcaption class="circuit-state">(b) $M_2$ 게이트 루프 절단 시험 회로 ($V_{in}=0$ 접지, $M$에 $V_{\mathrm{test}}$ 인가, 개방된 $N$에서 $V_N$ 관측)</figcaption>
+  </figure>
+
+  <div data-subpart="a">
+    <h4>(a) 관찰(inspection)을 통한 정귀환 증명</h4>
+    <div class="step" data-answer-step="회로 구조와 전류 경로 확인">
+      <p>모든 트랜지스터는 포화 영역에서 동작하며 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 일정한 직류 전류를 흘린다고 두어요. 입력 $V_{in}$은 $M_1$ 게이트에, 출력 $V_{out}$은 귀환선<span class="loc">㉢</span>을 통해 $M_2$ 게이트에 연결돼요.</p>
+    </div>
+    <div class="step" data-answer-step="M2 게이트 출발 일주 극성 추적">
+      <p>$V_{in}$을 고정한 채 잡음 등으로 $M_2$ 게이트 전압이 $\Delta V_{G2} \gt 0$만큼 올라갔다고 두어요.</p>
+      <p>$V_{G2}\uparrow$이면 $M_2$ 드레인 전류 $I_{D2}\uparrow$가 되고, 꼬리 전류 합 $I_{D1}+I_{D2}=I_{SS}$가 일정하므로 $I_{D1}\downarrow$가 돼요. 전류 거울 $M_3$–$M_4$가 $I_{D1}\downarrow$를 복사해 $|I_{D4}|\downarrow$로 줄어들고 $M_2$는 더 많이 끌어내리므로, 차동쌍 출력 노드 $X$<span class="loc">㉠</span>에서 전류가 빠져나가 $V_X\downarrow$로 내려가요.</p>
+      <p>PMOS 공통 소스(CS) 출력단 $M_5$<span class="loc">㉡</span>에서 $V_{SG5}=V_{DD}-V_X$이므로 $V_X\downarrow$는 $V_{SG5}\uparrow$와 $|I_{D5}|\uparrow$를 만들어요. 아래쪽 정전류원이 일정한 전류를 뽑아가므로 남은 여분 전류가 출력 노드를 충전해 $V_{out}\uparrow$로 올라가요.</p>
+      <p>출력 $V_{out}$이 귀환선<span class="loc">㉢</span>으로 $M_2$ 게이트에 직접 묶여 있으므로, 되돌아온 변화 $V_{out}\uparrow$가 처음 변동 $\Delta V_{G2}\uparrow$와 같은 방향으로 작용해 변동을 증폭해요.</p>
+    </div>
+    <div class="step" data-answer-step="루프 반전 횟수와 입력 기준 검증">
+      <p>신호 반전 수로 세어도 $M_2$ 게이트 $\to X$ (1회 반전)와 $X\to V_{out}$ (PMOS CS $M_5$, 1회 반전)를 합쳐 루프 안에 반전이 총 2회(짝수 번) 있어서 일주 위상이 $360^\circ$ 동상이 돼요. 입력 $V_{in}\uparrow$에서 출발해 비교하면 $V_X\uparrow$까지는 비반전 출력단(NMOS 소스 팔로워 $M_5$)을 쓴 경우와 같지만, 여기서는 반전 PMOS CS $M_5$<span class="loc">㉡</span> 때문에 $V_{out}\downarrow$가 되므로 $M_2$ 게이트<span class="loc">㉢</span>로 돌아온 $V_{out}\downarrow$가 차동 입력 $V_{in}-V_{G2}$를 줄이지 않고 오히려 더 벌려 변화를 부추겨요.</p>
+    </div>
+    <p class="verdict-card" data-answer-final="">$M_2$ 게이트의 증가분($\Delta V_{G2}\gt 0$)이 노드 $X$<span class="loc">㉠</span>와 반전 PMOS 공통 소스단 $M_5$<span class="loc">㉡</span>를 거쳐 두 번 반전된 뒤 귀환선<span class="loc">㉢</span>을 통해 같은 부호($\Delta V_{out}\gt 0$)로 되돌아와 초기 변동을 강화하므로, 이 회로는 <b>정귀환(positive feedback)</b>이에요.</p>
+  </div>
+
+  <div data-subpart="b">
+    <h4>(b) $M_2$ 게이트 루프 절단과 소신호 루프 이득</h4>
+    <div class="step" data-answer-step="소신호 가정과 절단점 시험 설정">
+      <p>회로 해석에 필요한 소신호 가정을 먼저 고정해요. 모든 트랜지스터는 포화 영역에 있고 채널 길이 변조가 존재한다고 두며($\lambda \gt 0$, $r_{ON},r_{OP}\lt\infty$, 참고로 $\lambda=0$이면 루프 이득이 $\infty$로 발산), 대칭 차동쌍 $M_1, M_2$에 $g_{m1}=g_{m2}=g_{mN}$·$r_{O1}=r_{O2}=r_{ON}$을, 대칭 전류 거울 $M_3, M_4$에 $g_{m3}=g_{m4}=g_{mP}$·$r_{O3}=r_{O4}=r_{OP}$를 둬요. 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 이상적이므로 소신호 개방이고, $g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하되 먼저 정확한 비근사 식부터 유도해요.</p>
+      <p>입력 $V_{in}=0$ 소신호 접지로 두고 $M_2$ 게이트에서 루프를 절단해요<span class="loc">㉣</span>. 저주파에서 MOS 게이트 전류는 $0$($R_{in,M2}=\infty$)이므로 레플리카 부하(replica loading) 없이 절단해도 출력단 부하 조건이 변하지 않아요. 주입 노드 $M$($M_2$ 게이트)에 시험 전압 $V_{\mathrm{test}}$를 인가하고 개방된 관측 노드 $N$($M_5$ 드레인)의 전압 $V_N$을 구해요.</p>
+    </div>
+    <div class="step" data-answer-step="1단(M→X) 단위노드 KCL 전압비">
+      <p>그림 (b)의 화살표 방향대로 $M_1, M_2$ 드레인으로 흘러 들어가는 소신호 전류 $i_{d1}, i_{d2}$를 적어요($v_{G1}=0$, $v_{G2}=V_{\mathrm{test}}$).</p>
+      $$i_{d1}=-g_{mN}v_P+\frac{v_{n1}-v_P}{r_{ON}}$$
+      $$i_{d2}=g_{mN}(V_{\mathrm{test}}-v_P)+\frac{v_X-v_P}{r_{ON}}$$
+      <p>이상적 꼬리 전류원 $I_{SS}$는 소신호 개방이므로 꼬리 노드 $P$의 KCL을 세우고, 위 두 식의 차에서 $v_P$를 소거해요.</p>
+      $$i_{d1}+i_{d2}=0$$
+      $$i_{d1}-i_{d2}=-g_{mN}V_{\mathrm{test}}+\frac{v_{n1}-v_X}{r_{ON}}$$
+      <p>전류 거울 PMOS $M_3, M_4$의 소스는 $V_{DD}=0$ 소신호 접지이고 게이트가 공통으로 노드 $n_1$에 묶여 있으므로 제어 전압은 같고, 각 트랜지스터의 소스에서 드레인으로 흐르는 가지 전류 $i_{sd3}, i_{sd4}$는 다음과 같아요.</p>
+      $$v_{sg3}=v_{sg4}=0-v_{n1}=-v_{n1}$$
+      $$i_{sd3}=g_{mP}v_{sg3}-\frac{v_{n1}}{r_{OP}}=-\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}$$
+      $$i_{sd4}=g_{mP}v_{sg4}-\frac{v_X}{r_{OP}}=-g_{mP}v_{n1}-\frac{v_X}{r_{OP}}$$
+      <p>거울 노드 $n_1$의 KCL ($i_{d1}-i_{sd3}=0$)과 차동쌍 출력 노드 $X$<span class="loc">㉠</span>의 KCL ($i_{d2}-i_{sd4}=0$)을 각각 적어요.</p>
+      $$i_{d1}+\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}=0$$
+      $$i_{d2}+g_{mP}v_{n1}+\frac{v_X}{r_{OP}}=0$$
+      <p>$n_1$과 $X$의 두 KCL 식을 더하면 $i_{d1}+i_{d2}=0$이 소거돼 $v_{n1}$을 $v_X$로 풀 수 있어요.</p>
+      $$\left(2g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}+\frac{v_X}{r_{OP}}=0$$
+      $$v_{n1}=-\frac{v_X}{2g_{mP}r_{OP}+1}$$
+      <p>$i_{d1}=-i_{d2}$이므로 $i_{d1}-i_{d2}=-2i_{d2}$이고, 여기에 $X$ 노드 KCL의 $i_{d2}=-g_{mP}v_{n1}-v_X/r_{OP}$를 대입해요.</p>
+      $$\begin{aligned}
+      2g_{mP}v_{n1}+\frac{2v_X}{r_{OP}} &= -g_{mN}V_{\mathrm{test}} \\
+      &\quad +\frac{v_{n1}-v_X}{r_{ON}}
+      \end{aligned}$$
+      <p>위 식에 $v_{n1}=-\dfrac{v_X}{2g_{mP}r_{OP}+1}$을 넣고 $v_X$ 항을 왼쪽으로 모아요.</p>
+      $$\begin{aligned}
+      \Bigl(&-\frac{2g_{mP}}{2g_{mP}r_{OP}+1}+\frac{2}{r_{OP}} \\
+      &+\frac{1}{(2g_{mP}r_{OP}+1)r_{ON}}+\frac{1}{r_{ON}}\Bigr)v_X \\
+      &= -g_{mN}V_{\mathrm{test}}
+      \end{aligned}$$
+      <p>앞의 두 항과 뒤의 두 항을 각각 통분해요.</p>
+      $$\begin{aligned}
+      \Bigl[&\frac{2(g_{mP}r_{OP}+1)}{r_{OP}(2g_{mP}r_{OP}+1)} \\
+      &+\frac{2(g_{mP}r_{OP}+1)}{r_{ON}(2g_{mP}r_{OP}+1)}\Bigr]v_X \\
+      &= -g_{mN}V_{\mathrm{test}}
+      \end{aligned}$$
+      <p>$\dfrac{1}{r_{OP}}+\dfrac{1}{r_{ON}}=\dfrac{1}{{(r_{ON}\parallel r_{OP})}}$로 묶어요.</p>
+      $$\frac{2(g_{mP}r_{OP}+1)}{2g_{mP}r_{OP}+1}\cdot\frac{v_X}{{(r_{ON}\parallel r_{OP})}}=-g_{mN}V_{\mathrm{test}}$$
+      <p>양변을 나눠 1단($M\to X$) 정확한 전압비를 얻어요.</p>
+      $$\begin{aligned}
+      \frac{v_X}{V_{\mathrm{test}}} &= -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+      &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0
+      \end{aligned}$$
+      <p>이제 기본 근사 $g_{mP}r_{OP}\gg 1$을 적용하면 $\dfrac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\approx 1$이 돼요.</p>
+      $$\frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\lt 0$$
+    </div>
+    <div class="step" data-answer-step="2단(X→N) PMOS 공통 소스단 전압비">
+      <p>출력단 PMOS 공통 소스 $M_5$<span class="loc">㉡</span>의 소스는 $V_{DD}=0$ 소신호 접지이므로 제어 전압은 $v_{sg5}=-v_X$이고, 출력 정전류원과 개방 단자 $N$으로는 전류가 흐르지 않으므로 $M_5$ 가지 전류와 노드 $N$의 KCL을 세워요.</p>
+      $$i_{sd5}=g_{m5}v_{sg5}-\frac{V_N}{r_{O5}}=-g_{m5}v_X-\frac{V_N}{r_{O5}}=0$$
+      $$g_{m5}v_X+\frac{V_N}{r_{O5}}=0$$
+      <p>2단($X\to N$) 전압비를 구하면 음의 부호를 가져요.</p>
+      $$\frac{V_N}{v_X}=-g_{m5}r_{O5}\lt 0$$
+    </div>
+    <div class="step" data-answer-step="루프 이득 정의와 부호 판정">
+      <p>음귀환 기준 루프 이득 $LG=-V_N/V_{\mathrm{test}}$를 $M$에서 $N$까지 부호 있는 두 노드 전압비의 곱으로 먼저 쓰고, 정의의 마이너스를 곱 앞에 한 번 붙여요.</p>
+      $$LG=-\frac{V_N}{V_{\mathrm{test}}}=-\left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right)$$
+      <p>앞에서 구한 두 음의 전압비를 대입해요.</p>
+      $$\begin{aligned}
+      LG &= -\Bigl(-g_{mN}{(r_{ON}\parallel r_{OP})}\Bigr) \\
+      &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)} \\
+      &\quad\times (-g_{m5}r_{O5})
+      \end{aligned}$$
+      <p>부호를 정리하면 전체 루프 이득의 정확한 비근사 식이 음수가 돼요.</p>
+      $$\begin{aligned}
+      LG &= -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5} \\
+      &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0
+      \end{aligned}$$
+      <p>$g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하면 다음 식이 돼요.</p>
+      $$LG\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0$$
+      <p>마이너스를 뺀 일주 전압 전달비 자체는 두 음수 비의 곱이므로 양수예요.</p>
+      $$\begin{aligned}
+      \frac{V_N}{V_{\mathrm{test}}} &= \left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right) \\
+      &\approx +g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\gt 0
+      \end{aligned}$$
+      <p>따라서 $LG \lt 0$($V_N/V_{\mathrm{test}} \gt 0$)이므로 루프 전달함수 분모 $1+LG=1-V_N/V_{\mathrm{test}}$의 귀환 신호가 $V_{\mathrm{test}}$와 동상으로 더해져 정귀환이 증명돼요.</p>
+    </div>
+    <p class="verdict-card" data-answer-final="">$M_2$ 게이트에서 루프를 끊은 소신호 루프 이득은 $g_{mP}r_{OP}\gg 1$ 근사 아래 $LG=-\frac{V_N}{V_{\mathrm{test}}}$ $\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0$ (비근사 식은 $-g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}$ $\times\frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0$, 일주 전달비 $\frac{V_N}{V_{\mathrm{test}}}\gt 0$)이므로, <b>루프 이득이 음수(귀환 전압이 동상)인 정귀환</b>임을 증명해요.</p>
+  </div>
 </div>
 <div class="sum" hidden>
-<p class="sum-lead">$R_F$의 출력 쪽 끝은 출력 전압을 읽고, 입력 쪽 끝은 입력 전류원과 한 노드에서 만나요.</p>
+  <p class="sum-lead">Fig. 12.93은 반전 PMOS 공통 소스 출력단 $M_5$ 때문에 루프 반전이 두 번 일어나 정귀환이 되는 회로예요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">1단 전압비 ($M\to X$, 근사 전)</span>$$\begin{aligned}
+\frac{v_X}{V_{\mathrm{test}}} &= -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+&\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}
+\end{aligned}$$</li>
+    <li><span class="eq-name">1단 전압비 ($g_{mP}r_{OP}\gg 1$)</span>$$\frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}$$</li>
+    <li><span class="eq-name">2단 전압비 ($X\to N$)</span>$$\frac{V_N}{v_X}=-g_{m5}r_{O5}$$</li>
+    <li><span class="eq-name">루프 이득 ($M_2$ 절단, $g_{mP}r_{OP}\gg 1$)</span>$$\begin{aligned}
+LG &= -\frac{V_N}{V_{\mathrm{test}}} \\
+&\approx -g_{mN}{(r_{ON}\parallel r_{OP})} \\
+&\quad\times g_{m5}r_{O5}\lt 0
+\end{aligned}$$</li>
+  </ul>
+  <div class="summary-group">
+    <p>$M_2$ 게이트가 올라가면 노드 $X$가 내려가고 PMOS $M_5$가 출력을 다시 올려 동상 귀환을 만들어요.</p>
+    <p>$M_2$ 게이트는 저주파 전류가 $0$이므로 레플리카 부하 없이 절단할 수 있어요.</p>
+    <p>두 반전 단의 곱으로 $V_N/V_{\mathrm{test}}\gt 0$이 되어 루프 이득 $LG=-V_N/V_{\mathrm{test}}\lt 0$인 정귀환이 성립해요.</p>
+  </div>
 </div>

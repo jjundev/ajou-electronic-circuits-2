@@ -1,34 +1,35 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
   <div data-subpart="main">
-    <h4>중심 이득을 떼어 낸 꼴로 바꾸기</h4>
-    <div data-answer-step="분모를 중심 이득과 편차 항으로 정리">
-      <p>분자·분모를 $(\omega_n/Q)s$로 나누면 상수인 중심 이득과 주파수에 따라 변하는 항이 분리돼요.</p>
-      <p>$$H(s)=\frac{\beta Q/\omega_n}{1+\dfrac{Q}{\omega_n}\left(s+\dfrac{\omega_n^2}{s}\right)}$$</p>
-      <p>$s=j\omega$를 넣으면 $s+\omega_n^2/s=j(\omega-\omega_n^2/\omega)$라 분모의 허수부만 $\omega$에 따라 변해요.</p>
+    <h4>중심 이득과 주파수 편차 항으로 정리하기</h4>
+    <div data-answer-step="분모를 중심 이득과 편차 항으로 분리">
+      <p>안정한 2차 대역통과 필터($\omega_n\gt0$, $Q\gt0$, $\beta\gt0$)의 전달함수 식 (15.28)에서 분자·분모를 $(\omega_n/Q)s$로 나누면 상수인 중심 이득과 주파수 편차 항이 분리돼요.</p>
+      <p>$$H(s)=\frac{\beta s}{s^2+\dfrac{\omega_n}{Q}s+\omega_n^2}=\frac{\beta Q/\omega_n}{1+\dfrac{Q}{\omega_n}\left(s+\dfrac{\omega_n^2}{s}\right)}$$</p>
+      <p>$s=j\omega$ ($\omega\gt0$)를 대입하면 $s+\omega_n^2/s=j(\omega-\omega_n^2/\omega)$가 되어 분모의 허수부만 주파수에 따라 변해요.</p>
       <p>$$H(j\omega)=\frac{\beta Q/\omega_n}{1+jQ\left(\dfrac{\omega}{\omega_n}-\dfrac{\omega_n}{\omega}\right)}$$</p>
     </div>
-    <div data-answer-step="최대 이득과 -3 dB 조건">
-      <p>허수부가 0인 $\omega=\omega_n$에서 크기가 가장 커요.</p>
+    <div data-answer-step="최댓값과 -3 dB 반전력 조건">
+      <p>허수부가 $0$이 되는 중심 주파수 $\omega=\omega_n$에서 이득의 크기가 최댓값에 도달해요.</p>
       <p>$$|H(j\omega_n)|=\frac{\beta Q}{\omega_n}$$</p>
-      <p>$-3\ \mathrm{dB}$는 크기가 최댓값의 $1/\sqrt2$, 곧 분모의 크기가 $\sqrt2$인 점이라 허수부가 $\pm1$이에요.</p>
+      <p>$-3\ \mathrm{dB}$ 반전력 지점은 크기가 최댓값의 $1/\sqrt{2}$인 곳, 즉 분모의 크기가 $\sqrt{2}$인 주파수이므로 허수부가 $\pm1$이어야 해요.</p>
       <p>$$Q\left(\frac{\omega}{\omega_n}-\frac{\omega_n}{\omega}\right)=\pm1$$</p>
     </div>
-    <div data-answer-step="두 차단 주파수">
-      <p>양변에 $\omega_n\omega/Q$를 곱하면 $\omega$의 2차식이 되고, 양의 근만 차단 주파수예요.</p>
+    <div data-answer-step="두 반전력 주파수 ω1과 ω2 계산">
+      <p>양변에 $\omega_n\omega/Q$를 곱하면 $\omega$에 관한 2차 방정식이 되고, $\omega\gt0$인 양의 근이 각각 위쪽과 아래쪽 반전력 주파수 $\omega_2$, $\omega_1$이에요.</p>
       <p>$$\omega^2\mp\frac{\omega_n}{Q}\omega-\omega_n^2=0$$</p>
-      <p>$$\omega_H=\frac{\omega_n}{2Q}\left(\sqrt{4Q^2+1}+1\right)$$</p>
-      <p>$$\omega_L=\frac{\omega_n}{2Q}\left(\sqrt{4Q^2+1}-1\right)$$</p>
-      <p>근호 항은 두 근에 똑같이 들어 있어 차를 구하면 지워져요. 두 근의 곱은 $\omega_L\omega_H=\omega_n^2$이라 $\omega_n$은 두 차단 주파수의 기하 평균이에요.</p>
+      <p>$$\omega_2=\omega_n\left(\sqrt{1+\frac{1}{4Q^2}}+\frac{1}{2Q}\right)$$</p>
+      <p>$$\omega_1=\omega_n\left(\sqrt{1+\frac{1}{4Q^2}}-\frac{1}{2Q}\right)$$</p>
+      <p>근호 항이 두 근에 같게 들어 있어 차를 구하면 소거돼요. 또한 $\omega_1\omega_2=\omega_n^2$이라 $\omega_n$은 두 반전력 주파수의 기하 평균이고, 식 (15.30)의 $\omega_0$는 여기의 $\omega_n$에 해당해요.</p>
     </div>
     <div data-answer-final="">
-      <p>$$\mathrm{BW}_{-3\,\mathrm{dB}}=\omega_H-\omega_L=\frac{\omega_n}{Q}\ [\mathrm{rad/s}]$$</p>
-      <p>$\beta$와 무관하며, 헤르츠로는 $\omega_n/(2\pi Q)\ [\mathrm{Hz}]$예요.</p>
+      <p>$$\mathrm{BW}_{-3\,\mathrm{dB}}=\omega_2-\omega_1=\frac{\omega_n}{Q}\ [\mathrm{rad/s}]$$</p>
+      <p>$\omega_n\gt0$, $Q\gt0$, $\beta\gt0$인 2차 대역통과 응답에서 최댓값 $\beta Q/\omega_n$의 $1/\sqrt{2}$ 지점을 $-3\ \mathrm{dB}$ 기준으로 삼을 때 성립하며, $\beta$와 무관해요(정규화 대역폭은 $1/Q$, 헤르츠 단위는 $\omega_n/(2\pi Q)\ [\mathrm{Hz}]$).</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden>
-  <p class="sum-lead">2차 대역통과 응답의 $-3\ \mathrm{dB}$ 대역폭은 $\omega_n/Q$예요.</p>
-  <p>$H(j\omega)=\dfrac{\beta Q/\omega_n}{1+jQ(\omega/\omega_n-\omega_n/\omega)}$로 바꾸면 중심 이득과 편차 항이 분리돼요.</p>
-  <p>차단점은 $Q(\omega/\omega_n-\omega_n/\omega)=\pm1$인 두 양의 근이에요.</p>
-  <p>$\omega_H-\omega_L=\omega_n/Q$이고 $\omega_L\omega_H=\omega_n^2$예요.</p>
+  <p class="sum-lead">2차 대역통과 응답의 $-3\ \mathrm{dB}$ 대역폭은 $\omega_2-\omega_1=\omega_n/Q\ [\mathrm{rad/s}]$예요.</p>
+  <p>성립 조건은 $\omega_n\gt0$, $Q\gt0$, $\beta\gt0$인 2차 대역통과 필터에서 최댓값 $|H(j\omega_n)|=\beta Q/\omega_n$의 $1/\sqrt{2}$ 지점을 $-3\ \mathrm{dB}$ 차단 주파수로 정의하는 거예요.</p>
+  <p>$$H(j\omega)=\frac{\beta Q/\omega_n}{1+jQ\left(\dfrac{\omega}{\omega_n}-\dfrac{\omega_n}{\omega}\right)}$$</p>
+  <p>반전력 조건 $Q(\omega/\omega_n-\omega_n/\omega)=\pm1$의 두 양의 근이 $\omega_1$, $\omega_2$이고 $\omega_1\omega_2=\omega_n^2$이에요.</p>
+  <p>정규화 대역폭은 $1/Q$이고 식 (15.30)의 $\omega_0$는 $\omega_n$에 해당해요.</p>
 </div>

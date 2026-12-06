@@ -1,11 +1,79 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit" data-answer-step="두 병렬 RC 임피던스의 수동 분압기" data-answer-subpart="main"><svg id="p1-passive-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 186" role="img" aria-label="수동 1차 필터. 왼쪽 V in 단자에서 R 1과 C 1을 병렬로 묶은 직렬 가지를 지나 오른쪽으로 가면 V out 노드예요. V out 노드에서 R 2와 C 2가 각각 접지로 내려가고, 맨 오른쪽 끝이 V out 단자예요. 저항은 지그재그 선, 커패시터는 두 줄의 평행선이고, 입력 쪽 점은 파랑, 출력 노드의 점들은 빨강으로 색칠했어요."><path class="fig-ink" d="M30 90H86M122 90H300M60 90V50H101M107 50H150V90M190 90V108M190 144V160M245 90V122M245 129V160"/><g data-symbol="resistor"><path class="fig-ink" d="M86 90l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor"><path class="fig-ink" d="M101 40V60M107 40V60"/></g><g data-symbol="resistor"><path class="fig-ink" d="M190 108l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3"/></g><g data-symbol="capacitor"><path class="fig-ink" d="M233 122H257M233 129H257"/></g><g data-symbol="ground"><path class="fig-ink" d="M180 160H200M184 165H196M187 170H193"/></g><g data-symbol="ground"><path class="fig-ink" d="M235 160H255M239 165H251M242 170H248"/></g><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="30" cy="90" r="3.5"/><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="60" cy="90" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="red" cx="150" cy="90" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="red" cx="190" cy="90" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="red" cx="245" cy="90" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="red" cx="300" cy="90" r="3.5"/><text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="30" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" data-node="vout" data-node-color="red" x="300" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" x="104" y="21" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="104" y="117" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="174" y="131" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="267" y="131" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-loc" x="76" y="114" text-anchor="middle">㉠</text><text class="fig-text fig-loc" x="216" y="130" text-anchor="middle">㉡</text></svg>
-<figcaption class="circuit-state">두 병렬 RC 임피던스의 수동 분압기</figcaption></figure>
-<div data-subpart="main">
-<h4>병렬 RC 두 가지를 분압식에 넣어요</h4>
-<div data-answer-step="두 가지의 분압식"><p><span class="loc">㉠</span> 입력과 출력 사이가 $Z_1=R_1\parallel(1/sC_1)$이고, <span class="loc">㉡</span> 출력과 접지 사이가 $Z_2=R_2\parallel(1/sC_2)$예요. 출력은 $Z_2$ 양단에서 읽어요.</p><p>$$H(s)=\frac{Z_2}{Z_1+Z_2}$$</p></div>
-<div data-answer-step="극점과 영점"><p>$H(s)$를 1차 항의 비로 정리한 뒤 $s=j\omega$를 대입해요.</p><p>$$\omega_z=\frac{1}{R_1C_1}$$</p><p>$$\omega_p=\frac{1}{(R_1\parallel R_2)(C_1+C_2)}$$</p></div>
-<div data-answer-final=""><p>$R_1C_1&gt;R_2C_2$이면 영점이 먼저 와서 크기가 상승해요. $R_1C_1&lt;R_2C_2$이면 극점이 먼저 와서 하강해요. 두 시정수가 같으면 평탄해요.</p><p>$$H(j\omega)=\frac{R_2}{R_1+R_2}\frac{1+j\omega/\omega_z}{1+j\omega/\omega_p}$$</p><p>$$H(0)=\frac{R_2}{R_1+R_2}$$</p><p>$$\lim_{\omega\to\infty}H(j\omega)=\frac{C_1}{C_1+C_2}$$</p></div>
+  <figure class="figure circuit" data-answer-step="병렬 RC 두 가지로 만든 수동 전압 분배기" data-answer-subpart="main">
+    <svg id="fig-p1-passive-rc" viewBox="0 0 344 190" role="img" aria-label="수동 1차 필터. 왼쪽 V in 단자에서 R 1과 C 1이 병렬로 연결된 직렬 가지를 지나 오른쪽으로 가면 V out 노드예요. V out 노드에서 R 2와 C 2가 각각 접지로 내려가고, 맨 오른쪽 끝이 개방된 V out 단자예요. 입력 쪽 점은 파랑, 출력 노드의 점들은 빨강이에요.">
+      <path class="fig-ink" d="M30 90H86 M122 90H312 M60 90V50H101 M107 50H150V90 M190 90V108 M190 144V160 M245 90V122 M245 129V160"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M86 90l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M101 40V60M107 40V60"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M190 108l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M233 122H257M233 129H257"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M180 160H200M184 165H196M187 170H193"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M235 160H255M239 165H251M242 170H248"/></g>
+      <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="30" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="60" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="150" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="190" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="245" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="312" cy="90" r="3.5"/>
+      <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="30" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" data-node="vout" data-node-color="red" x="312" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="104" y="21" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="104" y="118" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="172" y="132" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="269" y="132" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-loc" x="74" y="126" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-text fig-loc" x="215" y="144" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-text fig-loc" x="312" y="120" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">두 병렬 RC 임피던스의 무부하 수동 전압 분배기</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>병렬 RC 두 가지의 수동 분압과 주파수 응답</h4>
+    <div data-answer-step="두 병렬 RC 임피던스와 전압 분배">
+      <p><span class="loc">㉠</span> 입력과 출력 사이의 직렬 가지 $Z_1$과 <span class="loc">㉡</span> 출력과 접지 사이의 분로 가지 $Z_2$는 각각 저항과 커패시터의 병렬이에요.</p>
+      <p>$$Z_1=R_1\parallel\frac{1}{sC_1}=\frac{R_1}{1+R_1C_1s}$$</p>
+      <p>$$Z_2=R_2\parallel\frac{1}{sC_2}=\frac{R_2}{1+R_2C_2s}$$</p>
+      <p><span class="loc">㉢</span> 출력 단자가 무부하(개방)로 유지되므로 $Z_1$을 지난 전류가 모두 $Z_2$로 흘러 전압 분배가 성립해요.</p>
+      <p>$$H(s)=\frac{V_{out}}{V_{in}}=\frac{Z_2}{Z_1+Z_2}$$</p>
+    </div>
+    <div data-answer-step="전달함수 H(s)의 1차 유리식 정리">
+      <p>$Z_1$과 $Z_2$를 대입하고 분자·분모에 $(1+R_1C_1s)(1+R_2C_2s)$를 곱해 분모 $D(s)$를 $s$의 차수별로 묶어요.</p>
+      <p>$$H(s)=\frac{\dfrac{R_2}{1+R_2C_2s}}{\dfrac{R_1}{1+R_1C_1s}+\dfrac{R_2}{1+R_2C_2s}}$$</p>
+      <p>$$\begin{aligned}D(s)&amp;=R_1(1+R_2C_2s)\\&amp;\quad+R_2(1+R_1C_1s)\\&amp;=R_1R_2(C_1+C_2)s+R_1+R_2\end{aligned}$$</p>
+      <p>$$H(s)=\frac{R_2(1+R_1C_1s)}{R_1R_2(C_1+C_2)s+R_1+R_2}$$</p>
+    </div>
+    <div data-answer-step="영점·극점 각주파수와 양 끝 이득">
+      <p>분자가 $0$이 되는 $s$에서 영점 $z=-1/(R_1C_1)$, 분모가 $0$이 되는 $s$에서 극점 $p=-(R_1+R_2)/[R_1R_2(C_1+C_2)]$를 얻으므로 각주파수는 크기로 구해요.</p>
+      <p>$$\omega_z=\frac{1}{R_1C_1}$$</p>
+      <p>$$\begin{aligned}\omega_p&amp;=\frac{R_1+R_2}{R_1R_2(C_1+C_2)}\\&amp;=\frac{1}{(C_1+C_2)(R_1\parallel R_2)}\end{aligned}$$</p>
+      <p>분자·분모를 $R_1+R_2$로 나눈 뒤 $s=j\omega$를 대입하면 저주파와 고주파 레벨이 드러나요.</p>
+      <p>$$H(j\omega)=\frac{R_2}{R_1+R_2}\frac{1+j\omega/\omega_z}{1+j\omega/\omega_p}$$</p>
+      <p>저주파($\omega\to0$)에서는 커패시터가 개방되어 저항 분압이 남고, 고주파($\omega\to\infty$)에서는 분자·분모의 $j\omega$ 주항 비로 용량 분압이 남아요.</p>
+      <p>$$H(0)=\frac{R_2}{R_1+R_2}$$</p>
+      <p>$$\begin{aligned}H(\infty)&amp;=\lim_{\omega\to\infty}H(j\omega)\\&amp;=\lim_{\omega\to\infty}\frac{j\omega R_1R_2C_1}{j\omega R_1R_2(C_1+C_2)}\\&amp;=\frac{C_1}{C_1+C_2}\end{aligned}$$</p>
+    </div>
+    <div data-answer-step="상승·하강 응답의 시정수 조건">
+      <p>영점이 극점보다 먼저 오는 조건 $\omega_z\lt\omega_p$를 양수인 분모로 정리하면 두 시정수의 부등식이 나와요.</p>
+      <p>$$\begin{aligned}\frac{1}{R_1C_1}&amp;\lt\frac{R_1+R_2}{R_1R_2(C_1+C_2)}\\R_2(C_1+C_2)&amp;\lt C_1(R_1+R_2)\\R_2C_2&amp;\lt R_1C_1\end{aligned}$$</p>
+      <p>따라서 $R_2C_2\lt R_1C_1$이면 $\omega_z$부터 $\omega_p$까지 상승하고(Fig. 15.17(b)), 반대 부등식 $R_2C_2\gt R_1C_1$이면 $\omega_p$부터 $\omega_z$까지 하강하며(Fig. 15.17(c)), $R_1C_1=R_2C_2$이면 전 주파수에서 평탄해요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>이상적인 수동 소자와 출력 무부하 조건에서 전달함수와 극·영점, 크기 응답 $|H(\omega)|$는 다음과 같아요.</p>
+      <p>$$H(s)=\frac{R_2(1+R_1C_1s)}{R_1R_2(C_1+C_2)s+R_1+R_2}$$</p>
+      <p>$$\omega_z=\frac{1}{R_1C_1}$$</p>
+      <p>$$\omega_p=\frac{1}{(C_1+C_2)(R_1\parallel R_2)}$$</p>
+      <p>$|H(\omega)|$는 저주파 레벨 $\dfrac{R_2}{R_1+R_2}$에서 고주파 레벨 $\dfrac{C_1}{C_1+C_2}$로 변하며, <strong>$R_2C_2\lt R_1C_1$이면 $\omega_z$부터 $\omega_p$까지 상승</strong>하고 <strong>$R_2C_2\gt R_1C_1$이면 $\omega_p$부터 $\omega_z$까지 하강</strong>해요.</p>
+    </div>
+  </div>
 </div>
+<div class="sum" hidden>
+  <p class="sum-lead">출력 무부하 조건의 병렬 RC 전압 분배기이므로 $H(s)=Z_2/(Z_1+Z_2)$로 전달함수와 극·영점을 구해요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">전달함수 $H(s)$ (출력 무부하)</span>$$\frac{R_2(1+R_1C_1s)}{R_1R_2(C_1+C_2)s+R_1+R_2}$$</li>
+    <li><span class="eq-name">영점 각주파수</span>$$\omega_z=\frac{1}{R_1C_1}$$</li>
+    <li><span class="eq-name">극점 각주파수</span>$$\omega_p=\frac{1}{(C_1+C_2)(R_1\parallel R_2)}$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 응답 형태</p>
+  <p>이상적인 수동 소자와 출력 무부하 조건에서 성립하며 저주파 레벨 $R_2/(R_1+R_2)$와 고주파 레벨 $C_1/(C_1+C_2)$는 모두 $1$보다 작아요.</p>
+  <p>$R_2C_2\lt R_1C_1$이면 $\omega_z$부터 $\omega_p$까지 상승하고, $R_2C_2\gt R_1C_1$이면 $\omega_p$부터 $\omega_z$까지 하강해요.</p>
 </div>
-<div class="sum" hidden><p class="sum-lead">출력에서 접지로 내려가는 병렬 RC 임피던스의 분압비를 쓰고, 극점과 영점의 순서로 응답이 오를지 내릴지 판단해요.</p></div>

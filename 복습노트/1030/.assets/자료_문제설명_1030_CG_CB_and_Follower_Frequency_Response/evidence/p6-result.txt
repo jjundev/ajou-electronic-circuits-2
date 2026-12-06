@@ -1,0 +1,17 @@
+=== P6 (P11.56): Emitter Follower Design for Cin < 50 fF ===
+Av(s) = RL*(Cpi*s + gm)/(Cpi*RL*s + RL*gm + 1)
+Av0 = RL*gm/(RL*gm + 1)
+Exact Yin(s) = s*(Cmu*Cpi*RL*s + Cmu*RL*gm + Cmu + Cpi)/(Cpi*RL*s + RL*gm + 1)
+Cin (low-freq / Miller) = (Cmu*RL*gm + Cmu + Cpi)/(RL*gm + 1)
+Miller formula check residual: 0
+
+--- Standard Razavi Parameters (VT = 26 mV, beta -> inf) ---
+gm = 38.461538 mS (1/gm = 26.0000 Ohm)
+Exact minimum tolerable RL = 39 Ohm (= 39.000000 Ohm)
+Cin at RL=39: 50.000000 fF
+Residual |Cin - 50 fF| = 0.000e+00
+
+--- Sensitivities ---
+VT = 25 mV: RL_min = 75/2 Ohm (= 37.500000 Ohm)
+beta = 100 (VT = 26 mV): Cin_coeff(s->0) = (10201*RL**2 + 3125200*RL + 74360000)/(100000000000000*(101*RL + 2600)**2)
+beta = 100 (VT = 26 mV): RL_min = 38.233063 Ohm

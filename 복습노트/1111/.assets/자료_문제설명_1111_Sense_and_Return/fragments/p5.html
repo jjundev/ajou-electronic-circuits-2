@@ -1,15 +1,73 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 420 180" role="img" aria-label="공통 소스 단의 저주파 소신호 모델. 게이트가 제어하는 전류원과 유한 출력저항이 드레인과 교류 접지 사이에 병렬로 놓여 있어요." font-family="Pretendard, sans-serif" font-weight="600" font-size="15">
-<g fill="none" stroke-width="2"><path class="fig-ink" d="M35 55H75 M75 45V65 M145 55H386 M145 55V84 M145 124V155 M135 155H155 M139 160H151 M142 165H148 M255 55V80l-6 5 12 8-12 8 12 8-12 8 6 5V155 M245 155H265 M249 160H261 M252 165H258"/><polygon class="fig-ink" points="145,84 159,104 145,124 131,104"/><path class="fig-ink" d="M145 93V113 M140 108L145 113L150 108"/></g>
-<circle class="fig-dot" cx="35" cy="55" r="3" data-node-id="p5-in" data-node-color="blue"/><circle class="fig-dot" cx="255" cy="55" r="3" data-node-id="p5-out" data-node-color="red"/><circle class="fig-dot" cx="386" cy="55" r="3" data-node-id="p5-out" data-node-color="red"/>
-<g class="fig-text fig-math"><text x="31" y="39" data-node-id="p5-in" data-node-color="blue" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="166" y="108">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="268" y="105">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text><text x="359" y="38" data-node-id="p5-out" data-node-color="red" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text></g><text class="fig-loc" x="275" y="76" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text></svg><figcaption class="circuit-state">공통 소스 순방향 단에서 이상적 바이어스 전류원을 AC 개방한 회로예요.</figcaption></figure>
-<div data-subpart="main"><h4>두 공정 변동이 겹치는 최악 조건</h4><div data-answer-step="개루프 이득 크기"><p><span class="loc">㉠</span> 이상적 전류원으로 $I_D$가 고정되므로 드레인의 부하는 $r_O=1/(\lambda I_D)$예요. 반전 공통 소스 단에서 $T=KA_1>0$이 되도록 음귀환을 걸어요.</p>$$A_1=-g_m r_O$$
-$$\lvert A_1\rvert\propto\sqrt{\mu_n C_{ox}}/\lambda$$
-</div><div data-answer-step="최악 배율"><p>변경 후 개루프 이득의 배율 $q=A_1^*/A_1$은 이동도 계수가 작고 $\lambda$가 클 때 최소예요. 반대 조합이 최대예요.</p>$$q_{\min}=\sqrt{0.9}/1.2$$
-$$q_{\max}=\sqrt{1.1}/0.8$$
-</div><div data-answer-step="두 끝 비교"><p>귀환율을 고정하면 $(G^*-G)/G=(q-1)/(1+qT)$예요. 이 값은 $q$와 함께 증가하므로 양 끝에서 각각 5% 조건을 검사해요.</p>$$T>19/q_{\min}-20\approx4.03$$
-$$T>20-21/q_{\max}\approx3.98$$
-</div><div data-answer-final=""><p>이득이 감소하는 쪽에서 요구하는 공칭 루프 이득이 더 커요. 엄밀한 경계는 근호 식이고 소수는 반올림값이에요.</p>$$T=KA_1>22.8/\sqrt{0.9}-20$$
-</div></div>
+  <figure class="figure circuit" data-answer-step="기생 커패시턴스 결합 비교 회로" data-answer-subpart="main">
+    <svg id="fig-p5-cg-buffer" viewBox="0 0 480 225" role="img" aria-label="두 회로를 나란히 그린 그림. 왼쪽 (a)는 위쪽을 향한 전류원 i in, 커패시터 C p, 저항 R D가 같은 위쪽 도선에 왼쪽부터 매달려 각각 접지로 가고, 오른쪽 끝이 출력 v out이에요. 오른쪽 (b)는 i in과 C p가 공통 게이트 트랜지스터 M1의 소스 노드 v s에 연결되고, M1의 게이트는 교류 접지 V b(0)에, 드레인은 V DD(0)로 이어진 R D와 오른쪽 출력 단자 v out에 연결돼요. 소스 쪽을 들여다보는 화살표에 입력저항 1/g m1이 표시돼 있어요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <!-- (a) -->
+        <path class="fig-ink" d="M50 76V123 M50 149V198 M40 198H60 M44 203H56 M48 208H52"/>
+        <circle class="fig-accent" cx="50" cy="136" r="13"/>
+        <path class="fig-ink" d="M50 144V128 M45 133L50 128L55 133"/>
+        <path class="fig-ink" d="M102 76V131 M90 131H114 M90 141H114 M102 141V198 M92 198H112 M96 203H108 M100 208H104"/>
+        <path class="fig-ink" d="M162 76V106l6 5 -12 9 12 9 -12 9 12 9 -12 9 6 5V198 M152 198H172 M156 203H168 M160 208H164"/>
+        <path class="fig-ink" d="M50 76H208"/>
+        <!-- (b) -->
+        <path class="fig-ink" d="M264 134V149 M264 175V198 M254 198H274 M258 203H270 M262 208H266"/>
+        <circle class="fig-accent" cx="264" cy="162" r="13"/>
+        <path class="fig-ink" d="M264 170V154 M259 159L264 154L269 159"/>
+        <path class="fig-ink" d="M314 134V157 M302 157H326 M302 167H326 M314 167V198 M304 198H324 M308 203H320 M312 208H316"/>
+        <path class="fig-ink" d="M264 134H386V118"/>
+        <g transform="translate(386 106)">
+          <path class="fig-ink" d="M20 -13v26 M15 -15v30 M15 -12H0 M15 12H0 M9 8L3 12L9 16"/>
+        </g>
+        <path class="fig-ink" d="M406 106H420"/>
+        <path class="fig-ink" d="M386 94V76H448"/>
+        <path class="fig-ink" d="M386 76V68l-6 -4 12 -7 -12 -7 12 -7 -12 -7 12 -7 -6 -4V18 M376 18H396"/>
+        <path class="fig-accent" d="M364 166V148H386 M380 144L386 148L380 152"/>
+      </g>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="102" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="162" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="208" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="b-vs" data-node-color="blue" cx="314" cy="134" r="3.5"/>
+      <circle class="fig-dot" data-node="b-out" data-node-color="red" cx="386" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="b-out" data-node-color="red" cx="448" cy="76" r="3.5"/>
+      <text class="fig-text" x="16" y="24" font-size="13">(a)</text>
+      <text class="fig-text" x="236" y="24" font-size="13">(b)</text>
+      <text class="fig-text fig-math" x="26" y="140" text-anchor="end" font-size="13">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="124" y="140" font-size="13">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <text class="fig-text fig-math" x="180" y="140" font-size="13">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <text class="fig-text fig-math" data-node="a-out" data-node-color="red" x="208" y="54" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="240" y="166" text-anchor="end" font-size="13">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="336" y="166" font-size="13">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <text class="fig-text fig-math" data-node="b-vs" data-node-color="blue" x="314" y="114" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">s</tspan></text>
+      <text class="fig-text fig-math" x="372" y="106" text-anchor="end" font-size="13">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="370" y="50" text-anchor="end" font-size="13">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <text class="fig-text fig-math" x="406" y="22" font-size="13">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted" font-size="12"> (0)</tspan></text>
+      <text class="fig-text fig-math" x="434" y="110" font-size="13">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted" font-size="12"> (0)</tspan></text>
+      <text class="fig-text fig-math" data-node="b-out" data-node-color="red" x="448" y="54" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="380" y="194" text-anchor="middle" font-size="13">1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
+      <text class="fig-loc" x="132" y="60" font-size="17">㉠</text>
+      <text class="fig-loc" x="404" y="160" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">(a) 부하 저항 $R_D$에 전류원을 직접 연결한 회로와 (b) 바이어스 $V_{DD}$·$V_b$를 AC 접지(0)하고 바이어스 전류원을 개방한 공통 게이트 버퍼 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>입력 기생 커패시턴스가 보는 저항과 극점 이동</h4>
+    <div data-answer-step="직접 연결 시 입력 극점">
+      <p><span class="loc">㉠</span> 큰 기생 커패시턴스 $C_p$를 가진 입력 전류원 $i_{in}$을 부하 저항 $R_D$에 직접 연결하면 $C_p$와 $R_D$가 같은 출력 노드 $v_{out}$에 병렬로 걸려요. 고주파에서는 $i_{in}$이 $R_D$로 전달되지 못하고 $C_p$를 통해 빠지므로 대역폭이 $R_D$에 의해 낮게 제한돼요.</p>
+      <p>$$\omega_{p,a}=\frac{1}{R_DC_p}$$</p>
+    </div>
+    <div data-answer-step="공통 게이트 단으로 분리한 입력 극점">
+      <p><span class="loc">㉡</span> 그림 12.19(d)처럼 공통 게이트 단 $M_1$을 사이에 두면, 저주파에서는 $A_I=1$이라 입력 전류가 그대로 $R_D$로 넘어가면서도 $C_p$가 걸린 소스 노드 $v_s$가 출력 $v_{out}$과 분리돼요. $\lambda=0$($R_{out}=\infty$)이고 몸체효과와 $M_1$ 내부 기생 커패시턴스를 무시하면 $C_p$가 보는 입력 저항이 $R_{in}=1/g_{m1}$로 작아져 입력 극점이 높아져요.</p>
+      <p>$$\omega_{p,b}=\frac{g_{m1}}{C_p}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>공통 게이트 단은 $A_I=1$인 전선 한 조각과 달리 <strong>낮은 입력 임피던스($R_{in}=1/g_{m1}$)와 높은 출력 임피던스($R_{out}=\infty$)로 입출력 노드를 분리하는 전류 버퍼(current buffer)</strong>예요. $1/g_{m1}\ll R_D$($g_{m1}R_D\gg1$)이면 입력 극점이 $g_{m1}R_D$배 높은 주파수로 옮겨져 큰 $C_p$를 가진 전류원도 고주파에서 전류 손실 없이 부하를 구동할 수 있으며, 동작 범위 안에서 입출력 직류 전압도 독립적으로 잡을 수 있어요.</p>
+      <p>$$\frac{\omega_{p,b}}{\omega_{p,a}}=g_{m1}R_D$$</p>
+    </div>
+    <p><a href="정리노트_1111_Sense_and_Return.html#s4-examples">정리노트: 네 형태를 트랜지스터로 만들면</a>에서 공통 게이트 단의 낮은 입력 임피던스($1/g_{m1}$)와 높은 출력 임피던스 특성을 함께 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">두 파라미터가 동시에 변할 수 있으므로 개루프 이득이 가장 커지거나 작아지는 조합부터 찾아요.</p><p>폐루프의 최악 조건은 변동률의 분모에 들어가는 변경 후 루프 이득까지 비교해요.</p></div>
+<div class="sum" hidden>
+  <p class="sum-lead">공통 게이트 단은 $A_I=1$인 전선과 달리 낮은 $R_{in}=1/g_{m1}$과 높은 $R_{out}=\infty$로 입출력을 분리하는 전류 버퍼예요.</p>
+  <p>부하 $R_D$에 직접 연결하면 입력 극점이 $\omega_{p,a}=1/(R_DC_p)$에 묶이지만, CG 단을 쓰면 $\omega_{p,b}=g_{m1}/C_p$로 $g_{m1}R_D$배 높아져요.</p>
+  <p>큰 기생 커패시턴스 $C_p$를 가진 전류원도 고주파에서 전류가 $C_p$로 새지 않고 부하를 구동할 수 있어요.</p>
+</div>

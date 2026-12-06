@@ -133,7 +133,7 @@
     .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
     .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
     .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .widget svg:not(.katex svg) { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
     .readout { font-size: var(--fs-small); margin-top: var(--s2); }
     .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
     .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
@@ -517,6 +517,8 @@
     .math-row.math-pan::-webkit-scrollbar { display:none; }
     .math-pan-hint { display:block; margin:var(--s1) 0 var(--s3); color:var(--ink-2); font:var(--fs-small)/1.5 var(--font); }
     table { display:block; max-width:100%; overflow-x:auto; }
+    .table-wrap > table { display:table; width:100%; overflow-x:visible; }
+    .table-wrap > table caption { caption-side:top; text-align:left; color:var(--ink-2); font-weight:600; padding:0 0 var(--s2); }
     img, svg { max-width:100%; height:auto; }
     /* 회로는 참조하는 해설 구간 안에서만 고정 */
     .layer .circuit svg { max-width: 420px; }
@@ -536,6 +538,32 @@
     @media screen and (max-width: 560px) {
       .js .layer .circuit figcaption:not(.circuit-state), .circuit-state .circuit-key { display: none; }
       .js .layer .circuit:has(.circuit-state) svg { max-height: min(25dvh, 180px); }
+    }
+    /* 같은 자리 회로 전환 위젯 (data-circuit-group) */
+    .circuit-tabs-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s2); }
+    .circuit-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .circuit-tab { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink-2); font: 600 var(--fs-label)/1.3 var(--font); cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .circuit-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-btn); }
+    @media (hover: hover) {
+      .circuit-tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink-2); }
+    }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit-switcher { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit-switcher > .circuit { position: static; margin: 0; padding: 0; border-bottom: 0; }
+      .js .layer .circuit-switcher > .circuit svg { display: block; max-width: 560px; max-height: min(32dvh, 260px); height: auto; margin: 0 auto; }
+    }
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit-switcher > .circuit svg { max-width: 560px; max-height: min(34dvh, 280px); height: auto; }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit-switcher > .circuit svg { max-height: min(28dvh, 210px); }
+      .circuit-tab { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+    }
+    @media print {
+      .circuit-tabs-wrap { display: none; }
+      .circuit-switcher > .circuit { display: block !important; margin: var(--s4) 0; }
     }
     svg .fig-loc { fill: var(--prof); }
     .layer .loc, .circuit .loc { font-weight: 700; color: var(--prof); }
@@ -562,7 +590,7 @@
         </div>
         <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. A1 입력에서 끊어 구한 루프 이득</a></li><li><a href="#p2">P2. 뺄셈기 입력에서 끊어 구한 루프 이득</a></li><li><a href="#p3">P3. 공칭 이득 4 비반전 증폭기의 실제 이득과 % 변화율</a></li><li><a href="#p4">P4. 개루프 이득 20% 변화에 폐루프 이득 변화 1% 미만인 최소 루프 이득</a></li><li><a href="#p5">P5. 공통 소스 단 공정 편차에서 폐루프 이득 ±5%를 보장하는 루프 이득</a></li><li><a href="#p6">P6. K = 0, 0.1, 0.5일 때 단일 극점 증폭기의 폐루프 주파수 응답</a></li><li><a href="#p7">P7. 개루프·폐루프 1차 시스템의 −1 dB 대역폭</a></li><li><a href="#p8">P8. 단일 이득 대역폭이 K와 무관함을 증명</a></li><li><a href="#p9">P9. 폐루프 −3 dB 대역폭 B를 얻는 귀환율 K</a></li><li><a href="#p10">P10. 네 가지 트랜지스터 단의 증폭기 모델</a></li><li><a href="#p11">P11. NMOS 캐스코드의 증폭기 모델</a></li><li><a href="#p12">P12. 전류 이득이 1인 공통 게이트 전류 증폭기의 장점</a></li><li><a href="#p13">P13. 차동 입력 귀환 증폭기 여섯 개의 감지·반송 방식</a></li><li><a href="#p14">P14. 공통 게이트 입력 귀환 증폭기 네 개의 감지·반송 방식</a></li></ul></nav>
+        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. 개루프 이득 20% 변화에 폐루프 변화 1% 미만 최소 루프 이득</a></li><li><a href="#p2">P2. 공통 소스 단 공정 편차에서 폐루프 ±5%를 보장하는 루프 이득</a></li><li><a href="#p3">P3. 공통 소스 단에서 폐루프 −3 dB 대역폭 B를 얻는 귀환율 K</a></li><li><a href="#p4">P4. NMOS 캐스코드의 R_in·R_out과 전달 컨덕턴스 모델</a></li><li><a href="#p5">P5. 전류 이득이 1인 공통 게이트 전류 증폭기의 극점 이동 이점</a></li></ul></nav>
       </div>
     </aside>
     <aside class="panel panel-prob" id="panel-prob" aria-labelledby="panel-prob-title">
@@ -594,594 +622,282 @@
       <h1>전자회로2 복습 1111 문제설명</h1>
       <p>회로와 첫 식을 짚고 핵심 계산으로 답을 구해요.</p>
     </div>
-<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. A1 입력에서 끊어 구한 루프 이득</h3><p class="panel-meta">E12.03 · 예제 12.3 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>루프를 끊는 위치: $A_1$의 입력</li><li>루프 이득 계산법: 입력 $X$를 0으로 놓고 루프를 끊은 뒤, 끊은 점의 한쪽(M)에 테스트 신호 $V_{test}$를 인가하고 다른 쪽(N)에서 신호 $V_N$을 얻음</li><li>식 (12.8): $KA_1 = -\dfrac{V_N}{V_{test}}$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>$A_1$의 입력에서 루프를 끊었을 때 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/108489bed7a9ce94-fig12-01.png" alt="그림 E12.03"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>$A_1$의 입력에서 루프를 끊음으로써 그림 12.1의 귀환 시스템의 루프 이득을 계산하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p1-fig-circuit-loop-input" viewBox="0 0 324 145" role="img" aria-label="입력을 접지하고 비교부 출력 N과 A1 입력 M 사이를 끊어요. M에 시험 전압을 걸고 N에서 돌아오는 전압을 재요.">
-        <path class="fig-ink" d="M27 59V42H59 M85 42H108 M144 42H174 M230 42H264H300"/>
-        <path class="fig-accent" d="M264 42V118H193 M157 118H72V56"/>
-        <path class="fig-ink" d="M144 42V69 M144 93V99"/>
-        <g data-symbol="part">
-          <circle class="fig-ink" cx="144" cy="81" r="12"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M135 99h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M18 59h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <g data-symbol="part">
-          <circle class="fig-ink" cx="72" cy="42" r="13"/>
-          <path class="fig-ink" d="M66 42h12 M72 36v12"/>
-          <text class="fig-text fig-math" x="48" y="33" text-anchor="middle" font-size="13">+</text>
-          <text class="fig-text fig-math" x="55" y="80" text-anchor="middle" font-size="13">−</text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M193 101v34L157 118Z"/>
-          <text class="fig-text fig-math" x="181" y="123" text-anchor="middle" font-size="14">K</text>
-        </g>
-        <g data-symbol="part">
-          <rect class="fig-ink" x="174" y="25" width="56" height="34" rx="3"/>
-          <text class="fig-text fig-math" x="202.0" y="47.0" text-anchor="middle" font-size="14">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M296 42l-6 -4m6 4l-6 4"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M72 56l-4 6m4 -6l4 6"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M193 118l6 -4m-6 4l6 4"/>
-        </g>
-        <circle class="fig-dot" cx="108" cy="42" r="3" data-node-color="red" data-node-id="p1-N"/>
-        <circle class="fig-dot" data-node-color="blue" cx="144" cy="42" r="3.2" data-node-id="p1-M"/>
-        <circle class="fig-dot" data-node-color="red" cx="264" cy="42" r="3.2" data-node-id="p1-Y"/>
-        <text class="fig-text fig-math" x="107" y="24" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p1-N">N</text>
-        <text class="fig-text fig-math" x="144" y="24" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p1-M">M</text>
-        <text class="fig-text fig-math" x="107" y="83" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p1-N">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
-        <text class="fig-text fig-math" x="157" y="68" text-anchor="middle" font-size="12" data-node-color="blue" data-node-id="p1-M">+</text>
-        <g data-symbol="part">
-          <text class="fig-text fig-math" x="96" y="54" text-anchor="middle" font-size="12" data-node-color="red" data-node-id="p1-N">+</text>
-          <text class="fig-text fig-math" x="96" y="95" text-anchor="middle" font-size="12" data-node-color="red" data-node-id="p1-N">−</text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M100 97h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <text class="fig-text fig-math" x="157" y="101" text-anchor="middle" font-size="12" data-node-color="blue" data-node-id="p1-M">−</text>
-        <text class="fig-text fig-math" x="162" y="89" text-anchor="start" font-size="14" data-node-color="blue" data-node-id="p1-M">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
-        <text class="fig-text fig-math" x="298" y="24" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p1-Y">Y</text>
-        <text class="fig-text fig-loc" x="116" y="68" text-anchor="middle" font-size="17">㉡</text>
-        <text class="fig-text fig-loc" x="161" y="25" text-anchor="middle" font-size="17">㉠</text>
-      <circle cx="300" cy="42" r="3.2" data-node-color="red" data-node-id="p1-Y" class="fig-dot"/></svg><figcaption class="circuit-state">$A_1$ 입력에서 끊은 회로. $M$에서 주입하고 $N$에서 읽어요.</figcaption></figure>
-<div data-subpart="main"><h4>증폭기 입력에서 측정한 루프 이득</h4><div data-answer-step="시험 포트"><p>외부 입력 $X=0$에서 <span class="loc">㉠</span> $A_1$ 입력 $M$에 $V_{test}$를 걸고, <span class="loc">㉡</span> 비교부 출력 $N$을 열어 $V_N$을 재요. 이상적 단방향 블록의 입력은 앞 단을 로딩하지 않아요.</p>$$V_N/V_{test}=(Y/V_{test})(X_F/Y)(V_N/X_F)$$
-</div><div data-answer-final=""><p>신호는 $A_1$, 귀환망 $K$, 비교부의 반전 입력을 차례로 지나므로 귀환 전압에 마이너스가 붙어요.</p>$$T=-V_N/V_{test}=-A_1K(-1)=KA_1$$
-</div></div>
+<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 개루프 이득 20% 변화에 폐루프 변화 1% 미만 최소 루프 이득</h3><p class="panel-meta">P12.07 · 장말문제 12.7 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>개루프 이득 $A_1$이 20% 변함</li><li>식 (12.2): $\dfrac{Y}{X} = \dfrac{A_1}{1 + KA_1}$, 루프 이득은 $KA_1$</li><li>$K$는 변하지 않는다고 봄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>폐루프 이득의 변화가 1% 미만이 되도록 하는 최소 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/108489bed7a9ce94-fig12-01.png" alt="그림 P12.07"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>Suppose the open-loop gain $A_1$ in Fig. 12.1 changes by 20%. Determine the minimum loop gain necessary to ensure the closed-loop gain changes by less than 1%.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <div data-subpart="main">
+    <h4>공칭 루프 이득의 하한</h4>
+    <div data-answer-step="변경 전후 폐루프 이득의 변화율">
+      <p>귀환율 $K$가 일정할 때 공칭 폐루프 이득을 $A_{\mathrm{closed}}=Y/X=A_1/(1+KA_1)$, 공칭 루프 이득을 $T=KA_1$, 개루프 상대 변화율을 $\delta=(A_1^*-A_1)/A_1$로 둬요. 변한 뒤 개루프 이득 $A_1^*=(1+\delta)A_1$을 대입해 변화 전후의 폐루프 이득비와 상대 변화율을 구해요.</p>
+      <p>$$\frac{A_{\mathrm{closed}}^*}{A_{\mathrm{closed}}}=\frac{(1+\delta)A_1}{1+(1+\delta)KA_1}\cdot\frac{1+KA_1}{A_1}=\frac{(1+\delta)(1+T)}{1+(1+\delta)T}$$</p>
+      <p>$$\frac{A_{\mathrm{closed}}^*-A_{\mathrm{closed}}}{A_{\mathrm{closed}}}=\frac{(1+\delta)(1+T)-[1+(1+\delta)T]}{1+(1+\delta)T}=\frac{\delta}{1+(1+\delta)T}$$</p>
+    </div>
+    <div data-answer-step="최악 방향 판정과 부등식">
+      <p>개루프 이득이 $20\,\%$ 변할 수 있으므로 $\delta=\pm0.2$이고, 두 경우 모두 분자의 크기 $\lvert\delta\rvert=0.2$는 같아요. 음귀환($T&gt;0$)에서는 $A_1$이 감소하는 $\delta=-0.2$일 때 변한 뒤 루프 이득이 $0.8T$로 더 작아 분모가 최소가 되므로 폐루프 이득의 변화가 더 커요.</p>
+      <p>$$\frac{0.2}{1+0.8T}\lt 0.01\implies T&gt;\frac{95}{4}=23.75$$</p>
+      <p>증가 방향($\delta=+0.2$) 조건은 더 약하므로 감소 조건을 만족하면 함께 성립해요. (미소 변화 근사 $\frac{\lvert\delta\rvert}{1+T}\lt 0.01$은 $T&gt;19$를 주지만, $20\,\%$처럼 큰 변동에는 변한 뒤 루프 이득 $(1+\delta)T$를 반영해야 양방향 모두 $1\,\%$ 미만을 보장해요.)</p>
+      <p>$$\frac{0.2}{1+1.2T}\lt 0.01\implies T&gt;\frac{95}{6}\approx15.83$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>음귀환($T=KA_1&gt;0$)과 일정한 귀환율 $K$ 조건에서 경계 $T=23.75$일 때 변화율이 정확히 $1\,\%$이므로, $1\,\%$ 미만을 보장하려면 최소 공칭 루프 이득이 경계보다 커야 해요.</p>
+      <p>$$T=KA_1&gt;23.75$$</p>
+    </div>
+    <p><a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s1-desensitization">정리노트: 루프 이득이 크면 이득은 1/K가 돼요</a>에서 이득 둔감화와 <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s1-large-loop-gain">1/K 대비 오차 기준</a>의 차이를 함께 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">루프를 따라간 부호 있는 전압비에 마이너스를 붙이면 루프 이득이에요.</p><p>이 끊기 위치에서는 비교부의 반전이 신호 경로 마지막에 와요.</p></div>
-</article><article class="topic" id="p2"><h3>P2. 뺄셈기 입력에서 끊어 구한 루프 이득</h3><p class="panel-meta">X12.03 · 연습문제 12.3 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>예제 12.3과 같은 시스템: Fig 12.1 일반적인 귀환 시스템 (뺄셈기(덧셈기 ⊕, + $X$, − $X_F$), 순방향 블록 $A_1$, 귀환 회로망 $K$)</li><li>바뀐 점: 루프를 끊는 위치가 $A_1$의 입력이 아니라 뺄셈기의 입력</li><li>뺄셈기의 두 입력 중 루프 위에 있는 것은 귀환 신호 $X_F$가 들어가는 − 입력</li><li>루프 이득 계산법: 입력 $X$를 0으로 놓고 루프를 끊은 뒤, 끊은 점의 한쪽(M)에 테스트 신호 $V_{test}$를 인가하고 다른 쪽(N)에서 신호 $V_N$을 얻음</li><li>식 (12.8): $KA_1 = -\dfrac{V_N}{V_{test}}$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>뺄셈기의 입력에서 루프를 끊었을 때 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/108489bed7a9ce94-fig12-01.png" alt="그림 X12.03"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>뺄셈기의 입력에서 루프를 끊을 때 루프 이득을 계산하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 380 225" role="img" aria-label="뺄셈기의 마이너스 입력에서 루프를 끊은 블록도. 뺄셈기의 플러스 입력은 접지되어 있어요. 뺄셈기 출력은 A1 상자를 지나 출력 노드 Y로 가요. Y에서 갈라진 선이 아래로 내려가 왼쪽을 향한 K 삼각형의 입력으로 들어가고, K 출력은 왼쪽 열린 끝 N에서 끝나요. N 왼쪽의 노드 M에는 아래가 접지된 시험 전압원 V test가 걸려 있고, M에서 왼쪽으로 간 뒤 위로 꺾여 뺄셈기의 마이너스 입력으로 들어가요.">
-        <g fill="none" stroke-width="2">
-          <path class="fig-ink" d="M30 60V72M20 72H40M24 77H36M28 82H32"/>
-          <path class="fig-ink" d="M30 60H76"/>
-          <circle class="fig-ink" cx="90" cy="60" r="14"/>
-          <path class="fig-ink" d="M80 60H100M90 50V70"/>
-          <path class="fig-ink" d="M104 60H150"/>
-          <path class="fig-ink" d="M150 42H210V78H150Z"/>
-          <path class="fig-ink" d="M210 60H340"/>
-          <path class="fig-ink" d="M310 55L316 60L310 65"/>
-          <path class="fig-ink" d="M280 60V150H250"/>
-          <polygon class="fig-ink" points="250,132 250,168 212,150"/>
-          <path class="fig-ink" d="M212 150H170"/>
-          <path class="fig-ink" d="M120 150H90V74"/>
-          <path class="fig-ink" d="M85 110L90 104L95 110"/>
-          <path class="fig-accent" d="M120 150V167M120 193V205"/>
-          <circle class="fig-accent" cx="120" cy="180" r="13"/>
-          <path class="fig-ink" d="M110 205H130M114 210H126M118 215H122"/>
-        </g>
-        <circle class="fig-dot" data-node-id="p2-Y" data-node-color="blue" cx="280" cy="60" r="4"/>
-        <circle class="fig-dot" data-node-id="p2-Y" data-node-color="blue" cx="340" cy="60" r="4"/>
-        <circle class="fig-dot" data-node-id="p2-N" data-node-color="blue" cx="170" cy="150" r="4"/>
-        <circle class="fig-dot" data-node-id="p2-M" data-node-color="red" cx="120" cy="150" r="4"/>
-        <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-          <text class="fig-text" x="64" y="50" text-anchor="middle">+</text>
-          <text class="fig-text" x="78" y="98" text-anchor="middle">−</text>
-          <text class="fig-text fig-math" x="180" y="65" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p2-Y" data-node-color="blue" x="340" y="45" text-anchor="middle">Y</text>
-          <text class="fig-text fig-math" x="237" y="155" text-anchor="middle" font-size="13">K</text>
-          <text class="fig-text fig-math" data-node-id="p2-N" data-node-color="blue" x="170" y="135" text-anchor="middle">N</text>
-          <text class="fig-text fig-math" data-node-id="p2-N" data-node-color="blue" x="170" y="176" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p2-M" data-node-color="red" x="120" y="135" text-anchor="middle">M</text>
-          <text class="fig-text" x="120" y="178" text-anchor="middle" font-size="11">+</text>
-          <text class="fig-text" x="120" y="190" text-anchor="middle" font-size="11">−</text>
-          <text class="fig-text fig-math" x="97" y="186" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
-        </g>
-      <text class="fig-loc" x="90" y="137" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text><text class="fig-loc" x="185" y="132" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉡</text></svg><figcaption class="circuit-state">비교부 반전 입력과 귀환망 출력 사이를 끊은 회로예요.</figcaption></figure>
-<div data-subpart="main"><h4>비교부 입력에서 측정한 루프 이득</h4><div data-answer-step="시험 포트"><p>외부 입력 $X=0$에서 <span class="loc">㉠</span> 비교부 반전 입력 $M$에 $V_{test}$를 걸고 <span class="loc">㉡</span> 귀환망 출력 $N$을 열어 $V_N$을 재요. 이상적 블록에서 비교부의 출력 $E$는 처음부터 반대 부호예요.</p>$$V_N/V_{test}=(E/V_{test})(Y/E)(V_N/Y)$$
-</div><div data-answer-final=""><p>비교부, $A_1$, $K$를 지나는 곱이에요. 증폭기 입력에서 끊을 때와 같은 세 인자가 들어가요.</p>$$T=-V_N/V_{test}=-(-1)A_1K=KA_1$$
-</div></div>
+<div class="sum" hidden="">
+  <p class="sum-lead">폐루프 변화율의 분모에는 공칭이 아니라 변한 뒤 루프 이득 $(1+\delta)T$가 들어가요.</p>
+  <p>개루프 이득의 증가와 감소 크기가 같을 때는 이득이 줄어드는 $\delta=-0.2$가 최소 루프 이득 하한을 결정해요.</p>
+  <p>음귀환에서 $T=KA_1&gt;23.75$여야 개루프 $\pm20\,\%$ 변동에도 폐루프 변동이 $1\,\%$ 미만이에요.</p>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">귀환선을 끊으면 시험 신호가 가장 먼저 비교부의 반전 입력을 만나요.</p><p>블록의 순서만 바뀌므로 $KA_1$은 같아요.</p></div>
-</article><article class="topic" id="p3"><h3>P3. 공칭 이득 4 비반전 증폭기의 실제 이득과 % 변화율</h3><p class="panel-meta">E12.04 · 예제 12.4 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>공칭값이 4가 되도록 설계됨 (인쇄는 "공칭 전압이 4")<ul><li>문맥과 맞지 않음(오식으로 보임): 전압이 아니라 공칭 (전압) 이득 $Y/X \approx 1 + R_1/R_2 = 4$로 읽어야 뜻이 통함. 풀이도 식 (12.15)에서 $R_1/R_2 = 3$으로 씀</li></ul></li><li>식 (12.15): $KA_1 \gg 1$이면 $\dfrac{Y}{X} \approx \dfrac{1}{K} \approx 1 + \dfrac{R_1}{R_2}$</li><li>식 (12.2): $\dfrac{Y}{X} = \dfrac{A_1}{1 + KA_1}$, 귀환율 $K = R_2/(R_1 + R_2)$</li><li>(a) $A_1 = 1000$</li><li>(b) $A_1$이 $1000$에서 $500$으로 감소</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a) $A_1 = 1000$일 때 실제 이득 $Y/X$</li><li>(b) $A_1$이 500으로 감소할 때 이득의 % 변화율</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/220ea851b6187a7c-fig12-02.png" alt="그림 E12.04"></figure></div><details class="original" data-original-problem="p3"><summary>원문 보기</summary><p>공칭 전압이 4가 되도록 그림 12.2의 회로가 설계되었다. (a) $A_1 = 1000$일 때 실제 이득을 결정하라. (b) $A_1$이 500으로 감소할 때 이득의 % 변화율을 결정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p3-fig-circuit-noninverting-feedback" viewBox="0 0 330 226" role="img" aria-label="입력 X는 op-amp의 더하기 입력에 걸려요. 출력 Y의 전압을 R1과 R2가 나누고 그 중간 전압 X F가 빼기 입력으로 돌아와요.">
-        <path class="fig-ink" d="M50 63H105 M86 87H105 M163 75H286 M222 75V99 M222 128V153H86V87 M222 153V167 M222 196V210"/>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M105 42V108L163 75Z"/>
-          <text class="fig-text fig-math" x="117" y="67" text-anchor="middle" font-size="12">+</text>
-          <text class="fig-text fig-math" x="117" y="91" text-anchor="middle" font-size="12">−</text>
-          <text class="fig-text fig-math" x="138" y="79" text-anchor="middle" font-size="13">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 99l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 167l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M213 210h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <circle class="fig-dot" cx="47" cy="63" r="3" data-node-color="red" data-node-id="p3-in"/>
-        <circle class="fig-dot" cx="289" cy="75" r="3" data-node-color="blue" data-node-id="p3-out"/>
-        <circle class="fig-dot" cx="222" cy="75" r="3.2" data-node-color="blue" data-node-id="p3-out"/>
-        <circle class="fig-dot" cx="222" cy="153" r="3.2" data-node-color="red" data-node-id="p3-feedback"/>
-        <text class="fig-text fig-math" x="248" y="117" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="248" y="189" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="36" y="45" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p3-in">X</text>
-        <text class="fig-text fig-math" x="293" y="57" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p3-out">Y</text>
-        <text class="fig-text fig-math" x="192" y="139" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p3-feedback">X<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-
-
-        <text class="fig-text fig-loc" x="155" y="174" text-anchor="middle" font-size="17">㉠</text>
-      </svg><figcaption class="circuit-state">비반전 증폭기의 반전 입력으로 출력 분배 전압이 돌아와요.</figcaption></figure>
-<div data-subpart="a"><h4>(a) 실제 이득</h4><div data-answer-step="공칭 이득"><p><span class="loc">㉠</span> 분배점의 귀환율 $K$는 저항비로 정해져요. 원문의 공칭값 4는 큰 루프 이득에서의 전압 이득이에요.</p>$$1/K=4$$
-</div><div data-answer-final=""><p>유한한 $A_1$을 폐루프 식에 대입해요.</p>$$G=A_1/(1+KA_1)=1000/251\approx3.98$$
-</div></div>
-<div data-subpart="b"><h4>(b) 개루프 이득이 절반이 될 때</h4><div data-answer-step="변경 후 이득"><p>저항이 같으므로 $K=1/4$도 그대로예요.</p>$$G^*=500/(1+500/4)=250/63$$
-</div><div data-answer-final=""><p>변화율은 변경 전 실제 이득 $G$를 기준으로 구해요.</p>$$(G^*-G)/G=(250/63)/(1000/251)-1=-1/252\approx-0.4\%$$
-</div></div>
+</article><article class="topic" id="p2"><h3>P2. 공통 소스 단 공정 편차에서 폐루프 ±5%를 보장하는 루프 이득</h3><p class="panel-meta">P12.08 · 장말문제 12.8 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$\mu_n C_{ox}$는 $\pm 10\%$, $\lambda$는 $\pm 20\%$까지 변할 수 있음</li><li>식 (12.2): $\dfrac{Y}{X} = \dfrac{A_1}{1 + KA_1}$, 루프 이득은 $KA_1$</li><li>전류원은 이상적 전류원이고 바이어스 전류는 변하지 않는다고 봄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>폐루프 이득의 변동을 $\pm 5\%$ 미만으로 보장하는 최소 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/007941a57f940883-fig12-81.png" alt="그림 P12.08"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>Consider the feedback system shown in Fig. 12.81, where the common-source stage serves as the feedforward network. Assume $\mu_n C_{ox}$ may vary by $\pm 10\%$ and $\lambda$ by $\pm 20\%$. What is the minimum loop gain necessary to guarantee that the closed-loop gain varies by less than $\pm 5\%$?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="공통 소스 소신호 회로" data-answer-subpart="main">
+    <svg id="p2-fig-p2-cs-model" viewBox="0 0 430 185" role="img" aria-label="공통 소스 단의 저주파 소신호 모델. 왼쪽 게이트 입력 v g가 열린 판에 연결되고, 가운데에 아래쪽을 향한 제어 전류원 g m v g가 있으며, 그 오른쪽에 유한 출력저항 r O가 드레인과 교류 접지 사이에 병렬로 놓여 맨 오른쪽 출력 단자 v out으로 이어져요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <path class="fig-ink" d="M36 56H76 M76 44V68 M148 56H392 M148 56V84 M148 124V156 M138 156H158 M142 161H154 M145 166H151 M256 56V80l-6 5 12 8-12 8 12 8-12 8 6 5V156 M246 156H266 M250 161H262 M253 166H259"/>
+        <polygon class="fig-ink" points="148,84 162,104 148,124 134,104"/>
+        <path class="fig-ink" d="M148 93V113 M143 108L148 113L153 108"/>
+      </g>
+      <circle class="fig-dot" cx="36" cy="56" r="3.5" data-node="vg" data-node-color="blue"/>
+      <circle class="fig-dot" cx="256" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="392" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="36" y="34" text-anchor="middle" font-size="13" data-node="vg" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="174" y="108" font-size="13">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="275" y="108" font-size="13">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text>
+      <text class="fig-text fig-math" x="392" y="34" text-anchor="middle" font-size="13" data-node="vout" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="290" y="40" font-size="17">㉠</text>
+    </svg>
+    <figcaption class="circuit-state">이상적 바이어스 전류원을 AC 개방한 공통 소스 순방향 단의 저주파 소신호 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>두 공정 변동이 겹치는 최악 조건</h4>
+    <div data-answer-step="개루프 이득과 공정 비례식">
+      <p><span class="loc">㉠</span> 이상적 바이어스 전류원을 AC 개방하면 드레인이 보는 부하는 $r_O=1/(\lambda I_D)$뿐이며, 고정된 $I_D$와 $W/L$에서 $g_m$과 $r_O$의 공정 의존성이 정해져요. 공통 소스 단은 반전($A_1\lt 0$)이므로 그림 12.81의 감산기($v_g=v_{in}-Kv_{out}$)에서 음귀환이 되려면 공칭 루프 이득 $T=KA_1&gt;0$($K\lt 0$)이어야 해요.</p>
+      <p>$$A_1=-g_mr_O$$</p>
+      <p>$$g_m=\sqrt{2\mu_nC_{ox}\frac{W}{L}I_D}$$</p>
+      <p>$$r_O=\frac{1}{\lambda I_D}$$</p>
+      <p>$$\lvert A_1\rvert\propto\frac{\sqrt{\mu_nC_{ox}}}{\lambda}$$</p>
+    </div>
+    <div data-answer-step="최악 변동 배율">
+      <p>공정 편차 후 개루프 이득의 비 $q=A_1^*/A_1=\lvert A_1^*\rvert/\lvert A_1\rvert$는 $\mu_nC_{ox}$가 $-10\,\%$로 가장 작고 $\lambda$가 $+20\,\%$로 가장 클 때 최소가 되며, 반대 조합에서 최대가 돼요.</p>
+      <p>$$q_{\min}=\frac{\sqrt{0.9}}{1.2}\approx0.79$$</p>
+      <p>$$q_{\max}=\frac{\sqrt{1.1}}{0.8}\approx1.31$$</p>
+    </div>
+    <div data-answer-step="양 끝 경계 비교">
+      <p>귀환율 $K$를 고정하면 폐루프 이득 $A_{\mathrm{closed}}=A_1/(1+KA_1)$의 상대 변화율은 $(q-1)/(1+qT)$예요. $T&gt;0$에서 이 값은 $q$에 대해 단조 증가하므로 반올림 전의 $q_{\min}$과 $q_{\max}$를 그대로 써서 양 끝에서 각각 $\pm5\,\%$ 조건을 검사해요.</p>
+      <p>$$\frac{1-q_{\min}}{1+q_{\min}T}\lt 0.05\implies T&gt;\frac{19}{q_{\min}}-20=\frac{22.8}{\sqrt{0.9}}-20\approx4.03$$</p>
+      <p>$$\frac{q_{\max}-1}{1+q_{\max}T}\lt 0.05\implies T&gt;20-\frac{21}{q_{\max}}=20-\frac{16.8}{\sqrt{1.1}}\approx3.98$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>증가 폭($+31.10\,\%$)이 감소 폭($-20.94\,\%$)보다 크지만, 감소 쪽은 분모의 변한 뒤 루프 이득 $q_{\min}T$가 더 작아 더 큰 공칭 루프 이득을 요구해요. 이상적 전류원이 $I_D$를 고정하고 감산기에서 음귀환($T=KA_1&gt;0$, $K\lt 0$)을 만족하는 조건 아래, 엄밀한 경계는 근호 식이고 소수는 둘째 자리 반올림값이에요.</p>
+      <p>$$T=KA_1&gt;\frac{22.8}{\sqrt{0.9}}-20\approx4.03$$</p>
+    </div>
+    <p><a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s1-precise-k">정리노트: 증폭기 이득은 흔들리고 저항의 비는 정확해요</a>에서 공정 편차와 이득 둔감화의 관계를 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">공칭 이득의 역수로 귀환율을 먼저 정해요.</p><p>변화율의 분모에는 변경 전의 실제 이득을 써요.</p></div>
-</article><article class="topic" id="p4"><h3>P4. 개루프 이득 20% 변화에 폐루프 이득 변화 1% 미만인 최소 루프 이득</h3><p class="panel-meta">P12.07 · 장말문제 12.7 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>개루프 이득 $A_1$이 20% 변함</li><li>식 (12.2): $\dfrac{Y}{X} = \dfrac{A_1}{1 + KA_1}$, 루프 이득은 $KA_1$</li><li>$K$는 변하지 않는다고 봄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>폐루프 이득의 변화가 1% 미만이 되도록 하는 최소 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/108489bed7a9ce94-fig12-01.png" alt="그림 P12.07"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>Suppose the open-loop gain $A_1$ in Fig. 12.1 changes by 20%. Determine the minimum loop gain necessary to ensure the closed-loop gain changes by less than 1%.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<div data-subpart="main"><h4>공칭 루프 이득의 하한</h4><div data-answer-step="변경 전후의 이득비"><p>귀환율 $K$를 고정하고 공칭 루프 이득을 $T=KA_1$, 개루프 상대 변화를 $\delta=(A_1^*-A_1)/A_1$로 둬요.</p>$$G^*/G=(1+\delta)(1+T)/[1+(1+\delta)T]$$
-$$(G^*-G)/G=\delta/[1+(1+\delta)T]$$
-</div><div data-answer-step="최악의 방향"><p>분자의 크기는 두 방향 모두 0.2예요. 감소할 때 변경 후 루프 이득이 $0.8T$로 더 작아 분모가 작아져요.</p>$$0.2/(1+0.8T)\lt0.01$$
-</div><div data-answer-final=""><p>감소를 견디면 증가 조건도 만족해요. 경계에서는 변화가 정확히 1%이므로 공칭 루프 이득은 경계보다 커야 해요.</p>$$T=KA_1&gt;23.75$$
-</div></div>
+<div class="sum" hidden="">
+  <p class="sum-lead">이상적 전류원 부하에서 $I_D$가 고정되므로 개루프 이득 크기는 $\sqrt{\mu_nC_{ox}}/\lambda$에 비례해요.</p>
+  <p>두 파라미터가 겹치는 최악 배율 $q_{\min}=\sqrt{0.9}/1.2$와 $q_{\max}=\sqrt{1.1}/0.8$ 양 끝에서 폐루프 $\pm5\,\%$ 조건을 비교해야 해요.</p>
+  <p>변동률 분모에 변한 뒤 루프 이득이 들어가 이득 감소 쪽이 하한을 결정하며, 최소 공칭 루프 이득은 $T=KA_1&gt;4.03$이에요.</p>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">변화율의 분모에는 변경 후 루프 이득이 들어가요.</p><p>증가와 감소의 크기가 같으면 이득이 감소하는 경우가 하한을 정해요.</p></div>
-</article><article class="topic" id="p5"><h3>P5. 공통 소스 단 공정 편차에서 폐루프 이득 ±5%를 보장하는 루프 이득</h3><p class="panel-meta">P12.08 · 장말문제 12.8 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$\mu_n C_{ox}$는 $\pm 10\%$, $\lambda$는 $\pm 20\%$까지 변할 수 있음</li><li>식 (12.2): $\dfrac{Y}{X} = \dfrac{A_1}{1 + KA_1}$, 루프 이득은 $KA_1$</li><li>전류원은 이상적 전류원이고 바이어스 전류는 변하지 않는다고 봄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>폐루프 이득의 변동을 $\pm 5\%$ 미만으로 보장하는 최소 루프 이득</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/007941a57f940883-fig12-81.png" alt="그림 P12.08"></figure></div><details class="original" data-original-problem="p5"><summary>원문 보기</summary><p>Consider the feedback system shown in Fig. 12.81, where the common-source stage serves as the feedforward network. Assume $\mu_n C_{ox}$ may vary by $\pm 10\%$ and $\lambda$ by $\pm 20\%$. What is the minimum loop gain necessary to guarantee that the closed-loop gain varies by less than $\pm 5\%$?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 420 180" role="img" aria-label="공통 소스 단의 저주파 소신호 모델. 게이트가 제어하는 전류원과 유한 출력저항이 드레인과 교류 접지 사이에 병렬로 놓여 있어요." font-family="Pretendard, sans-serif" font-weight="600" font-size="15">
-<g fill="none" stroke-width="2"><path class="fig-ink" d="M35 55H75 M75 45V65 M145 55H386 M145 55V84 M145 124V155 M135 155H155 M139 160H151 M142 165H148 M255 55V80l-6 5 12 8-12 8 12 8-12 8 6 5V155 M245 155H265 M249 160H261 M252 165H258"/><polygon class="fig-ink" points="145,84 159,104 145,124 131,104"/><path class="fig-ink" d="M145 93V113 M140 108L145 113L150 108"/></g>
-<circle class="fig-dot" cx="35" cy="55" r="3" data-node-id="p5-in" data-node-color="blue"/><circle class="fig-dot" cx="255" cy="55" r="3" data-node-id="p5-out" data-node-color="red"/><circle class="fig-dot" cx="386" cy="55" r="3" data-node-id="p5-out" data-node-color="red"/>
-<g class="fig-text fig-math"><text x="31" y="39" data-node-id="p5-in" data-node-color="blue" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="166" y="108">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="268" y="105">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text><text x="359" y="38" data-node-id="p5-out" data-node-color="red" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text></g><text class="fig-loc" x="275" y="76" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text></svg><figcaption class="circuit-state">공통 소스 순방향 단에서 이상적 바이어스 전류원을 AC 개방한 회로예요.</figcaption></figure>
-<div data-subpart="main"><h4>두 공정 변동이 겹치는 최악 조건</h4><div data-answer-step="개루프 이득 크기"><p><span class="loc">㉠</span> 이상적 전류원으로 $I_D$가 고정되므로 드레인의 부하는 $r_O=1/(\lambda I_D)$예요. 반전 공통 소스 단에서 $T=KA_1&gt;0$이 되도록 음귀환을 걸어요.</p>$$A_1=-g_m r_O$$
-$$\lvert A_1\rvert\propto\sqrt{\mu_n C_{ox}}/\lambda$$
-</div><div data-answer-step="최악 배율"><p>변경 후 개루프 이득의 배율 $q=A_1^*/A_1$은 이동도 계수가 작고 $\lambda$가 클 때 최소예요. 반대 조합이 최대예요.</p>$$q_{\min}=\sqrt{0.9}/1.2$$
-$$q_{\max}=\sqrt{1.1}/0.8$$
-</div><div data-answer-step="두 끝 비교"><p>귀환율을 고정하면 $(G^*-G)/G=(q-1)/(1+qT)$예요. 이 값은 $q$와 함께 증가하므로 양 끝에서 각각 5% 조건을 검사해요.</p>$$T&gt;19/q_{\min}-20\approx4.03$$
-$$T&gt;20-21/q_{\max}\approx3.98$$
-</div><div data-answer-final=""><p>이득이 감소하는 쪽에서 요구하는 공칭 루프 이득이 더 커요. 엄밀한 경계는 근호 식이고 소수는 반올림값이에요.</p>$$T=KA_1&gt;22.8/\sqrt{0.9}-20$$
-</div></div>
+</article><article class="topic" id="p3"><h3>P3. 공통 소스 단에서 폐루프 −3 dB 대역폭 B를 얻는 귀환율 K</h3><p class="panel-meta">P12.10 · 장말문제 12.10 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>폐루프 $-3$ dB 대역폭이 $B$가 되어야 함</li><li>$C_L$ 외의 다른 커패시턴스는 무시</li><li>$\lambda &gt; 0$</li><li>전류원은 이상적 전류원으로 봄</li><li>답은 $B$, $C_L$, $g_m$, $r_O$ 등 기호로 나타냄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>필요한 $K$ 값</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/50d780e64753c614-fig12-82.png" alt="그림 P12.10"></figure></div><details class="original" data-original-problem="p3"><summary>원문 보기</summary><p>The circuit of Fig. 12.82 must achieve a closed-loop $-3$ dB bandwidth of $B$. Determine the required value of $K$. Neglect other capacitances and assume $\lambda &gt; 0$.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="개루프 소신호 회로" data-answer-subpart="main">
+    <svg id="p3-fig-p3-cs-cl" viewBox="0 0 436 185" role="img" aria-label="공통 소스 단의 고주파 소신호 모델. 왼쪽 게이트 입력 v g가 열린 판에 연결되고, 가운데에 아래쪽을 향한 제어 전류원 g m v g가 있으며, 그 오른쪽에 출력저항 r O와 부하 커패시턴스 C L이 드레인과 교류 접지 사이에 병렬로 놓여 맨 오른쪽 출력 단자 v out으로 이어져요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <path class="fig-ink" d="M36 56H76 M76 44V68 M148 56H400 M148 56V84 M148 124V156 M138 156H158 M142 161H154 M145 166H151 M254 56V80l-6 5 12 8-12 8 12 8-12 8 6 5V156 M244 156H264 M248 161H260 M251 166H257 M334 56V96 M322 96H346 M322 106H346 M334 106V156 M324 156H344 M328 161H340 M331 166H337"/>
+        <polygon class="fig-ink" points="148,84 162,104 148,124 134,104"/>
+        <path class="fig-ink" d="M148 93V113 M143 108L148 113L153 108"/>
+      </g>
+      <circle class="fig-dot" cx="36" cy="56" r="3.5" data-node="vg" data-node-color="blue"/>
+      <circle class="fig-dot" cx="254" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="334" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="400" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="36" y="34" text-anchor="middle" font-size="13" data-node="vg" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="174" y="108" font-size="13">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="273" y="108" font-size="13">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text>
+      <text class="fig-text fig-math" x="358" y="106" font-size="13">C<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <text class="fig-text fig-math" x="400" y="34" text-anchor="middle" font-size="13" data-node="vout" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="294" y="40" font-size="17">㉠</text>
+    </svg>
+    <figcaption class="circuit-state">이상적 바이어스 전류원을 AC 개방한 드레인 출력에서 $r_O$와 부하 커패시턴스 $C_L$이 병렬로 걸린 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>목표 대역폭에서 귀환율 역산</h4>
+    <div data-answer-step="개루프 전달함수">
+      <p><span class="loc">㉠</span> 이상적 바이어스 전류원을 AC 개방하면 드레인 노드 $v_{out}$에서 교류 접지까지 $r_O$와 $C_L$이 병렬로 걸려요. 게이트 전압 $v_g$가 오르면 드레인으로 끌어가는 전류 $g_mv_g$가 늘어 $v_{out}$이 내려가므로 개루프 전달함수는 음의 부호를 가져요.</p>
+      <p>$$A_1(s)=-g_m\left(r_O\parallel\frac{1}{sC_L}\right)=\frac{-g_mr_O}{1+sr_OC_L}$$</p>
+    </div>
+    <div data-answer-step="폐루프 극점과 음귀환 부호">
+      <p>그림 12.82의 감산기가 $v_g=v_{in}-Kv_{out}$으로 빼므로 폐루프 전달함수는 $A_1(s)/[1+KA_1(s)]$예요. 저주파 개루프 이득 $A_1(0)=-g_mr_O$가 음수이므로 음귀환이 되어 대역폭을 넓히려면 루프 이득 $KA_1(0)=-Kg_mr_O&gt;0$, 즉 $K\lt 0$이어야 해요.</p>
+      <p>$$A_{\mathrm{closed}}(s)=\frac{V_{out}}{V_{in}}(s)=\frac{-g_mr_O}{1-Kg_mr_O+sr_OC_L}=\frac{\dfrac{-g_mr_O}{1-Kg_mr_O}}{1+s\dfrac{r_OC_L}{1-Kg_mr_O}}$$</p>
+      <p>$$\omega_{-3\mathrm{dB}}=B=\frac{1-Kg_mr_O}{r_OC_L}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>목표 $-3\ \mathrm{dB}$ 대역폭 $B$는 각주파수($\mathrm{rad/s}$)예요. $\lambda&gt;0$, 이상적 바이어스 전류원, $C_L$ 외 기생 커패시턴스 무시 조건에서 대역폭을 개루프 극점 $\frac{1}{r_OC_L}$보다 넓히는 경우($B&gt;\frac{1}{r_OC_L}$) $K$는 음수예요. (만약 $B$를 헤르츠 단위 주파수 $f_{-3\mathrm{dB}}$로 보면 $B$ 자리에 $2\pi B$를 넣어 $K=\frac{1-2\pi Br_OC_L}{g_mr_O}$가 돼요.)</p>
+      <p>$$K=\frac{1-Br_OC_L}{g_mr_O}=-\frac{Br_OC_L-1}{g_mr_O}\ [\mathrm{V/V}]$$</p>
+    </div>
+    <p><a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s2-pole-shift">정리노트: 극점이 (1+루프 이득)배 높아져요</a>에서 단일 극점의 대역폭 확장 식을 다시 확인할 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">두 파라미터가 동시에 변할 수 있으므로 개루프 이득이 가장 커지거나 작아지는 조합부터 찾아요.</p><p>폐루프의 최악 조건은 변동률의 분모에 들어가는 변경 후 루프 이득까지 비교해요.</p></div>
-</article><article class="topic" id="p6"><h3>P6. K = 0, 0.1, 0.5일 때 단일 극점 증폭기의 폐루프 주파수 응답</h3><p class="panel-meta">E12.05 · 예제 12.5 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p6"><div class="layer formal" data-source-problem="p6"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>순방향 증폭기: 단일 극점 개루프 증폭기, 식 (12.19): $A_1(s) = \dfrac{A_0}{1 + \dfrac{s}{\omega_0}}$, $A_0$는 저주파 이득, $\omega_0$는 $-3\ \text{dB}$ 대역폭</li><li>식 (12.22): $\dfrac{Y}{X}(s) = \dfrac{\dfrac{A_0}{1 + KA_0}}{1 + \dfrac{s}{(1 + KA_0)\omega_0}}$</li><li>$A_0 = 200$</li><li>$K = 0$, $0.1$, $0.5$의 세 경우</li><li>$\omega_0$ 값은 주어지지 않음 (응답 모양을 $\omega_0$ 기준으로 그림)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>$K = 0, 0.1, 0.5$일 때 식 (12.22)의 폐루프 주파수 응답 도시</li></ul></div></div><details class="original" data-original-problem="p6"><summary>원문 보기</summary><p>$K = 0, 0.1, 0.5$일 때 식 (12.22)로 주어지는 폐루프 주파수 응답을 도시하라. $A_0 = 200$으로 가정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<div data-subpart="main"><h4>평탄 이득과 꺾임 주파수</h4><div data-answer-step="응답의 두 축"><p>단일 극점에서 $D=1+KA_0$로 놓으면 평탄 이득은 $D$로 나누고 극점은 $D$배 해요.</p>$$G(s)=(200/D)/(1+s/(D\omega_0))$$
-</div><div data-answer-final=""><p>$(K, D)$는 차례로 $(0,1)$, $(0.1,21)$, $(0.5,101)$이에요. 각 줄의 분자는 평탄 이득(V/V), 분모는 극점의 위치를 보여 줘요. 공통 고주파 점근선은 $200\omega_0/\omega$예요.</p>$$G_{K=0}(s)=200/(1+s/\omega_0)$$
-$$G_{K=0.1}(s)=(200/21)/(1+s/(21\omega_0))$$
-$$G_{K=0.5}(s)=(200/101)/(1+s/(101\omega_0))$$
-<figure class="figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 270" role="img" aria-label="가로축은 로그 눈금의 각주파수, 세로축은 데시벨 이득인 보데 직선 근사입니다. K=0 곡선은 46.02 dB에서 평탄하다가 오메가0에서 꺾이고, K=0.1 곡선은 19.58 dB에서 평탄하다가 21 오메가0에서 꺾이며, K=0.5 곡선은 5.93 dB에서 평탄하다가 101 오메가0에서 꺾입니다. 세 곡선은 꺾인 뒤 같은 마이너스 20 dB/dec 직선을 따라 200 오메가0에서 0 dB에 닿습니다." font-family="Pretendard, sans-serif" font-size="14" font-weight="600">
-<path class="fig-ink" d="M80 20 V220 H470"/>
-<path class="fig-ink" d="M75 25 L80 18 L85 25"/>
-<path class="fig-ink" d="M463 215 L470 220 L463 225"/>
-<text class="fig-text fig-math" x="88" y="16" text-anchor="start">|Y/X| (dB)</text>
-<text class="fig-text fig-math" x="476" y="225" text-anchor="start">ω</text>
-<path class="fig-ink" d="M75 54.33 H80 M75 149.51 H80 M75 198.65 H80"/>
-<text class="fig-text fig-math" x="71" y="59" text-anchor="end">46.02</text>
-<text class="fig-text fig-math" x="71" y="154" text-anchor="end">19.58</text>
-<text class="fig-text fig-math" x="71" y="203" text-anchor="end">5.93</text>
-<text class="fig-text fig-math" x="71" y="225" text-anchor="end">0</text>
-<path class="fig-ink" stroke-dasharray="3 4" d="M140 54.33 V220 M298.7 149.51 V220 M380.5 198.65 V220"/>
-<path class="fig-ink" d="M416.1 220 V244"/>
-<text class="fig-text fig-math" x="140" y="240" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-<text class="fig-text fig-math" x="298.7" y="240" text-anchor="middle">21ω<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-<text class="fig-text fig-math" x="380.5" y="240" text-anchor="middle">101ω<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-<text class="fig-text fig-math" x="416.1" y="260" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">0</tspan>ω<tspan baseline-shift="sub" font-size="78%">0</tspan> = 200ω<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-<path class="fig-ink" d="M80 54.33 H140 L416.1 220"/>
-<path class="fig-accent" d="M80 149.51 H298.7 L416.1 220"/>
-<path class="fig-danger" stroke-dasharray="6 4" d="M80 198.65 H380.5 L416.1 220"/>
-<text class="fig-text fig-math" x="92" y="45" text-anchor="start">K = 0</text>
-<text class="fig-text fig-math" x="92" y="140" text-anchor="start">K = 0.1</text>
-<text class="fig-text fig-math" x="92" y="189" text-anchor="start">K = 0.5</text>
-<text class="fig-text fig-math" x="262" y="104" text-anchor="start">−20 dB/dec</text>
-</svg>
-<figcaption>단일 극점 응답의 보데 점근선. 실제 크기는 각 꺾임 주파수에서 해당 평탄 이득보다 약 3 dB 낮아요.</figcaption>
-</figure></div></div>
+<div class="sum" hidden="">
+  <p class="sum-lead">출력 노드에서 $r_O$와 $C_L$이 병렬을 이뤄 개루프 극점 $\omega_0=1/(r_OC_L)$을 정해요.</p>
+  <p>공통 소스 단이 반전($A_1(0)=-g_mr_O$)이고 감산기가 귀환 신호를 빼므로 음귀환으로 대역폭을 넓히려면 $K\lt 0$이어야 해요.</p>
+  <p>각주파수 목표 대역폭 $B$에 필요한 귀환율은 $K=(1-Br_OC_L)/(g_mr_O)$예요.</p>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">이득을 줄인 배수만큼 극점 주파수가 높아져요.</p><p>고주파 점근선은 세 경우 모두 기울기가 decade당 −20 dB예요.</p></div>
-</article><article class="topic" id="p7"><h3>P7. 개루프·폐루프 1차 시스템의 −1 dB 대역폭</h3><p class="panel-meta">P12.09 · 장말문제 12.9 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>"$-1$ dB 대역폭": 이득이 10% 떨어지는 주파수로 정의</li><li>개루프 1차 시스템: 식 (12.19)</li><li>식 (12.19): $A_1(s) = \dfrac{A_0}{1 + \dfrac{s}{\omega_0}}$, $A_0$는 저주파 이득, $\omega_0$는 $-3$ dB 대역폭</li><li>폐루프 1차 시스템: 식 (12.22)</li><li>식 (12.22): $\dfrac{Y}{X}(s) = \dfrac{\dfrac{A_0}{1 + KA_0}}{1 + \dfrac{s}{(1 + KA_0)\,\omega_0}}$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>개루프 시스템의 $-1$ dB 대역폭</li><li>폐루프 시스템의 $-1$ dB 대역폭</li><li>귀환으로 $-1$ dB 대역폭이 $1 + KA_0$배 늘어난다고 말할 수 있는가?</li></ul></div></div><details class="original" data-original-problem="p7"><summary>원문 보기</summary><p>In some applications, we may define a “$-1$ dB bandwidth” as the frequency at which the gain falls by 10%. Determine the $-1$ dB bandwidth of the open-loop and closed-loop first-order systems described by Eqs. (12.19) and (12.22). Can we say the $-1$ dB bandwidth increases by $1 + KA_0$ as a result of feedback?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<div data-subpart="main"><h4>10% 감소를 기준으로 한 대역폭</h4><div data-answer-step="이득을 각자의 저주파 값으로 정규화"><p>원문이 정한 10% 감소 기준을 쓰면 단일 극점 응답에서 공통으로 $x=\omega/\omega_p$가 다음을 만족해요.</p>$$1/\sqrt{1+x^2}=0.9$$
-$$x=\sqrt{19}/9$$
-</div><div data-answer-final=""><p>개루프와 폐루프 극점에 같은 $x$를 곱하므로 이 정의에서도 대역폭은 정확히 $1+KA_0$배로 넓어져요.</p>$$\omega_{-1,\mathrm{open}}=(\sqrt{19}/9)\omega_0$$
-$$\omega_{-1,\mathrm{closed}}=(\sqrt{19}/9)(1+KA_0)\omega_0$$
-</div></div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">각 응답의 저주파 이득을 기준으로 같은 비율만큼 떨어지는 점을 잡아요.</p><p>두 응답은 단일 극점 모양이 같아 대역폭의 비가 극점의 비와 같아요.</p></div>
-</article><article class="topic" id="p8"><h3>P8. 단일 이득 대역폭이 K와 무관함을 증명</h3><p class="panel-meta">E12.06 · 예제 12.6 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>"위 시스템": 단일 극점 개루프 증폭기 식 (12.19) $A_1(s) = \dfrac{A_0}{1 + s/\omega_0}$에 귀환율 $K$인 부귀환을 건 시스템 ($A_0$: 저주파 이득, $\omega_0$: $-3\ \text{dB}$ 대역폭)</li><li>식 (12.22): $\dfrac{Y}{X}(s) = \dfrac{\dfrac{A_0}{1 + KA_0}}{1 + \dfrac{s}{(1 + KA_0)\omega_0}}$</li><li>가정: $1 + KA_0 \gg 1$, $K^2 \ll 1$</li><li>단일 이득 대역폭 $\omega_u$: 폐루프 이득의 크기가 1이 되는 주파수</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>위 가정에서 단일 이득 대역폭이 $K$와 관계없이 일정함을 증명</li></ul></div></div><details class="original" data-original-problem="p8"><summary>원문 보기</summary><p>$1+KA_0 \gg 1$과 $K^2 \ll 1$일 때 위 시스템의 단일 이득 대역폭이 $K$와 관계없이 일정하게 유지됨을 증명하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<div data-subpart="main"><h4>단일 이득 교차 주파수</h4><div data-answer-step="이득 크기를 1로 놓기"><p>양의 교차 주파수가 있으려면 저주파 폐루프 이득이 1보다 커야 해요. 크기가 1이 되는 식을 제곱해 정리해요.</p>$$\frac{A_0}{\sqrt{(1+KA_0)^2+(\omega_u/\omega_0)^2}}=1$$
-$$\omega_u=A_0\omega_0\sqrt{1-(K+1/A_0)^2}$$
-</div><div data-answer-final=""><p>$1+KA_0\gg1$이므로 $1/A_0\ll K$이고, $K^2\ll1$이므로 남은 근호는 1에 가까워요. 따라서 이 근사에서 교차 주파수는 $K$와 무관해요.</p>$$\omega_u\simeq A_0\omega_0\sqrt{1-K^2}\simeq A_0\omega_0$$
-</div></div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">정확한 교차 주파수 식에서는 $K+1/A_0$가 함께 나타나요.</p><p>두 가정을 차례로 적용하면 개루프 이득–대역폭 곱이 남아요.</p></div>
-</article><article class="topic" id="p9"><h3>P9. 폐루프 −3 dB 대역폭 B를 얻는 귀환율 K</h3><p class="panel-meta">P12.10 · 장말문제 12.10 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p9"><div class="layer formal" data-source-problem="p9"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>폐루프 $-3$ dB 대역폭이 $B$가 되어야 함</li><li>$C_L$ 외의 다른 커패시턴스는 무시</li><li>$\lambda &gt; 0$</li><li>전류원은 이상적 전류원으로 봄</li><li>답은 $B$, $C_L$, $g_m$, $r_O$ 등 기호로 나타냄</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>필요한 $K$ 값</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/50d780e64753c614-fig12-82.png" alt="그림 P12.10"></figure></div><details class="original" data-original-problem="p9"><summary>원문 보기</summary><p>The circuit of Fig. 12.82 must achieve a closed-loop $-3$ dB bandwidth of $B$. Determine the required value of $K$. Neglect other capacitances and assume $\lambda &gt; 0$.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 420 180" role="img" aria-label="공통 소스 단의 저주파 소신호 모델. 게이트가 제어하는 전류원과 유한 출력저항이 드레인과 교류 접지 사이에 병렬로 놓여 있어요." font-family="Pretendard, sans-serif" font-weight="600" font-size="15">
-<g fill="none" stroke-width="2"><path class="fig-ink" d="M35 55H75 M75 45V65 M145 55H386 M145 55V84 M145 124V155 M135 155H155 M139 160H151 M142 165H148 M255 55V80l-6 5 12 8-12 8 12 8-12 8 6 5V155 M245 155H265 M249 160H261 M252 165H258"/><polygon class="fig-ink" points="145,84 159,104 145,124 131,104"/><path class="fig-ink" d="M145 93V113 M140 108L145 113L150 108"/></g>
-<circle class="fig-dot" cx="35" cy="55" r="3" data-node-id="p9-in" data-node-color="blue"/><circle class="fig-dot" cx="255" cy="55" r="3" data-node-id="p9-out" data-node-color="red"/><circle class="fig-dot" cx="386" cy="55" r="3" data-node-id="p9-out" data-node-color="red"/>
-<g class="fig-text fig-math"><text x="31" y="39" data-node-id="p9-in" data-node-color="blue" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="166" y="108">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text><text x="268" y="105">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text><text x="359" y="38" data-node-id="p9-out" data-node-color="red" class="fig-text fig-math">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text></g><path class="fig-ink" d="M326 55V92 M314 92H338 M314 101H338 M326 101V155 M316 155H336 M320 160H332 M323 165H329"/><circle class="fig-dot" cx="326" cy="55" r="3" data-node-id="p9-out" data-node-color="red"/><text class="fig-text fig-math" x="340" y="104">C<tspan baseline-shift="sub" font-size="78%">L</tspan></text><text class="fig-loc" x="275" y="76" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text></svg><figcaption class="circuit-state">드레인의 출력저항과 부하 커패시터가 같은 출력 노드와 AC 접지에 연결돼요.</figcaption></figure>
-<div data-subpart="main"><h4>목표 대역폭에서 귀환율 역산</h4><div data-answer-step="개루프 전달함수"><p><span class="loc">㉠</span> $r_O$와 $C_L$이 드레인에서 병렬이에요. 게이트 전압이 오르면 드레인으로 끌어가는 전류가 늘어 출력 전압은 내려가요.</p>$$A_1(s)= -g_m(r_O\parallel 1/(sC_L))=-g_mr_O/(1+sr_OC_L)$$
-</div><div data-answer-step="음귀환 부호"><p>비교부에서 $v_g=v_{in}-Kv_{out}$으로 빼므로 분모는 $1+KA_1(s)$예요. $A_1(0)=-g_mr_O$인 반전 단에서 음귀환이 되려면 $K\lt 0$이어야 해요.</p>$$B=(1-Kg_mr_O)/(r_OC_L)$$
-</div><div data-answer-final=""><p>$B$는 각주파수(rad/s)예요. 대역폭을 넓히는 경우 $B&gt;1/(r_OC_L)$이고, 목표가 개루프 대역폭과 같으면 $K=0$이에요.</p>$$K=(1-Br_OC_L)/(g_mr_O)$$
-</div></div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">출력에서 $r_O$와 $C_L$이 만드는 극점이 개루프 대역폭을 정해요.</p><p>비교부가 귀환 신호를 빼고 공통 소스 단이 반전하므로 대역폭을 넓히는 $K$는 음수예요.</p></div>
-</article><article class="topic" id="p10"><h3>P10. 네 가지 트랜지스터 단의 증폭기 모델</h3><p class="panel-meta">P12.15 · 장말문제 12.15 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p10"><div class="layer formal" data-source-problem="p10"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>참고 모델 (본문 Fig 12.18): 입력 쪽은 $R_{in}$, 출력 쪽은 $R_{out}$과 종속 전원($A_0 v_{in}$, $R_0 i_{in}$, $G_m v_{in}$, $A_I i_{in}$)으로 나타낸 네 가지 증폭기의 실제 모델. 전압 출력은 종속 전압원에 $R_{out}$ 직렬, 전류 출력은 종속 전류원에 $R_{out}$ 병렬. 전압 입력은 $R_{in}$을 입력 포트에 병렬, 전류 입력은 $i_{in}$이 $R_{in}$으로 흘러 들어감</li><li>그림에 인쇄된 값: (a) $R_{in} = \infty$, $R_{out} = 1/g_{m2}$ / (b) $R_{in} = 1/g_{m1}$, $R_{out} = 1/g_{m2}$ / (c) $R_{in} = \infty$, $R_{out} = r_O$ / (d) $R_{in} = 1/g_{m1}$, $R_{out} = \infty$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>Fig 12.19의 각 단 (a)–(d)에 대한 증폭기 모델 그리기</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/c0ea5e40fac6c7bd-fig12-19.png" alt="그림 P12.15"></figure></div><details class="original" data-original-problem="p10"><summary>원문 보기</summary><p>Using the developments in Fig. 12.18, draw the amplifier model for each stage in Fig. 12.19.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p10-fig-circuit-amp-vin" viewBox="0 0 330 213" role="img" aria-label="(a) 게이트로 입력 전압을 받아 소스 팔로워에서 전압을 내보내요. (c) 같은 게이트 입력을 받아 드레인에서 전류를 읽어요.">
-        <g transform="translate(2 0)">
-          <g data-symbol="part">
-            <g transform="translate(59 110)">
-              <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
-            </g>
-          </g>
-          <path class="fig-ink" d="M20 110H39 M59 122V154"/>
-          <circle class="fig-dot" cx="17" cy="110" r="3" data-node-color="blue" data-node-id="p10-a-in"/>
-          <g data-symbol="part">
-            <path class="fig-ink" d="M50 154h18 m-15 4h12 m-9 4h6"/>
-          </g>
-          <text class="fig-text fig-math" x="20" y="89" text-anchor="middle" font-size="13" data-node-color="blue" data-node-id="p10-a-in">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <path class="fig-ink" d="M59 98V70 M59 40V24H116V55 M59 70H96 M116 79V109H143 M116 109V148 M116 172V191"/>
-          <g data-symbol="part">
-            <path class="fig-ink" d="M59 40l5 5l-10 5l10 5l-10 5l10 5l-5 5"/>
-          </g>
-          <g data-symbol="part">
-            <g transform="translate(116 67)">
-              <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
-            </g>
-          </g>
-          <g data-symbol="part">
-            <circle class="fig-ink" cx="116" cy="160" r="12"/>
-            <path class="fig-ink" d="M116 153v14"/>
-            <g data-symbol="part">
-              <path class="fig-ink" d="M116 167l-4 -6m4 6l4 -6"/>
-            </g>
-          </g>
-          <g data-symbol="part">
-            <path class="fig-ink" d="M107 191h18 m-15 4h12 m-9 4h6"/>
-          </g>
-          <circle class="fig-dot" cx="59" cy="70" r="3.2" data-node-color="red" data-node-id="p10-a-X"/>
-          <circle class="fig-dot" data-node-color="blue" cx="116" cy="109" r="3.2" data-node-id="p10-a-out"/>
-          <circle class="fig-dot" cx="146" cy="109" r="3" data-node-color="blue" data-node-id="p10-a-out"/>
-          <text class="fig-text fig-math" x="143" y="92" text-anchor="middle" font-size="13" data-node-color="blue" data-node-id="p10-a-out">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-          <text class="fig-text fig-math" x="142" y="23" text-anchor="middle" font-size="13" data-node-color="red" data-node-id="p10-a-supply">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
-          <text class="fig-text fig-math" x="138" y="60" text-anchor="middle" font-size="13">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-          <text class="fig-text fig-math" x="38" y="58" text-anchor="middle" font-size="13">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
-          <text class="fig-text fig-math" x="79" y="128" text-anchor="middle" font-size="12">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-loc" x="16" y="21" text-anchor="middle" font-size="17">㉠</text>
-          <text class="fig-text fig-math" x="36" y="21" text-anchor="middle" font-size="13">(a)</text>
-        <circle cx="116" cy="24" r="3.2" data-node-color="red" data-node-id="p10-a-supply" class="fig-dot"/><text x="73" y="58" data-node-color="red" data-node-id="p10-a-X" class="fig-text fig-math" font-size="13">n</text></g>
-        <g transform="translate(174 0)">
-          <g data-symbol="part">
-            <g transform="translate(59 110)">
-              <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
-            </g>
-          </g>
-          <path class="fig-ink" d="M20 110H39 M59 122V154"/>
-          <circle class="fig-dot" cx="17" cy="110" r="3" data-node-color="blue" data-node-id="p10-c-in"/>
-          <g data-symbol="part">
-            <path class="fig-ink" d="M50 154h18 m-15 4h12 m-9 4h6"/>
-          </g>
-          <text class="fig-text fig-math" x="20" y="89" text-anchor="middle" font-size="13" data-node-color="blue" data-node-id="p10-c-in">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <path class="fig-ink" d="M59 98V64H126"/>
-          <circle class="fig-dot" cx="129" cy="64" r="3" data-node-color="red" data-node-id="p10-c-out"/>
-          <g data-symbol="part">
-            <path class="fig-accent" d="M89 64l6 -4m-6 4l6 4"/>
-          </g>
-          <text class="fig-text fig-math" x="109" y="43" text-anchor="middle" font-size="13">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-          <text class="fig-text fig-math" x="80" y="128" text-anchor="middle" font-size="13">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-loc" x="16" y="21" text-anchor="middle" font-size="17">㉡</text>
-          <text class="fig-text fig-math" x="36" y="21" text-anchor="middle" font-size="13">(c)</text>
-        </g>
-      </svg><figcaption class="circuit-state">게이트에서 전압을 받는 원 회로 (a)·(c)예요. 두 모델의 출력 포트가 달라요.</figcaption></figure>
-<div data-subpart="main"><h4>입출력 포트로 고르는 네 모델</h4><div data-answer-step="전압 출력의 연쇄 이득"><p><span class="loc">㉠</span> (a)·(b)는 출력 개방에서 $M_1$ 드레인과 팔로워 게이트 사이 노드를 $n$으로 잡아요. 소스 출력 $Y$는 개방이고 이상적인 바이어스 전류원의 소신호 저항은 무한대예요. 몸체 효과와 채널 길이 변조를 생략하고 게이트 $n$을 교류 접지로 두면 Y에서 $1/g_{m2}$만 보여요. 입력을 복원하면 두 회로 모두 같은 무부하 이득을 얻어요.</p>
-
-$$R_Y=1/g_{m2},\qquad v_{out}/v_n=+g_{m2}R_Y=+1$$$$A_{0,a}=(v_n/v_{in})(v_{out}/v_n)=(-g_{m1}R_D)(1)$$
-$$R_{0,b}=(v_n/i_{in})(v_{out}/v_n)=(+R_D)(1)$$
-</div><div data-answer-step="전류 출력의 기준"><p><span class="loc">㉡</span> (c)는 출력 단락에서 $r_O$ 양단 전압이 0이어서 제어 전류가 그대로 드레인으로 들어가요. 입력을 영으로 두면 유한한 $r_O$가 출력에 남아요. (d)는 소스로 넣은 전류가 모두 드레인으로 나와요. 그림 12.19(d)의 아래쪽 화살표로 재면 $i_{out}/i_{in}=-1$, 여기서 그린 모델의 유출 기준으로는 $+1$이에요.</p></div><div data-answer-step="두 포트의 저항"><p>게이트 입력은 개방이고 공통 게이트의 소스 입력은 출력 단락에서 약 $1/g_{m1}$이에요. (a)·(b)의 출력에서는 팔로워 소스 저항을 봐요. (d)의 입력 전류원을 영으로 두면 소스가 열려 드레인 시험전류가 흐를 길이 없어요.</p></div><div data-answer-step="전압 증폭기 모델"><figure class="figure">
-        <svg viewBox="0 0 460 160" role="img" aria-label="(a)의 전압 증폭기 모델. 왼쪽 입력 단자 v in에서 R in이 접지로 내려가고 값은 무한대예요. 오른쪽에는 아래가 접지인 종속 전압원 A0 v in이 있고, 위 단자에서 직렬 저항 R out을 지나 맨 오른쪽 출력 단자 v out으로 이어져요.">
+</article><article class="topic" id="p4"><h3>P4. NMOS 캐스코드의 R_in·R_out과 전달 컨덕턴스 모델</h3><p class="panel-meta">P12.16 · 장말문제 12.16 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$\lambda &gt; 0$</li><li>증폭기 모델: 본문 Fig 12.18처럼 입력 저항 $R_{in}$, 출력 저항 $R_{out}$, 종속 전원 이득($A_0$, $R_0$, $G_m$, $A_I$ 중 해당하는 것)으로 나타낸 모델</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>Fig 12.84 회로의 증폭기 모델</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/e218fdfac8763885-fig12-84.png" alt="그림 P12.16"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>Determine the amplifier model for the circuit depicted in Fig. 12.84. Assume $\lambda &gt; 0$.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="단락 출력의 Gm 측정 회로" data-answer-subpart="main">
+    <svg id="p4-fig-p4-gm" viewBox="0 0 468 165" role="img" aria-label="NMOS 캐스코드의 Gm 측정 소신호 회로. 왼쪽에 아래쪽을 향한 제어 전류원 gm1 vin, 그 오른쪽에 rO1이 노드 X와 접지 사이에 병렬로 있어요. X에서 오른쪽으로 M2를 대신한 저항 1/gm2 병렬 rO2를 지나 맨 오른쪽 출력 노드로 가고, 출력 노드는 단락선으로 접지에 이어져 vout은 0이에요. 출력 단락점 왼쪽 도선에 왼쪽을 향한 iout 화살표가 있어요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <polygon class="fig-ink" points="130,80 146,100 130,120 114,100"/>
+        <path class="fig-ink" d="M130 88V111 M125 106L130 111L135 106"/>
+        <path class="fig-ink" d="M130 120V136 M120 136H140 M124 141H136 M128 146H132"/>
+        <path class="fig-ink" d="M130 80V50H270"/>
+        <path class="fig-ink" d="M210 50V62"/>
+        <path class="fig-ink" d="M210 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+        <path class="fig-ink" d="M210 130V136 M200 136H220 M204 141H216 M208 146H212"/>
+        <path class="fig-ink" d="M270 50h10l4 -8l8 16l8 -16l8 16l8 -16l8 16l4 -8h10"/>
+        <path class="fig-ink" d="M338 50H404V136 M394 136H414 M398 141H410 M402 146H406"/>
+        <path class="fig-accent" d="M378 44L370 50L378 56"/>
+      </g>
+      <circle class="fig-dot" data-node="x" data-node-color="blue" cx="210" cy="50" r="3.5"/>
+      <circle class="fig-dot" data-node="out" data-node-color="red" cx="404" cy="50" r="3.5"/>
+      <text class="fig-text fig-math" x="98" y="105" text-anchor="end" font-size="13">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="230" y="102" font-size="13">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+      <text class="fig-text fig-math" data-node="x" data-node-color="blue" x="204" y="26" text-anchor="end" font-size="13">X, v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="304" y="21" text-anchor="middle" font-size="13">1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan> ‖ r<tspan baseline-shift="sub" font-size="78%">O2</tspan></text>
+      <text class="fig-text fig-math" data-node="out" data-node-color="red" x="404" y="26" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan> = 0</text>
+      <text class="fig-text fig-math" x="372" y="78" text-anchor="middle" font-size="13">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="238" y="34" font-size="17">㉠</text>
+    </svg>
+    <figcaption class="circuit-state">$V_b$를 교류 접지하고 출력을 단락($v_{out}=0$)한 상태에서 위 소자 $M_2$의 소스 저항을 묶은 소신호 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>캐스코드의 전달 컨덕턴스 모델</h4>
+    <div data-answer-step="입출력 포트 분류와 입력 저항">
+      <p>입력 $v_{in}$이 $M_1$의 게이트로 들어가고 출력은 $M_2$의 드레인 유입 전류 $i_{out}$이므로, 그림 12.18(e)에 해당하는 전달 컨덕턴스 증폭기(transconductance amplifier)예요. 저주파에서는 게이트가 개방되어 입력 저항이 무한대예요.</p>
+      <p>$$R_{in}=\infty$$</p>
+    </div>
+    <div data-answer-step="단락 출력의 전달 컨덕턴스">
+      <p><span class="loc">㉠</span> 출력을 단락($v_{out}=0$)하고 $V_b$를 교류 접지로 두면, 내부 노드 $X$에서 $M_2$의 소스를 올려다본 저항 $R_{up}$과 $r_{O1}$이 병렬로 놓여요. $M_1$의 제어 전류 $g_{m1}v_{in}$ 중 $R_{up}$ 쪽으로 나뉘어 들어가는 몫이 그대로 드레인 유입 단락 전류 $i_{out,sc}$가 되며, $g_{m2}r_{O1}\gg1$이면 $R_{up}\ll r_{O1}$이라 거의 전부 전달돼요.</p>
+      <p>$$R_{up}=\frac{1}{g_{m2}}\parallel r_{O2}$$</p>
+      <p>$$G_m=\frac{i_{out,sc}}{v_{in}}=g_{m1}\frac{r_{O1}}{r_{O1}+R_{up}}\approx g_{m1}$$</p>
+    </div>
+    <div data-answer-step="입력 영점에서 출력저항">
+      <p>그림 12.84의 원 회로에서 게이트 입력을 영으로 두고($v_{in}=0$) $V_b$를 교류 접지한 뒤 $M_2$ 드레인을 개방해 들여다보면, $M_1$의 제어 전류가 $g_{m1}v_{in}=0$이 되어 $M_2$의 소스 아래에 축퇴 저항 $R_s^*=r_{O1}$이 남아요. $g_{m2}r_{O1}\gg1$, $g_{m2}r_{O2}\gg1$ 조건에서 캐스코드 출력저항 주항에는 위 소자의 $g_{m2}r_{O2}$가 곱해져요.</p>
+      <p>$$R_s^*=r_{O1}$$</p>
+      <p>$$R_{out}\approx g_{m2}r_{O2}r_{O1}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>몸체효과를 무시하고 $g_{m2}r_{O1}\gg1$, $g_{m2}r_{O2}\gg1$을 만족하는 저주파 소신호 모델이에요. (몸체효과를 고려하면 $R_{up}$과 $R_{out}$의 $g_{m2}$ 자리에 $g_{m2}+g_{mb2}$가 들어가요.)</p>
+      <p>$$R_{in}=\infty$$</p>
+      <p>$$G_m\approx g_{m1}$$</p>
+      <p>$$R_{out}\approx g_{m2}r_{O2}r_{O1}$$</p>
+      <figure class="figure">
+        <svg id="p4-svg2-fig-p4-norton" viewBox="0 0 468 165" role="img" aria-label="NMOS 캐스코드의 전달 컨덕턴스 증폭기 모델. 왼쪽 입력 단자 v in에서 R in이 접지로 내려가고 값은 무한대예요. 오른쪽에는 아래쪽을 향한 종속 전류원 G m v in이 왼쪽에, 출력 저항 R out이 그 오른쪽에 출력 노드와 접지 사이에 병렬로 있어요. 맨 오른쪽이 출력 단자이고, 그 왼쪽 도선에 왼쪽을 향한 i out 화살표가 있어요." font-family="Pretendard, sans-serif" font-weight="600">
           <g fill="none" stroke-width="2">
-            <path class="fig-ink" d="M30 50H80V62"/>
-            <path class="fig-ink" d="M80 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M80 130V136M70 136H90M74 141H86M78 146H82"/>
-            <polygon class="fig-ink" points="280,80 296,100 280,120 264,100"/>
-            <path class="fig-ink" d="M280 120V136M270 136H290M274 141H286M278 146H282"/>
-            <path class="fig-ink" d="M280 80V50H310"/>
-            <path class="fig-ink" d="M310 50h10l4 -8l8 16l8 -16l8 16l8 -16l8 16l4 -8h10"/>
-            <path class="fig-ink" d="M378 50H430"/>
+            <path class="fig-ink" d="M34 50H84V62"/>
+            <path class="fig-ink" d="M84 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+            <path class="fig-ink" d="M84 130V136 M74 136H94 M78 141H90 M82 146H86"/>
+            <polygon class="fig-ink" points="282,80 298,100 282,120 266,100"/>
+            <path class="fig-ink" d="M282 120V136 M272 136H292 M276 141H288 M280 146H284"/>
+            <path class="fig-ink" d="M282 88V111 M277 106L282 111L287 106"/>
+            <path class="fig-ink" d="M282 80V50H434"/>
+            <path class="fig-ink" d="M364 50V62"/>
+            <path class="fig-ink" d="M364 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+            <path class="fig-ink" d="M364 130V136 M354 136H374 M358 141H370 M362 146H366"/>
+            <path class="fig-accent" d="M408 44L400 50L408 56"/>
           </g>
-          <circle class="fig-dot" data-node-id="p10a-vin" data-node-color="blue" cx="30" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10a-vout" data-node-color="red" cx="430" cy="50" r="4"/>
-          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-            <text class="fig-text fig-math" data-node-id="p10a-vin" data-node-color="blue" x="30" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-            <text class="fig-text fig-math" x="96" y="102">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = ∞</text>
-            <text class="fig-text" x="280" y="97" text-anchor="middle" font-size="12">+</text>
-            <text class="fig-text" x="280" y="114" text-anchor="middle" font-size="12">−</text>
-            <text class="fig-text fig-math" x="344" y="30" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">out</tspan> ≈ 1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan></text>
-            <text class="fig-text fig-math" data-node-id="p10a-vout" data-node-color="red" x="430" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="256" y="105" text-anchor="end">A<tspan baseline-shift="sub" font-size="78%">0</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          </g>
+          <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="34" cy="50" r="3.5"/>
+          <circle class="fig-dot" data-node="out" data-node-color="red" cx="364" cy="50" r="3.5"/>
+          <circle class="fig-dot" data-node="out" data-node-color="red" cx="434" cy="50" r="3.5"/>
+          <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="34" y="28" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+          <text class="fig-text fig-math" x="104" y="102" font-size="13">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = ∞</text>
+          <text class="fig-text fig-math" x="384" y="102" font-size="13">R<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <text class="fig-text fig-math" x="404" y="24" text-anchor="middle" font-size="13">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <text class="fig-text fig-math" x="254" y="105" text-anchor="end" font-size="13">G<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
         </svg>
-        <figcaption>(a) 전압 증폭기. 입력은 개방이고 출력은 테브난 전압원과 직렬 저항이에요.</figcaption>
-      </figure></div><div data-answer-step="트랜스임피던스 증폭기 모델"><figure class="figure">
-        <svg viewBox="0 0 460 160" role="img" aria-label="(b)의 트랜스임피던스 증폭기 모델. 왼쪽 입력 단자에서 오른쪽을 향한 화살표의 전류 i in이 R in으로 흘러 접지로 가고 R in은 약 1/gm1이에요. 오른쪽에는 아래가 접지인 종속 전압원 R0 i in이 있고, 직렬 저항 R out을 지나 맨 오른쪽 출력 단자 v out으로 이어져요.">
-          <g fill="none" stroke-width="2">
-            <path class="fig-ink" d="M30 50H80V62"/>
-            <path class="fig-ink" d="M50 44L58 50L50 56"/>
-            <path class="fig-ink" d="M80 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M80 130V136M70 136H90M74 141H86M78 146H82"/>
-            <polygon class="fig-ink" points="280,80 296,100 280,120 264,100"/>
-            <path class="fig-ink" d="M280 120V136M270 136H290M274 141H286M278 146H282"/>
-            <path class="fig-ink" d="M280 80V50H310"/>
-            <path class="fig-ink" d="M310 50h10l4 -8l8 16l8 -16l8 16l8 -16l8 16l4 -8h10"/>
-            <path class="fig-ink" d="M378 50H430"/>
-          </g>
-          <circle class="fig-dot" data-node-id="p10b-in" data-node-color="blue" cx="30" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10b-vout" data-node-color="red" cx="430" cy="50" r="4"/>
-          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-            <text class="fig-text fig-math" x="54" y="32" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-            <text class="fig-text fig-math" x="96" y="102">R<tspan baseline-shift="sub" font-size="78%">in</tspan> ≈ 1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
-            <text class="fig-text" x="280" y="97" text-anchor="middle" font-size="12">+</text>
-            <text class="fig-text" x="280" y="114" text-anchor="middle" font-size="12">−</text>
-            <text class="fig-text fig-math" x="344" y="30" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">out</tspan> ≈ 1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan></text>
-            <text class="fig-text fig-math" data-node-id="p10b-vout" data-node-color="red" x="430" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="256" y="105" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">0</tspan>i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          </g>
-        </svg>
-        <figcaption>(b) 트랜스임피던스 증폭기. 소스에 입력 전류를 넣고 팔로워 출력 전압을 읽어요.</figcaption>
-      </figure></div><div data-answer-step="트랜스컨덕턴스 증폭기 모델"><figure class="figure">
-        <svg viewBox="0 0 460 160" role="img" aria-label="(c)의 트랜스컨덕턴스 증폭기 모델. 왼쪽 입력 단자 v in에서 R in이 접지로 내려가고 값은 무한대예요. 오른쪽에는 아래쪽을 향한 종속 전류원 Gm v in이 왼쪽에, 출력 저항 R out = rO가 그 오른쪽에 출력 노드와 접지 사이에 병렬로 있어요. 맨 오른쪽이 출력 단자이고, 그 왼쪽 도선에 왼쪽을 향한 i out 화살표가 있어요.">
-          <g fill="none" stroke-width="2">
-            <path class="fig-ink" d="M30 50H80V62"/>
-            <path class="fig-ink" d="M80 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M80 130V136M70 136H90M74 141H86M78 146H82"/>
-            <polygon class="fig-ink" points="280,80 296,100 280,120 264,100"/>
-            <path class="fig-ink" d="M280 120V136M270 136H290M274 141H286M278 146H282"/>
-            <path class="fig-ink" d="M280 88V111M275 106L280 111L285 106"/>
-            <path class="fig-ink" d="M280 80V50H430"/>
-            <path class="fig-ink" d="M360 50V62"/>
-            <path class="fig-ink" d="M360 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M360 130V136M350 136H370M354 141H366M358 146H362"/>
-            <path class="fig-ink" d="M402 44L394 50L402 56"/>
-          </g>
-          <circle class="fig-dot" data-node-id="p10c-vin" data-node-color="blue" cx="30" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10c-out" data-node-color="red" cx="360" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10c-out" data-node-color="red" cx="430" cy="50" r="4"/>
-          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-            <text class="fig-text fig-math" data-node-id="p10c-vin" data-node-color="blue" x="30" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-            <text class="fig-text fig-math" x="96" y="102">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = ∞</text>
-            <text class="fig-text fig-math" x="376" y="102">R<tspan baseline-shift="sub" font-size="78%">out</tspan> = r<tspan baseline-shift="sub" font-size="78%">O</tspan></text>
-            <text class="fig-text fig-math" x="398" y="32" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="256" y="105" text-anchor="end">G<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          </g>
-        </svg>
-        <figcaption>(c) 트랜스컨덕턴스 증폭기. 모델의 출력 전류 기준은 드레인으로 들어가는 방향이에요.</figcaption>
-      </figure></div><div data-answer-step="전류 증폭기 모델"><figure class="figure">
-        <svg viewBox="0 0 460 160" role="img" aria-label="(d)의 전류 증폭기 모델. 왼쪽 입력 단자에서 오른쪽을 향한 화살표의 전류 i in이 R in으로 흘러 접지로 가고 R in은 약 1/gm1이에요. 오른쪽에는 위쪽을 향한 종속 전류원 AI i in이 왼쪽에, R out = 무한대가 그 오른쪽에 출력 노드와 접지 사이에 병렬로 있어요. 맨 오른쪽이 출력 단자이고, 그 왼쪽 도선에 오른쪽을 향한 i out 화살표가 있어요.">
-          <g fill="none" stroke-width="2">
-            <path class="fig-ink" d="M30 50H80V62"/>
-            <path class="fig-ink" d="M50 44L58 50L50 56"/>
-            <path class="fig-ink" d="M80 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M80 130V136M70 136H90M74 141H86M78 146H82"/>
-            <polygon class="fig-ink" points="280,80 296,100 280,120 264,100"/>
-            <path class="fig-ink" d="M280 120V136M270 136H290M274 141H286M278 146H282"/>
-            <path class="fig-ink" d="M280 112V89M275 94L280 89L285 94"/>
-            <path class="fig-ink" d="M280 80V50H430"/>
-            <path class="fig-ink" d="M360 50V62"/>
-            <path class="fig-ink" d="M360 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M360 130V136M350 136H370M354 141H366M358 146H362"/>
-            <path class="fig-ink" d="M394 44L402 50L394 56"/>
-          </g>
-          <circle class="fig-dot" data-node-id="p10d-in" data-node-color="blue" cx="30" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10d-out" data-node-color="red" cx="360" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p10d-out" data-node-color="red" cx="430" cy="50" r="4"/>
-          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-            <text class="fig-text fig-math" x="54" y="32" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-            <text class="fig-text fig-math" x="96" y="102">R<tspan baseline-shift="sub" font-size="78%">in</tspan> ≈ 1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
-            <text class="fig-text fig-math" x="376" y="102">R<tspan baseline-shift="sub" font-size="78%">out</tspan> = ∞</text>
-            <text class="fig-text fig-math" x="398" y="32" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="256" y="105" text-anchor="end">A<tspan baseline-shift="sub" font-size="78%">I</tspan>i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          </g>
-        </svg>
-        <figcaption>(d) 전류 증폭기. 모델에서 출력 전류는 드레인 밖으로 나가는 방향이에요.</figcaption>
-      </figure></div><div data-answer-final=""><p>전압 출력은 종속 전압원과 직렬 출력저항, 전류 출력은 종속 전류원과 병렬 출력저항으로 그려요. 표의 전류 기준은 아래 모델의 화살표를 따라요.</p><table><thead><tr><th>회로</th><th>입력저항</th><th>이득</th><th>출력저항</th></tr></thead><tbody><tr><th>(a) 전압</th><td>$\infty$</td><td>$-g_{m1}R_D$</td><td>$1/g_{m2}$</td></tr><tr><th>(b) 트랜스임피던스</th><td>$1/g_{m1}$</td><td>$+R_D$</td><td>$1/g_{m2}$</td></tr><tr><th>(c) 트랜스컨덕턴스</th><td>$\infty$</td><td>$+g_{m1}$</td><td>$r_O$</td></tr><tr><th>(d) 전류</th><td>$\simeq1/g_{m1}$</td><td>$+1$ (유출 기준)</td><td>$\infty$</td></tr></tbody></table></div></div>
+        <figcaption>캐스코드의 전달 컨덕턴스 증폭기(노턴) 모델. 출력 전류 $i_{out}$은 드레인으로 들어가는 방향이에요.</figcaption>
+      </figure>
+    </div>
+    <p><a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s4-examples">정리노트: 네 형태를 트랜지스터로 만들면</a>에서 네 가지 증폭기 모델의 입출력 포트 구성을 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">전압 출력의 이득은 출력을 열고, 전류 출력의 이득은 출력을 단락하고 구해요.</p><p>공통 게이트의 전류 이득에는 출력 전류의 기준 방향을 함께 적어요.</p></div>
-</article><article class="topic" id="p11"><h3>P11. NMOS 캐스코드의 증폭기 모델</h3><p class="panel-meta">P12.16 · 장말문제 12.16 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p11"><div class="layer formal" data-source-problem="p11"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$\lambda &gt; 0$</li><li>증폭기 모델: 본문 Fig 12.18처럼 입력 저항 $R_{in}$, 출력 저항 $R_{out}$, 종속 전원 이득($A_0$, $R_0$, $G_m$, $A_I$ 중 해당하는 것)으로 나타낸 모델</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>Fig 12.84 회로의 증폭기 모델</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/e218fdfac8763885-fig12-84.png" alt="그림 P12.16"></figure></div><details class="original" data-original-problem="p11"><summary>원문 보기</summary><p>Determine the amplifier model for the circuit depicted in Fig. 12.84. Assume $\lambda &gt; 0$.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 460 160" role="img" aria-label="NMOS 캐스코드의 Gm 측정 소신호 회로. 왼쪽에 아래쪽을 향한 제어 전류원 gm1 vin, 그 오른쪽에 rO1이 노드 X와 접지 사이에 병렬로 있어요. X에서 오른쪽으로 M2를 대신한 저항 1/gm2 병렬 rO2를 지나 맨 오른쪽 출력 노드로 가고, 출력 노드는 단락선으로 접지에 이어져 vout은 0이에요. 출력 노드 왼쪽 도선에 왼쪽을 향한 i out 화살표가 있어요.">
-        <g fill="none" stroke-width="2">
-          <polygon class="fig-ink" points="130,80 146,100 130,120 114,100"/>
-          <path class="fig-ink" d="M130 88V111M125 106L130 111L135 106"/>
-          <path class="fig-ink" d="M130 120V136M120 136H140M124 141H136M128 146H132"/>
-          <path class="fig-ink" d="M130 80V50H270"/>
-          <path class="fig-ink" d="M210 50V62"/>
-          <path class="fig-ink" d="M210 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-          <path class="fig-ink" d="M210 130V136M200 136H220M204 141H216M208 146H212"/>
-          <path class="fig-ink" d="M270 50h10l4 -8l8 16l8 -16l8 16l8 -16l8 16l4 -8h10"/>
-          <path class="fig-ink" d="M338 50H400V136M390 136H410M394 141H406M398 146H402"/>
-          <path class="fig-ink" d="M378 44L370 50L378 56"/>
-        </g>
-        <circle class="fig-dot" data-node-id="p11-x" data-node-color="blue" cx="210" cy="50" r="4"/>
-        <circle class="fig-dot" data-node-id="p11-out" data-node-color="red" cx="400" cy="50" r="4"/>
-        <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-          <text class="fig-text fig-math" x="106" y="105" text-anchor="end">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <text class="fig-text fig-math" x="226" y="102">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p11-x" data-node-color="blue" x="204" y="36" text-anchor="end">X, v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-          <text class="fig-text fig-math" x="304" y="28" text-anchor="middle">1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan> ‖ r<tspan baseline-shift="sub" font-size="78%">O2</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p11-out" data-node-color="red" x="400" y="34" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan> = 0</text>
-          <text class="fig-text fig-math" x="370" y="76" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-        </g>
-      <text class="fig-loc" x="236" y="40" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text></svg><figcaption class="circuit-state">출력 단락 상태. 아래 소자의 전류는 내부 노드에서 $r_{O1}$과 위 소자 방향으로 나뉘어요.</figcaption></figure>
-<div data-subpart="main"><h4>캐스코드의 트랜스컨덕턴스 모델</h4><div data-answer-step="단락 출력의 전류 분배"><p><span class="loc">㉠</span> 출력 단락에서 $M_2$ 소스가 보는 $R_{up}$과 $r_{O1}$이 병렬이에요. $M_1$의 제어 전류 중 위 가지가 공급하는 몫이 드레인으로 들어가는 출력 전류예요.</p>$$R_{up}=(1/g_{m2})\parallel r_{O2}$$
-$$G_m=i_{out,sc}/v_{in}=g_{m1}r_{O1}/(r_{O1}+R_{up})$$
-</div><div data-answer-step="입력 영점에서 출력저항"><p>게이트 입력을 영으로 두면 <span class="loc">㉠</span> 위쪽 $M_2$의 소스 아래에 $r_{O1}$이 남아요. $g_{m2}r_{O1}\gg1$, $g_{m2}r_{O2}\gg1$일 때 캐스코드 주항에는 위 소자의 $g_{m2}r_{O2}$가 곱해져요.</p></div><div data-answer-final=""><p>몸체 효과를 무시한 저주파 모델이에요. 게이트는 개방이고, 출력에는 제어 전류원과 유한한 출력저항을 병렬로 둬요.</p>$$R_{in}=\infty$$
-$$G_m\simeq g_{m1}$$
-$$R_{out}\simeq g_{m2}r_{O2}r_{O1}$$
-<figure class="figure">
-        <svg viewBox="0 0 460 160" role="img" aria-label="NMOS 캐스코드의 트랜스컨덕턴스 증폭기 모델. 왼쪽 입력 단자 v in에서 R in이 접지로 내려가고 값은 무한대예요. 오른쪽에는 아래쪽을 향한 종속 전류원 Gm v in이 왼쪽에, 출력 저항 R out이 그 오른쪽에 출력 노드와 접지 사이에 병렬로 있어요. 맨 오른쪽이 출력 단자이고, 그 왼쪽 도선에 왼쪽을 향한 i out 화살표가 있어요.">
-          <g fill="none" stroke-width="2">
-            <path class="fig-ink" d="M30 50H80V62"/>
-            <path class="fig-ink" d="M80 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M80 130V136M70 136H90M74 141H86M78 146H82"/>
-            <polygon class="fig-ink" points="280,80 296,100 280,120 264,100"/>
-            <path class="fig-ink" d="M280 120V136M270 136H290M274 141H286M278 146H282"/>
-            <path class="fig-ink" d="M280 88V111M275 106L280 111L285 106"/>
-            <path class="fig-ink" d="M280 80V50H430"/>
-            <path class="fig-ink" d="M360 50V62"/>
-            <path class="fig-ink" d="M360 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-            <path class="fig-ink" d="M360 130V136M350 136H370M354 141H366M358 146H362"/>
-            <path class="fig-ink" d="M402 44L394 50L402 56"/>
-          </g>
-          <circle class="fig-dot" data-node-id="p11m-vin" data-node-color="blue" cx="30" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p11m-out" data-node-color="red" cx="360" cy="50" r="4"/>
-          <circle class="fig-dot" data-node-id="p11m-out" data-node-color="red" cx="430" cy="50" r="4"/>
-          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-            <text class="fig-text fig-math" data-node-id="p11m-vin" data-node-color="blue" x="30" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-            <text class="fig-text fig-math" x="96" y="102">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = ∞</text>
-            <text class="fig-text fig-math" x="376" y="102">R<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="398" y="32" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-            <text class="fig-text fig-math" x="256" y="105" text-anchor="end">G<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          </g>
-        </svg>
-        <figcaption>캐스코드의 노턴 모델. 포트 전류는 드레인으로 들어가는 방향이에요.</figcaption>
-      </figure></div></div>
+<div class="sum" hidden="">
+  <p class="sum-lead">NMOS 캐스코드는 게이트 전압 입력과 드레인 전류 출력을 갖는 전달 컨덕턴스 증폭기($R_{in}=\infty$)예요.</p>
+  <p>단락 출력에서는 $M_2$ 소스 저항 $R_{up}\ll r_{O1}$ 덕분에 $G_m\approx g_{m1}$이 거의 전부 전달돼요.</p>
+  <p>입력을 영으로 두면 $M_2$가 $r_{O1}$을 축퇴로 키워 출력저항이 $R_{out}\approx g_{m2}r_{O2}r_{O1}$이 돼요.</p>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">단락 출력에서는 위 소자의 낮은 소스 저항 때문에 입력 소자의 전류가 거의 전부 전달돼요.</p><p>입력을 영으로 두면 같은 위 소자가 아래쪽 출력저항을 크게 키워요.</p></div>
-</article><article class="topic" id="p12"><h3>P12. 전류 이득이 1인 공통 게이트 전류 증폭기의 장점</h3><p class="panel-meta">E12.09 · 예제 12.9 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p12"><div class="layer formal" data-source-problem="p12"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>이 토폴로지의 전류 이득 $A_I = 1$ (입력 전류가 그대로 출력으로 흐름)</li><li>그림에 인쇄된 입출력 임피던스: $R_{in} = 1/g_{m1}$, $R_{out} = \infty$</li><li>소자 값은 주어지지 않음 (답은 정성적 설명)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>전류 이득이 1인데도 이 회로(전선 한 조각 대신 CG 단)를 쓰는 장점</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/19705a27b8a852ec-fig12-19-d.png" alt="그림 E12.09"></figure></div><details class="original" data-original-problem="p12"><summary>원문 보기</summary><p>전류 이득이 1인 그림 12.19(d)의 토폴로지는 한 조각의 전선보다 조금도 좋아 보이지 않는다. 이 회로의 장점은 무엇인가?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg viewBox="0 0 480 170" role="img" aria-label="두 회로를 나란히 그린 그림. 왼쪽 (a)는 위쪽을 향한 전류원 i in, 커패시터 Cp, 저항 RD가 같은 위쪽 도선에 왼쪽부터 매달려 각각 접지로 가고, 도선의 맨 오른쪽 끝이 출력 vout이에요. 오른쪽 (b)는 위쪽을 향한 전류원 i in과 커패시터 Cp가 소스 노드 vs에 매달리고, 맨 오른쪽에 M1을 소스에서 본 저항 1/gm1이 접지로 내려가며 그 위 도선에 아래쪽을 향한 i d 화살표가 있어요.">
-        <g fill="none" stroke-width="2">
-          <circle class="fig-accent" cx="40" cy="95" r="14"/>
-          <circle class="fig-accent" cx="280" cy="95" r="14"/>
-          <path class="fig-ink" d="M40 50V81"/>
-          <path class="fig-ink" d="M40 109V146M30 146H50M34 151H46M38 156H42"/>
-          <path class="fig-ink" d="M40 104V86M35 91L40 86L45 91"/>
-          <path class="fig-ink" d="M100 50V93M100 103V146M90 146H110M94 151H106M98 156H102"/>
-          <path class="fig-ink" d="M88 93H112M88 103H112"/>
-          <path class="fig-ink" d="M40 50H190"/>
-          <path class="fig-ink" d="M155 50V62"/>
-          <path class="fig-ink" d="M155 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-          <path class="fig-ink" d="M155 130V146M145 146H165M149 151H161M153 156H157"/>
-          <path class="fig-ink" d="M280 50V81"/>
-          <path class="fig-ink" d="M280 109V146M270 146H290M274 151H286M278 156H282"/>
-          <path class="fig-ink" d="M280 104V86M275 91L280 86L285 91"/>
-          <path class="fig-ink" d="M340 50V93M340 103V146M330 146H350M334 151H346M338 156H342"/>
-          <path class="fig-ink" d="M328 93H352M328 103H352"/>
-          <path class="fig-ink" d="M280 50H400V74"/>
-          <path class="fig-ink" d="M400 74v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
-          <path class="fig-ink" d="M400 142V146M390 146H410M394 151H406M398 156H402"/>
-          <path class="fig-ink" d="M394 56L400 64L406 56"/>
+</article><article class="topic" id="p5"><h3>P5. 전류 이득이 1인 공통 게이트 전류 증폭기의 극점 이동 이점</h3><p class="panel-meta">E12.09 · 예제 12.9 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>이 토폴로지의 전류 이득 $A_I = 1$ (입력 전류가 그대로 출력으로 흐름)</li><li>그림에 인쇄된 입출력 임피던스: $R_{in} = 1/g_{m1}$, $R_{out} = \infty$</li><li>소자 값은 주어지지 않음 (답은 정성적 설명)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>전류 이득이 1인데도 이 회로(전선 한 조각 대신 CG 단)를 쓰는 장점</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/19705a27b8a852ec-fig12-19-d.png" alt="그림 E12.09"></figure></div><details class="original" data-original-problem="p5"><summary>원문 보기</summary><p>전류 이득이 1인 그림 12.19(d)의 토폴로지는 한 조각의 전선보다 조금도 좋아 보이지 않는다. 이 회로의 장점은 무엇인가?</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="기생 커패시턴스 결합 비교 회로" data-answer-subpart="main">
+    <svg id="p5-fig-p5-cg-buffer" viewBox="0 0 480 225" role="img" aria-label="두 회로를 나란히 그린 그림. 왼쪽 (a)는 위쪽을 향한 전류원 i in, 커패시터 C p, 저항 R D가 같은 위쪽 도선에 왼쪽부터 매달려 각각 접지로 가고, 오른쪽 끝이 출력 v out이에요. 오른쪽 (b)는 i in과 C p가 공통 게이트 트랜지스터 M1의 소스 노드 v s에 연결되고, M1의 게이트는 교류 접지 V b(0)에, 드레인은 V DD(0)로 이어진 R D와 오른쪽 출력 단자 v out에 연결돼요. 소스 쪽을 들여다보는 화살표에 입력저항 1/g m1이 표시돼 있어요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        
+        <path class="fig-ink" d="M50 76V123 M50 149V198 M40 198H60 M44 203H56 M48 208H52"/>
+        <circle class="fig-accent" cx="50" cy="136" r="13"/>
+        <path class="fig-ink" d="M50 144V128 M45 133L50 128L55 133"/>
+        <path class="fig-ink" d="M102 76V131 M90 131H114 M90 141H114 M102 141V198 M92 198H112 M96 203H108 M100 208H104"/>
+        <path class="fig-ink" d="M162 76V106l6 5 -12 9 12 9 -12 9 12 9 -12 9 6 5V198 M152 198H172 M156 203H168 M160 208H164"/>
+        <path class="fig-ink" d="M50 76H208"/>
+        
+        <path class="fig-ink" d="M264 134V149 M264 175V198 M254 198H274 M258 203H270 M262 208H266"/>
+        <circle class="fig-accent" cx="264" cy="162" r="13"/>
+        <path class="fig-ink" d="M264 170V154 M259 159L264 154L269 159"/>
+        <path class="fig-ink" d="M314 134V157 M302 157H326 M302 167H326 M314 167V198 M304 198H324 M308 203H320 M312 208H316"/>
+        <path class="fig-ink" d="M264 134H386V118"/>
+        <g transform="translate(386 106)">
+          <path class="fig-ink" d="M20 -13v26 M15 -15v30 M15 -12H0 M15 12H0 M9 8L3 12L9 16"/>
         </g>
-        <circle class="fig-dot" data-node-id="p12a-vout" data-node-color="red" cx="100" cy="50" r="4"/>
-        <circle class="fig-dot" data-node-id="p12a-vout" data-node-color="red" cx="155" cy="50" r="4"/>
-        <circle class="fig-dot" data-node-id="p12a-vout" data-node-color="red" cx="190" cy="50" r="4"/>
-        <circle class="fig-dot" data-node-id="p12b-vs" data-node-color="blue" cx="340" cy="50" r="4"/>
-        <g font-family="Pretendard, sans-serif" font-weight="600" font-size="14">
-          <text class="fig-text" x="10" y="22">(a)</text>
-          <text class="fig-text" x="250" y="22">(b)</text>
-          <text class="fig-text fig-math" x="20" y="100" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <text class="fig-text fig-math" x="116" y="102">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
-          <text class="fig-text fig-math" x="169" y="102">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p12a-vout" data-node-color="red" x="190" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-          <text class="fig-text fig-math" x="260" y="100" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-          <text class="fig-text fig-math" x="356" y="102">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
-          <text class="fig-text fig-math" data-node-id="p12b-vs" data-node-color="blue" x="340" y="32" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">s</tspan></text>
-          <text class="fig-text fig-math" x="412" y="66">i<tspan baseline-shift="sub" font-size="78%">d</tspan></text>
-          <text class="fig-text fig-math" x="414" y="114">1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
-        </g>
-      <text class="fig-loc" x="143" y="42" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉠</text><text class="fig-loc" x="370" y="41" font-family="Pretendard, sans-serif" font-weight="600" font-size="17">㉡</text></svg><figcaption class="circuit-state">(a) 저항에 직접 연결한 입력 노드와 (b) 공통 게이트 단으로 분리한 입력 노드예요.</figcaption></figure>
-<div data-subpart="main"><h4>입력 기생 커패시턴스가 보는 저항</h4><div data-answer-step="직접 연결"><p><span class="loc">㉠</span> 입력 기생 커패시턴스 $C_p$가 부하 $R_D$와 같은 노드에 걸려요.</p>$$\omega_{p,a}=1/(R_DC_p)$$
-</div><div data-answer-step="공통 게이트 단으로 분리"><p><span class="loc">㉡</span> 게이트를 AC 접지로 두면 $C_p$가 보는 소스 입력 저항은 $1/g_{m1}$예요. $\lambda=0$이고 몸체 효과와 다른 기생 커패시턴스를 무시한 모델이에요.</p>$$\omega_{p,b}=g_{m1}/C_p$$
-</div><div data-answer-final=""><p>저주파에서는 같은 전류가 부하로 전달돼요. $1/g_{m1}\ll R_D$이면 입력 극점이 올라가므로 큰 $C_p$를 가진 전류원도 더 높은 주파수까지 부하를 구동할 수 있어요.</p>$$\omega_{p,b}/\omega_{p,a}=g_{m1}R_D$$
-</div></div>
+        <path class="fig-ink" d="M406 106H420"/>
+        <path class="fig-ink" d="M386 94V76H448"/>
+        <path class="fig-ink" d="M386 76V68l-6 -4 12 -7 -12 -7 12 -7 -12 -7 12 -7 -6 -4V18 M376 18H396"/>
+        <path class="fig-accent" d="M364 166V148H386 M380 144L386 148L380 152"/>
+      </g>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="102" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="162" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="a-out" data-node-color="red" cx="208" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="b-vs" data-node-color="blue" cx="314" cy="134" r="3.5"/>
+      <circle class="fig-dot" data-node="b-out" data-node-color="red" cx="386" cy="76" r="3.5"/>
+      <circle class="fig-dot" data-node="b-out" data-node-color="red" cx="448" cy="76" r="3.5"/>
+      <text class="fig-text" x="16" y="24" font-size="13">(a)</text>
+      <text class="fig-text" x="236" y="24" font-size="13">(b)</text>
+      <text class="fig-text fig-math" x="26" y="140" text-anchor="end" font-size="13">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="124" y="140" font-size="13">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <text class="fig-text fig-math" x="180" y="140" font-size="13">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <text class="fig-text fig-math" data-node="a-out" data-node-color="red" x="208" y="54" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="240" y="166" text-anchor="end" font-size="13">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="336" y="166" font-size="13">C<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <text class="fig-text fig-math" data-node="b-vs" data-node-color="blue" x="314" y="114" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">s</tspan></text>
+      <text class="fig-text fig-math" x="372" y="106" text-anchor="end" font-size="13">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="370" y="50" text-anchor="end" font-size="13">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <text class="fig-text fig-math" x="406" y="22" font-size="13">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted" font-size="12"> (0)</tspan></text>
+      <text class="fig-text fig-math" x="434" y="110" font-size="13">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted" font-size="12"> (0)</tspan></text>
+      <text class="fig-text fig-math" data-node="b-out" data-node-color="red" x="448" y="54" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="380" y="194" text-anchor="middle" font-size="13">1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
+      <text class="fig-loc" x="132" y="60" font-size="17">㉠</text>
+      <text class="fig-loc" x="404" y="160" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">(a) 부하 저항 $R_D$에 전류원을 직접 연결한 회로와 (b) 바이어스 $V_{DD}$·$V_b$를 AC 접지(0)하고 바이어스 전류원을 개방한 공통 게이트 버퍼 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>입력 기생 커패시턴스가 보는 저항과 극점 이동</h4>
+    <div data-answer-step="직접 연결 시 입력 극점">
+      <p><span class="loc">㉠</span> 큰 기생 커패시턴스 $C_p$를 가진 입력 전류원 $i_{in}$을 부하 저항 $R_D$에 직접 연결하면 $C_p$와 $R_D$가 같은 출력 노드 $v_{out}$에 병렬로 걸려요. 고주파에서는 $i_{in}$이 $R_D$로 전달되지 못하고 $C_p$를 통해 빠지므로 대역폭이 $R_D$에 의해 낮게 제한돼요.</p>
+      <p>$$\omega_{p,a}=\frac{1}{R_DC_p}$$</p>
+    </div>
+    <div data-answer-step="공통 게이트 단으로 분리한 입력 극점">
+      <p><span class="loc">㉡</span> 그림 12.19(d)처럼 공통 게이트 단 $M_1$을 사이에 두면, 저주파에서는 $A_I=1$이라 입력 전류가 그대로 $R_D$로 넘어가면서도 $C_p$가 걸린 소스 노드 $v_s$가 출력 $v_{out}$과 분리돼요. $\lambda=0$($R_{out}=\infty$)이고 몸체효과와 $M_1$ 내부 기생 커패시턴스를 무시하면 $C_p$가 보는 입력 저항이 $R_{in}=1/g_{m1}$로 작아져 입력 극점이 높아져요.</p>
+      <p>$$\omega_{p,b}=\frac{g_{m1}}{C_p}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>공통 게이트 단은 $A_I=1$인 전선 한 조각과 달리 <strong>낮은 입력 임피던스($R_{in}=1/g_{m1}$)와 높은 출력 임피던스($R_{out}=\infty$)로 입출력 노드를 분리하는 전류 버퍼(current buffer)</strong>예요. $1/g_{m1}\ll R_D$($g_{m1}R_D\gg1$)이면 입력 극점이 $g_{m1}R_D$배 높은 주파수로 옮겨져 큰 $C_p$를 가진 전류원도 고주파에서 전류 손실 없이 부하를 구동할 수 있으며, 동작 범위 안에서 입출력 직류 전압도 독립적으로 잡을 수 있어요.</p>
+      <p>$$\frac{\omega_{p,b}}{\omega_{p,a}}=g_{m1}R_D$$</p>
+    </div>
+    <p><a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1111_Sense_and_Return.html#s4-examples">정리노트: 네 형태를 트랜지스터로 만들면</a>에서 공통 게이트 단의 낮은 입력 임피던스($1/g_{m1}$)와 높은 출력 임피던스 특성을 함께 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">공통 게이트 단의 장점은 입력 커패시턴스가 보는 저항을 작게 만드는 데 있어요.</p><p>입력 극점이 대역폭을 제한할 때 이 효과가 드러나요.</p></div>
-</article><article class="topic" id="p13"><h3>P13. 차동 입력 귀환 증폭기 여섯 개의 감지·반송 방식</h3><p class="panel-meta">P12.18 · 장말문제 12.18 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p13"><div class="layer formal" data-source-problem="p13"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(f) 각 증폭기의 감지 방식과 반송 방식</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/77804bf74233a04a-fig12-85.png" alt="그림 P12.18"></figure></div><details class="original" data-original-problem="p13"><summary>원문 보기</summary><p>Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.85.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p13-fig-circuit-return-diff" viewBox="0 0 330 188" role="img" aria-label="두 게이트에 v in과 v F를 걸어요. 소스가 만나는 v P 아래에 꼬리 전류원이 있고, 드레인 전류 두 개를 따로 읽어요.">
-        <path class="fig-ink" d="M33 73H76 M96 61V25 M96 85V112H217V85 M217 61V25 M237 73H282 M155 112V132 M155 156V172"/>
-        <g data-symbol="part">
-          <g transform="translate(96 73)">
-            <path class="fig-ink" d="M-20 -13v26 M-15 -15v30 M-15 -12H0 M-15 12H0 M-9 8L-3 12L-9 16"/>
-          </g>
-        </g>
-        <g data-symbol="part">
-          <g transform="translate(217 73)">
-            <path class="fig-ink" d="M20 -13v26 M15 -15v30 M15 -12H0 M15 12H0 M9 8L3 12L9 16"/>
-          </g>
-        </g>
-        <g data-symbol="part">
-          <circle class="fig-ink" cx="155" cy="144" r="12"/>
-          <path class="fig-ink" d="M155 137v14"/>
-          <g data-symbol="part">
-            <path class="fig-ink" d="M155 151l-4 -6m4 6l4 -6"/>
-          </g>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M146 172h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <circle class="fig-dot" cx="30" cy="73" r="3" data-node-color="blue" data-node-id="p13-in"/>
-        <circle class="fig-dot" cx="285" cy="73" r="3" data-node-color="red" data-node-id="p13-F"/>
-        <circle class="fig-dot" data-node-color="blue" cx="155" cy="112" r="3.2" data-node-id="p13-P"/>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M96 47l-4 -6m4 6l4 -6"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M217 47l-4 -6m4 6l4 -6"/>
-        </g>
-        <text class="fig-text fig-math" x="67" y="29" text-anchor="middle" font-size="14">I<tspan baseline-shift="sub" font-size="78%">out1</tspan></text>
-        <text class="fig-text fig-math" x="244" y="29" text-anchor="middle" font-size="14">I<tspan baseline-shift="sub" font-size="78%">out2</tspan></text>
-        <text class="fig-text fig-math" x="31" y="56" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p13-in">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-        <text class="fig-text fig-math" x="286" y="56" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p13-F">v<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-        <text class="fig-text fig-math" x="75" y="101" text-anchor="middle" font-size="12">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="239" y="101" text-anchor="middle" font-size="12">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="177" y="143" text-anchor="middle" font-size="14">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
-        <text class="fig-text fig-math" x="154" y="92" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p13-P">v<tspan baseline-shift="sub" font-size="78%">P</tspan></text>
-        <text class="fig-text fig-loc" x="46" y="99" text-anchor="middle" font-size="17">㉠</text>
-        <text class="fig-text fig-loc" x="269" y="99" text-anchor="middle" font-size="17">㉡</text>
-
-      </svg><figcaption class="circuit-state">각 회로에 공통인 입력 반송 부분이에요.</figcaption></figure>
-<div data-subpart="main"><h4>입력 반송과 출력 감지</h4><div data-answer-step="반송 포트"><p><span class="loc">㉠</span> 입력이 $M_1$ 게이트, <span class="loc">㉡</span> 귀환이 $M_2$ 게이트에 걸려 차동쌍이 두 전압을 빼요.</p>$$v_{G1}-v_{G2}=v_{in}-v_F$$
-</div><div data-answer-step="출력 감지"><p>(b)·(c)는 연결은 같고 출력의 정의가 달라요. (b)는 출력 노드 전압을 게이트로 보내고, (c)는 지정된 출력 전류가 지나는 $R_1$의 전압을 게이트로 보내요.</p></div><div data-answer-final=""><p>모두 입력 전압과 귀환 전압의 차를 사용하므로 반송은 전압 직렬 반송이에요. 출력 감지는 다음과 같아요.</p><table><thead><tr><th>회로</th><th>감지</th><th>귀환 전압 $v_F$</th></tr></thead><tbody><tr><th>(a)·(b)·(f)</th><td>전압 · 병렬</td><td>$v_{out}$</td></tr><tr><th>(e)</th><td>전압 · 병렬</td><td>$[R_2/(R_1+R_2)]v_{out}$</td></tr><tr><th>(c)·(d)</th><td>전류 · 직렬</td><td>$I_{out}R_1$</td></tr></tbody></table></div></div>
+<div class="sum" hidden="">
+  <p class="sum-lead">공통 게이트 단은 $A_I=1$인 전선과 달리 낮은 $R_{in}=1/g_{m1}$과 높은 $R_{out}=\infty$로 입출력을 분리하는 전류 버퍼예요.</p>
+  <p>부하 $R_D$에 직접 연결하면 입력 극점이 $\omega_{p,a}=1/(R_DC_p)$에 묶이지만, CG 단을 쓰면 $\omega_{p,b}=g_{m1}/C_p$로 $g_{m1}R_D$배 높아져요.</p>
+  <p>큰 기생 커패시턴스 $C_p$를 가진 전류원도 고주파에서 전류가 $C_p$로 새지 않고 부하를 구동할 수 있어요.</p>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">반송은 입력에서 무엇을 빼는지 보고, 감지는 지정된 출력량에서 귀환 전압까지의 경로를 따라가요.</p><p>같은 저항이라도 회로가 지정한 출력이 단자 전압인지 가지 전류인지에 따라 감지 방식이 달라져요.</p></div>
-</article><article class="topic" id="p14"><h3>P14. 공통 게이트 입력 귀환 증폭기 네 개의 감지·반송 방식</h3><p class="panel-meta">P12.19 · 장말문제 12.19 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1111_Sense_and_Return-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p14"><div class="layer formal" data-source-problem="p14"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(a)–(d) 각 증폭기의 감지 방식과 반송 방식</li></ul></div><figure><img src=".assets/figures_문제설명_1111_Sense_and_Return/2eab9383a45bbf2f-fig12-86.png" alt="그림 P12.19"></figure></div><details class="original" data-original-problem="p14"><summary>원문 보기</summary><p>Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.86.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p14-fig-circuit-return-mos" viewBox="0 0 330 159" role="img" aria-label="단일 MOS에서 소스에 v in, 게이트에 v F를 걸어요. 드레인 소신호 전류의 기준 방향은 아래쪽이에요.">
-        <path class="fig-ink" d="M145 49V85 M145 109V136H76 M165 97H228"/>
-        <g data-symbol="part">
-          <g transform="translate(145 97)">
-            <path class="fig-ink" d="M20 -13v26 M15 -15v30 M15 -12H0 M15 12H0 M9 8L3 12L9 16"/>
-          </g>
-        </g>
-        <circle class="fig-dot" cx="73" cy="136" r="3" data-node-color="blue" data-node-id="p14-in"/>
-        <circle class="fig-dot" cx="231" cy="97" r="3" data-node-color="red" data-node-id="p14-F"/>
-        <g data-symbol="part">
-          <path class="fig-accent" d="M145 63l-4 -6m4 6l4 -6"/>
-        </g>
-        <text class="fig-text fig-math" x="71" y="154" text-anchor="end" font-size="14" data-node-color="blue" data-node-id="p14-in">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-        <text class="fig-text fig-math" x="258" y="96" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p14-F">v<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-        <text class="fig-text fig-math" x="172" y="60" text-anchor="middle" font-size="14">i<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
-        <text class="fig-text fig-math" x="167" y="125" text-anchor="middle" font-size="14">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-loc" x="110" y="116" text-anchor="middle" font-size="17">㉠</text>
-        <text class="fig-text fig-loc" x="204" y="79" text-anchor="middle" font-size="17">㉡</text>
-      </svg><figcaption class="circuit-state">각 회로에 공통인 입력 반송 부분이에요.</figcaption></figure>
-<div data-subpart="main"><h4>입력 반송과 출력 감지</h4><div data-answer-step="반송 포트"><p><span class="loc">㉠</span> 입력이 $M_1$ 소스, <span class="loc">㉡</span> 귀환이 같은 트랜지스터의 게이트에 걸려 두 전압의 차가 드레인 전류를 정해요.</p>$$v_{GS1}=v_F-v_{in}$$
-</div><div data-answer-step="출력 감지"><p>(b)·(c)는 연결은 같고 출력의 정의가 달라요. (b)는 출력 노드 전압을 게이트로 보내고, (c)는 지정된 출력 전류가 지나는 $R_1$의 전압을 게이트로 보내요.</p></div><div data-answer-final=""><p>모두 입력 전압과 귀환 전압의 차를 사용하므로 반송은 전압 직렬 반송이에요. 출력 감지는 다음과 같아요.</p><table><thead><tr><th>회로</th><th>감지</th><th>귀환 전압 $v_F$</th></tr></thead><tbody><tr><th>(a)·(b)·(d)</th><td>전압 · 병렬</td><td>$v_{out}$</td></tr><tr><th>(c)</th><td>전류 · 직렬</td><td>$I_{out}R_1$</td></tr></tbody></table></div></div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">반송은 입력에서 무엇을 빼는지 보고, 감지는 지정된 출력량에서 귀환 전압까지의 경로를 따라가요.</p><p>같은 저항이라도 회로가 지정한 출력이 단자 전압인지 가지 전류인지에 따라 감지 방식이 달라져요.</p></div>
 </article></section>
   </main>
   <footer>원 문제·정리노트·PDF는 보존해요.</footer>
@@ -1945,6 +1661,102 @@ $$R_{out}\simeq g_{m2}r_{O2}r_{O1}$$
           });
         });
 
+        // ---------- 같은 자리 회로 전환 위젯 (data-circuit-group) ----------
+        const circuitSwitchers = [];
+        document.querySelectorAll('main .layer').forEach((layer) => {
+          const children = Array.from(layer.children);
+          let i = 0;
+          while (i < children.length) {
+            const el = children[i];
+            const group = el.matches('figure.circuit[data-circuit-group]') ? el.dataset.circuitGroup : '';
+            if (!group) { i += 1; continue; }
+            const figs = [el];
+            while (i + figs.length < children.length) {
+              const nxt = children[i + figs.length];
+              if (nxt.matches('figure.circuit[data-circuit-group]') && nxt.dataset.circuitGroup === group) figs.push(nxt);
+              else break;
+            }
+            i += figs.length;
+            if (figs.length < 2) continue;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'circuit-switcher';
+            wrap.dataset.circuitGroup = group;
+            figs[0].before(wrap);
+            const controls = document.createElement('div');
+            controls.className = 'circuit-tabs-wrap';
+            wrap.appendChild(controls);
+            figs.forEach((f) => wrap.appendChild(f));
+
+            const cases = [];
+            const states = [];
+            figs.forEach((f) => {
+              const c = (f.dataset.circuitCase || '').trim();
+              const s = (f.dataset.circuitState || '').trim();
+              if (c && !cases.includes(c)) cases.push(c);
+              if (s && !states.includes(s)) states.push(s);
+            });
+            let curCase = cases[0] || '';
+            let curState = states[0] || '';
+
+            function makeBar(items, label, getVal, setVal) {
+              const bar = document.createElement('div');
+              bar.className = 'circuit-tabs';
+              bar.setAttribute('role', 'tablist');
+              bar.setAttribute('aria-label', label);
+              const btns = items.map((text) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'circuit-tab';
+                b.setAttribute('role', 'tab');
+                b.textContent = text;
+                b.addEventListener('click', () => { setVal(text); apply(); });
+                bar.appendChild(b);
+                return b;
+              });
+              bar.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const at = items.indexOf(getVal());
+                const next = (at + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length;
+                setVal(items[next]);
+                apply();
+                btns[next].focus();
+              });
+              controls.appendChild(bar);
+              return btns;
+            }
+
+            const caseBtns = cases.length > 1 ? makeBar(cases, '회로 선택', () => curCase, (v) => { curCase = v; }) : [];
+            const stateBtns = states.length > 1 ? makeBar(states, '변환 상태 선택', () => curState, (v) => { curState = v; }) : [];
+
+            function apply() {
+              caseBtns.forEach((b, idx) => {
+                const on = cases[idx] === curCase;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              stateBtns.forEach((b, idx) => {
+                const on = states[idx] === curState;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+              });
+              let shown = false;
+              figs.forEach((f) => {
+                const c = (f.dataset.circuitCase || '').trim();
+                const s = (f.dataset.circuitState || '').trim();
+                const match = (!cases.length || c === curCase) && (!states.length || s === curState);
+                f.hidden = !(match && !shown);
+                if (match && !shown) shown = true;
+              });
+            }
+            function showAll() { figs.forEach((f) => { f.hidden = false; }); }
+            apply();
+            circuitSwitchers.push({ apply, showAll });
+          }
+        });
+
         // ---------- 인쇄: 문제를 모든 문항의 해설 위에 펼친다 ----------
         function mountForPrint() {
           Object.keys(panes).forEach((id) => {
@@ -1954,11 +1766,16 @@ $$R_{out}\simeq g_{m2}r_{O2}r_{O1}$$
             panes[id].hidden = false;
             if (origs[id]) { panes[id].appendChild(origs[id]); origs[id].open = true; origs[id].hidden = false; }
           });
+          circuitSwitchers.forEach((sw) => sw.showAll());
+        }
+        function restoreFromPrint() {
+          mountPanes();
+          circuitSwitchers.forEach((sw) => sw.apply());
         }
         const printMq = matchMedia('print');
-        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : mountPanes()));
+        printMq.addEventListener('change', () => (printMq.matches ? mountForPrint() : restoreFromPrint()));
         window.addEventListener('beforeprint', mountForPrint);
-        window.addEventListener('afterprint', mountPanes);
+        window.addEventListener('afterprint', restoreFromPrint);
 
         tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
         tabList.addEventListener('keydown', (e) => {

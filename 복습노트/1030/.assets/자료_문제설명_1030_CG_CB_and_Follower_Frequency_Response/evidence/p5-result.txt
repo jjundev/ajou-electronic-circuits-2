@@ -1,0 +1,15 @@
+=== P5 (P11.47): Diode-loaded Source Follower Cin (only Cgs1, lambda != 0) ===
+Av(s) = rO1*rO2*(Cgs1*s + gm1)/(Cgs1*rO1*rO2*s + gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)
+DC gain Av0 = gm1*rO1*rO2/(gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)
+Exact Yin(s) = Cgs1*s*(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)/(Cgs1*rO1*rO2*s + gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)
+Exact Zin(s) = (Cgs1*rO1*rO2*s + gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)/(Cgs1*s*(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2))
+Series RC check residual (Zin - (R_ser + 1/(s*C_ser))): 0
+R_ser = rO1*rO2/(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)
+C_in (LF / Miller / C_ser) [with gmb1] = Cgs1*(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)/(gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)
+Miller formula check residual: 0
+Re{Yin(jw)} = Cgs1**2*rO1*rO2*w**2*(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)/(Cgs1**2*rO1**2*rO2**2*w**2 + gm1**2*rO1**2*rO2**2 + 2*gm1*gm2*rO1**2*rO2**2 + 2*gm1*gmb1*rO1**2*rO2**2 + 2*gm1*rO1**2*rO2 + 2*gm1*rO1*rO2**2 + gm2**2*rO1**2*rO2**2 + 2*gm2*gmb1*rO1**2*rO2**2 + 2*gm2*rO1**2*rO2 + 2*gm2*rO1*rO2**2 + gmb1**2*rO1**2*rO2**2 + 2*gmb1*rO1**2*rO2 + 2*gmb1*rO1*rO2**2 + rO1**2 + 2*rO1*rO2 + rO2**2)
+Ceff(w) = Im{Yin(jw)}/w = Cgs1*(gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)*(gm1*rO1*rO2 + gm2*rO1*rO2 + gmb1*rO1*rO2 + rO1 + rO2)/(Cgs1**2*rO1**2*rO2**2*w**2 + gm1**2*rO1**2*rO2**2 + 2*gm1*gm2*rO1**2*rO2**2 + 2*gm1*gmb1*rO1**2*rO2**2 + 2*gm1*rO1**2*rO2 + 2*gm1*rO1*rO2**2 + gm2**2*rO1**2*rO2**2 + 2*gm2*gmb1*rO1**2*rO2**2 + 2*gm2*rO1**2*rO2 + 2*gm2*rO1*rO2**2 + gmb1**2*rO1**2*rO2**2 + 2*gmb1*rO1**2*rO2 + 2*gmb1*rO1*rO2**2 + rO1**2 + 2*rO1*rO2 + rO2**2)
+--- Special case gmb1 = 0 (neglecting body effect) ---
+Yin(s) [gmb1=0] = Cgs1*s*(gm2*rO1*rO2 + rO1 + rO2)/(Cgs1*rO1*rO2*s + gm1*rO1*rO2 + gm2*rO1*rO2 + rO1 + rO2)
+R_ser [gmb1=0] = rO1*rO2/(gm2*rO1*rO2 + rO1 + rO2)
+C_in [gmb1=0] = Cgs1*(gm2*rO1*rO2 + rO1 + rO2)/(gm1*rO1*rO2 + gm2*rO1*rO2 + rO1 + rO2)

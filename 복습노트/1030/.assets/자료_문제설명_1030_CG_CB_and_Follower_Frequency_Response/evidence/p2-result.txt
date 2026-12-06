@@ -1,4 +1,25 @@
-a, M2 with gate/drain at AC ground; output at source H = gm1/((Ci1*R_S*s + R_S*gm1 + 1)*(Cd1*s + Cs2*s + gm2 + go2)) ; DC = gm1/((gm2 + go2)*(R_S*gm1 + 1))
-b, M2 with source/gate at AC ground; output at drain H = gm1/((Cd1*s + Cd2*s + go2)*(Ci1*R_S*s + R_S*gm1 + 1)) ; DC = gm1/(go2*(R_S*gm1 + 1))
-c, diode at output with source grounded H = gm1/((Ci1*R_S*s + R_S*gm1 + 1)*(Cd1*s + Cs2*s + gm2 + go2)) ; DC = gm1/((gm2 + go2)*(R_S*gm1 + 1))
-Take go2=0 only if allowed and the output retains a DC conductance. For (a), add gmb2 if the bulk is at AC ground and body effect is included.
+=== P2 (P11.46): Transfer Functions of CG Stages ===
+
+--- Circuit (a) ---
+H(s) [with body effect]: rO2*(gm1 + gmb1)/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + Rs*gmb1 + 1)*(Cdb1*rO2*s + Cgd1*rO2*s + Cgs2*rO2*s + Csb2*rO2*s + gm2*rO2 + gmb2*rO2 + 1))
+Av0 [with body effect]: rO2*(gm1 + gmb1)/((Rs*gm1 + Rs*gmb1 + 1)*(gm2*rO2 + gmb2*rO2 + 1))
+Poles [with body effect]: [(-Rs*gm1 - Rs*gmb1 - 1)/(Rs*(Cgs1 + Csb1)), (-gm2*rO2 - gmb2*rO2 - 1)/(rO2*(Cdb1 + Cgd1 + Cgs2 + Csb2))]
+H(s) [gmb1=gmb2=0]: gm1*rO2/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + 1)*(Cdb1*rO2*s + Cgd1*rO2*s + Cgs2*rO2*s + Csb2*rO2*s + gm2*rO2 + 1))
+Av0 [gmb1=gmb2=0]: gm1*rO2/((Rs*gm1 + 1)*(gm2*rO2 + 1))
+Poles [gmb1=gmb2=0]: [(-Rs*gm1 - 1)/(Rs*(Cgs1 + Csb1)), (-gm2*rO2 - 1)/(rO2*(Cdb1 + Cgd1 + Cgs2 + Csb2))]
+
+--- Circuit (b) ---
+H(s) [with body effect]: rO2*(gm1 + gmb1)/((Cdb1*rO2*s + Cdb2*rO2*s + Cgd1*rO2*s + Cgd2*rO2*s + 1)*(Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + Rs*gmb1 + 1))
+Av0 [with body effect]: rO2*(gm1 + gmb1)/(Rs*gm1 + Rs*gmb1 + 1)
+Poles [with body effect]: [-1/(rO2*(Cdb1 + Cdb2 + Cgd1 + Cgd2)), (-Rs*gm1 - Rs*gmb1 - 1)/(Rs*(Cgs1 + Csb1))]
+H(s) [gmb1=gmb2=0]: gm1*rO2/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + 1)*(Cdb1*rO2*s + Cdb2*rO2*s + Cgd1*rO2*s + Cgd2*rO2*s + 1))
+Av0 [gmb1=gmb2=0]: gm1*rO2/(Rs*gm1 + 1)
+Poles [gmb1=gmb2=0]: [-1/(rO2*(Cdb1 + Cdb2 + Cgd1 + Cgd2)), (-Rs*gm1 - 1)/(Rs*(Cgs1 + Csb1))]
+
+--- Circuit (c) ---
+H(s) [with body effect]: rO2*(gm1 + gmb1)/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + Rs*gmb1 + 1)*(Cdb1*rO2*s + Cdb2*rO2*s + Cgd1*rO2*s + Cgs2*rO2*s + gm2*rO2 + 1))
+Av0 [with body effect]: rO2*(gm1 + gmb1)/((gm2*rO2 + 1)*(Rs*gm1 + Rs*gmb1 + 1))
+Poles [with body effect]: [(-Rs*gm1 - Rs*gmb1 - 1)/(Rs*(Cgs1 + Csb1)), (-gm2*rO2 - 1)/(rO2*(Cdb1 + Cdb2 + Cgd1 + Cgs2))]
+H(s) [gmb1=gmb2=0]: gm1*rO2/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + 1)*(Cdb1*rO2*s + Cdb2*rO2*s + Cgd1*rO2*s + Cgs2*rO2*s + gm2*rO2 + 1))
+Av0 [gmb1=gmb2=0]: gm1*rO2/((Rs*gm1 + 1)*(gm2*rO2 + 1))
+Poles [gmb1=gmb2=0]: [(-Rs*gm1 - 1)/(Rs*(Cgs1 + Csb1)), (-gm2*rO2 - 1)/(rO2*(Cdb1 + Cdb2 + Cgd1 + Cgs2))]

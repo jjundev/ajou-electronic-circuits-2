@@ -1,92 +1,88 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="첫 연산증폭기 합산단" data-answer-subpart="1">
-    <svg id="fig-p6-summer" viewBox="0 0 460 236" role="img" aria-label="V_Y는 R3를 거쳐, V_out은 R6를 거쳐 반전 입력 노드 V마이너스에 모여요. V_in은 R4를 거쳐, V_X는 R5를 거쳐 비반전 입력 노드 V플러스에 모여요. 연산증폭기 출력이 V_out이고 R6가 출력에서 반전 입력으로 되돌아가요.">
-      <path class="fig-ink" d="M48 95 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250"/>
-      <path class="fig-ink" d="M48 145 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H250"/>
-      <path class="fig-ink" d="M48 195 H100 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H210 V145"/>
-      <path class="fig-ink" d="M210 95 V40 H265 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7 H360 V120"/>
-      <path class="fig-ink" d="M250 70 V170 L330 120 Z"/>
-      <path class="fig-ink" d="M330 120 H410"/>
-      <circle class="fig-dot" data-node="VY" data-node-color="blue" cx="48" cy="95" r="3.5"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="red" cx="48" cy="145" r="3.5"/>
-      <circle class="fig-dot" data-node="VX" data-node-color="blue" cx="48" cy="195" r="3.5"/>
-      <circle class="fig-dot" data-node="Vminus" data-node-color="red" cx="210" cy="95" r="3.5"/>
-      <circle class="fig-dot" data-node="Vplus" data-node-color="blue" cx="210" cy="145" r="3.5"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="360" cy="120" r="3.5"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="410" cy="120" r="3.5"/>
-      <text class="fig-text fig-math" x="36" y="100" text-anchor="end" data-node="VY" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
-      <text class="fig-text fig-math" x="36" y="150" text-anchor="end" data-node="Vin" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="36" y="200" text-anchor="end" data-node="VX" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-      <text class="fig-text fig-math" x="200" y="78" text-anchor="end" data-node="Vminus" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">−</tspan></text>
-      <text class="fig-text fig-math" x="200" y="127" text-anchor="end" data-node="Vplus" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">+</tspan></text>
-      <text class="fig-text fig-math" x="424" y="125" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-text fig-math" x="120" y="72" text-anchor="middle" data-label-for="R3">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
-      <text class="fig-text fig-math" x="120" y="122" text-anchor="middle" data-label-for="R4">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
-      <text class="fig-text fig-math" x="120" y="223" text-anchor="middle" data-label-for="R5">R<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
-      <text class="fig-text fig-math" x="285" y="18" text-anchor="middle" data-label-for="R6">R<tspan baseline-shift="sub" font-size="78%">6</tspan></text>
-      <text class="fig-text" x="262" y="100" text-anchor="middle">−</text>
-      <text class="fig-text" x="262" y="150" text-anchor="middle">+</text>
-      <text class="fig-loc" x="218" y="172" font-size="17">㉠</text>
-      <text class="fig-loc" x="218" y="82" font-size="17">㉡</text>
-      <text class="fig-loc" x="52" y="227" font-size="17">㉢</text>
-      <text class="fig-loc" x="52" y="80" font-size="17">㉣</text>
+  <figure class="figure circuit" data-answer-step="토우–토마스 루프" data-answer-subpart="main">
+    <svg id="fig-tow-thomas-loop" viewBox="0 0 500 275" role="img" aria-label="입력 V_in이 R1을 거쳐 첫 연산증폭기의 반전 입력에 연결되고, 그 노드와 첫 출력 V_out 사이에 R3와 C1이 병렬로 걸려 있어요. V_out은 R2를 거쳐 둘째 연산증폭기의 반전 입력으로 가고, 그 입력과 출력 Y 사이에 C2가 있어요. Y는 -1 반전기를 지나 X가 되고, X는 R4를 거쳐 첫 연산증폭기의 반전 입력으로 되돌아가요. 두 연산증폭기의 비반전 입력은 접지예요.">
+      <path class="fig-ink" d="M24 200 H55 M99 200 H130"/>
+      <path class="fig-ink" d="M110 200 V40 H262 M306 40 H476 V230"/>
+      <path class="fig-ink" d="M110 95 H150 M194 95 H230 V215"/>
+      <path class="fig-ink" d="M110 150 H165 M175 150 H230"/>
+      <path class="fig-ink" d="M130 230 H114 V244"/>
+      <path class="fig-ink" d="M195 215 H270 M314 215 H330"/>
+      <path class="fig-ink" d="M315 215 V160 H357 M367 160 H410 V230"/>
+      <path class="fig-ink" d="M330 245 H312 V258"/>
+      <path class="fig-ink" d="M390 230 H424"/>
+      <path class="fig-ink" d="M462 230 H476"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M55 200 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M262 40 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M150 95 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M165 140 V160 M175 140 V160"/></g>
+      <g data-symbol="opamp"><polygon class="fig-ink" points="130,180 130,250 195,215"/><text class="fig-text fig-math" x="136" y="204">−</text><text class="fig-text fig-math" x="136" y="235">+</text></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M270 215 l4 -6 l8 12 l8 -12 l8 12 l8 -12 l4 6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M357 150 V170 M367 150 V170"/></g>
+      <g data-symbol="opamp"><polygon class="fig-ink" points="330,195 330,265 390,230"/><text class="fig-text fig-math" x="336" y="219">−</text><text class="fig-text fig-math" x="336" y="250">+</text></g>
+      <g data-symbol="gain"><polygon class="fig-ink" points="424,210 424,250 462,230"/><text class="fig-text fig-math" x="428" y="234" font-size="11">−1</text></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M104 244 H124 M108 249 H120 M112 254 H116"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M302 258 H322 M306 263 H318 M310 268 H314"/></g>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="24" cy="200" r="3.5"/>
+      <circle class="fig-dot" cx="110" cy="200" r="3"/>
+      <circle class="fig-dot" cx="110" cy="95" r="3"/>
+      <circle class="fig-dot" cx="110" cy="150" r="3"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="150" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="215" r="3.5"/>
+      <circle class="fig-dot" cx="315" cy="215" r="3"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="blue" cx="410" cy="230" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="476" cy="230" r="3.5"/>
+      <text class="fig-text fig-math" x="10" y="179" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="238" y="240" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="404" y="252" data-node="Y" data-node-color="blue">Y</text>
+      <text class="fig-text fig-math" x="488" y="238" data-node="X" data-node-color="red">X</text>
+      <text class="fig-text fig-math" x="77" y="180" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="284" y="20" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="172" y="75" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="170" y="125" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="292" y="195" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="362" y="135" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-loc" x="384" y="148" font-size="17">㉠</text>
+      <text class="fig-loc" x="440" y="205" font-size="17">㉡</text>
+      <text class="fig-loc" x="84" y="226" font-size="17">㉢</text>
     </svg>
-    <figcaption class="circuit-state">첫 연산증폭기 합산단 (V<sub>X</sub>, V<sub>Y</sub>는 두 적분기 출력)</figcaption>
+    <figcaption class="circuit-state">$V_{out}$(대역통과) → 적분기 $Y$(저역통과) → 반전기 $X$ → $R_4$로 첫 단 입력에 되돌아오는 루프(이상 연산증폭기)</figcaption>
   </figure>
-  <div data-subpart="1">
-    <h4>(1) 합산단의 $V_{out}$과 대역 통과 전달 함수</h4>
-    <div data-answer-step="두 입력 노드의 분압">
-      <p>원문에 연산증폭기 가정이 없어 이상적 연산증폭기(입력 전류 0, $V_+=V_-$)로 풀어요.</p>
-      <p><span class="loc">㉠</span> 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(중첩)돼요.</p>
-      <p>$$V_+=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>
-      <p><span class="loc">㉡</span> 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.</p>
-      <p>$$V_-=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>
-      <p>$V_+=V_-$를 $V_{out}$에 대해 풀면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합이에요.</p>
-      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+  <div data-subpart="main">
+    <h4>루프를 따라 첫 단 가상 접지까지</h4>
+    <div data-answer-step="적분기와 반전기 (V_Y=1)">
+      <p>선형 회로이므로 기준을 $V_Y=1$로 두면 $1/(sR_2C_2)$ 분수 없이 첫 단 KCL로 올라갈 수 있어요.</p>
+      <p><span class="loc">㉠</span> 이상 연산증폭기의 비반전 입력이 접지라 반전 입력은 가상 접지(virtual ground)이고 입력 전류가 $0$이에요. 둘째 연산증폭기는 $R_2$로 들어온 전류가 $C_2$에 흐르는 반전 적분기(inverting integrator)라 KCL에서 $V_{out}=-sR_2C_2V_Y$예요.</p>
+      <p>$$\frac{V_{out}}{R_2}+sC_2V_Y=0 \quad\Rightarrow\quad V_{out}=-sR_2C_2$$</p>
     </div>
-    <div data-answer-step="두 적분기 치환">
-      <p><span class="loc">㉢</span> $V_X$는 $R_1$·$C_1$ 반전 적분기의 출력이라 $V_{out}$을 한 번 적분한 대역 통과(band-pass) 출력이에요.</p>
-      <p>$$V_{out}=-sR_1C_1V_X$$</p>
-      <p><span class="loc">㉣</span> $V_Y$는 $V_X$를 $R_2$·$C_2$ 적분기로 한 번 더 적분한 저역 통과 출력이에요.</p>
-      <p>$$V_Y=-\frac{V_X}{sR_2C_2}$$</p>
-      <p>두 식을 $V_{out}$ 식에 넣고 $V_X$ 항을 모아요.</p>
-      <p>$$-\left(sR_1C_1+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}+\frac{R_6}{R_3}\cdot\frac{1}{sR_2C_2}\right)V_X=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}$$</p>
-      <p>양변에 $s/(R_1C_1)$을 곱하면 $s^2$ 계수가 1인 표준형이 되고, 우변 계수는 $s$ 계수의 $R_5/R_4$배예요.</p>
+    <div data-answer-step="반전기 출력 X">
+      <p><span class="loc">㉡</span> $-1$ 반전기가 부호를 뒤집어 $R_4$ 끝의 전압은 $-1$이에요.</p>
+      <p>$$V_X=-V_Y=-1$$</p>
     </div>
-    <div data-answer-final="">
-      <p>$$V_{out}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\frac{R_6}{R_3}V_Y$$</p>
-      <p>$$H_{BP}(s)=\frac{V_X}{V_{in}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}$$</p>
-      <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
-      <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
+    <div data-answer-step="가상 접지 KCL과 전달함수">
+      <p><span class="loc">㉢</span> 첫 연산증폭기의 반전 입력은 가상 접지이고 입력 전류가 $0$이라, $R_1$과 $R_4$로 들어온 전류가 모두 $R_3\parallel C_1$을 지나 $V_{out}$으로 나가요.</p>
+      <p>$$\frac{V_{in}}{R_1}+\frac{V_X}{R_4}+V_{out}\left(\frac{1}{R_3}+sC_1\right)=0$$</p>
+      <p>$V_X=-1$, $V_{out}=-sR_2C_2$를 넣고 양변에 $R_3R_4$를 곱하면 식 (15.114)의 분모가 바로 나와요.</p>
+      <p>$$\frac{R_3R_4}{R_1}V_{in}=R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3$$</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{-sR_2C_2}{V_{in}}=-\frac{sR_2R_3R_4C_2/R_1}{R_2R_3R_4C_1C_2s^2+R_2R_4C_2s+R_3}$$</p>
     </div>
-  </div>
-  <div data-subpart="2">
-    <h4>(2) $\omega_n=200\ \mathrm{M\,rad/s}$, $Q=4$인 $R_5$, $R_6$</h4>
-    <div data-answer-step="적분기 시정수">
-      <p>$$R_1C_1=R_2C_2=1\ \mathrm{k\Omega}\cdot10\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
-    </div>
-    <div data-answer-step="ωn으로 R6 결정">
-      <p>$\omega_n^2$에는 $R_5$가 없어 $\omega_n$이 $R_6$만 정해요. $R_1C_1=R_2C_2$라 근호가 풀려요.</p>
-      <p>$$\omega_n=\sqrt{\frac{R_6}{R_3}}\cdot\frac{1}{R_1C_1}$$</p>
-      <p>$$\sqrt{\frac{R_6}{R_3}}=\omega_nR_1C_1=200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}=2$$</p>
-      <p>$$R_6=4R_3=4\ \mathrm{k\Omega}$$</p>
-    </div>
-    <div data-answer-step="Q로 R5 결정">
-      <p>$R_6$을 정한 뒤 $\omega_n/Q$ 식의 남은 미지수는 $R_5$뿐이에요. $(R_3+R_6)/R_3=5$를 넣어요.</p>
-      <p>$$\frac{R_4}{R_4+R_5}=\frac{\omega_nR_1C_1}{5Q}=\frac{2}{5\cdot4}=\frac{1}{10}$$</p>
-      <p>$$R_5=9R_4=9\ \mathrm{k\Omega}$$</p>
-      <p>검산: $Q=\omega_nR_1C_1\cdot\frac{R_3}{R_3+R_6}\cdot\frac{R_4+R_5}{R_4}=2\cdot\frac{1}{5}\cdot10=4$로 목표와 같아요.</p>
+    <h4>분모를 표준형과 비교</h4>
+    <div data-answer-step="표준형 계수 비교">
+      <p>분모를 $R_2R_3R_4C_1C_2$로 나눠 $s^2+(\omega_n/Q)s+\omega_n^2$과 계수를 맞춰요.</p>
+      <p>$$s^2+\frac{1}{R_3C_1}s+\frac{1}{R_2R_4C_1C_2}$$</p>
     </div>
     <div data-answer-final="">
-      <p>$$R_6=4\ \mathrm{k\Omega}$$</p>
-      <p>$$R_5=9\ \mathrm{k\Omega}$$</p>
+      <p>$$\omega_n=\frac{1}{\sqrt{R_2R_4C_1C_2}}$$</p>
+      <p>$$Q=\omega_nR_3C_1=R_3\sqrt{\frac{C_1}{R_2R_4C_2}}$$</p>
+      <p><strong>$R_3$는 $\omega_n$에 없고 $Q$에만 비례해요.</strong> $R_2$(또는 $R_4$)를 바꾸면 $\omega_n$과 함께 $Q$도 변하므로, 먼저 $R_2$(또는 $R_4$)로 $\omega_n$을 맞춘 뒤 $R_3$로 $Q$를 맞춰요. 이때 $\omega_n$은 그대로라 $\omega_n$과 $Q$를 독립적으로 조절할 수 있어요.</p>
+      <p>극한 확인: $R_3\to\infty$이면 $\omega_n$은 그대로인 채 $Q\to\infty$가 되어 두 극점이 허수축에 놓여요.</p>
+      <p>성립 조건: 이상 연산증폭기(두 반전 입력이 가상 접지, 입력 전류 $0$).</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden>
-  <p class="sum-lead">합산단의 두 입력 노드를 각각 분압으로 쓰고, 두 적분기 출력 $V_X$·$V_Y$를 $V_{out}$으로 치환하면 KHN 2차 전달 함수가 나와요.</p>
-  <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
-  <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
-  <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
-  <p>설계 순서: $\omega_n$에 $R_5$가 없으니 $\omega_n$으로 $R_6$을 먼저, 그다음 $Q$로 $R_5$를 정해요.</p>
+  <p class="sum-lead">이상 연산증폭기 조건에서 $V_Y=1$로 두고 $V_X=-1$, $V_{out}=-sR_2C_2$를 첫 단 가상 접지 KCL에 넣으면 $R_3$는 $Q$에만 들어가요.</p>
+  <p>$$\omega_n=\frac{1}{\sqrt{R_2R_4C_1C_2}}$$</p>
+  <p>$$Q=R_3\sqrt{\frac{C_1}{R_2R_4C_2}}$$</p>
+  <p>먼저 $R_2$(또는 $R_4$)로 $\omega_n$을 맞춘 뒤 $R_3$로 $Q$를 조절해요.</p>
+  <p>$R_3\to\infty$이면 $\omega_n$은 그대로인 채 $Q\to\infty$가 되어 두 극점이 허수축에 놓여요.</p>
 </div>

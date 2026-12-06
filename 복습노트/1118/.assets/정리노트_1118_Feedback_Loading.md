@@ -1230,7 +1230,7 @@ V-V의 이상 포트 근사에서는 감지 복제본의 자유 출력은 개방
 - [전압–전압 귀환의 입력 저항](../../1113/정리노트_1113_Voltage_Voltage_Feedback.html#s5-vv-input-impedance)
 - [전압–전압 귀환의 출력 저항](../../1113/정리노트_1113_Voltage_Voltage_Feedback.html#s5-vv-output-impedance)
 - [12장 문제집 (PDF)](../../../workbook/pdf/ch12-문제.pdf)
-- [복습문제 6개 (PDF)](../복습문제_1118_Feedback_Loading-문제.pdf)
+- [복습문제 5개 (PDF)](../복습문제_1118_Feedback_Loading-문제.pdf)
 - [답안 (PDF)](../복습문제_1118_Feedback_Loading-답안.pdf)
 
 ---

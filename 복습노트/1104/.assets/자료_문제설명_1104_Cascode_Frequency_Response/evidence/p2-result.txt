@@ -1,3 +1,24 @@
-Retain ro3 from output to AC ground.
-Zout: (Cgs3*ro1*ro2*s/(ro1 + ro2) + 1)/(Cgs3*s*(ro1*ro2/(ro3*(ro1 + ro2)) + 1) + gm3 + 1/ro3) ; ro3→∞: (Cgs3*ro1*ro2*s/(ro1 + ro2) + 1)/(Cgs3*s + gm3)
-Zout(0): 1/(gm3 + 1/ro3) ; Zout(inf): Cgs3*ro1*ro2*(ro1*ro3 + ro2*ro3)/((ro1 + ro2)*(Cgs3*ro1*ro2 + Cgs3*ro1*ro3 + Cgs3*ro2*ro3))
+=== P2 (P11.48) Output Impedance of Emitter Follower with C_mu ===
+Z_B(s) = R_B/(C_mu*R_B*s + 1)
+Z_pi(s) = r_pi/(C_pi*r_pi*s + 1)
+Z_out(s) = (R_B*r_pi*s*(C_mu + C_pi) + R_B + r_pi)/((C_mu*R_B*s + 1)*(C_pi*r_pi*s + g_m*r_pi + 1))
+Symbolic verification diff = 0
+DC limit Z_out(0) = (R_B + r_pi)/(g_m*r_pi + 1) = (R_B + r_pi) / (1 + beta_0)
+Zero omega_z = (R_B + r_pi)/(R_B*r_pi*(C_mu + C_pi)) = 1 / ((R_B || r_pi)*(C_pi + C_mu))
+Pole 1 omega_p1 = 1/(C_mu*R_B)
+Pole 2 omega_p2 = (g_m*r_pi + 1)/(C_pi*r_pi) = (1 + beta_0)/(r_pi * C_pi) ~= g_m / C_pi
+HF limit: lim_{s->oo} s * Z_out(s) = (C_mu + C_pi)/(C_mu*C_pi) => Z_out(s) ~ 1 / (s * C_eq), C_eq = (C_pi*C_mu)/(C_pi+C_mu)
+Special case C_mu = 0: Z_out(s) = (C_pi*R_B*r_pi*s + R_B + r_pi)/(C_pi*r_pi*s + g_m*r_pi + 1)
+--- Numerical Regime Verification (gm=38.46mS, rpi=2.6k, Cpi=2pF, Cmu=0.2pF) ---
+  Regime A (RB < ~1/gm): RB=10 Ohm (wp2 < wz < wp1):
+    wz=4.563e+10, wp1=5.000e+11, wp2=1.942e+10 rad/s
+    Z(0)=25.84 Ohm; |Z| at [0.01*w1, sqrt(w1*w2), sqrt(w2*w3), 100*w3] = 25.84, 16.83, 10.91, 0.11
+  Regime B1 (1/gm < RB < (1/gm)*(Cpi/Cmu)): RB=100 Ohm (wz < wp2 < wp1):
+    wz=4.720e+09, wp1=5.000e+10, wp2=1.942e+10 rad/s
+    Z(0)=26.73 Ohm; |Z| at [0.01*w1, sqrt(w1*w2), sqrt(w2*w3), 100*w3] = 26.73, 53.26, 80.13, 1.10
+  Regime B2 ((1/gm)*(Cpi/Cmu) < RB < rpi*(Cpi/Cmu)): RB=2000 Ohm (wz < wp1 < wp2):
+    wz=4.021e+08, wp1=2.500e+09, wp2=1.942e+10 rad/s
+    Z(0)=45.54 Ohm; |Z| at [0.01*w1, sqrt(w1*w2), sqrt(w2*w3), 100*w3] = 45.55, 113.41, 251.29, 2.83
+  Regime C (RB > rpi*(Cpi/Cmu)): RB=50000 Ohm (wp1 < wz < wp2):
+    wz=1.839e+08, wp1=1.000e+08, wp2=1.942e+10 rad/s
+    Z(0)=520.79 Ohm; |Z| at [0.01*w1, sqrt(w1*w2), sqrt(w2*w3), 100*w3] = 520.77, 384.01, 282.77, 2.83

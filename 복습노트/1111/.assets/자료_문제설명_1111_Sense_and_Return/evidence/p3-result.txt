@@ -1,5 +1,12 @@
-gain at A=1000,500: 1000/251 250/63
-relative % change: -25/63 -0.3968253968253968
+=== P3 (P12.10) Independent Verification ===
+Load impedance ZL(s) = rO/(CL*rO*s + 1)
+Closed-loop transfer function H(s) = gm*rO/(CL*rO*s + K*gm*rO + 1)
+|H(jw)|^2 / |H(0)|^2 = (K*gm*rO + 1)**2/(CL**2*rO**2*w**2 + K**2*gm**2*rO**2 + 2*K*gm*rO + 1)
+Closed-loop -3 dB angular frequency w_-3dB = (K*gm*rO + 1)/(CL*rO) = K*gm/CL + 1/(CL*rO)
+[Convention A: B in Hz, w_-3dB = 2*pi*B] K = (2*pi*B*CL*rO - 1)/(gm*rO) = 2*pi*B*CL/gm - 1/(gm*rO)
+[Convention B: B in rad/s, w_-3dB = B]   K = (B*CL*rO - 1)/(gm*rO) = B*CL/gm - 1/(gm*rO)
 
-β=1/4. A1=1000 gives 1000/251≈3.98406.
-A1=500 gives 250/63≈3.96825. Referenced to the initial gain, the percent change is −100/252%≈−0.39683%.
+Physical inverting CS check: H_phys(s) = gm*rO/(-CL*rO*s + K_phys*gm*rO - 1)
+For negative feedback (pole moved higher, stable DC denominator 1 - K_phys*gm*rO > 1), K_phys = -K < 0.
+
+Numerical check (gm=10mS, rO=20k, CL=1pF, B=100MHz): K=0.057832, verified f_-3dB=100.000000 MHz

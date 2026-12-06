@@ -1,1 +1,38 @@
-Exact Norton Isc= (-RF*b*i*ro2 - RM*b*i*ro2 - RM*i)/(RF*RM*gm1 + RF*gm1*ro2 + RM*b*ro2 + RM*gm1*ro2 + RM + ro2) Rn= -(RF*RM*gm1 + RF*gm1*ro2 + RM*b*ro2 + RM*gm1*ro2 + RM + ro2)/(-RF*gm1 - RM*gm1 - 1) current source points bottom to top internally. Textbook unilateral model omits forward passive feedthrough: A0=-b*ro2*Z/(ro2+P); Isc=A0*Iin/(1-k*A0); Rn=(ro2+P)*(1-k*A0).
+=== P4 (E12.33, Fig 12.62(a)): V-C 귀환 증폭기 및 E12.32(C-C)와의 비교 ===
+
+[1] Direct Small-Signal (Exact)
+R_O_closed_exact = V_out / I_in = -R_M*r_O2*(R_D*R_F*g_m1*g_m2 - 1)/(R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_M*g_m1*r_O2 + R_M + r_O2)
+R_in_closed_exact = V_S / I_in = (R_F*R_M + R_F*r_O2 + R_M*r_O2)/(R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_M*g_m1*r_O2 + R_M + r_O2)
+R_out_closed_exact (at V_out node) = R_M*r_O2*(R_F*g_m1 + 1)/(R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_M*g_m1*r_O2 + R_M + r_O2)
+
+[2] Razavi 2-Port V-C Feedback Method
+R_in_open = (1/g_m1) || R_F = R_F/(R_F*g_m1 + 1)
+R_out_open = r_O2 || R_M || R_F = R_F*R_M*r_O2/(R_F*R_M + R_F*r_O2 + R_M*r_O2)
+R_O_open = -R_D*R_F**2*R_M*g_m1*g_m2*r_O2/((R_F*g_m1 + 1)*(R_F*R_M + R_F*r_O2 + R_M*r_O2))
+K = -1 / R_F = -1/R_F
+Loop gain L = K * R_O_open = R_D*R_F*R_M*g_m1*g_m2*r_O2/((R_F*g_m1 + 1)*(R_F*R_M + R_F*r_O2 + R_M*r_O2))
+R_O_closed (2-port) = -R_D*R_F**2*R_M*g_m1*g_m2*r_O2/(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_M*r_O2)
+R_in_closed (2-port) = R_F*(R_F*R_M + R_F*r_O2 + R_M*r_O2)/(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_M*r_O2)
+R_out_closed (2-port) = R_F*R_M*r_O2*(R_F*g_m1 + 1)/(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_M*r_O2)
+
+[3] Feedthrough Comparison (Exact vs 2-port)
+Exact R_O numerator            = -R_M*r_O2*(R_D*R_F*g_m1*g_m2 - 1)
+2-port R_O numerator / R_F     = -R_D*R_F*R_M*g_m1*g_m2*r_O2
+Numerator diff (Exact - 2-port/R_F)   = R_M*r_O2
+Denominator diff (Exact - 2-port/R_F) = -R_M*r_O2/R_F
+
+[4] Comparison with E12.32 (C-C, Fig 12.61(a))
+Physical check (R_L=0): Exact R_in_closed(V-C) - Exact R_in_closed(C-C, RL=0) = 0
+Ideal closed-loop transresistance limit (g_m2 -> oo): R_O_closed -> -R_F (= 1/K)
+Strong-feedback 2-port R_in_closed ratio (V-C / C-C at R_L=0, g_m2 -> oo) = 1
+
+[5] Numerical Verification (gm1=2mS, gm2=5mS, RD=5k, ro2=20k, RF=10k, RM=200)
+R_in_open = 476.19047619047615 Ohm
+R_out_open = 194.1747572815534 Ohm
+R_O_open = -4623.208506703652 Ohm
+K = -0.0001 S
+L = K * R_O_open = 0.4623208506703652
+R_O_closed (Exact) = -3157.2287250869977 Ohm vs (2-port) = -3161.555485298767 Ohm
+R_in_closed (Exact) = 325.8462511863334 Ohm vs (2-port) = 325.640214985773 Ohm
+R_out_closed (Exact) = 132.86934514394179 Ohm vs (2-port) = 132.7853303825482 Ohm
+Max KCL/KVL numerical residual = 2.331e-18

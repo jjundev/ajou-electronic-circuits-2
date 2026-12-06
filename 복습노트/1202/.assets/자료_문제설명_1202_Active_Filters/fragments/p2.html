@@ -1,25 +1,115 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-  <div data-subpart="main">
-    <h4>반전력 주파수의 비로 세운 첫 식</h4>
-    <div data-answer-step="두 반전력 주파수의 비">
-      <p>식 (15.30)에서 작은 값($-$)이 하측 $\omega_1$, 큰 값($+$)이 상측 $\omega_2$예요. 두 식을 나누면 $\omega_0$가 약분되어 $Q$만 남아요.</p>
-      <p>$$\frac{\omega_2}{\omega_1}=\frac{\sqrt{1+\frac{1}{4Q^2}}+\frac{1}{2Q}}{\sqrt{1+\frac{1}{4Q^2}}-\frac{1}{2Q}}=2$$</p>
+  <figure class="figure circuit" data-answer-step="고역통과 Sallen-Key 회로" data-answer-subpart="1">
+    <svg id="fig-p2-sallen-key-hpf" viewBox="0 0 562 250" role="img" aria-label="입력 전압원 Vin에서 커패시터 C1을 거쳐 분기 노드 Y, 다시 커패시터 C2를 거쳐 노드 X로 이어져요. X에서 저항 R1이 접지로 내려가고 X는 연산증폭기의 + 입력이에요. Y에서 저항 R2가 위로 돌아 출력 노드 Vout에 연결돼요. 연산증폭기 출력과 R2 귀환선, − 입력 귀환선, 오른쪽 Vout 단자선이 출력 합류점(4-갈래 접속점)에서 만나 단위이득 버퍼를 이뤄요.">
+      <path class="fig-ink" d="M64 144V120H118 M130 120H234 M246 120H376"/>
+      <path class="fig-ink" d="M184 120V44H306 M354 44H487V140"/>
+      <path class="fig-ink" d="M300 120V142 M300 190V206"/>
+      <path class="fig-ink" d="M448 140H524 M376 160H360V232H487V140"/>
+      <g id="sym-vin" data-symbol="source">
+        <circle class="fig-ink" cx="64" cy="158" r="14"/>
+      </g>
+      <g id="sym-gnd-in" data-symbol="ground">
+        <path class="fig-ink" d="M64 172V190 M54 190H74 M58 195H70 M62 200H66"/>
+      </g>
+      <g id="sym-c1" data-symbol="capacitor">
+        <path class="fig-accent" d="M118 106V134 M130 106V134"/>
+      </g>
+      <g id="sym-c2" data-symbol="capacitor">
+        <path class="fig-accent" d="M234 106V134 M246 106V134"/>
+      </g>
+      <g id="sym-r2" data-symbol="resistor">
+        <path class="fig-ink" d="M306 44l4 -7l8 14l8 -14l8 14l8 -14l8 14l4 -7"/>
+      </g>
+      <g id="sym-r1" data-symbol="resistor">
+        <path class="fig-ink" d="M300 142l7 4l-14 8l14 8l-14 8l14 8l-14 8l7 4"/>
+      </g>
+      <g id="sym-gnd-r1" data-symbol="ground">
+        <path class="fig-ink" d="M290 206H310 M294 211H306 M298 216H302"/>
+      </g>
+      <g id="sym-opamp" data-symbol="amp">
+        <polygon class="fig-ink" points="376,90 376,190 448,140"/>
+        <text class="fig-text" x="388" y="124" text-anchor="middle">+</text>
+        <text class="fig-text" x="388" y="164" text-anchor="middle">−</text>
+      </g>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="64" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="red" cx="184" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="300" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="487" cy="140" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="524" cy="140" r="3.5"/>
+      <text class="fig-text fig-math" x="36" y="163" text-anchor="end" data-node="Vin" data-node-color="blue" data-label-for="sym-vin">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="93" y="148" text-anchor="middle" data-node="Vin" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="93" y="178" text-anchor="middle" data-node="Vin" data-node-color="blue">−</text>
+      <text class="fig-text fig-math" x="124" y="156" text-anchor="middle" data-label-for="sym-c1">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="184" y="148" text-anchor="middle" data-node="Y" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+      <text class="fig-text fig-math" x="240" y="156" text-anchor="middle" data-label-for="sym-c2">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="306" y="98" text-anchor="middle" data-node="X" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="319" y="170" text-anchor="start" data-label-for="sym-r1">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="330" y="24" text-anchor="middle" data-label-for="sym-r2">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="524" y="120" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="424" y="220" text-anchor="middle" font-size="17">㉠</text>
+      <text class="fig-loc" x="268" y="104" text-anchor="middle" font-size="17">㉡</text>
+      <text class="fig-loc" x="156" y="104" text-anchor="middle" font-size="17">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">출력이 − 입력에 바로 연결된 단위이득 버퍼와 두 노드 Y, X (이상적인 연산증폭기)</figcaption>
+  </figure>
+  <div data-subpart="1">
+    <h4>(1) 전달함수 $V_{out}/V_{in}$</h4>
+    <div data-answer-step="단위이득 버퍼와 기준 노드 정규화">
+      <p><span class="loc">㉠</span> 이상적인 연산증폭기(op amp)의 출력이 $-$ 입력에 바로 연결된 단위이득 버퍼(unity-gain buffer)이므로 가상 단락에 의해 $V_X=V_{out}$이고, $+$ 입력으로는 전류가 흐르지 않아 $I_+=0$이에요.</p>
+      <p>선형 회로의 전달비를 구하므로 출력 쪽 기준 노드 전압을 $V_X=1$로 정규화하면 $V_{out}=1$이 되어 $\dfrac{V_{out}}{V_{in}}=\dfrac{1}{V_{in}}$을 바로 구할 수 있어요.</p>
     </div>
-    <div data-answer-step="근호 항 분리">
-      <p>분모를 넘겨 정리하면 근호 항이 $\frac{1}{2Q}$의 3배가 돼요.</p>
-      <p>$$\sqrt{1+\frac{1}{4Q^2}}=\frac{3}{2Q}$$</p>
-      <p>$Q&gt;0$이라 우변이 양수이므로 그대로 제곱할 수 있어요.</p>
-      <p>$$1+\frac{1}{4Q^2}=\frac{9}{4Q^2}$$</p>
-      <p>$$Q^2=2$$</p>
+    <div data-answer-step="노드 X KCL">
+      <p><span class="loc">㉡</span> 노드 $X$에서 $+$ 입력으로 들어가는 전류가 $0$이므로, $C_2$를 통해 들어오는 전류는 모두 $R_1$을 통해 접지로 빠져나가요.</p>
+      <p>$$sC_2(V_Y-1)=\frac{1}{R_1}$$</p>
+      <p>$$V_Y=1+\frac{1}{sR_1C_2}$$</p>
+    </div>
+    <div data-answer-step="노드 Y KCL">
+      <p><span class="loc">㉢</span> 노드 $Y$로 $C_1$을 통해 들어오는 전류는 $C_2$로 나가는 전류 $\dfrac{1}{R_1}$과 $R_2$로 나가는 전류 $\dfrac{V_Y-V_{out}}{R_2}$의 합이에요.</p>
+      <p>$V_{out}=1$과 앞서 구한 $V_Y-1=\dfrac{1}{sR_1C_2}$를 그대로 대입해 분수 중첩을 없애요.</p>
+      <p>$$sC_1(V_{in}-V_Y)=\frac{1}{R_1}+\frac{V_Y-1}{R_2}=\frac{1}{R_1}+\frac{1}{sR_1R_2C_2}$$</p>
+      <p>$V_Y=1+\dfrac{1}{sR_1C_2}$를 대입해 $V_{in}$ 항만 남긴 뒤 양변에 $sR_1R_2C_2$를 곱해요.</p>
+      <p>$$sC_1V_{in}=sC_1+\frac{C_1+C_2}{R_1C_2}+\frac{1}{sR_1R_2C_2}$$</p>
+      <p>$$s^2R_1R_2C_1C_2\,V_{in}=s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1$$</p>
+      <p>극한 검산: $s\to0$이면 $C_1$, $C_2$가 개방돼 $V_{out}=V_X=0$, $s\to\infty$이면 단락돼 $V_{out}=V_{in}$으로 아래 식의 극한($0$과 $1$)과 일치해요.</p>
     </div>
     <div data-answer-final="">
-      <p>$$Q=\sqrt{2}\approx1.41$$</p>
-      <p>검산: $\omega_1\omega_2=\omega_0^2$와 대역폭 $\omega_2-\omega_1=\omega_0/Q$에 $\omega_2=2\omega_1$을 넣으면 $\omega_0=\sqrt2\,\omega_1$, 대역폭 $=\omega_1$이라 $Q=\omega_0/(\omega_2-\omega_1)=\sqrt2$로 같아요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1}$$</p>
+      <p>이상적인 연산증폭기(단위이득 버퍼, $I_+=0$) 조건에서 성립하며, 분자가 $s^2$라 DC에서 $0$, 고주파에서 $1$로 가는 2차 고역통과(high-pass) 전달함수예요.</p>
+    </div>
+  </div>
+  <div data-subpart="2">
+    <h4>(2) $\omega_n=50\ \mathrm{M\,rad/s}$가 되는 $R_1$과 $Q$</h4>
+    <div data-answer-step="2차 표준형 계수 비교">
+      <p>(1)의 분자·분모를 최고차항 계수 $R_1R_2C_1C_2$로 나눠 표준 2차형 $s^2+\dfrac{\omega_n}{Q}s+\omega_n^2$과 비교해요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{s^2}{s^2+\dfrac{C_1+C_2}{R_1C_1C_2}s+\dfrac{1}{R_1R_2C_1C_2}}$$</p>
+      <p>$$\omega_n^2=\frac{1}{R_1R_2C_1C_2}$$</p>
+      <p>$$\frac{\omega_n}{Q}=\frac{C_1+C_2}{R_1C_1C_2}$$</p>
+      <p>$$Q=\frac{1}{\omega_n R_2(C_1+C_2)}=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}$$</p>
+      <p>단위이득 버퍼($K=1$)에서는 모든 양의 소자값에서 분모의 $s$ 계수가 양수라 발진하지 않고 안정하며, $C_1=C_2$일 때 $R_1\gt R_2$이면 $Q\gt1/2$인 복소 극점이 돼요.</p>
+    </div>
+    <div data-answer-step="시정수 환산으로 R1 역산 및 검산">
+      <p>$\mathrm{k\Omega\cdot pF=ns}$로 환산하고, 원문 괄호의 참고 근삿값($2\pi\times8\ \mathrm{MHz}$) 대신 정확한 목표 $\omega_n=50\ \mathrm{M\,rad/s}$를 대입해요.</p>
+      <p>$$\frac{1}{\omega_n}=\frac{1}{50\ \mathrm{M\,rad/s}}=20\ \mathrm{ns}$$</p>
+      <p>$$R_2C_1=10\ \mathrm{k\Omega}\cdot1\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
+      <p>$$R_1C_2=\frac{(1/\omega_n)^2}{R_2C_1}=\frac{(20\ \mathrm{ns})^2}{10\ \mathrm{ns}}=40\ \mathrm{ns}$$</p>
+      <p>$$R_1=\frac{40\ \mathrm{ns}}{1\ \mathrm{pF}}=40\ \mathrm{k\Omega}$$</p>
+      <p>검산: $\omega_n=\dfrac{1}{\sqrt{R_1R_2C_1C_2}}=\dfrac{1}{\sqrt{40\ \mathrm{ns}\cdot10\ \mathrm{ns}}}=50\ \mathrm{M\,rad/s}$로 목표값과 같아요.</p>
+    </div>
+    <div data-answer-step="Q 계산">
+      <p>$$Q=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}=\frac{1}{2}\sqrt{\frac{40\ \mathrm{k\Omega}}{10\ \mathrm{k\Omega}}}=1$$</p>
+      <p>검산: $Q=\dfrac{1}{\omega_n R_2(C_1+C_2)}=\dfrac{20\ \mathrm{ns}}{10\ \mathrm{k\Omega}\cdot2\ \mathrm{pF}}=1$이에요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$R_1=40\ \mathrm{k\Omega}$$</p>
+      <p>$$Q=1$$</p>
+      <p>이상적인 연산증폭기(단위이득 버퍼)와 정확한 목표 $\omega_n=50\ \mathrm{M\,rad/s}$ 조건에서 얻은 값이에요.</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden>
-  <p class="sum-lead">두 반전력 주파수의 비를 세우면 $\omega_0$가 약분되어 $Q$만의 식이 돼요.</p>
-  <p>$\omega_1\omega_2=\omega_0^2$, $\omega_2-\omega_1=\omega_0/Q$</p>
-  <p>$\omega_2/\omega_1=2$이면 $Q=\sqrt2\approx1.41$</p>
+  <p class="sum-lead">이상적인 단위이득 버퍼($I_+=0$)라 $V_X=V_{out}=1$로 두고 노드 $X$와 노드 $Y$의 KCL을 차례로 풀면 2차 고역통과 전달함수가 나와요.</p>
+  <p>$$H(s)=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1}$$</p>
+  <p>$$\omega_n=\frac{1}{\sqrt{R_1R_2C_1C_2}}$$</p>
+  <p>$$Q=\frac{1}{\omega_n R_2(C_1+C_2)}=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}$$</p>
+  <p>$\mathrm{k\Omega\cdot pF=ns}$ 단위 환산과 목표 $\omega_n=50\ \mathrm{M\,rad/s}$ 조건에서 $R_1=40\ \mathrm{k\Omega}$, $Q=1$이에요.</p>
 </div>

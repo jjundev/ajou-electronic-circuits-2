@@ -1,5 +1,15 @@
-DC local gain across Cgd1: -R_P*gm1/(R_P*gm2 + 1)
-Miller split: Cgd1*(R_P*gm1/(R_P*gm2 + 1) + 1) + Cgs1 Cgd1*(1 + (R_P*gm2 + 1)/(R_P*gm1)) + Cgs2
-Miller one-way H(s): -R_D*R_P*gm1**2*gm2*(R_P*gm2 + 1)/((Cgd2*R_D*s + 1)*(Cgd1*R_P*gm1*s + Cgd1*R_P*gm2*s + Cgd1*s + Cgs2*R_P*gm1*s + R_P*gm1*gm2 + gm1)*(Cgd1*R_P*R_S*gm1*s + Cgd1*R_P*R_S*gm2*s + Cgd1*R_S*s + Cgs1*R_P*R_S*gm2*s + Cgs1*R_S*s + R_P*gm2 + 1))
-Pole locations: -1/(R_S*(Cgd1*(R_P*gm1/(R_P*gm2 + 1) + 1) + Cgs1)) (-gm2 - 1/R_P)/(Cgd1*(1 + (R_P*gm2 + 1)/(R_P*gm1)) + Cgs2) -1/(Cgd2*R_D)
-With the node junction capacitances retained: -R_D*R_P*gm1**2*gm2*(R_P*gm2 + 1)/((R_D*s*(Cdb2 + Cgd2) + 1)*(Cgd1*R_P*gm1*s + Cgd1*R_P*gm2*s + Cgd1*s + R_P*gm1*gm2 + R_P*gm1*s*(Cdb1 + Cgs2 + Csb2) + gm1)*(Cgd1*R_P*R_S*gm1*s + Cgd1*R_P*R_S*gm2*s + Cgd1*R_S*s + Cgs1*R_P*R_S*gm2*s + Cgs1*R_S*s + R_P*gm2 + 1))
+=== P4 (P11.58) MOS Cascode Design ===
+W/L = 250
+W = 45 um (45.0000 um)
+g_m1 = g_m2 = 5.0000 mS (exact: 1/200 S)
+C_GS1 = C_GS2 = 64.8000 fF (exact: 324/5 fF)
+C_GD1 = C_GD2 = 9.0000 fF (exact: 9 fF)
+Stage-1 gain A_v1 = -1 => Miller factor (1 - A_v1) = 2
+C_in (Miller) = 82.8000 fF (exact: 414/5 fF)
+C_out = C_GD2 = 9.0000 fF
+R_G,max = 250000/(207*pi) Ohm = 384.432230 Ohm
+R_D,max = 50000/(9*pi) Ohm = 1768.388257 Ohm
+Voltage gain A_v (at R_D,max) = -250/(9*pi) = -8.841941 V/V (|A_v|_max = 8.841941, 18.931 dB)
+[Sanity] Intermediate pole f_p,X (neglecting C_DB1, C_SB2) = 9.6108 GHz
+Plug-back verification: f_p,in = 5.000000000 GHz (rel residual=0.000e+00), f_p,out = 10.000000000 GHz (rel residual=0.000e+00)
+max_relative_residual = 0.000e+00

@@ -2,77 +2,210 @@
   "candidates": [
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "C_GD2·C_SB2 단락 소거, X·Y 노드 저항(R_S∥1/g_m1, 1/g_m2) 및 용량 추출로 두 극점을 세우는 3단계 회로 해석",
+        "exam_anchors": [
+          "2021-1_기말-Q1",
+          "2023-1_기말-Q1"
+        ]
+      },
       "id": "E11.19",
-      "reason": "기출은 캐스코드 응답을 요구해 보류되어, 강의의 다이오드 연결 부하 극점 기본형을 보완한다.",
+      "reason": "1030 범위(CG 단 다이오드 부하 극점)에 속하며 단락 커패시터 제거와 두 노드 저항·용량 결합의 3단계 해석을 수행한다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "두 노드 KCL로 2극점 전달함수를 도출하고 (a)–(c) 세 부하 구조별 R_L과 C_Y를 식별하는 3~4단계 해석",
+        "exam_anchors": [
+          "2023-1_기말-Q1",
+          "2023-1_중간-Q3"
+        ]
+      },
       "id": "P11.46",
-      "reason": "기출이 범위 밖이므로 세 부하에서 노드별 저항과 정전용량을 비교하는 종합 연습을 보완한다.",
+      "reason": "세 가지 능동/다이오드 부하 CG 단에서 KCL 전달함수 V_out/V_in(s)과 부하별 R_L·C_Y를 도출하는 다패널 기출형 문항이다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "parameter_design",
+        "difficulty_note": "g_m 산출, 입력 극점(R_S∥1/g_m) 우위 확인, 출력 극점에서 최대 R_C 및 R_C/(R_S+1/g_m) 이득을 역산하는 3단계 설계",
+        "exam_anchors": [
+          "2021-1_기말-Q2",
+          "2023-1_기말-Q4"
+        ]
+      },
+      "id": "P11.55",
+      "reason": "고정 CB 단에서 입출력 극점 계산과 10 GHz 대역폭 사양으로 최대 R_C 및 R_S 분압 포함 최대 이득을 유일하게 역산한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "M1·M2 유한 r_O 병렬 부하 저항, 팔로워 이득, (1-A_v)C_GS1 + C_GD1 도출의 3단계 회로 해석",
+        "exam_anchors": [
+          "2021-1_기말-Q2",
+          "2023-1_기말-Q1"
+        ]
+      },
       "id": "E11.23",
-      "reason": "기출에 없는 유한 출력저항의 팔로워 입력 커패시턴스 기본형을 보완한다.",
+      "reason": "전류원 부하 소스 팔로워(λ≠0)에서 r_O1∥r_O2와 이득 A_v를 구하고 C_GS1 밀러 축소 및 C_GD1 합산으로 C_in을 도출한다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "다이오드 부하 M2의 1/g_m2∥r_O2와 M1 r_O1 병렬 합성, 팔로워 이득 및 C_in 도출의 3단계 해석",
+        "exam_anchors": [
+          "2021-1_기말-Q1",
+          "2023-1_기말-Q1"
+        ]
+      },
       "id": "P11.47",
-      "reason": "전류원 부하 예제와 달리 다이오드 부하에서 입력 커패시턴스 변화를 연습한다.",
+      "reason": "전류원 대신 다이오드 연결 소자 M2를 둔 소스 팔로워에서 (1/g_m2)∥r_O1∥r_O2와 밀러 입력 용량 변화를 도출한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "selected",
+      "exam_fit": {
+        "archetype": "parameter_design",
+        "difficulty_note": "g_m=I_C/V_T, A_v=g_m R_L/(1+g_m R_L), C_in=C_μ+C_π/(1+g_m R_L)<50 fF 부등식을 풀어 R_L 최솟값을 구하는 3단계 역산",
+        "exam_anchors": [
+          "2021-1_기말-Q2",
+          "2023-1_기말-Q4"
+        ]
+      },
+      "id": "P11.56",
+      "reason": "고정 이미터 팔로워에서 C_in < 50 fF 사양으로 최소 허용 부하 저항 R_L을 유일하게 역산해 수업의 이미터 팔로워 입력 용량을 보완한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "duplicate_of_exam",
+      "id": "2021-1_기말-Q7",
+      "reason": "1028에 선발된 2023-1_기말-Q6과 원문·요구가 동일한 쌍둥이 기출이므로 중복 제외한다.",
       "scope": "in_scope"
     },
     {
       "disposition": "deferred",
       "id": "2021-1_기말-Q1",
       "missing_concepts": [
-        "캐스코드 내부 노드 극점",
-        "캐스코드 주파수 응답"
+        "캐스코드의 주파수 응답(노드 X·Y 극점)"
       ],
-      "reason": "M1 CS와 M2 캐스코드의 중간 Y 노드 극점 및 X-Y 밀러 이득이 핵심이다. 1030은 CG 단만 다루었고 캐스코드 주파수 응답은 미진행.",
+      "reason": "캐스코드 주파수 응답은 1104·1106 범위다(1106에서 기선발).",
       "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
       "id": "2023-1_기말-Q1",
       "missing_concepts": [
-        "캐스코드 주파수 응답",
-        "차동쌍 주파수 응답"
+        "캐스코드의 주파수 응답",
+        "차동쌍의 주파수 응답"
       ],
-      "reason": "(1) 캐스코드와 (2) 차동쌍의 고주파 극점과 전달함수를 모두 요구한다. 문항을 쪼갤 수 없다.",
+      "reason": "캐스코드와 차동쌍 극점·전달함수는 1104·1106 범위다(1106에서 기선발).",
       "scope": "out_of_scope"
     },
     {
       "disposition": "excluded",
-      "id": "2021-1_기말-Q7",
-      "reason": "천이 주파수 기본 유도는 이전 강의 범위이나 1028의 2023-1 기말 Q6과 사실상 같은 문항이므로 중복 연습을 피한다.",
-      "scope": "in_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "E11.20",
-      "reason": "기초 CS 비교 선행 E11.18이 1028에 이미 사용되어 의존 조건 충족 불가.",
-      "scope": "in_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "E11.21",
-      "reason": "E11.18 선행 의존과 팔로워 전달함수 직접 유도 및 복소 극점 수치 계산이 요구되어 수업에서 전개하지 않은 범위.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "E11.22",
-      "reason": "팔로워 전달함수를 직접 구하는 문제로 수업에서는 결과만 설명하고 유도 생략.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
+      "exclude_code": "difficulty_mismatch",
       "id": "X11.19",
-      "reason": "λ=0 이상 전류원 부하에서 출력 저항이 무한대로 발산하여 원점 극점이 되는 특수 사례; 명확한 유한 부하 비교 P11.46을 우선.",
+      "reason": "λ=0 이상 전류원 부하로 R_Y→∞가 되어 출력 극점이 0이 되는 1단계 변형 확인 문항이다.",
       "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "difficulty_mismatch",
+      "id": "X11.23",
+      "reason": "E11.23에 λ=0만 대입해 A_v=1, C_in=C_GD1임을 한 줄로 확인하는 1단계 연습문제다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "non_exam_style",
+      "id": "E11.20",
+      "reason": "1028 범위 E11.18 수치에 의존하며 주파수 응답 보데 플롯 작도를 요구한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "non_exam_style",
+      "id": "X11.20",
+      "reason": "제외된 E11.20에 의존하며 부하 커패시턴스만 추가해 보데 플롯을 반복한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "redundant_variant",
+      "id": "P11.57",
+      "reason": "회로도 없이 C_GD=C_SB=0 가정하에 g_m·W를 역산하는 단순 공식 변형으로, 팔로워 입력 용량은 E11.23·P11.47·P11.56으로 충분하다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "low_exam_probability",
+      "id": "P11.43",
+      "reason": "V_A=∞ 이상 전류원 부하 CE에서 밀러 없이 Z_in(1/g_m 성분)을 구하는 지엽 변형으로 1030 s35 밀러 기반 Z_in 절차와 다르다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "low_exam_probability",
+      "id": "P11.45",
+      "reason": "λ=0 게이트 결합 단에서 밀러 없이 Z_in을 구하는 지엽 변형으로 수업 절차와 맞지 않는다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "id": "P11.19",
+      "reason": "11.1.5절 밀러 기초(1016 범위) 문항이며 실소자 기생 용량은 E11.23이 다룬다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "excluded",
+      "id": "P11.20",
+      "reason": "11.1.5절 밀러 기초(1016 범위) 문항이며 실소자 팔로워 입력 용량은 E11.23·P11.47이 다룬다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "E11.21",
+      "missing_concepts": [
+        "소스 팔로워의 부하 포함 2차 전압 전달함수 직접 유도"
+      ],
+      "reason": "1030 수업에서 팔로워 2차 전달함수 직접 유도와 복소 극점 계산을 생략했으며 E11.18에도 의존한다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "X11.21",
+      "missing_concepts": [
+        "소스 팔로워 2차 전압 전달함수의 중근 조건"
+      ],
+      "reason": "미학습 E11.21에 의존한다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "E11.22",
+      "missing_concepts": [
+        "전류원 부하 소스 팔로워의 2차 전압 전달함수 직접 유도"
+      ],
+      "reason": "1030 수업에서 팔로워 전달함수 직접 유도를 생략하고 입력 용량·출력 임피던스에 집중했다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "X11.22",
+      "missing_concepts": [
+        "소스 팔로워 2차 전압 전달함수의 극점"
+      ],
+      "reason": "미학습 E11.22와 1028 범위 E11.18에 의존한다.",
+      "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
@@ -80,7 +213,7 @@
       "missing_concepts": [
         "팔로워 출력 임피던스의 주파수 응답"
       ],
-      "reason": "이미터 팔로워 출력 임피던스의 주파수 의존을 요구하므로 다음 범위.",
+      "reason": "이미터 팔로워 출력 임피던스는 1104 수업 범위다.",
       "scope": "out_of_scope"
     }
   ],
@@ -99,6 +232,13 @@
       ]
     },
     {
+      "gap_reason": "CB 단 극점·이득·저항 역산은 고정 회로 역산형 추가 연습 P11.55로 다룬다.",
+      "goal": "CB 단 대역폭 사양을 만족하는 R_C 및 최대 이득 역산",
+      "problem_ids": [
+        "P11.55"
+      ]
+    },
+    {
       "goal": "전류원 부하 팔로워 입력 커패시턴스",
       "problem_ids": [
         "E11.23"
@@ -111,13 +251,15 @@
       ]
     },
     {
-      "gap_reason": "1028 팩의 CE·CS 고주파 문제와 중복되어 이번에는 노트로 복습한다.",
-      "goal": "CE·CS 입력 임피던스의 밀러 근사",
-      "problem_ids": []
+      "gap_reason": "이미터 팔로워 입력 커패시턴스 조건 역산은 고정 회로 역산형 추가 연습 P11.56으로 다룬다.",
+      "goal": "이미터 팔로워 입력 커패시턴스 제한을 만족하는 최소 R_L 역산",
+      "problem_ids": [
+        "P11.56"
+      ]
     },
     {
-      "gap_reason": "기출 적합 문항이 없고 CG와 동일한 두 노드 구조는 P11.46으로 연습한다.",
-      "goal": "CB 극점",
+      "gap_reason": "CE·CS 밀러 분할과 극점은 1028 팩에서 충분히 다뤘고 밀러 없는 특수 Z_in(P11.43·P11.45)은 비강조 변형이라 정리노트 s0-miller로 다룬다.",
+      "goal": "CE·CS 입력 임피던스의 밀러 근사",
       "problem_ids": []
     }
   ],
@@ -125,15 +267,20 @@
     "deferred_ids": [
       "2021-1_기말-Q1",
       "2023-1_기말-Q1",
+      "E11.21",
+      "E11.22",
+      "X11.21",
+      "X11.22",
       "P11.48"
     ],
     "missing_types": [
-      "CB 극점의 독립 문항 및 팔로워 전달함수 직접 유도는 이번 범위 제한으로 미수록"
+      "팔로워 2차 전달함수 직접 유도는 수업 생략으로 보류했고, 팔로워 출력 임피던스(P11.48)는 1104로 넘긴다.",
+      "CE/CS 밀러 입력 임피던스는 1028 밀러 극점과 중복되고 밀러 없는 V_A=∞ 변형(P11.43·P11.45)은 제외해 노트로 다룬다."
     ],
     "repeated_types": [
-      "1028의 CE·CS 밀러 분석과 구분하여 CG 접지 커패시턴스와 팔로워 밀러 감소를 보완",
-      "P11.46(c)와 E11.19는 다이오드 부하를 공유하나 전체 세 부하 비교가 추가 목표"
+      "2021-1_기말-Q7은 1028의 2023-1_기말-Q6과 동일 기출이라 제외했다.",
+      "기존 1030에 빠져 있던 CB 단(P11.55)과 이미터 팔로워(P11.56) 역산 문항을 추가해 토폴로지 균형을 채웠다."
     ]
   },
-  "policy": "exam-first-v2"
+  "policy": "exam-first-v3"
 }

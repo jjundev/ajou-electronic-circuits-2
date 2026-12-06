@@ -1,4 +1,19 @@
-Source gain: (Cgs1*s + gm1)/(Cgs1*s + gm1 + gmb1 + go1 + go2)
-Input admittance: s*(Cgd1*Cgs1*s + Cgd1*gm1 + Cgd1*gmb1 + Cgd1*go1 + Cgd1*go2 + Cgs1*gmb1 + Cgs1*go1 + Cgs1*go2)/(Cgs1*s + gm1 + gmb1 + go1 + go2)
-Low-frequency Cin: (Cgd1*gm1 + Cgd1*gmb1 + Cgd1*go1 + Cgd1*go2 + Cgs1*gmb1 + Cgs1*go1 + Cgs1*go2)/(gm1 + gmb1 + go1 + go2)
-M2 contributes go2 since its gate/source are both AC grounded; standard no-body-effect model sets gmb1=0.
+=== P3 (P11.55): 10 GHz CB Stage Design ===
+Symbolic H(s): Rc*gm/((Ccs*Rc*s_c + Cmu*Rc*s_c + 1)*(Cpi*Rs*s_c + Rs*gm + 1))
+Normalized form check residual: 0
+Symbolic Av0: Rc*gm/(Rs*gm + 1)
+wp1: (Rs*gm + 1)/(Cpi*Rs), wp2: 1/(Rc*(Ccs + Cmu))
+
+--- Standard Razavi Parameters (VT = 26 mV, beta -> inf) ---
+gm = 38.461538 mS (1/gm = 26.0000 Ohm)
+Input pole fp1 = 465.2221 GHz (wp1 = 2.923077e+12 rad/s)
+Output pole fp2 = 10.004621 GHz
+Maximum allowable RC (exact 2-pole) = 636.325697 Ohm
+Maximum achievable gain Av0 = 8.372707 (18.4573 dB)
+|H(jw3db)/H(0)|^2 = 0.500000000000000, residual = 1.110e-16
+
+--- Comparisons / Sensitivities ---
+Output-pole only (wp2=w3db): RC = 636.619772 Ohm, Av0 = 8.376576
+OCTC approx (tau1+tau2=1/w3db): RC = 622.935562 Ohm, Av0 = 8.196521
+VT = 25 mV (exact 2-pole): RC = 636.340581 Ohm, Av0 = 8.484541
+beta = 100, VT = 26 mV: RC = 636.329527 Ohm, Av0 = 8.318033

@@ -1,19 +1,23 @@
-{
-  "p8:main": {
-    "method": "symbolic",
-    "conclusion": "문제의 I_D1은 그림의 BJT Q1 컬렉터 전류로 해석. 두 컬렉터 전류 크기는 같고 Q2 베이스와 이미터는 AC 접지이다. Cπ2는 신호에 기여하지 않는다. 집적 BJT에서 C_CS를 포함하면 두 컬렉터-기판 용량 모두 출력에 더한다. Cπ,Cμ만의 모형이면 C_CS1=C_CS2=0. 출력의 1.01은 고이득 근사에서 1.",
-    "values": {
-      "gm": "1/50",
-      "rpi": "10000",
-      "ro1": "10000",
-      "ro2": "10000",
-      "Rin": "5000",
-      "Rout": "5000",
-      "base_to_output_gain": "-100",
-      "omega_in": "1/(505000*C_mu1 + 5000*C_pi1)",
-      "omega_out": "1/(5000*C_CS1 + 5000*C_CS2 + 5050*C_mu1 + 5000*C_mu2)",
-      "f_in": "1/(10000*pi*(101*C_mu1 + C_pi1))",
-      "f_out": "1/(10000*pi*(C_CS1 + C_CS2 + 101*C_mu1/100 + C_mu2))"
-    }
-  }
-}
+=== P8 (E11.17): 전류원 부하 CS 단(Fig 11.33a)의 주극점 근사 독립 검산 ===
+원시 KCL 직접 해석과 통합 모델 (1 + b*s + a*s^2) 완전 일치 검증 통과.
+
+[1] 소신호 커패시턴스 및 부하 저항 (R_out = r_o1 || r_o2, C_out = C_DB1 + C_DB2 + C_GD2):
+  M2(PMOS)의 게이트(V_b)와 소스(V_DD)는 모두 AC 접지이므로 C_GS2는 단락됨.
+  출력 노드에서 접지로 연결되는 총 커패시턴스: C_DB1 + C_DB2 + C_GD2
+  출력 저항: R_out = r_o1 || r_o2
+
+[2] 전달함수 분모 (a*s^2 + b*s + 1) 계수:
+  b = R_S*C_GS1 + [1 + g_m1*(r_o1||r_o2)]*R_S*C_GD1 + (r_o1||r_o2)*(C_GD1 + C_DB1 + C_DB2 + C_GD2)
+  a = R_S*(r_o1||r_o2)*[C_GS1*C_GD1 + C_GD1*(C_DB1+C_DB2+C_GD2) + C_GS1*(C_DB1+C_DB2+C_GD2)]
+
+[3] 주극점 근사 (|omega_p1| << |omega_p2|):
+  omega_p1 = 1 / b = 1/(C_GD1*R_S*(R_out*g_m1 + 1) + C_GS1*R_S + R_out*(C_GD1 + C_out))
+           (단, R_out = r_o1||r_o2, C_out = C_DB1 + C_DB2 + C_GD2)
+  omega_p2 = b / a = (C_GD1*R_S*(R_out*g_m1 + 1) + C_GS1*R_S + R_out*(C_GD1 + C_out))/(R_S*R_out*(C_GD1*C_GS1 + C_GD1*C_out + C_GS1*C_out))
+           = [(C_GS1+C_GD1)/(r_o1||r_o2) + g_m1*C_GD1 + (C_GD1+C_DB1+C_DB2+C_GD2)/R_S] / [C_GS1*C_GD1 + C_GD1*C_out + C_GS1*C_out]
+  (고이득 g_m1*(r_o1||r_o2) >> 1 가정 시 첫째 항 (C_GS1+C_GD1)/(r_o1||r_o2) << g_m1*C_GD1 로 생략 가능)
+
+[4] 수치 sanity check (R_S=1 kOhm, g_m1=1 mS, r_o1||r_o2=50 kOhm, C_GS1=20 fF, C_GD1=5 fF, C_out=15 fF):
+  주극점 근사: wp1 = 7.843137e+08 rad/s, wp2 = 5.368421e+10 rad/s
+  정확 이차근: wp1 = 7.961199e+08 rad/s, wp2 = 5.288809e+10 rad/s
+  상대오차: err(wp1) = 1.4830%, err(wp2) = 1.5053%

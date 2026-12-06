@@ -133,7 +133,7 @@
     .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
     .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
     .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .widget svg:not(.katex svg) { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
     .readout { font-size: var(--fs-small); margin-top: var(--s2); }
     .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
     .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
@@ -590,7 +590,7 @@
         </div>
         <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. 대역 통과 응답의 3 dB 대역폭</a></li><li><a href="#p2">P2. 반전력 주파수 비가 2인 Q</a></li><li><a href="#p3">P3. LC 탱크 임피던스의 양 끝 극한</a></li><li><a href="#p4">P4. R1에 따른 RLC 탱크 극점 궤적</a></li><li><a href="#p5">P5. C1에 따른 RLC 탱크 극점 궤적</a></li><li><a href="#p6">P6. 이득이 1을 넘는 수동 RLC 저역 통과</a></li><li><a href="#p7">P7. 피크 주파수와 고유 주파수의 이득</a></li><li><a href="#p8">P8. 두 RLC 저역 통과의 고주파 감쇠</a></li><li><a href="#p9">P9. L과 C를 맞바꾼 분배기 응답</a></li><li><a href="#p10">P10. 커패시터를 잘못 단 Sallen-Key</a></li><li><a href="#p11">P11. Sallen-Key 고역 통과의 R1과 Q</a></li></ul></nav>
+        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. 2차 대역통과 응답의 3 dB 반전력 대역폭</a></li><li><a href="#p2">P2. 고역통과 Sallen-Key 전달함수와 R1·Q 조건</a></li><li><a href="#p3">P3. 커패시터 위치가 바뀐 Sallen-Key 전달함수 해석</a></li></ul></nav>
       </div>
     </aside>
     <aside class="panel panel-prob" id="panel-prob" aria-labelledby="panel-prob-title">
@@ -622,595 +622,241 @@
       <h1>전자회로2 복습 1202 문제설명</h1>
       <p>회로와 첫 식을 짚고 핵심 계산으로 답을 구해요.</p>
     </div>
-<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 대역 통과 응답의 3 dB 대역폭</h3><p class="panel-meta">E15.12 · 예제 15.12</p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>2차 대역통과 필터의 응답은 식 (15.28)로 주어진다.</li><li>식 (15.28)은 $H(s)=\beta s/[s^2+(\omega_n/Q)s+\omega_n^2]$이다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>이 응답의 $-3\ \mathrm{dB}$ 대역폭을 구한다.</li></ul></div></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
+<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 2차 대역통과 응답의 3 dB 반전력 대역폭</h3><p class="panel-meta">E15.12 · 예제 15.12 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1202_Active_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>2차 대역통과 필터의 응답은 식 (15.28)로 주어진다.</li><li>식 (15.28)은 $H(s)=\beta s/[s^2+(\omega_n/Q)s+\omega_n^2]$이다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>이 응답의 $-3\ \mathrm{dB}$ 대역폭을 구한다.</li></ul></div></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
   <div data-subpart="main">
-    <h4>중심 이득을 떼어 낸 꼴로 바꾸기</h4>
-    <div data-answer-step="분모를 중심 이득과 편차 항으로 정리">
-      <p>분자·분모를 $(\omega_n/Q)s$로 나누면 상수인 중심 이득과 주파수에 따라 변하는 항이 분리돼요.</p>
-      <p>$$H(s)=\frac{\beta Q/\omega_n}{1+\dfrac{Q}{\omega_n}\left(s+\dfrac{\omega_n^2}{s}\right)}$$</p>
-      <p>$s=j\omega$를 넣으면 $s+\omega_n^2/s=j(\omega-\omega_n^2/\omega)$라 분모의 허수부만 $\omega$에 따라 변해요.</p>
+    <h4>중심 이득과 주파수 편차 항으로 정리하기</h4>
+    <div data-answer-step="분모를 중심 이득과 편차 항으로 분리">
+      <p>안정한 2차 대역통과 필터($\omega_n\gt0$, $Q\gt0$, $\beta\gt0$)의 전달함수 식 (15.28)에서 분자·분모를 $(\omega_n/Q)s$로 나누면 상수인 중심 이득과 주파수 편차 항이 분리돼요.</p>
+      <p>$$H(s)=\frac{\beta s}{s^2+\dfrac{\omega_n}{Q}s+\omega_n^2}=\frac{\beta Q/\omega_n}{1+\dfrac{Q}{\omega_n}\left(s+\dfrac{\omega_n^2}{s}\right)}$$</p>
+      <p>$s=j\omega$ ($\omega\gt0$)를 대입하면 $s+\omega_n^2/s=j(\omega-\omega_n^2/\omega)$가 되어 분모의 허수부만 주파수에 따라 변해요.</p>
       <p>$$H(j\omega)=\frac{\beta Q/\omega_n}{1+jQ\left(\dfrac{\omega}{\omega_n}-\dfrac{\omega_n}{\omega}\right)}$$</p>
     </div>
-    <div data-answer-step="최대 이득과 -3 dB 조건">
-      <p>허수부가 0인 $\omega=\omega_n$에서 크기가 가장 커요.</p>
+    <div data-answer-step="최댓값과 -3 dB 반전력 조건">
+      <p>허수부가 $0$이 되는 중심 주파수 $\omega=\omega_n$에서 이득의 크기가 최댓값에 도달해요.</p>
       <p>$$|H(j\omega_n)|=\frac{\beta Q}{\omega_n}$$</p>
-      <p>$-3\ \mathrm{dB}$는 크기가 최댓값의 $1/\sqrt2$, 곧 분모의 크기가 $\sqrt2$인 점이라 허수부가 $\pm1$이에요.</p>
+      <p>$-3\ \mathrm{dB}$ 반전력 지점은 크기가 최댓값의 $1/\sqrt{2}$인 곳, 즉 분모의 크기가 $\sqrt{2}$인 주파수이므로 허수부가 $\pm1$이어야 해요.</p>
       <p>$$Q\left(\frac{\omega}{\omega_n}-\frac{\omega_n}{\omega}\right)=\pm1$$</p>
     </div>
-    <div data-answer-step="두 차단 주파수">
-      <p>양변에 $\omega_n\omega/Q$를 곱하면 $\omega$의 2차식이 되고, 양의 근만 차단 주파수예요.</p>
+    <div data-answer-step="두 반전력 주파수 ω1과 ω2 계산">
+      <p>양변에 $\omega_n\omega/Q$를 곱하면 $\omega$에 관한 2차 방정식이 되고, $\omega\gt0$인 양의 근이 각각 위쪽과 아래쪽 반전력 주파수 $\omega_2$, $\omega_1$이에요.</p>
       <p>$$\omega^2\mp\frac{\omega_n}{Q}\omega-\omega_n^2=0$$</p>
-      <p>$$\omega_H=\frac{\omega_n}{2Q}\left(\sqrt{4Q^2+1}+1\right)$$</p>
-      <p>$$\omega_L=\frac{\omega_n}{2Q}\left(\sqrt{4Q^2+1}-1\right)$$</p>
-      <p>근호 항은 두 근에 똑같이 들어 있어 차를 구하면 지워져요. 두 근의 곱은 $\omega_L\omega_H=\omega_n^2$이라 $\omega_n$은 두 차단 주파수의 기하 평균이에요.</p>
+      <p>$$\omega_2=\omega_n\left(\sqrt{1+\frac{1}{4Q^2}}+\frac{1}{2Q}\right)$$</p>
+      <p>$$\omega_1=\omega_n\left(\sqrt{1+\frac{1}{4Q^2}}-\frac{1}{2Q}\right)$$</p>
+      <p>근호 항이 두 근에 같게 들어 있어 차를 구하면 소거돼요. 또한 $\omega_1\omega_2=\omega_n^2$이라 $\omega_n$은 두 반전력 주파수의 기하 평균이고, 식 (15.30)의 $\omega_0$는 여기의 $\omega_n$에 해당해요.</p>
     </div>
     <div data-answer-final="">
-      <p>$$\mathrm{BW}_{-3\,\mathrm{dB}}=\omega_H-\omega_L=\frac{\omega_n}{Q}\ [\mathrm{rad/s}]$$</p>
-      <p>$\beta$와 무관하며, 헤르츠로는 $\omega_n/(2\pi Q)\ [\mathrm{Hz}]$예요.</p>
+      <p>$$\mathrm{BW}_{-3\,\mathrm{dB}}=\omega_2-\omega_1=\frac{\omega_n}{Q}\ [\mathrm{rad/s}]$$</p>
+      <p>$\omega_n\gt0$, $Q\gt0$, $\beta\gt0$인 2차 대역통과 응답에서 최댓값 $\beta Q/\omega_n$의 $1/\sqrt{2}$ 지점을 $-3\ \mathrm{dB}$ 기준으로 삼을 때 성립하며, $\beta$와 무관해요(정규화 대역폭은 $1/Q$, 헤르츠 단위는 $\omega_n/(2\pi Q)\ [\mathrm{Hz}]$).</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden="">
-  <p class="sum-lead">2차 대역통과 응답의 $-3\ \mathrm{dB}$ 대역폭은 $\omega_n/Q$예요.</p>
-  <p>$H(j\omega)=\dfrac{\beta Q/\omega_n}{1+jQ(\omega/\omega_n-\omega_n/\omega)}$로 바꾸면 중심 이득과 편차 항이 분리돼요.</p>
-  <p>차단점은 $Q(\omega/\omega_n-\omega_n/\omega)=\pm1$인 두 양의 근이에요.</p>
-  <p>$\omega_H-\omega_L=\omega_n/Q$이고 $\omega_L\omega_H=\omega_n^2$예요.</p>
+  <p class="sum-lead">2차 대역통과 응답의 $-3\ \mathrm{dB}$ 대역폭은 $\omega_2-\omega_1=\omega_n/Q\ [\mathrm{rad/s}]$예요.</p>
+  <p>성립 조건은 $\omega_n\gt0$, $Q\gt0$, $\beta\gt0$인 2차 대역통과 필터에서 최댓값 $|H(j\omega_n)|=\beta Q/\omega_n$의 $1/\sqrt{2}$ 지점을 $-3\ \mathrm{dB}$ 차단 주파수로 정의하는 거예요.</p>
+  <p>$$H(j\omega)=\frac{\beta Q/\omega_n}{1+jQ\left(\dfrac{\omega}{\omega_n}-\dfrac{\omega_n}{\omega}\right)}$$</p>
+  <p>반전력 조건 $Q(\omega/\omega_n-\omega_n/\omega)=\pm1$의 두 양의 근이 $\omega_1$, $\omega_2$이고 $\omega_1\omega_2=\omega_n^2$이에요.</p>
+  <p>정규화 대역폭은 $1/Q$이고 식 (15.30)의 $\omega_0$는 $\omega_n$에 해당해요.</p>
 </div>
-</article><article class="topic" id="p2"><h3>P2. 반전력 주파수 비가 2인 Q</h3><p class="panel-meta">X15.12 · 연습문제 15.12</p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>대역통과 응답의 상측 반전력 주파수 $\omega_2$가 하측 주파수 $\omega_1$의 2배이다.</li><li>예제 15.12의 식 (15.30)은 $\omega_{1,2}=\omega_0[\sqrt{1+1/(4Q^2)}\pm1/(2Q)]$이다. 작은 값이 하측, 큰 값이 상측 주파수이다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>이 조건을 만족하는 $Q$를 구한다.</li></ul></div></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <div data-subpart="main">
-    <h4>반전력 주파수의 비로 세운 첫 식</h4>
-    <div data-answer-step="두 반전력 주파수의 비">
-      <p>식 (15.30)에서 작은 값($-$)이 하측 $\omega_1$, 큰 값($+$)이 상측 $\omega_2$예요. 두 식을 나누면 $\omega_0$가 약분되어 $Q$만 남아요.</p>
-      <p>$$\frac{\omega_2}{\omega_1}=\frac{\sqrt{1+\frac{1}{4Q^2}}+\frac{1}{2Q}}{\sqrt{1+\frac{1}{4Q^2}}-\frac{1}{2Q}}=2$$</p>
-    </div>
-    <div data-answer-step="근호 항 분리">
-      <p>분모를 넘겨 정리하면 근호 항이 $\frac{1}{2Q}$의 3배가 돼요.</p>
-      <p>$$\sqrt{1+\frac{1}{4Q^2}}=\frac{3}{2Q}$$</p>
-      <p>$Q&gt;0$이라 우변이 양수이므로 그대로 제곱할 수 있어요.</p>
-      <p>$$1+\frac{1}{4Q^2}=\frac{9}{4Q^2}$$</p>
-      <p>$$Q^2=2$$</p>
-    </div>
-    <div data-answer-final="">
-      <p>$$Q=\sqrt{2}\approx1.41$$</p>
-      <p>검산: $\omega_1\omega_2=\omega_0^2$와 대역폭 $\omega_2-\omega_1=\omega_0/Q$에 $\omega_2=2\omega_1$을 넣으면 $\omega_0=\sqrt2\,\omega_1$, 대역폭 $=\omega_1$이라 $Q=\omega_0/(\omega_2-\omega_1)=\sqrt2$로 같아요.</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">두 반전력 주파수의 비를 세우면 $\omega_0$가 약분되어 $Q$만의 식이 돼요.</p>
-  <p>$\omega_1\omega_2=\omega_0^2$, $\omega_2-\omega_1=\omega_0/Q$</p>
-  <p>$\omega_2/\omega_1=2$이면 $Q=\sqrt2\approx1.41$</p>
-</div>
-</article><article class="topic" id="p3"><h3>P3. LC 탱크 임피던스의 양 끝 극한</h3><p class="panel-meta">E15.13 · 예제 15.13</p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>대상은 병렬 LC 탱크이다.</li><li>본문 Fig 15.25(a)의 $L_1$과 $C_1$은 같은 두 단자 사이에 병렬 연결되어 있다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>$\omega=0$과 $\omega=\infty$에서 탱크 임피던스가 0으로 가는 이유를 직관적으로 설명한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/c73af6d8e18a4323-fig15-25-a.png" alt="그림 E15.13"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="포트에서 본 병렬 LC 탱크" data-answer-subpart="main">
-    <svg id="p3-fig-p3-tank" viewBox="0 0 360 190" role="img" aria-label="위 도선과 아래 도선 사이에 인덕터 L1과 커패시터 C1이 나란히 연결돼요. 두 도선은 오른쪽 끝의 두 단자로 이어지고, 그 단자에서 왼쪽으로 들여다본 임피던스가 Z1이에요.">
-      <path class="fig-ink" d="M120 40H290 M120 150H290"/>
-      <path class="fig-ink" d="M120 40V65 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 a8 7.5 0 0 1 0 15 V150"/>
-      <path class="fig-ink" d="M200 40V90 M188 90H212 M188 100H212 M200 100V150"/>
-      <circle class="fig-dot" cx="200" cy="40" r="3"/>
-      <circle class="fig-dot" cx="200" cy="150" r="3"/>
-      <circle class="fig-ink" cx="293" cy="40" r="3"/>
-      <circle class="fig-ink" cx="293" cy="150" r="3"/>
-      <path class="fig-ink" d="M332 58V82 M332 116V132 M332 58H308 M314 53L308 58L314 63 M332 132H308 M314 127L308 132L314 137"/>
-      <text class="fig-text fig-math" x="332" y="104" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="100" y="100" text-anchor="end">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="222" y="100">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="138" y="84" font-size="17">㉠</text>
-      <text class="fig-loc" x="210" y="133" font-size="17">㉡</text>
+</article><article class="topic" id="p2"><h3>P2. 고역통과 Sallen-Key 전달함수와 R1·Q 조건</h3><p class="panel-meta">2023-1_기말-Q4 · 기출 4 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1202_Active_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>그림의 회로를 이용해 2차 high-pass filter를 설계</li><li>이상적인 op amp로 가정</li><li>(2) 전용: Biquad filter에서 $C_1 = C_2 = 1\ \text{pF}$, $R_2 = 10\ \text{k}\Omega$으로 설계</li><li>(2) 전용: 목표 $\omega_n = 50\ \text{M rad/s}$ ($\approx 2\pi \times 8\ \text{MHz}$)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) 회로의 전달함수 $V_{out}/V_{in}$을 $R_1$, $R_2$, $C_1$, $C_2$로 나타낸 식</li><li>(2) $\omega_n = 50\ \text{M rad/s}$가 되도록 하는 $R_1$ 값, 그리고 2차 filter의 $Q$ 값</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/0553f32b61342682-fig-Q4.png" alt="그림 2023-1_기말-Q4"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>다음 회로를 이용한 2차 high-pass filter를 설계한다. 단, 이상적인 op amp를 가정한다.</p><p>(1) 회로의 전달함수($V_{out}/V_{in}$)를 $R_1$, $R_2$, $C_1$, $C_2$에 관한 식으로 구하시오.</p><p>(2) Biquad filter에서, $C_1 = C_2 = 1\ \text{pF}$, $R_2 = 10\ \text{K}\Omega$으로 설계한다. $\omega_n = 50\ \text{M rad/s}$ ($\approx 2\pi \times 8\ \text{MHz}$)가 되도록 $R_1$ 값을 구하고, 2차 filter의 $Q$ 값을 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="고역통과 Sallen-Key 회로" data-answer-subpart="1">
+    <svg id="p2-fig-p2-sallen-key-hpf" viewBox="0 0 562 250" role="img" aria-label="입력 전압원 Vin에서 커패시터 C1을 거쳐 분기 노드 Y, 다시 커패시터 C2를 거쳐 노드 X로 이어져요. X에서 저항 R1이 접지로 내려가고 X는 연산증폭기의 + 입력이에요. Y에서 저항 R2가 위로 돌아 출력 노드 Vout에 연결돼요. 연산증폭기 출력과 R2 귀환선, − 입력 귀환선, 오른쪽 Vout 단자선이 출력 합류점(4-갈래 접속점)에서 만나 단위이득 버퍼를 이뤄요.">
+      <path class="fig-ink" d="M64 144V120H118 M130 120H234 M246 120H376"/>
+      <path class="fig-ink" d="M184 120V44H306 M354 44H487V140"/>
+      <path class="fig-ink" d="M300 120V142 M300 190V206"/>
+      <path class="fig-ink" d="M448 140H524 M376 160H360V232H487V140"/>
+      <g id="p2-sym-vin" data-symbol="source">
+        <circle class="fig-ink" cx="64" cy="158" r="14"/>
+      </g>
+      <g id="p2-sym-gnd-in" data-symbol="ground">
+        <path class="fig-ink" d="M64 172V190 M54 190H74 M58 195H70 M62 200H66"/>
+      </g>
+      <g id="p2-sym-c1" data-symbol="capacitor">
+        <path class="fig-accent" d="M118 106V134 M130 106V134"/>
+      </g>
+      <g id="p2-sym-c2" data-symbol="capacitor">
+        <path class="fig-accent" d="M234 106V134 M246 106V134"/>
+      </g>
+      <g id="p2-sym-r2" data-symbol="resistor">
+        <path class="fig-ink" d="M306 44l4 -7l8 14l8 -14l8 14l8 -14l8 14l4 -7"/>
+      </g>
+      <g id="p2-sym-r1" data-symbol="resistor">
+        <path class="fig-ink" d="M300 142l7 4l-14 8l14 8l-14 8l14 8l-14 8l7 4"/>
+      </g>
+      <g id="p2-sym-gnd-r1" data-symbol="ground">
+        <path class="fig-ink" d="M290 206H310 M294 211H306 M298 216H302"/>
+      </g>
+      <g id="p2-sym-opamp" data-symbol="amp">
+        <polygon class="fig-ink" points="376,90 376,190 448,140"/>
+        <text class="fig-text" x="388" y="124" text-anchor="middle">+</text>
+        <text class="fig-text" x="388" y="164" text-anchor="middle">−</text>
+      </g>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="64" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="red" cx="184" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="300" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="487" cy="140" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="524" cy="140" r="3.5"/>
+      <text class="fig-text fig-math" x="36" y="163" text-anchor="end" data-node="Vin" data-node-color="blue" data-label-for="sym-vin">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="93" y="148" text-anchor="middle" data-node="Vin" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="93" y="178" text-anchor="middle" data-node="Vin" data-node-color="blue">−</text>
+      <text class="fig-text fig-math" x="124" y="156" text-anchor="middle" data-label-for="sym-c1">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="184" y="148" text-anchor="middle" data-node="Y" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+      <text class="fig-text fig-math" x="240" y="156" text-anchor="middle" data-label-for="sym-c2">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="306" y="98" text-anchor="middle" data-node="X" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="319" y="170" text-anchor="start" data-label-for="sym-r1">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="330" y="24" text-anchor="middle" data-label-for="sym-r2">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="524" y="120" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="424" y="220" text-anchor="middle" font-size="17">㉠</text>
+      <text class="fig-loc" x="268" y="104" text-anchor="middle" font-size="17">㉡</text>
+      <text class="fig-loc" x="156" y="104" text-anchor="middle" font-size="17">㉢</text>
     </svg>
-    <figcaption class="circuit-state">같은 두 단자에 병렬로 걸린 $L_1$·$C_1$ 가지</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>가지 임피던스의 병렬</h4>
-    <div data-answer-step="병렬 합성과 단락 판단">
-      <p>$L_1$과 $C_1$이 같은 두 단자 사이에 있으니 $Z_1$은 두 가지 임피던스(branch impedance)의 병렬이에요.</p>
-      <p>$$Z_1=Z_L\parallel Z_C=\frac{Z_LZ_C}{Z_L+Z_C}$$</p>
-      <p>한 가지가 0으로 가고 다른 가지가 크게 남으면 $Z_1\approx$ 작은 가지가 되어, 그 가지가 두 단자를 단락(short)해요.</p>
-    </div>
-    <div data-answer-step="ω=0에서 L1 가지 단락">
-      <p><span class="loc">㉠</span> $L_1$은 전류 변화에만 전압을 만들어서, 변하지 않는 직류(DC)에는 전압이 걸리지 않는 도선이에요.</p>
-      <p>$$Z_L=j\omega L_1\to0\quad(\omega\to0)$$</p>
-      <p>이때 $C_1$ 가지는 $|Z_C|=1/(\omega C_1)\to\infty$로 열려 있어요.</p>
-      <p>$$Z_1\approx Z_L=j\omega L_1\to0$$</p>
-    </div>
-    <div data-answer-step="ω=∞에서 C1 가지 단락">
-      <p><span class="loc">㉡</span> $C_1$ 양단 전압은 순간적으로 바뀌지 못해서, 아주 빠른 신호에서는 양단 전압이 0에 머무는 도선이에요.</p>
-      <p>$$Z_C=\frac{1}{j\omega C_1}\to0\quad(\omega\to\infty)$$</p>
-      <p>이번에는 $L_1$ 가지가 빠른 전류 변화를 막아 $|Z_L|=\omega L_1\to\infty$로 열려 있어요.</p>
-      <p>$$Z_1\approx Z_C=\frac{1}{j\omega C_1}\to0$$</p>
-    </div>
-    <div data-answer-step="정리한 식으로 두 극한 확인">
-      <p>병렬식을 정리하면 두 극한이 한 식에서 함께 보여요.</p>
-      <p>$$Z_1=\frac{j\omega L_1}{1-\omega^2L_1C_1}$$</p>
-      <p>$\omega\to0$이면 분모가 1이라 분자 $j\omega L_1$을 따라 0, $\omega\to\infty$이면 $-\omega^2L_1C_1$이 분모를 지배해 $1/(j\omega C_1)$을 따라 0이에요. 그 사이 $\omega_0=1/\sqrt{L_1C_1}$에서는 분모가 0이라 두 가지 전류가 상쇄되고 $|Z_1|$이 가장 커요(손실 없으면 $\infty$).</p>
-    </div>
-    <div data-answer-final="">
-      <p>손실 없는 이상 $L_1$, $C_1$ 기준으로, $\omega=0$에서는 <strong>㉠ $L_1$이 DC 도선처럼 단락</strong>되고 $\omega=\infty$에서는 <strong>㉡ $C_1$이 고주파 도선처럼 단락</strong>되어 두 단자가 묶이므로 양 끝에서 모두 $Z_1\to0$이에요.</p>
-      <p>$$Z_1\big|_{\omega\to0}\approx j\omega L_1\to0$$</p>
-      <p>$$Z_1\big|_{\omega\to\infty}\approx\frac{1}{j\omega C_1}\to0$$</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">병렬 LC 탱크는 양 끝 주파수에서 한 가지가 단락되어 $Z_1\to0$이에요.</p>
-  <p>$Z_1=\dfrac{j\omega L_1}{1-\omega^2L_1C_1}$</p>
-  <p>$\omega\to0$: $L_1$이 도선, $Z_1\approx j\omega L_1\to0$</p>
-  <p>$\omega\to\infty$: $C_1$이 도선, $Z_1\approx 1/(j\omega C_1)\to0$</p>
-  <p>그 사이 $\omega_0=1/\sqrt{L_1C_1}$에서 $|Z_1|$이 최대예요.</p>
-</div>
-</article><article class="topic" id="p4"><h3>P4. R1에 따른 RLC 탱크 극점 궤적</h3><p class="panel-meta">P15.14 · 장말문제 15.14</p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Fig 15.26의 병렬 RLC 탱크에서 $L_1$, $C_1$은 일정하다.</li><li>$R_1$을 매우 작은 값부터 매우 큰 값까지 변화시킨다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>회로 극점들의 위치를 복소평면에 그린다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/8f2c7d6e657632d8-fig15-26.png" alt="그림 P15.14"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit" data-answer-step="같은 두 노드에 걸린 세 가지" data-answer-subpart="main"><svg id="p4-p4-rlc-tank" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 180" role="img" aria-label="병렬 RLC 탱크. 위 도선과 아래 도선 사이에 왼쪽부터 R 1, C 1, L 1이 각각 세로로 걸려 있어요. 두 도선의 오른쪽 끝이 포트 단자이고, 포트 오른쪽에서 왼쪽을 향하는 화살표와 Z 2 라벨이 포트에서 들여다본 임피던스를 가리켜요."><path class="fig-ink" d="M80 40H300M80 140H300M80 40V66M80 114V140M160 40V84M160 96V140M240 40V60M240 120V140"/><g data-symbol="resistor"><path class="fig-ink" d="M80 66l6 3 -12 6 12 6 -12 6 12 6 -12 6 12 6 -12 6 6 3"/></g><g data-symbol="capacitor"><path class="fig-ink" d="M146 84H174M146 96H174"/></g><g data-symbol="inductor"><path class="fig-ink" d="M240 60a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12"/></g><circle class="fig-dot" cx="160" cy="40" r="3.5"/><circle class="fig-dot" cx="240" cy="40" r="3.5"/><circle class="fig-dot" cx="160" cy="140" r="3.5"/><circle class="fig-dot" cx="240" cy="140" r="3.5"/><circle class="fig-ink" cx="303" cy="40" r="3"/><circle class="fig-ink" cx="303" cy="140" r="3"/><path class="fig-ink" d="M346 90H318M324 85L318 90L324 95"/><text class="fig-text fig-math" x="352" y="95" text-anchor="start">Z<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="98" y="95" text-anchor="start">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="184" y="95" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="258" y="95" text-anchor="start">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-loc" x="200" y="28" text-anchor="middle">㉠</text><text class="fig-text fig-loc" x="56" y="96" text-anchor="middle">㉡</text></svg>
-<figcaption class="circuit-state">포트에서 들여다본 병렬 RLC 탱크</figcaption></figure>
-<div data-subpart="main">
-<h4>병렬 어드미턴스에서 극점 방정식으로</h4>
-<div data-answer-step="병렬 어드미턴스의 합"><p><span class="loc">㉠</span> $L_1$, $C_1$, $R_1$이 모두 포트의 같은 두 노드 사이에 걸려 있어 어드미턴스(admittance)를 그대로 더해요.</p><p>$$\frac{1}{Z_2}=\frac{1}{L_1s}+C_1s+\frac{1}{R_1}$$</p><p>$$Z_2(s)=\frac{L_1s}{L_1C_1s^2+\dfrac{L_1}{R_1}s+1}$$</p></div>
-<div data-answer-step="극점 방정식과 고정량"><p>극점은 분모의 두 근이에요. <span class="loc">㉡</span> $R_1$은 $s$의 1차 항에만 들어가므로 두 근의 곱 $\omega_0^2$는 고정되고, 감쇠를 정하는 $Q$만 $R_1$에 비례해서 변해요.</p><p>$$s^2+\frac{\omega_0}{Q}s+\omega_0^2=0$$</p><p>$$\omega_0=\frac{1}{\sqrt{L_1C_1}}$$</p><p>$$Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p><p>$$p_{1,2}=-\frac{\omega_0}{2Q}\pm\omega_0\sqrt{\frac{1}{4Q^2}-1}$$</p></div>
-<div data-answer-step="작은 R1: 음의 실수 극점 두 개"><p>$Q\lt\frac12$이면 근호 안이 양수라 두 극점이 음의 실축 위에 있어요. $R_1\to0$에서는 한 극점이 원점 쪽으로, 다른 극점이 $-\infty$ 쪽으로 가요.</p><p>$$p_1\approx-Q\omega_0=-\frac{R_1}{L_1}\to0^-$$</p><p>$$p_2\approx-\frac{\omega_0}{Q}=-\frac{1}{R_1C_1}\to-\infty$$</p></div>
-<div data-answer-step="경계: 중근"><p>근호 안이 0인 $Q=\frac12$에서 두 실수 극점이 만나요.</p><p>$$R_1=\frac12\sqrt{\frac{L_1}{C_1}}$$</p><p>$$p_1=p_2=-\omega_0$$</p></div>
-<div data-answer-step="큰 R1: 원 위의 켤레 복소 극점"><p>$Q\gt\frac12$이면 켤레 복소 극점이 되고, 곱이 $|p|^2=\omega_0^2$로 고정이라 반지름 $\omega_0$인 원 위에 있어요. 실수부만 $R_1$이 커질수록 0에 다가가요.</p><p>$$|p_{1,2}|=\omega_0$$</p><p>$$\operatorname{Re}\,p_{1,2}=-\frac{\omega_0}{2Q}=-\frac{1}{2R_1C_1}$$</p></div>
-<figure class="figure" data-answer-step="복소평면의 극점 궤적"><svg id="p4-svg2-p4-pole-locus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 268" role="img" aria-label="s 평면의 극점 궤적. 가로축은 실수축 시그마, 세로축은 허수축 j 오메가예요. 음의 실축 위에서 원점 쪽 극점은 왼쪽으로, 먼 왼쪽 극점은 오른쪽으로 움직여 마이너스 오메가 0에서 만나요. 그 뒤 두 극점은 원점을 중심으로 반지름 오메가 0인 왼쪽 반원을 따라 위아래로 갈라져 플러스 j 오메가 0과 마이너스 j 오메가 0으로 다가가요."><path class="fig-ink" d="M16 134H352M346 129L352 134L346 139M260 254V20M255 26L260 20L265 26"/><path class="fig-accent" d="M24 134H256M180 134A80 80 0 0 1 260 54M180 134A80 80 0 0 0 260 214"/><path class="fig-accent" d="M232 128L224 134L232 140M74 128L82 134L74 140M198.3 75.9L206.5 74.5L204.3 82.5M198.3 192.1L206.5 193.5L204.3 185.5"/><circle class="fig-dot" cx="180" cy="134" r="4"/><path class="fig-accent" d="M255 49L265 59M265 49L255 59M255 209L265 219M265 209L255 219"/><text class="fig-text fig-math" x="356" y="156" text-anchor="end">σ</text><text class="fig-text fig-math" x="270" y="24" text-anchor="start">jω</text><text class="fig-text fig-math" x="274" y="60" text-anchor="start">+jω<tspan baseline-shift="sub" font-size="78%">0</tspan></text><text class="fig-text fig-math" x="274" y="222" text-anchor="start">−jω<tspan baseline-shift="sub" font-size="78%">0</tspan></text><text class="fig-text fig-math" x="172" y="157" text-anchor="end">−ω<tspan baseline-shift="sub" font-size="78%">0</tspan></text><text class="fig-text fig-math" x="272" y="156" text-anchor="start">0</text></svg>
-<figcaption>화살표는 $R_1$이 커지는 방향이에요. ×는 $R_1\to\infty$의 극한 위치예요.</figcaption></figure>
-<div data-answer-final=""><p><strong>$R_1$을 키우면 두 극점은 음의 실축 위에서 서로 다가가 $R_1=\frac12\sqrt{L_1/C_1}$일 때 $-\omega_0$에서 만나고, 그 뒤 반지름 $\omega_0$인 왼쪽 반원을 따라 켤레로 갈라져 $R_1\to\infty$에서 $\pm j\omega_0$로 다가가요.</strong></p><p>$R_1\lt\frac12\sqrt{L_1/C_1}$이면 두 극점은 음의 실수이고, $R_1\gt\frac12\sqrt{L_1/C_1}$이면 켤레 복소 극점이 원 위에 있어요. 극점은 언제나 왼쪽 반평면에 있어요.</p><p>$$|p_{1,2}|=\omega_0=\frac{1}{\sqrt{L_1C_1}}$$</p><p>$$\lim_{R_1\to\infty}p_{1,2}=\pm j\omega_0$$</p></div>
-</div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">$R_1$은 분모 $s$의 1차 항에만 있어 두 극점의 곱 $\omega_0^2=1/(L_1C_1)$은 그대로예요.</p><p>실축에서 만난 극점은 반지름 $\omega_0$인 원을 따라 $\pm j\omega_0$로 가요.</p><p>$$Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p><p>$Q=\frac12$에서 $-\omega_0$ 중근, $Q\gt\frac12$이면 원 위의 켤레 복소 극점이에요.</p></div>
-</article><article class="topic" id="p5"><h3>P5. C1에 따른 RLC 탱크 극점 궤적</h3><p class="panel-meta">P15.15 · 장말문제 15.15</p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>문제 15.14의 병렬 RLC 탱크에서 이번에는 $R_1,L_1$을 고정한다.</li><li>$C_1$을 매우 작은 값부터 매우 큰 값까지 바꾼다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>두 극점의 위치가 어떻게 바뀌는지 복소평면에 그린다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/8f2c7d6e657632d8-fig15-26.png" alt="그림 P15.15"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="병렬 RLC 탱크" data-answer-subpart="main">
-    <svg id="p5-fig-p5-tank" viewBox="0 0 360 180" role="img" aria-label="오른쪽 두 단자에서 Z2를 들여다봐요. 위 도선과 아래 도선 사이에 포트에 가까운 순서로 L1, C1, R1 세 가지가 병렬로 연결돼요.">
-      <path class="fig-ink" d="M297 50H60V70l8 5 -16 10 16 10 -16 10 16 10 -16 10 8 5V150H297"/>
-      <path class="fig-ink" d="M220 50V75a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5a6.25 6.25 0 0 1 0 12.5V150"/>
-      <path class="fig-ink" d="M140 50V94 M126 94H154 M126 106H154 M140 106V150"/>
-      <path class="fig-ink" d="M290 100H264 M270 95L264 100 270 105"/>
-      <circle class="fig-ink" cx="300" cy="50" r="3"/>
-      <circle class="fig-ink" cx="300" cy="150" r="3"/>
-      <circle class="fig-dot" cx="140" cy="50" r="3"/>
-      <circle class="fig-dot" cx="220" cy="50" r="3"/>
-      <circle class="fig-dot" cx="140" cy="150" r="3"/>
-      <circle class="fig-dot" cx="220" cy="150" r="3"/>
-      <text class="fig-text fig-math" x="324" y="105" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="236" y="105">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="116" y="105" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="42" y="105" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="175" y="38" font-size="17">㉠</text>
-      <text class="fig-loc" x="160" y="106" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">$R_1$, $L_1$ 고정, $C_1$만 바꾸는 병렬 탱크</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>극점 식에서 궤적으로</h4>
-    <div data-answer-step="병렬 가지의 어드미턴스 합">
-      <p><span class="loc">㉠</span> 세 가지가 같은 두 단자 사이에 병렬이라 어드미턴스(admittance)를 더해요.</p>
-      <p>$$Y_2=\frac{1}{R_1}+\frac{1}{L_1s}+C_1s$$</p>
-      <p>$$Z_2=\frac{1}{Y_2}=\frac{L_1s}{L_1C_1s^2+\frac{L_1}{R_1}s+1}$$</p>
-      <p>분모를 $L_1C_1$로 나누면 극점 방정식이에요. 영점 $s=0$은 $C_1$과 무관해요.</p>
-      <p>$$s^2+\frac{1}{R_1C_1}s+\frac{1}{L_1C_1}=0$$</p>
-      <p>$$s_{1,2}=-\frac{1}{2R_1C_1}\pm\sqrt{\frac{1}{4R_1^2C_1^2}-\frac{1}{L_1C_1}}$$</p>
-    </div>
-    <div data-answer-step="실근과 복소근의 경계">
-      <p><span class="loc">㉡</span> 바뀌는 소자는 $C_1$이에요. 근호 안이 0이 되는 $C_1$에서 두 극점이 만나요.</p>
-      <p>$$C_{1,\mathrm{crit}}=\frac{L_1}{4R_1^2}$$</p>
-      <p>$$s_1=s_2=-\frac{1}{2R_1C_{1,\mathrm{crit}}}=-\frac{2R_1}{L_1}$$</p>
-    </div>
-    <div data-answer-step="작은 C1의 실수 극점">
-      <p>$C_1\lt C_{1,\mathrm{crit}}$이면 두 극점은 음의 실수예요. 근의 합과 곱으로 극한을 읽어요.</p>
-      <p>$$s_1+s_2=-\frac{1}{R_1C_1}$$</p>
-      <p>$$s_1s_2=\frac{1}{L_1C_1}$$</p>
-      <p>$C_1\to0$이면 $C_1$이 열려 한 극점은 $R_1C_1$ 시정수로 멀리 가고, 다른 극점은 $L_1$–$R_1$ 극점에 머물러요.</p>
-      <p>$$s_1\approx-\frac{1}{R_1C_1}\to-\infty$$</p>
-      <p>$$s_2=\frac{s_1s_2}{s_1}\approx\frac{1/(L_1C_1)}{-1/(R_1C_1)}=-\frac{R_1}{L_1}$$</p>
-      <p>$C_1$이 커지면 $s_1$은 $-\infty$에서 오른쪽으로, $s_2$는 $-R_1/L_1$에서 왼쪽으로 움직여 $-2R_1/L_1$에서 만나요.</p>
-    </div>
-    <div data-answer-step="큰 C1의 복소 극점 궤적">
-      <p>$C_1\gt C_{1,\mathrm{crit}}$이면 $s=\sigma\pm j\omega$의 실수부와 크기가 모두 $C_1$로 정해져요.</p>
-      <p>$$\sigma=-\frac{1}{2R_1C_1}$$</p>
-      <p>$$\sigma^2+\omega^2=|s|^2=\frac{1}{L_1C_1}$$</p>
-      <p>첫 식의 $\frac{1}{C_1}=-2R_1\sigma$를 둘째 식에 넣어 $C_1$을 지우면 원이에요.</p>
-      <p>$$\left(\sigma+\frac{R_1}{L_1}\right)^2+\omega^2=\left(\frac{R_1}{L_1}\right)^2$$</p>
-      <p>$C_1\to\infty$이면 $\sigma\to0$, $|s|\to0$이라 두 극점은 원을 따라 원점으로 가고, 원점에서 $j\omega$축에 접하며 다가가요($Q=R_1\sqrt{C_1/L_1}$ 증가).</p>
-    </div>
-    <div data-answer-final="">
-      <figure class="figure">
-        <svg id="p5-svg2-fig-p5-locus" viewBox="0 0 420 262" role="img" aria-label="복소평면에서 C1이 0에 가까울 때 한 극점은 음의 무한대, 다른 극점은 마이너스 R1 나누기 L1에 있어요. C1이 커지면 두 극점이 실수축을 따라 마이너스 2R1 나누기 L1에서 만나고, 이후 중심 마이너스 R1 나누기 L1, 반지름 R1 나누기 L1인 원을 위아래로 나눠 따라가 C1이 무한대일 때 원점으로 가요.">
-          <path class="fig-ink" d="M10 130H405 M399 125L405 130 399 135 M360 250V10 M355 16L360 10 365 16"/>
-          <path class="fig-ink" d="M260 126V134"/>
-          <path class="fig-accent" d="M20 130H158 M92 124L100 130 92 136 M260 130H162 M213 124L205 130 213 136"/>
-          <path class="fig-accent" d="M160 130A100 100 0 0 1 360 130 M160 130A100 100 0 0 0 360 130 M252 24L260 30 252 36 M252 224L260 230 252 236"/>
-          <path class="fig-accent" d="M254 124L266 136 M266 124L254 136 M154 124L166 136 M166 124L154 136"/>
-          <circle class="fig-ink" cx="360" cy="130" r="4"/>
-          <text class="fig-text fig-math" x="404" y="120" text-anchor="middle">σ</text>
-          <text class="fig-text fig-math" x="372" y="20">jω</text>
-          <text class="fig-text fig-math" x="24" y="118">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→0</text>
-          <text class="fig-text fig-math" x="272" y="120">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→0</text>
-          <text class="fig-text" x="148" y="116" text-anchor="end">중근</text>
-          <text class="fig-text fig-math" x="370" y="152">C<tspan baseline-shift="sub" font-size="78%">1</tspan>→∞</text>
-          <text class="fig-text fig-math" x="152" y="158" text-anchor="end">−2R<tspan baseline-shift="sub" font-size="78%">1</tspan>/L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-          <text class="fig-text fig-math" x="260" y="158" text-anchor="middle">−R<tspan baseline-shift="sub" font-size="78%">1</tspan>/L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        </svg>
-        <figcaption>화살표는 $C_1$이 커지는 방향, ×는 $C_1\to0$의 유한 극점과 중근, ○는 $C_1$과 무관한 영점이에요.</figcaption>
-      </figure>
-      <p><strong>$C_1\lt\frac{L_1}{4R_1^2}$: 두 극점은 음의 실수축 위에 있고, $C_1\to0$에서 $-\infty$와 $-R_1/L_1$에서 출발해 $-2R_1/L_1$로 모여요.</strong></p>
-      <p><strong>$C_1\gt\frac{L_1}{4R_1^2}$: 켤레 복소 극점이 원 $\left(\sigma+\frac{R_1}{L_1}\right)^2+\omega^2=\left(\frac{R_1}{L_1}\right)^2$을 따라 원점으로 가요($C_1\to\infty$).</strong></p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">병렬 탱크 극점은 $s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}=0$이고, $C_1$만 키우면 실수축에서 만난 뒤 원을 따라 원점으로 가요.</p>
-  <p>경계: $C_1=\frac{L_1}{4R_1^2}$에서 중근 $-\frac{2R_1}{L_1}$.</p>
-  <p>작은 $C_1$: $s_1\approx-\frac{1}{R_1C_1}$, $s_2\approx-\frac{R_1}{L_1}$.</p>
-  <p>큰 $C_1$: 중심 $-\frac{R_1}{L_1}$, 반지름 $\frac{R_1}{L_1}$인 원.</p>
-</div>
-</article><article class="topic" id="p6"><h3>P6. 이득이 1을 넘는 수동 RLC 저역 통과</h3><p class="panel-meta">E15.14 · 예제 15.14</p><div class="problem-pane" data-problem-for="p6"><div class="layer formal" data-source-problem="p6"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Fig 15.29의 전달 함수가 식 (15.47)로 주어진다.</li><li>식 (15.47)은 $H(s)=V_{out}/V_{in}=R_1/(R_1C_1L_1s^2+L_1s+R_1)$이다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>이 전달 함수가 어떻게 1보다 큰 전압 이득을 낼 수 있는지 설명한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/2a5641cd3f9be84d-fig15-29.png" alt="그림 E15.14"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="RLC 분압 회로" data-answer-subpart="main">
-    <svg id="p6-fig-p6-rlc" viewBox="0 0 420 186" role="img" aria-label="입력 Vin에서 인덕터 L1을 직렬로 거쳐 출력 노드 Vout에 이르러요. 출력 노드와 접지 사이에 R1과 C1이 각각 연결되어 병렬이에요.">
-      <path class="fig-ink" d="M40 60H90 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 H380"/>
-      <path class="fig-ink" d="M230 60V88l8 4 -16 8 16 8 -16 8 16 8 -16 8 8 4V160 M220 160H240 M224 165H236 M228 170H232"/>
-      <path class="fig-ink" d="M300 60V105 M300 115V160 M288 105H312 M288 115H312 M290 160H310 M294 165H306 M298 170H302"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="60" r="3.5"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="60" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="300" cy="60" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="380" cy="60" r="3.5"/>
-      <text class="fig-text fig-math" x="30" y="65" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="380" y="42" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-text fig-math" x="130" y="36" text-anchor="middle">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="212" y="118" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="322" y="116">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="122" y="90" font-size="17">㉠</text>
-      <text class="fig-loc" x="256" y="150" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">직렬 가지 $Z_S$와 병렬 가지 $Z_P$로 나눈 RLC 분압기</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>임피던스 분압과 리액턴스 상쇄</h4>
-    <div data-answer-step="직렬·병렬 가지 임피던스">
-      <p><span class="loc">㉠</span> 입력과 출력 사이에 직렬로 놓인 $L_1$이 직렬 가지 $Z_S$예요.</p>
-      <p>$$Z_S=sL_1$$</p>
-      <p><span class="loc">㉡</span> $R_1$과 $C_1$은 둘 다 출력 노드와 접지 사이에 붙어 병렬 가지 $Z_P$가 돼요.</p>
-      <p>$$Z_P=R_1\parallel\frac{1}{sC_1}=\frac{R_1}{1+sR_1C_1}$$</p>
-    </div>
-    <div data-answer-step="분압식에서 식 (15.47)">
-      <p>$$H(s)=\frac{Z_P}{Z_S+Z_P}=\frac{R_1}{R_1C_1L_1s^2+L_1s+R_1}$$</p>
-      <p>$H(0)=1$이고 $s\to\infty$에서 0이라 저역 통과(low-pass)예요.</p>
-    </div>
-    <div data-answer-step="반대 부호 리액턴스의 상쇄">
-      <p>저항만으로 된 분압이면 $|Z_S+Z_P|\ge|Z_P|$라 이득이 1을 넘지 못해요. 여기서는 $s=j\omega$에서 $Z_S$의 리액턴스가 $+\omega L_1$이고 $Z_P$의 리액턴스는 음수(용량성)라 분모에서 서로 깎여요.</p>
-      <p>$$Z_P(j\omega)=\frac{R_1(1-j\omega R_1C_1)}{1+\omega^2R_1^2C_1^2}$$</p>
-      <p>$$|H(j\omega)|=\frac{|Z_P|}{|Z_S+Z_P|}$$</p>
-      <p>그래서 $|Z_S+Z_P|\lt |Z_P|$가 되는 주파수에서는 $|H|&gt;1$이에요.</p>
-    </div>
-    <div data-answer-step="공진 주파수의 이득">
-      <p>분모의 실수부가 0이 되는 $\omega_0$에서는 $L_1$과 $C_1$이 공진(resonance)해 분모에 $j\omega_0L_1$만 남아요.</p>
-      <p>$$H(j\omega)=\frac{R_1}{R_1(1-\omega^2L_1C_1)+j\omega L_1}$$</p>
-      <p>$$\omega_0=\frac{1}{\sqrt{L_1C_1}}$$</p>
-      <p>$$|H(j\omega_0)|=\frac{R_1}{\omega_0L_1}=R_1\sqrt{\frac{C_1}{L_1}}=Q$$</p>
-    </div>
-    <div data-answer-step="이득이 1을 넘는 조건">
-      <p>$x=\omega^2L_1C_1$로 두면 $|H(j\omega)|&gt;1$은 분모 크기가 $R_1$보다 작다는 조건이에요.</p>
-      <p>$$R_1^2(1-x)^2+\frac{L_1}{C_1}x\lt R_1^2$$</p>
-      <p>$$0\lt x\lt 2-\frac{L_1}{R_1^2C_1}=2-\frac{1}{Q^2}$$</p>
-      <p>$$0\lt \omega\lt \omega_0\sqrt{2-\frac{1}{Q^2}}$$</p>
-      <p>이 구간이 비지 않으려면 $Q&gt;1/\sqrt2$여야 해요. $Q=1/\sqrt2$(Butterworth)에서는 구간이 사라져 이득이 1을 넘지 않고 평탄해요.</p>
-    </div>
-    <div data-answer-final="">
-      <p><strong>$Q=R_1\sqrt{C_1/L_1}&gt;1/\sqrt2$이면 $0\lt \omega\lt \omega_0\sqrt{2-1/Q^2}$에서 $L_1$의 유도성 리액턴스와 $R_1\parallel C_1$의 용량성 리액턴스가 상쇄돼 $|Z_S+Z_P|\lt |Z_P|$가 되므로 $|H(j\omega)|&gt;1$이에요.</strong></p>
-      <p>$$|H(j\omega_0)|=Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-      <p>수동 회로라 전력 이득은 없고, $L_1$과 $C_1$ 사이를 오가는 저장 에너지로 출력 전압만 커져요.</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">$L_1$의 유도성 리액턴스와 $R_1\parallel C_1$의 용량성 리액턴스가 분모에서 상쇄되면 수동 분압기도 전압 이득이 1을 넘어요.</p>
-  <p>$$H(s)=\frac{Z_P}{Z_S+Z_P}$$</p>
-  <p>$$|H(j\omega_0)|=Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-  <p>$Q&gt;1/\sqrt2$이면 피킹(peaking)이 생기고, 전력 이득은 없어요.</p>
-</div>
-</article><article class="topic" id="p7"><h3>P7. 피크 주파수와 고유 주파수의 이득</h3><p class="panel-meta">X15.14 · 연습문제 15.14</p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>예제 15.14의 식 (15.47)은 $H(s)=V_{out}/V_{in}=R_1/(R_1C_1L_1s^2+L_1s+R_1)$이다.</li><li>$Q&gt;1/\sqrt2$에서 $\omega_a^2=1/(L_1C_1)-1/(2R_1^2C_1^2)$로 피크의 주파수를 정한다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>$\omega_a$와 $1/\sqrt{L_1C_1}$에서 각각의 이득을 비교한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/2a5641cd3f9be84d-fig15-29.png" alt="그림 X15.14"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="직렬 L1과 병렬 R1·C1의 분압 회로" data-answer-subpart="main">
-    <svg id="p7-fig-p7-divider" viewBox="0 0 420 196" role="img" aria-label="입력 Vin에서 직렬 인덕터 L1을 지나 출력 노드 Vout에 닿아요. 출력 노드에서 저항 R1과 커패시터 C1이 각각 접지로 병렬 연결돼요.">
-      <path class="fig-ink" d="M30 60 H70 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 H390"/>
-      <path class="fig-ink" d="M220 60 V90 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V160 M208 160 H232 M212 165 H228 M216 170 H224"/>
-      <path class="fig-ink" d="M300 60 V105 M300 115 V160 M288 105 H312 M288 115 H312 M288 160 H312 M292 165 H308 M296 170 H304"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="30" cy="60" r="3.5"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="220" cy="60" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="300" cy="60" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="390" cy="60" r="3.5"/>
-      <text class="fig-text fig-math" x="30" y="42" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="390" y="42" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-text fig-math" x="110" y="36" text-anchor="middle">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="200" y="118" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="322" y="116">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="101" y="90" font-size="17">㉠</text>
-      <text class="fig-loc" x="251" y="118" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">직렬 $L_1$과 출력 노드의 병렬 $R_1\parallel C_1$이 만드는 분압기</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>표준 2차형으로 바꾼 뒤 두 주파수에서 크기 비교</h4>
-    <div data-answer-step="분압식을 표준 2차형으로 정리">
-      <p><span class="loc">㉠</span> 직렬 $L_1$이 $Z_S=L_1s$, <span class="loc">㉡</span> 출력 노드의 $R_1\parallel C_1$이 $Z_P$인 분압이라 식 (15.47)의 분자·분모를 $R_1$로 나눠 상수항을 1로 맞춰요.</p>
-      <p>$$H(s)=\frac{1}{L_1C_1s^2+\dfrac{L_1}{R_1}s+1}$$</p>
-      <p>$s^2/\omega_n^2+s/(Q\omega_n)+1$과 계수를 맞추면 고유 주파수와 $Q$가 나와요.</p>
-      <p>$$\omega_n=\frac{1}{\sqrt{L_1C_1}}$$</p>
-      <p>$$Q=\frac{R_1}{\omega_nL_1}=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-    </div>
-    <div data-answer-step="크기의 제곱">
-      <p>$s=j\omega$를 넣으면 분모의 실수부와 허수부가 갈라져요.</p>
-      <p>$$|H(j\omega)|^2=\frac{1}{\left(1-\dfrac{\omega^2}{\omega_n^2}\right)^2+\dfrac{\omega^2}{Q^2\omega_n^2}}$$</p>
-    </div>
-    <div data-answer-step="고유 주파수에서의 이득">
-      <p>$\omega=\omega_n$에서는 실수부가 0이 되어 허수부만 남아요.</p>
-      <p>$$|H(j\omega_n)|=Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-    </div>
-    <div data-answer-step="피크 주파수에서의 이득">
-      <p>주어진 $\omega_a^2$를 $Q$로 쓰면 $\omega_a^2=\omega_n^2\left(1-\frac{1}{2Q^2}\right)$이라 $1-\omega_a^2/\omega_n^2=1/(2Q^2)$이에요. 이를 분모에 대입해요.</p>
-      <p>$$\left(\frac{1}{2Q^2}\right)^2+\frac{1}{Q^2}\left(1-\frac{1}{2Q^2}\right)=\frac{1}{Q^2}-\frac{1}{4Q^4}$$</p>
-      <p>$$|H(j\omega_a)|=\frac{Q}{\sqrt{1-\dfrac{1}{4Q^2}}}=\frac{2R_1^2C_1}{\sqrt{L_1\left(4R_1^2C_1-L_1\right)}}$$</p>
-      <p>검산: $Q\to1/\sqrt2$이면 $\omega_a\to0$이고 $|H(j\omega_a)|\to1$로 직류 이득과 같아져요.</p>
-    </div>
-    <div data-answer-final="">
-      <p>$Q&gt;1/\sqrt2$에서 두 이득은 다음과 같고, 피크가 고유 주파수보다 낮은 주파수($\omega_a&lt;\omega_n$)에서 더 크게 나와요.</p>
-      <p>$$|H(j\omega_n)|=Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-      <p>$$|H(j\omega_a)|=\frac{Q}{\sqrt{1-1/(4Q^2)}}$$</p>
-      <p>$$\frac{|H(j\omega_a)|}{|H(j\omega_n)|}=\frac{1}{\sqrt{1-1/(4Q^2)}}&gt;1$$</p>
-      <p>$Q\gg1$이면 비가 $\approx1+1/(8Q^2)\approx1$이라 두 이득 모두 $\approx Q$로 거의 같아요.</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">분압식을 $1/(s^2/\omega_n^2+s/(Q\omega_n)+1)$로 정리하면 $\omega_n$에서 이득이 정확히 $Q$이고, 피크는 그보다 낮은 $\omega_a$에서 조금 더 커요.</p>
-  <p>$Q=R_1\sqrt{C_1/L_1}$</p>
-  <p>$|H(j\omega_n)|=Q$</p>
-  <p>$|H(j\omega_a)|=Q/\sqrt{1-1/(4Q^2)}$ ($Q&gt;1/\sqrt2$)</p>
-</div>
-</article><article class="topic" id="p8"><h3>P8. 두 RLC 저역 통과의 고주파 감쇠</h3><p class="panel-meta">E15.15 · 예제 15.15</p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Fig 15.30은 입력과 출력 사이에 병렬 RL, 출력과 접지 사이에 커패시터를 둔다. 비교할 Fig 15.29는 직렬 L 다음에 접지로 병렬 RC를 둔다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>Fig 15.30이 Fig 15.29보다 덜 유용한 이유를 설명한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/d3b91b8c26d9e60e-fig15-30.png" alt="그림 E15.15"></figure><figure><img src=".assets/figures_문제설명_1202_Active_Filters/2a5641cd3f9be84d-fig15-29.png" alt="그림 E15.15"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="Fig 15.30 회로" data-answer-subpart="main">
-    <svg id="p8-fig-p8-rl-series" viewBox="0 0 420 200" role="img" aria-label="입력 Vin에서 R1과 L1이 병렬로 묶인 직렬 가지를 지나 출력 Vout에 이어져요. 출력 노드에서 C1이 접지로 연결돼요.">
-      <path class="fig-ink" d="M40 110H125 M90 110V60H125 M189 60H230V110 M195 110H360 M290 110V150 M290 158V175"/>
-      <path class="fig-ink" d="M125 60l4 -8l8 16l8 -16l8 16l8 -16l8 16l8 -16l8 16l4 -8"/>
-      <path class="fig-ink" d="M125 110a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0a8.75 8.75 0 0 1 17.5 0"/>
-      <path class="fig-ink" d="M278 150H302 M278 158H302"/>
-      <path class="fig-ink" d="M280 175H300 M284 180H296 M288 185H292"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="110" r="3.5"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="90" cy="110" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="110" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="290" cy="110" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="360" cy="110" r="3.5"/>
-      <text class="fig-text fig-math" x="30" y="115" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="370" y="115" text-anchor="start" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-text fig-math" x="157" y="38" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="160" y="136" text-anchor="middle">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="312" y="159" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="60" y="88" font-size="17">㉠</text>
-      <text class="fig-loc" x="250" y="160" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">Fig 15.30: 직렬 가지 $Z_S=R_1\parallel sL_1$, 분로 $Z_P=1/(sC_1)$</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>직렬 가지가 고주파에서 멈추는 곳</h4>
-    <div data-answer-step="직렬 가지의 고주파 극한">
-      <p><span class="loc">㉠</span> 고주파에서 $sL_1$이 커져 $L_1$은 개방처럼 되고, 직렬 가지(series branch) $Z_S$는 $R_1$에서 더 커지지 않아요. 남는 회로는 $R_1$–$C_1$ 1차 RC 저역 통과(low-pass)예요.</p>
-      <p>$$Z_S=R_1\parallel sL_1=\frac{sL_1R_1}{R_1+sL_1}\ \xrightarrow{\ \omega\to\infty\ }\ R_1$$</p>
-    </div>
-    <div data-answer-step="Fig 15.30 전달함수">
-      <p><span class="loc">㉡</span> 출력에서 접지로 가는 분로(shunt)는 $C_1$ 하나라 $Z_P=1/(sC_1)$로 두고 분압식에서 출발해요.</p>
-      <p>$$H_{30}(s)=\frac{Z_P}{Z_S+Z_P}=\frac{1}{1+sC_1Z_S}$$</p>
-      <p>$$H_{30}(s)=\frac{1+sL_1/R_1}{1+sL_1/R_1+s^2L_1C_1}$$</p>
-      <p>고주파에서는 분자의 $sL_1/R_1$과 분모의 $s^2L_1C_1$만 남아 1차로만 떨어져요.</p>
-      <p>$$|H_{30}(j\omega)|\approx\frac{1}{\omega R_1C_1}\quad(-20\ \mathrm{dB/dec})$$</p>
-    </div>
-    <div data-answer-step="Fig 15.29와의 비교">
-      <p>Fig 15.29는 $L_1$이 직렬이고 $R_1\parallel C_1$이 분로라, 고주파에서 $Z_S=sL_1$은 계속 커지고 $Z_P$는 $1/(sC_1)$로 작아져요.</p>
-      <p>$$H_{29}(s)=\frac{Z_P}{sL_1+Z_P}=\frac{1}{1+sL_1/R_1+s^2L_1C_1}$$</p>
-      <p>$$|H_{29}(j\omega)|\approx\frac{1}{\omega^2L_1C_1}\quad(-40\ \mathrm{dB/dec})$$</p>
-      <p>분모가 같아 두 회로의 극점($\omega_0=1/\sqrt{L_1C_1}$, $Q=R_1\sqrt{C_1/L_1}$)은 같아요. 차이는 Fig 15.30에만 있는 영점(zero) $s=-R_1/L_1$ 하나예요.</p>
-      <p>$$\frac{H_{30}(s)}{H_{29}(s)}=1+\frac{sL_1}{R_1}$$</p>
-    </div>
-    <div data-answer-final="">
-      <p><strong>답:</strong> 두 회로의 극점은 같지만, Fig 15.30은 고주파에서 $L_1$이 개방되어 $R_1C_1$ 1차 저역 통과로 남고 영점 $s=-R_1/L_1$이 생겨요. 그래서 저지 대역(stopband) 감쇠가 $1/(\omega R_1C_1)$($-20$ dB/dec)에 그치고, Fig 15.29는 $1/(\omega^2L_1C_1)$($-40$ dB/dec)로 떨어져요. $\omega\gg R_1/L_1$에서 Fig 15.30의 출력이 약 $\omega L_1/R_1$배 크게 새므로 2차 저역 통과 필터로서 덜 유용해요.</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">고주파에서 직렬 가지가 계속 커지는지 보면 저역 통과의 감쇠 차수가 보여요.</p>
-  <p>Fig 15.30: $L_1$ 개방 → $Z_S\to R_1$, $|H_{30}|\approx1/(\omega R_1C_1)$ ($-20$ dB/dec)</p>
-  <p>Fig 15.29: $Z_S=sL_1$, $|H_{29}|\approx1/(\omega^2L_1C_1)$ ($-40$ dB/dec)</p>
-  <p>극점은 같고 $H_{30}/H_{29}=1+sL_1/R_1$, 영점 $-R_1/L_1$이 차이예요.</p>
-</div>
-</article><article class="topic" id="p9"><h3>P9. L과 C를 맞바꾼 분배기 응답</h3><p class="panel-meta">X15.15 · 연습문제 15.15</p><div class="problem-pane" data-problem-for="p9"><div class="layer formal" data-source-problem="p9"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Fig 15.30의 $L_1$과 $C_1$의 위치를 바꾼다.</li><li>교환 뒤 입력과 출력 사이에는 $R_1$과 $C_1$이 병렬이고 출력과 접지 사이에 $L_1$이 연결된다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>교환 뒤의 주파수 응답 유형을 판별한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/d3b91b8c26d9e60e-fig15-30.png" alt="그림 X15.15"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="교환 뒤 회로" data-answer-subpart="main">
-    <svg id="p9-fig-p9-swapped" viewBox="0 0 420 205" role="img" aria-label="입력 Vin에서 출력 Vout까지 R1과 C1이 병렬로 연결된 직렬 가지가 있고, 출력 노드와 접지 사이에 L1이 연결돼요.">
-      <path class="fig-ink" d="M40 90H110 M110 48V90 M230 48V90 M110 48H145 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l4 -7 H230"/>
-      <path class="fig-ink" d="M110 90H164 M174 90H380 M164 77V103 M174 77V103"/>
-      <path class="fig-ink" d="M310 90V112 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V178 M298 178H322 M303 184H317 M308 190H312"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="90" r="3.5"/>
-      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="110" cy="90" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="230" cy="90" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="310" cy="90" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="380" cy="90" r="3.5"/>
-      <text class="fig-text fig-math" x="40" y="74" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="380" y="74" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-text fig-math" x="169" y="28" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="169" y="124" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="328" y="140">L<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-loc" x="80" y="52" font-size="17">㉠</text>
-      <text class="fig-loc" x="272" y="142" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">$L_1$과 $C_1$을 맞바꾼 회로: 직렬 가지 $R_1\parallel C_1$, 출력–접지 가지 $L_1$</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>두 가지 임피던스의 분압</h4>
-    <div data-answer-step="직렬 가지 임피던스">
-      <p><span class="loc">㉠</span> 입력과 출력 사이에서 $R_1$과 $C_1$이 병렬이라 한 임피던스(impedance)로 묶어요.</p>
-      <p>$$Z_1=R_1\parallel\frac{1}{sC_1}=\frac{R_1}{1+sR_1C_1}$$</p>
-    </div>
-    <div data-answer-step="출력–접지 가지와 분압">
-      <p><span class="loc">㉡</span> 출력과 접지 사이에는 $L_1$ 하나($Z_2=sL_1$)이고 출력에 부하가 없으니 $Z_1$과 $Z_2$의 분압이에요.</p>
-      <p>$$\frac{V_{out}}{V_{in}}=\frac{sL_1}{sL_1+Z_1}$$</p>
-    </div>
-    <div data-answer-step="통분한 전달함수">
-      <p>$Z_1$을 넣고 분자·분모에 $1+sR_1C_1$을 곱해 정리해요.</p>
-      <p>$$\begin{aligned}\frac{V_{out}}{V_{in}}&amp;=\frac{sL_1(1+sR_1C_1)}{R_1L_1C_1s^2+L_1s+R_1}\\&amp;=\frac{s\left(s+\frac{1}{R_1C_1}\right)}{s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}}\end{aligned}$$</p>
-    </div>
-    <div data-answer-step="양 끝 주파수의 극한">
-      <p>저주파에서는 $L_1$이 출력을 접지로 단락해 출력이 0으로 가요. 분자의 영점 $s=-1/(R_1C_1)$ 때문에 저역 기울기는 +40이 아니라 +20 dB/dec예요.</p>
-      <p>$$\left.\frac{V_{out}}{V_{in}}\right|_{s\to0}\approx\frac{sL_1}{R_1}\to0$$</p>
-      <p>고주파에서는 $C_1$이 $R_1$을 단락하고 $L_1$은 개방이라 입력이 그대로 출력돼요. 교환 전 회로는 양 끝이 반대(1 → 0)인 저역통과였어요.</p>
-      <p>$$\left.\frac{V_{out}}{V_{in}}\right|_{s\to\infty}\to1$$</p>
-    </div>
-    <div data-answer-final="">
-      <p><strong>답: 고역통과 필터(high-pass filter)</strong>예요. 분모는 2차이고 응답은 아래와 같아요.</p>
-      <p>$$\frac{V_{out}}{V_{in}}=\frac{s\left(s+\frac{1}{R_1C_1}\right)}{s^2+\frac{s}{R_1C_1}+\frac{1}{L_1C_1}}$$</p>
-      <p>$$\omega_0=\frac{1}{\sqrt{L_1C_1}}$$</p>
-      <p>$$Q=R_1\sqrt{\frac{C_1}{L_1}}$$</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">$L_1$과 $C_1$을 맞바꾸면 직렬 $R_1\parallel C_1$, 접지 쪽 $L_1$의 분압이 되어 고역통과 필터가 돼요.</p>
-  <p>$$\frac{V_{out}}{V_{in}}=\frac{sL_1}{sL_1+R_1\parallel\frac{1}{sC_1}}$$</p>
-  <p>$\omega\to0$: $L_1$ 단락으로 0, $\omega\to\infty$: $C_1$이 $R_1$을 단락해 1이에요.</p>
-  <p>분자 영점이 $s=0$과 $s=-1/(R_1C_1)$이라 저역 기울기는 +20 dB/dec예요.</p>
-</div>
-</article><article class="topic" id="p10"><h3>P10. 커패시터를 잘못 단 Sallen-Key</h3><p class="panel-meta">P15.18 · 장말문제 15.18</p><div class="problem-pane" data-problem-for="p10"><div class="layer formal" data-source-problem="p10"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>학생이 Fig 15.60처럼 SK 필터를 잘못 구성했다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>전달 함수를 구하고 이 회로가 유용하지 않은 이유를 설명한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/b1bce883f4a963ef-fig15-60.png" alt="그림 P15.18"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="잘못 구성한 Sallen-Key 회로" data-answer-subpart="main">
-    <svg id="p10-fig-p10-wrong-sk" viewBox="0 0 450 200" role="img" aria-label="입력 V_in이 R1을 거쳐 노드 X로 가고, X에서 C2가 접지로 내려가요. X에서 R2를 거쳐 노드 P가 연산 증폭기의 플러스 입력에 연결돼요. C1은 노드 P와 출력 V_out 사이에 걸려 있고, 출력은 마이너스 입력으로 되돌아가 단위 이득 팔로워를 이뤄요.">
-      <path class="fig-ink" d="M52 126V110H80 M80 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M128 110H172 M172 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M220 110H280"/>
-      <circle class="fig-ink" cx="52" cy="140" r="14"/>
-      <path class="fig-ink" d="M52 154V164 M42 164H62 M46 169H58 M50 174H54"/>
-      <path class="fig-ink" d="M150 110V140 M150 150V170 M140 170H160 M144 175H156 M148 180H152"/>
-      <path class="fig-ink" d="M138 140H162 M138 150H162"/>
-      <path class="fig-ink" d="M244 110V60H286 M296 60H372V130"/>
-      <path class="fig-ink" d="M286 48V72 M296 48V72"/>
-      <path class="fig-ink" d="M280 92V168L350 130Z"/>
-      <path class="fig-ink" d="M350 130H420 M372 130V186H264V150H280"/>
-      <text class="fig-text" x="52" y="137" text-anchor="middle" font-size="11">+</text>
-      <text class="fig-text" x="52" y="151" text-anchor="middle" font-size="11">−</text>
-      <text class="fig-text" x="290" y="115" text-anchor="middle" font-size="13">+</text>
-      <text class="fig-text" x="290" y="155" text-anchor="middle" font-size="13">−</text>
-      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="150" cy="110" r="3.5"/>
-      <circle class="fig-dot" data-node="P" data-node-color="red" cx="244" cy="110" r="3.5"/>
-      <circle class="fig-dot" cx="372" cy="130" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="420" cy="130" r="3.5"/>
-      <text class="fig-text fig-math" x="30" y="145" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="104" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="196" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="170" y="150">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="291" y="36" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="150" y="96" text-anchor="middle" data-node="X" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-      <text class="fig-text fig-math" x="236" y="132" text-anchor="end" data-node="P" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">P</tspan></text>
-      <text class="fig-text fig-math" x="420" y="116" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-loc" x="306" y="50" font-size="17">㉠</text>
-      <text class="fig-loc" x="116" y="152" font-size="17">㉡</text>
-    </svg>
-    <figcaption class="circuit-state">$C_1$이 + 입력 노드 P와 출력 사이에 걸린 원 회로(이상 연산 증폭기)</figcaption>
-  </figure>
-  <div data-subpart="main">
-    <h4>전달 함수와 쓸모없는 이유</h4>
-    <div data-answer-step="C1 양단의 전압과 R2 전류">
-      <p><span class="loc">㉠</span> 출력이 − 입력에 묶인 단위 이득 팔로워(unity-gain buffer)라 $V_{out}=V_P$예요. $C_1$은 같은 전압인 P와 출력 사이에 걸려 전류가 흐르지 않아요.</p>
-      <p>$$I_{C1}=sC_1(V_{out}-V_P)=0$$</p>
-      <p>+ 입력도 전류를 받지 않으니 $R_2$ 전류가 0이고 전압 강하가 없어요.</p>
-      <p>$$I_{R2}=0\ \Rightarrow\ V_P=V_X$$</p>
-    </div>
-    <div data-answer-step="남은 R1–C2 분압">
-      <p><span class="loc">㉡</span> 노드 X에서 빠지는 전류는 $C_2$뿐이라 $R_1$과 $C_2$만의 분압이 남아요.</p>
-      <p>$$\frac{V_X}{V_{in}}=\frac{1/(sC_2)}{R_1+1/(sC_2)}=\frac{1}{1+sR_1C_2}$$</p>
-    </div>
-    <div data-answer-final="">
-      <p>$$\frac{V_{out}}{V_{in}}=\frac{V_X}{V_{in}}\cdot\frac{V_P}{V_X}\cdot\frac{V_{out}}{V_P}=\frac{1}{1+sR_1C_2}$$</p>
-      <p>$$\boxed{\frac{V_{out}}{V_{in}}(s)=\frac{1}{1+sR_1C_2}}$$</p>
-      <p><strong>유용하지 않은 이유:</strong> $C_1$과 $R_2$가 전달 함수에서 사라져 극점이 $\omega_p=1/(R_1C_2)$ 하나뿐인 1차 저역 통과(low-pass)예요. 복소 극점이 없어 $Q$나 2차 감쇠(−40 dB/dec)를 만들 수 없고, 수동 $R_1C_2$ 뒤에 버퍼를 단 것과 같아요. 올바른 Sallen-Key는 $C_1$을 $R_1$–$R_2$ 사이 노드 X에서 출력으로 걸어 양귀환(positive feedback)으로 복소 극점을 만들어요.</p>
-    </div>
-  </div>
-</div>
-<div class="sum" hidden="">
-  <p class="sum-lead">팔로워 출력과 + 입력 사이에 건 $C_1$은 양단 전압이 같아 전류가 0이라 회로가 1차 RC 저역 통과로 줄어요.</p>
-  <p>$$\frac{V_{out}}{V_{in}}=\frac{1}{1+sR_1C_2}$$</p>
-  <p>$C_1$은 노드 X(두 저항 사이)에서 출력으로 걸어야 복소 극점이 생겨요.</p>
-</div>
-</article><article class="topic" id="p11"><h3>P11. Sallen-Key 고역 통과의 R1과 Q</h3><p class="panel-meta">2023-1_기말-Q4 · 기출 4</p><div class="problem-pane" data-problem-for="p11"><div class="layer formal" data-source-problem="p11"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>그림의 회로를 이용해 2차 high-pass filter를 설계</li><li>이상적인 op amp로 가정</li><li>(2) 전용: Biquad filter에서 $C_1 = C_2 = 1\ \text{pF}$, $R_2 = 10\ \text{k}\Omega$으로 설계</li><li>(2) 전용: 목표 $\omega_n = 50\ \text{M rad/s}$ ($\approx 2\pi \times 8\ \text{MHz}$)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) 회로의 전달함수 $V_{out}/V_{in}$을 $R_1$, $R_2$, $C_1$, $C_2$로 나타낸 식</li><li>(2) $\omega_n = 50\ \text{M rad/s}$가 되도록 하는 $R_1$ 값, 그리고 2차 filter의 $Q$ 값</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/0553f32b61342682-fig-Q4.png" alt="그림 2023-1_기말-Q4"></figure></div><details class="original" data-original-problem="p11"><summary>원문 보기</summary><p>다음 회로를 이용한 2차 high-pass filter를 설계한다. 단, 이상적인 op amp를 가정한다.</p><p>(1) 회로의 전달함수($V_{out}/V_{in}$)를 $R_1$, $R_2$, $C_1$, $C_2$에 관한 식으로 구하시오.</p><p>(2) Biquad filter에서, $C_1 = C_2 = 1\ \text{pF}$, $R_2 = 10\ \text{K}\Omega$으로 설계한다. $\omega_n = 50\ \text{M rad/s}$ ($\approx 2\pi \times 8\ \text{MHz}$)가 되도록 $R_1$ 값을 구하고, 2차 filter의 $Q$ 값을 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="Sallen-Key 고역 통과 회로" data-answer-subpart="1">
-    <svg id="p11-fig-p11-sallen-key" viewBox="0 0 520 225" role="img" aria-label="입력 전압원 Vin에서 C1을 거쳐 노드 X, 다시 C2를 거쳐 노드 P로 이어져요. P에서 R1이 접지로 내려가고 P는 op amp의 + 입력이에요. X에서 R2가 위로 돌아 출력 노드 Vout에 연결돼요. op amp의 − 입력은 출력에 직접 연결된 단위 이득 버퍼예요.">
-      <path class="fig-ink" d="M60 134V110H120 M130 110H225 M235 110H340"/>
-      <path class="fig-accent" d="M120 98V122 M130 98V122 M225 98V122 M235 98V122"/>
-      <circle class="fig-ink" cx="60" cy="150" r="16" fill="none"/>
-      <path class="fig-ink" d="M60 166V184 M50 184H70 M54 189H66 M58 194H62"/>
-      <path class="fig-ink" d="M180 110V40H295 l4 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l4 -8 H450V130"/>
-      <path class="fig-ink" d="M290 110V125 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V186 M280 186H300 M284 191H296 M288 196H292"/>
-      <path class="fig-ink" d="M340 80V180L410 130Z" fill="none"/>
-      <path class="fig-ink" d="M410 130H480 M340 150H325V208H450V130"/>
-      <circle class="fig-ink" cx="483" cy="130" r="3" fill="none"/>
-      <circle class="fig-dot" data-node="X" data-node-color="red" cx="180" cy="110" r="3.5"/>
-      <circle class="fig-dot" data-node="P" data-node-color="blue" cx="290" cy="110" r="3.5"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="450" cy="130" r="3.5"/>
-      <text class="fig-text fig-math" x="36" y="155" text-anchor="end" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="88" y="142" text-anchor="middle" data-node="Vin" data-node-color="blue">+</text>
-      <text class="fig-text fig-math" x="88" y="172" text-anchor="middle" data-node="Vin" data-node-color="blue">−</text>
-      <text class="fig-text fig-math" x="125" y="143" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="230" y="143" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="180" y="136" text-anchor="middle" data-node="X" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
-      <text class="fig-text fig-math" x="290" y="94" text-anchor="middle" data-node="P" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">P</tspan></text>
-      <text class="fig-text fig-math" x="308" y="160">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="319" y="18" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="350" y="116" text-anchor="middle">+</text>
-      <text class="fig-text fig-math" x="350" y="156" text-anchor="middle">−</text>
-      <text class="fig-text fig-math" x="483" y="114" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-loc" x="372" y="198" font-size="17">㉠</text>
-      <text class="fig-loc" x="252" y="100" font-size="17">㉡</text>
-      <text class="fig-loc" x="146" y="100" font-size="17">㉢</text>
-    </svg>
-    <figcaption class="circuit-state">출력이 − 입력에 바로 연결된 단위 이득 버퍼와 두 노드 X, P</figcaption>
+    <figcaption class="circuit-state">출력이 − 입력에 바로 연결된 단위이득 버퍼와 두 노드 Y, X (이상적인 연산증폭기)</figcaption>
   </figure>
   <div data-subpart="1">
     <h4>(1) 전달함수 $V_{out}/V_{in}$</h4>
-    <div data-answer-step="단위 이득 버퍼와 P 노드 KCL">
-      <p><span class="loc">㉠</span> 출력이 − 입력에 바로 연결된 단위 이득 버퍼(unity-gain buffer)라 $V_P=V_{out}$이고, 이상적인 op amp의 + 입력으로는 전류가 들어가지 않아요. 선형 회로이므로 기준을 $V_P=V_{out}=1$로 두면 $V_{out}/V_{in}=1/V_{in}$이에요.</p>
-      <p><span class="loc">㉡</span> P 노드 KCL에서 $C_2$를 지난 전류가 모두 $R_1$으로 흘러요.</p>
-      <p>$$sC_2\left(V_X-1\right)=\frac{1}{R_1}$$</p>
-      <p>$$V_X=1+\frac{1}{sR_1C_2}$$</p>
+    <div data-answer-step="단위이득 버퍼와 기준 노드 정규화">
+      <p><span class="loc">㉠</span> 이상적인 연산증폭기(op amp)의 출력이 $-$ 입력에 바로 연결된 단위이득 버퍼(unity-gain buffer)이므로 가상 단락에 의해 $V_X=V_{out}$이고, $+$ 입력으로는 전류가 흐르지 않아 $I_+=0$이에요.</p>
+      <p>선형 회로의 전달비를 구하므로 출력 쪽 기준 노드 전압을 $V_X=1$로 정규화하면 $V_{out}=1$이 되어 $\dfrac{V_{out}}{V_{in}}=\dfrac{1}{V_{in}}$을 바로 구할 수 있어요.</p>
     </div>
-    <div data-answer-step="X 노드 KCL">
-      <p><span class="loc">㉢</span> X 노드 KCL에서 $C_1$으로 들어오는 전류가 $C_2$와 $R_2$로 나가는 전류의 합이에요. $C_2$ 전류 $1/R_1$과 $V_X-1=1/(sR_1C_2)$를 그대로 대입해요.</p>
-      <p>$$sC_1\left(V_{in}-V_X\right)=\frac{1}{R_1}+\frac{V_X-1}{R_2}=\frac{1}{R_1}+\frac{1}{sR_1R_2C_2}$$</p>
-      <p>$V_X=1+\dfrac{1}{sR_1C_2}$를 넘겨 정리한 뒤 양변에 $sR_1R_2C_2$를 곱해요.</p>
+    <div data-answer-step="노드 X KCL">
+      <p><span class="loc">㉡</span> 노드 $X$에서 $+$ 입력으로 들어가는 전류가 $0$이므로, $C_2$를 통해 들어오는 전류는 모두 $R_1$을 통해 접지로 빠져나가요.</p>
+      <p>$$sC_2(V_Y-1)=\frac{1}{R_1}$$</p>
+      <p>$$V_Y=1+\frac{1}{sR_1C_2}$$</p>
+    </div>
+    <div data-answer-step="노드 Y KCL">
+      <p><span class="loc">㉢</span> 노드 $Y$로 $C_1$을 통해 들어오는 전류는 $C_2$로 나가는 전류 $\dfrac{1}{R_1}$과 $R_2$로 나가는 전류 $\dfrac{V_Y-V_{out}}{R_2}$의 합이에요.</p>
+      <p>$V_{out}=1$과 앞서 구한 $V_Y-1=\dfrac{1}{sR_1C_2}$를 그대로 대입해 분수 중첩을 없애요.</p>
+      <p>$$sC_1(V_{in}-V_Y)=\frac{1}{R_1}+\frac{V_Y-1}{R_2}=\frac{1}{R_1}+\frac{1}{sR_1R_2C_2}$$</p>
+      <p>$V_Y=1+\dfrac{1}{sR_1C_2}$를 대입해 $V_{in}$ 항만 남긴 뒤 양변에 $sR_1R_2C_2$를 곱해요.</p>
       <p>$$sC_1V_{in}=sC_1+\frac{C_1+C_2}{R_1C_2}+\frac{1}{sR_1R_2C_2}$$</p>
-      <p>$$s^2R_1R_2C_1C_2\,V_{in}=s^2R_1R_2C_1C_2+sR_2\left(C_1+C_2\right)+1$$</p>
+      <p>$$s^2R_1R_2C_1C_2\,V_{in}=s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1$$</p>
+      <p>극한 검산: $s\to0$이면 $C_1$, $C_2$가 개방돼 $V_{out}=V_X=0$, $s\to\infty$이면 단락돼 $V_{out}=V_{in}$으로 아래 식의 극한($0$과 $1$)과 일치해요.</p>
     </div>
     <div data-answer-final="">
-      $$\frac{V_{out}}{V_{in}}=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2\left(C_1+C_2\right)+1}$$
-      <p>분자가 $s^2$라 DC에서 0, 고주파에서 1로 가는 2차 high-pass예요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1}$$</p>
+      <p>이상적인 연산증폭기(단위이득 버퍼, $I_+=0$) 조건에서 성립하며, 분자가 $s^2$라 DC에서 $0$, 고주파에서 $1$로 가는 2차 고역통과(high-pass) 전달함수예요.</p>
     </div>
   </div>
   <div data-subpart="2">
     <h4>(2) $\omega_n=50\ \mathrm{M\,rad/s}$가 되는 $R_1$과 $Q$</h4>
-    <div data-answer-step="2차 표준형과 비교">
-      <p>(1)의 분모를 $R_1R_2C_1C_2$로 나눠 $s^2+\dfrac{\omega_n}{Q}s+\omega_n^2$과 비교해요.</p>
+    <div data-answer-step="2차 표준형 계수 비교">
+      <p>(1)의 분자·분모를 최고차항 계수 $R_1R_2C_1C_2$로 나눠 표준 2차형 $s^2+\dfrac{\omega_n}{Q}s+\omega_n^2$과 비교해요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{s^2}{s^2+\dfrac{C_1+C_2}{R_1C_1C_2}s+\dfrac{1}{R_1R_2C_1C_2}}$$</p>
       <p>$$\omega_n^2=\frac{1}{R_1R_2C_1C_2}$$</p>
-      <p>$$\frac{\omega_n}{Q}=\frac{R_2\left(C_1+C_2\right)}{R_1R_2C_1C_2}=\omega_n^2R_2\left(C_1+C_2\right)$$</p>
-      <p>$$Q=\frac{1}{\omega_nR_2\left(C_1+C_2\right)}$$</p>
+      <p>$$\frac{\omega_n}{Q}=\frac{C_1+C_2}{R_1C_1C_2}$$</p>
+      <p>$$Q=\frac{1}{\omega_n R_2(C_1+C_2)}=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}$$</p>
+      <p>단위이득 버퍼($K=1$)에서는 모든 양의 소자값에서 분모의 $s$ 계수가 양수라 발진하지 않고 안정하며, $C_1=C_2$일 때 $R_1\gt R_2$이면 $Q\gt1/2$인 복소 극점이 돼요.</p>
     </div>
-    <div data-answer-step="시정수로 R1 역산">
-      <p>kΩ·pF = ns이므로 시정수로 계산해요. 원문 근삿값 $2\pi\times8\ \mathrm{MHz}$ 대신 정확한 $50\ \mathrm{M\,rad/s}$를 써요.</p>
+    <div data-answer-step="시정수 환산으로 R1 역산 및 검산">
+      <p>$\mathrm{k\Omega\cdot pF=ns}$로 환산하고, 원문 괄호의 참고 근삿값($2\pi\times8\ \mathrm{MHz}$) 대신 정확한 목표 $\omega_n=50\ \mathrm{M\,rad/s}$를 대입해요.</p>
       <p>$$\frac{1}{\omega_n}=\frac{1}{50\ \mathrm{M\,rad/s}}=20\ \mathrm{ns}$$</p>
       <p>$$R_2C_1=10\ \mathrm{k\Omega}\cdot1\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
-      <p>$$R_1C_2=\frac{\left(1/\omega_n\right)^2}{R_2C_1}=\frac{\left(20\ \mathrm{ns}\right)^2}{10\ \mathrm{ns}}=40\ \mathrm{ns}$$</p>
+      <p>$$R_1C_2=\frac{(1/\omega_n)^2}{R_2C_1}=\frac{(20\ \mathrm{ns})^2}{10\ \mathrm{ns}}=40\ \mathrm{ns}$$</p>
       <p>$$R_1=\frac{40\ \mathrm{ns}}{1\ \mathrm{pF}}=40\ \mathrm{k\Omega}$$</p>
-      <p>검산: $\sqrt{R_1C_2\cdot R_2C_1}=\sqrt{40\ \mathrm{ns}\cdot10\ \mathrm{ns}}=20\ \mathrm{ns}$라 $\omega_n=50\ \mathrm{M\,rad/s}$가 맞아요.</p>
+      <p>검산: $\omega_n=\dfrac{1}{\sqrt{R_1R_2C_1C_2}}=\dfrac{1}{\sqrt{40\ \mathrm{ns}\cdot10\ \mathrm{ns}}}=50\ \mathrm{M\,rad/s}$로 목표값과 같아요.</p>
     </div>
-    <div data-answer-step="Q 대입">
-      <p>$$Q=\frac{1/\omega_n}{R_2\left(C_1+C_2\right)}=\frac{20\ \mathrm{ns}}{10\ \mathrm{k\Omega}\cdot2\ \mathrm{pF}}=\frac{20\ \mathrm{ns}}{20\ \mathrm{ns}}=1$$</p>
+    <div data-answer-step="Q 계산">
+      <p>$$Q=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}=\frac{1}{2}\sqrt{\frac{40\ \mathrm{k\Omega}}{10\ \mathrm{k\Omega}}}=1$$</p>
+      <p>검산: $Q=\dfrac{1}{\omega_n R_2(C_1+C_2)}=\dfrac{20\ \mathrm{ns}}{10\ \mathrm{k\Omega}\cdot2\ \mathrm{pF}}=1$이에요.</p>
     </div>
     <div data-answer-final="">
-      $$R_1=40\ \mathrm{k\Omega}$$
-      $$Q=1$$
+      <p>$$R_1=40\ \mathrm{k\Omega}$$</p>
+      <p>$$Q=1$$</p>
+      <p>이상적인 연산증폭기(단위이득 버퍼)와 정확한 목표 $\omega_n=50\ \mathrm{M\,rad/s}$ 조건에서 얻은 값이에요.</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden="">
-  <p class="sum-lead">단위 이득 버퍼라 $V_P=V_{out}=1$로 두고 P·X 노드 KCL을 차례로 정리하면 $1/V_{in}$이 2차 high-pass가 돼요.</p>
+  <p class="sum-lead">이상적인 단위이득 버퍼($I_+=0$)라 $V_X=V_{out}=1$로 두고 노드 $X$와 노드 $Y$의 KCL을 차례로 풀면 2차 고역통과 전달함수가 나와요.</p>
   <p>$$H(s)=\frac{s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+sR_2(C_1+C_2)+1}$$</p>
   <p>$$\omega_n=\frac{1}{\sqrt{R_1R_2C_1C_2}}$$</p>
-  <p>$$Q=\frac{1}{\omega_nR_2(C_1+C_2)}$$</p>
-  <p>$1/\omega_n=20\ \mathrm{ns}$, $R_2C_1=10\ \mathrm{ns}$ → $R_1=40\ \mathrm{k\Omega}$, $Q=1$이에요.</p>
+  <p>$$Q=\frac{1}{\omega_n R_2(C_1+C_2)}=\frac{\sqrt{C_1C_2}}{C_1+C_2}\sqrt{\frac{R_1}{R_2}}$$</p>
+  <p>$\mathrm{k\Omega\cdot pF=ns}$ 단위 환산과 목표 $\omega_n=50\ \mathrm{M\,rad/s}$ 조건에서 $R_1=40\ \mathrm{k\Omega}$, $Q=1$이에요.</p>
+</div>
+</article><article class="topic" id="p3"><h3>P3. 커패시터 위치가 바뀐 Sallen-Key 전달함수 해석</h3><p class="panel-meta">P15.18 · 장말문제 15.18 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1202_Active_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>학생이 Fig 15.60처럼 SK 필터를 잘못 구성했다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>전달 함수를 구하고 이 회로가 유용하지 않은 이유를 설명한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1202_Active_Filters/b1bce883f4a963ef-fig15-60.png" alt="그림 P15.18"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="잘못 구성한 Sallen-Key 회로" data-answer-subpart="main">
+    <svg id="p3-fig-p3-wrong-sk" viewBox="0 0 550 245" role="img" aria-label="입력 전압원 Vin이 저항 R1을 거쳐 노드 Y로 가고, Y에서 커패시터 C2가 접지로 내려가요. Y에서 저항 R2를 거쳐 노드 X가 연산증폭기의 + 입력에 연결돼요. 커패시터 C1은 노드 X와 출력 Vout 사이에 걸려 있고, 연산증폭기 출력과 C1 귀환선, − 입력 귀환선, 오른쪽 Vout 단자선이 출력 합류점(4-갈래 접속점)에서 만나 단위이득 버퍼를 이뤄요.">
+      <path class="fig-ink" d="M64 144V120H90 M138 120H222 M270 120H362"/>
+      <path class="fig-ink" d="M188 120V156 M188 166V190"/>
+      <path class="fig-ink" d="M312 120V52H386 M398 52H473V140"/>
+      <path class="fig-ink" d="M434 140H510 M362 160H346V228H473V140"/>
+      <g id="p3-sym-vin" data-symbol="source">
+        <circle class="fig-ink" cx="64" cy="158" r="14"/>
+      </g>
+      <g id="p3-sym-gnd-in" data-symbol="ground">
+        <path class="fig-ink" d="M64 172V190 M54 190H74 M58 195H70 M62 200H66"/>
+      </g>
+      <g id="p3-sym-r1" data-symbol="resistor">
+        <path class="fig-ink" d="M90 120l4 -7l8 14l8 -14l8 14l8 -14l8 14l4 -7"/>
+      </g>
+      <g id="p3-sym-c2" data-symbol="capacitor">
+        <path class="fig-accent" d="M174 156H202 M174 166H202"/>
+      </g>
+      <g id="p3-sym-gnd-c2" data-symbol="ground">
+        <path class="fig-ink" d="M178 190H198 M182 195H194 M186 200H190"/>
+      </g>
+      <g id="p3-sym-r2" data-symbol="resistor">
+        <path class="fig-ink" d="M222 120l4 -7l8 14l8 -14l8 14l8 -14l8 14l4 -7"/>
+      </g>
+      <g id="p3-sym-c1" data-symbol="capacitor">
+        <path class="fig-accent" d="M386 38V66 M398 38V66"/>
+      </g>
+      <g id="p3-sym-opamp" data-symbol="amp">
+        <polygon class="fig-ink" points="362,90 362,190 434,140"/>
+        <text class="fig-text" x="374" y="124" text-anchor="middle">+</text>
+        <text class="fig-text" x="374" y="164" text-anchor="middle">−</text>
+      </g>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="64" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="red" cx="188" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="X" data-node-color="blue" cx="312" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="473" cy="140" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="510" cy="140" r="3.5"/>
+      <text class="fig-text fig-math" x="36" y="163" text-anchor="end" data-node="Vin" data-node-color="blue" data-label-for="sym-vin">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="93" y="148" text-anchor="middle" data-node="Vin" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="93" y="178" text-anchor="middle" data-node="Vin" data-node-color="blue">−</text>
+      <text class="fig-text fig-math" x="118" y="150" text-anchor="middle" data-label-for="sym-r1">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="192" y="98" text-anchor="middle" data-node="Y" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+      <text class="fig-text fig-math" x="214" y="172" text-anchor="start" data-label-for="sym-c2">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="248" y="150" text-anchor="middle" data-label-for="sym-r2">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="312" y="148" text-anchor="middle" data-node="X" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="392" y="24" text-anchor="middle" data-label-for="sym-c1">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="510" y="120" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="344" y="38" text-anchor="middle" font-size="17">㉠</text>
+      <text class="fig-loc" x="288" y="104" text-anchor="middle" font-size="17">㉡</text>
+      <text class="fig-loc" x="155" y="104" text-anchor="middle" font-size="17">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">$C_1$이 + 입력 노드 X와 출력 Vout 사이에 잘못 연결된 원 회로(이상적인 연산증폭기)</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>전달함수와 유용하지 않은 이유</h4>
+    <div data-answer-step="단위이득 버퍼 정규화와 C1 전류">
+      <p><span class="loc">㉠</span> 이상적인 연산증폭기(op amp)가 출력을 $-$ 입력에 바로 묶은 단위이득 버퍼(unity-gain buffer)이므로 가상 단락에 의해 $V_X=V_{out}$이고, $+$ 입력 전류는 $I_+=0$이에요.</p>
+      <p>선형 회로의 전달비를 구하므로 기준 노드 전압을 $V_X=1$로 정규화하면 $V_{out}=1$이 되어 $\dfrac{V_{out}}{V_{in}}=\dfrac{1}{V_{in}}$이 돼요.</p>
+      <p>$C_1$이 같은 전압인 노드 $X$와 출력 $V_{out}$ 사이에 걸려 양단 전압이 $0$이므로 전류가 흐르지 않아요.</p>
+      <p>$$I_{C1}=sC_1(V_X-V_{out})=sC_1(1-1)=0$$</p>
+    </div>
+    <div data-answer-step="노드 X KCL">
+      <p><span class="loc">㉡</span> 노드 $X$에서 $I_+=0$이고 $I_{C1}=0$이므로 $R_2$를 통해 들어오는 전류도 $0$이에요.</p>
+      <p>$$\frac{V_Y-1}{R_2}=I_{C1}+I_+=0$$</p>
+      <p>$$V_Y=1$$</p>
+    </div>
+    <div data-answer-step="노드 Y KCL">
+      <p><span class="loc">㉢</span> 노드 $Y$로 $R_1$을 통해 들어오는 전류는 $C_2$와 $R_2$로 나가는 전류의 합이에요. 앞서 구한 $V_Y=1$과 $R_2$ 전류 $0$을 그대로 대입해요.</p>
+      <p>$$\frac{V_{in}-V_Y}{R_1}=sC_2 V_Y+\frac{V_Y-1}{R_2}=sC_2$$</p>
+      <p>$$V_{in}=1+sR_1C_2$$</p>
+      <p>극한 검산: $s\to0$이면 커패시터 개방과 $I_{R2}=0$으로 $V_{out}=V_X=V_Y=V_{in}$($1$), $s\to\infty$이면 $C_2$ 단락으로 $V_Y=0$이라 $V_{out}=0$이 되어 식과 일치해요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{1}{1+sR_1C_2}$$</p>
+      <p><strong>유용하지 않은 이유:</strong> 이상적인 연산증폭기(단위이득 버퍼, $I_+=0$) 조건에서 $C_1$ 양단 전압이 $0$이 되어 $C_1$과 $R_2$에 전류가 흐르지 않으므로 두 소자가 전달함수에서 사라져요. 극점이 $\omega_p=1/(R_1C_2)$ 하나뿐인 1차 저역통과(first-order low-pass) 필터로 퇴화해 복소 극점이나 $Q$ 조절, $-40\ \mathrm{dB/dec}$ 감쇠를 만들 수 없고 수동 $R_1$–$C_2$ 분압기 뒤에 버퍼만 붙인 회로와 같아요(올바른 Sallen-Key 필터는 $C_1$을 노드 $Y$에서 출력으로 걸어 양귀환으로 복소 극점을 만들어요).</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden="">
+  <p class="sum-lead">이상적인 단위이득 버퍼($I_+=0$) 조건에서 $V_X=V_{out}=1$로 두면 $C_1$ 전류가 $0$이라 1차 RC 저역통과로 퇴화해요.</p>
+  <p>노드 $X$ KCL에서 $I_{C1}=0$과 $I_+=0$으로 $I_{R2}=0$, $V_Y=1$이 되어 $C_1$과 $R_2$가 전달함수에서 사라져요.</p>
+  <p>노드 $Y$ KCL에서 $V_{in}=1+sR_1C_2$가 나와요.</p>
+  <p>$$\frac{V_{out}}{V_{in}}=\frac{1}{1+sR_1C_2}$$</p>
+  <p>극점이 하나뿐인 1차 응답이라 복소 극점과 $Q$ 제어를 못 하므로 2차 능동 필터로 유용하지 않아요.</p>
 </div>
 </article></section>
   </main>

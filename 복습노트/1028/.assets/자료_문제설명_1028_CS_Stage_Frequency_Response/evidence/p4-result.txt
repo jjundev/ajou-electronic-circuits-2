@@ -1,29 +1,27 @@
-{
-  "p4:a": {
-    "method": "symbolic",
-    "conclusion": "각 값은 변경 후/전 비율. f_T는 두 조건 모두 절반.",
-    "values": {
-      "width": "4",
-      "current": "1",
-      "gm": "2",
-      "Cgs": "4",
-      "fT": "1/2"
-    }
-  },
-  "p4:b": {
-    "method": "symbolic",
-    "conclusion": "각 값은 변경 후/전 비율. f_T는 두 조건 모두 절반.",
-    "values": {
-      "width": "1",
-      "current": "1/4",
-      "gm": "1/2",
-      "Cgs": "1",
-      "fT": "1/2"
-    }
-  },
-  "p4:main": {
-    "method": "symbolic",
-    "conclusion": "(a) 전류 고정이면 W는 네 배, gm은 두 배, Cgs는 네 배. (b) 폭 고정이면 I_D는 1/4, gm은 절반, Cgs는 동일. 두 경우 f_T는 절반.",
-    "values": {}
-  }
-}
+=== P4 (P11.38): 부하가 다른 세 CS 단의 밀러 입력·출력 극점 독립 검산 ===
+모든 회로에 대해 저주파 이득을 KCL로 검증 완료 (Av_kcl == Av_formula).
+
+[회로 (a)] NMOS M1(CS) + 다이오드 연결 PMOS M2 부하 (G2=D2=V_out, S2=B2=V_DD=AC GND):
+  R_out = (1/g_m2) || r_o1 || r_o2 = r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2)
+  A_v   = -g_m1*r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2)
+  C_in  = C_GD1*(g_m1*r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2) + 1) + C_GS1
+  C_out = C_DB1 + C_DB2 + C_GD1*(1 + (g_m2*r_o1*r_o2 + r_o1 + r_o2)/(g_m1*r_o1*r_o2)) + C_GS2   (C_GD2, C_SB2는 단락; |A_v|>>1이면 1-1/A_v ~ 1)
+  omega_p,in  = 1/(R_S*(C_GD1*(g_m1*r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2) + 1) + C_GS1))
+  omega_p,out = (g_m2*r_o1*r_o2 + r_o1 + r_o2)/(r_o1*r_o2*(C_DB1 + C_DB2 + C_GD1*(1 + (g_m2*r_o1*r_o2 + r_o1 + r_o2)/(g_m1*r_o1*r_o2)) + C_GS2))
+
+[회로 (b)] NMOS M1(CS) + 다이오드 연결 NMOS M2 부하 (G2=D2=V_DD=AC GND, S2=V_out, B2=GND):
+  (기판 효과 g_mb2 포함 시) R_out = 1/(g_m2+g_mb2) || r_o1 || r_o2 = r_o1*r_o2/(r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2)
+  A_v   = -g_m1*r_o1*r_o2/(r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2)
+  C_in  = C_GD1*(g_m1*r_o1*r_o2/(r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2) + 1) + C_GS1
+  C_out = C_DB1 + C_GD1*(1 + (r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2)/(g_m1*r_o1*r_o2)) + C_GS2 + C_SB2   (C_GD2, C_DB2는 AC GND에 양단이 묶여 단락, 대신 C_SB2가 V_out에 연결)
+  omega_p,in  = 1/(R_S*(C_GD1*(g_m1*r_o1*r_o2/(r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2) + 1) + C_GS1))
+  omega_p,out = (r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2)/(r_o1*r_o2*(C_DB1 + C_GD1*(1 + (r_o1*r_o2*(g_m2 + g_mb2) + r_o1 + r_o2)/(g_m1*r_o1*r_o2)) + C_GS2 + C_SB2))
+  [기판 효과 g_mb2=0 무시 시] R_out = r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2), omega_p,in = 1/(R_S*(C_GD1*(g_m1*r_o1*r_o2/(g_m2*r_o1*r_o2 + r_o1 + r_o2) + 1) + C_GS1)), omega_p,out = (g_m2*r_o1*r_o2 + r_o1 + r_o2)/(r_o1*r_o2*(C_DB1 + C_GD1*(1 + (g_m2*r_o1*r_o2 + r_o1 + r_o2)/(g_m1*r_o1*r_o2)) + C_GS2 + C_SB2))
+
+[회로 (c)] PMOS M2(CS 입력단) + NMOS M1 전류원 부하 (G1=V_b=AC GND, S1=B1=GND):
+  R_out = r_o1 || r_o2 = r_o1*r_o2/(r_o1 + r_o2)
+  A_v   = -g_m2*r_o1*r_o2/(r_o1 + r_o2)
+  C_in  = C_GD2*(g_m2*r_o1*r_o2/(r_o1 + r_o2) + 1) + C_GS2
+  C_out = C_DB1 + C_DB2 + C_GD1 + C_GD2*(1 + (r_o1 + r_o2)/(g_m2*r_o1*r_o2))   (C_GS1, C_SB1, C_SB2는 단락)
+  omega_p,in  = 1/(R_S*(C_GD2*(g_m2*r_o1*r_o2/(r_o1 + r_o2) + 1) + C_GS2))
+  omega_p,out = (r_o1 + r_o2)/(r_o1*r_o2*(C_DB1 + C_DB2 + C_GD1 + C_GD2*(1 + (r_o1 + r_o2)/(g_m2*r_o1*r_o2))))

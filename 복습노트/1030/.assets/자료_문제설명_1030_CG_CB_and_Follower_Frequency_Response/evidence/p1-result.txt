@@ -1,5 +1,14 @@
-Common-gate input node Vx: 1/(Cgs1*R_S*s + R_S*gm1 + 1)
-Transfer: gm1/((Cgd1*s + Cgs2*s + gm2)*(Cgs1*R_S*s + R_S*gm1 + 1))
-Poles: [-gm2/(Cgd1 + Cgs2), (-R_S*gm1 - 1)/(Cgs1*R_S)]
-Body effect extension: replace gm1 and gm2 by gm1+gmb1 and gm2+gmb2.
-With the junction capacitances retained: gm1/((Cgs2*s + gm2 + s*(Cdb1 + Cdb2 + Cgd1))*(R_S*gm1 + R_S*s*(Cgs1 + Csb1) + 1))
+=== P1 (E11.19): Diode-loaded CG Stage Poles ===
+H(s) [with gmb1]: (gm1 + gmb1)/((Cdb1*s + Cdb2*s + Cgd1*s + Cgs2*s + gm2)*(Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + Rs*gmb1 + 1))
+DC gain Av0 [with gmb1]: (gm1 + gmb1)/(gm2*(Rs*gm1 + Rs*gmb1 + 1))
+Denominator check residual: 0
+Solved s-poles [with gmb1]: [-gm2/(Cdb1 + Cdb2 + Cgd1 + Cgs2), (-Rs*gm1 - Rs*gmb1 - 1)/(Rs*(Cgs1 + Csb1))]
+wp1 (input pole, mag) [with gmb1]: (Rs*(gm1 + gmb1) + 1)/(Rs*(Cgs1 + Csb1))
+wp2 (output pole, mag) [with gmb1]: gm2/(Cdb1 + Cdb2 + Cgd1 + Cgs2)
+Verify pole1 in den: 0
+Verify pole2 in den: 0
+--- Special case gmb1 = 0 (neglecting body effect) ---
+H(s) [gmb1=0]: gm1/((Cgs1*Rs*s + Csb1*Rs*s + Rs*gm1 + 1)*(Cdb1*s + Cdb2*s + Cgd1*s + Cgs2*s + gm2))
+DC gain Av0 [gmb1=0]: gm1/(gm2*(Rs*gm1 + 1))
+wp1 (input pole, mag) [gmb1=0]: (Rs*gm1 + 1)/(Rs*(Cgs1 + Csb1))
+wp2 (output pole, mag) [gmb1=0]: gm2/(Cdb1 + Cdb2 + Cgd1 + Cgs2)

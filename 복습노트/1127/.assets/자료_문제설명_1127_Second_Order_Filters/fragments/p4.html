@@ -1,9 +1,37 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-
-<div data-subpart="main">
-<h4>분모의 판별식을 0으로 놓아요</h4>
-<div data-answer-step="중근의 조건"><p>분자와의 상쇄가 없을 때 두 극점은 분모의 두 근이에요. 두 근이 일치하는 경계에서 2차 분모의 판별식이 0이에요. $Q$와 $\omega_n$은 양수예요.</p><p>$$\left(\frac{\omega_n}{Q}\right)^2-4\omega_n^2=0$$</p></div>
-<div data-answer-final=""><p>이때 분모가 $(s+\omega_n)^2$이므로 두 극점은 같은 음의 실수 위치에 있고, 극점 각주파수의 크기는 둘 다 $\omega_n$이에요.</p><p>$$Q=\frac12$$</p><p>$$p_1=p_2=-\omega_n$$</p></div>
+  <div data-subpart="main">
+    <h4>표준 바이쿼드 분모의 판별식을 0으로 놓아요</h4>
+    <div data-answer-step="판별식 0 조건으로 Q 구하기">
+      <p>식 (15.23)의 2차 바이쿼드 전달함수 $H(s)=(\alpha s^2+\beta s+\gamma)/[s^2+(\omega_n/Q)s+\omega_n^2]$에서 $\omega_n\gt0$, $Q\gt0$이고 분자와의 극점–영점 상쇄가 없을 때, 두 극점은 분모 다항식의 두 근이에요.</p>
+      <p>$$s^2+\frac{\omega_n}{Q}s+\omega_n^2=0$$</p>
+      <p>근의 공식에서 두 극점이 일치하려면 근호 안의 판별식 $\Delta$가 $0$이어야 해요.</p>
+      <p>$$p_{1,2}=\frac{-\dfrac{\omega_n}{Q}\pm\sqrt{\left(\dfrac{\omega_n}{Q}\right)^2-4\omega_n^2}}{2}$$</p>
+      <p>$$\begin{aligned}\Delta&amp;=\left(\frac{\omega_n}{Q}\right)^2-4\omega_n^2\\&amp;=\omega_n^2\left(\frac{1}{Q^2}-4\right)=0\end{aligned}$$</p>
+      <p>$\omega_n\gt0$이고 $Q\gt0$이므로 $\dfrac{1}{Q^2}=4$에서 $Q=\dfrac{1}{2}$이에요.</p>
+    </div>
+    <div data-answer-step="중근에서의 극점 주파수 구하기">
+      <p>구한 $Q=\dfrac{1}{2}$을 분모에 대입하면 완전제곱식이 되어 음의 실수축 한 점에 두 극점이 겹쳐요.</p>
+      <p>$$s^2+\frac{\omega_n}{1/2}s+\omega_n^2=s^2+2\omega_ns+\omega_n^2=(s+\omega_n)^2=0$$</p>
+      <p>두 극점 $p_1$, $p_2$는 모두 $-\omega_n$에 놓이고, 극점 각주파수의 크기는 둘 다 $\omega_n\ [\mathrm{rad/s}]$예요. 헤르츠 단위로는 $f_{p1}=f_{p2}=\omega_n/(2\pi)\ [\mathrm{Hz}]$예요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$\omega_n\gt0$, $Q\gt0$이며 분자와의 상쇄가 없는 표준 바이쿼드에서 두 극점이 일치하는 $Q$와 극점(극점 각주파수)은 다음과 같아요.</p>
+      <p>$$Q=\frac{1}{2}$$</p>
+      <p>$$p_1=p_2=-\omega_n\ [\mathrm{rad/s}]$$</p>
+      <p>$$|p_1|=|p_2|=\omega_n\ [\mathrm{rad/s}]$$</p>
+    </div>
+  </div>
 </div>
+<div class="sum" hidden>
+  <p class="sum-lead">표준 바이쿼드 $H(s)=(\alpha s^2+\beta s+\gamma)/[s^2+(\omega_n/Q)s+\omega_n^2]$에서 분모 판별식이 $0$이면 $Q=1/2$이고 두 극점이 $-\omega_n$에 겹쳐요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">바이쿼드 표준형 (식 15.23)</span>$$H(s)=\frac{\alpha s^2+\beta s+\gamma}{s^2+\dfrac{\omega_n}{Q}s+\omega_n^2}$$</li>
+    <li><span class="eq-name">극점 일치 조건</span>$$Q=\frac{1}{2}$$</li>
+    <li><span class="eq-name">중근 극점과 각주파수</span>$$p_1=p_2=-\omega_n\ [\mathrm{rad/s}]$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 판별</p>
+  <p>$\omega_n\gt0$, $Q\gt0$이고 분자($\alpha s^2+\beta s+\gamma$)와의 극점–영점 상쇄가 없을 때 성립해요.</p>
+  <p>판별식 $\Delta=(\omega_n/Q)^2-4\omega_n^2=0$에서 $Q=1/2$이 나오며 분모는 $(s+\omega_n)^2$이 돼요.</p>
+  <p>이때 두 극점의 각주파수 크기는 모두 $|p_1|=|p_2|=\omega_n\ [\mathrm{rad/s}]$($f_p=\omega_n/(2\pi)\ [\mathrm{Hz}]$)예요.</p>
 </div>
-<div class="sum" hidden><p class="sum-lead">$Q=1/2$이면 분모가 $(s+\omega_n)^2$이므로 분자와 상쇄가 없을 때 두 극점이 $-\omega_n$에 겹쳐요.</p></div>

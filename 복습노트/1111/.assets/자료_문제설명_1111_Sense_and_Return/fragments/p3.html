@@ -1,39 +1,44 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="fig-circuit-noninverting-feedback" viewBox="0 0 330 226" role="img" aria-label="입력 X는 op-amp의 더하기 입력에 걸려요. 출력 Y의 전압을 R1과 R2가 나누고 그 중간 전압 X F가 빼기 입력으로 돌아와요.">
-        <path class="fig-ink" d="M50 63H105 M86 87H105 M163 75H286 M222 75V99 M222 128V153H86V87 M222 153V167 M222 196V210"/>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M105 42V108L163 75Z"/>
-          <text class="fig-text fig-math" x="117" y="67" text-anchor="middle" font-size="12">+</text>
-          <text class="fig-text fig-math" x="117" y="91" text-anchor="middle" font-size="12">−</text>
-          <text class="fig-text fig-math" x="138" y="79" text-anchor="middle" font-size="13">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 99l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M222 167l5 4.83333l-10 4.83333l10 4.83333l-10 4.83333l10 4.83333l-5 4.83333"/>
-        </g>
-        <g data-symbol="part">
-          <path class="fig-ink" d="M213 210h18 m-15 4h12 m-9 4h6"/>
-        </g>
-        <circle class="fig-dot" cx="47" cy="63" r="3" data-node-color="red" data-node-id="p3-in"/>
-        <circle class="fig-dot" cx="289" cy="75" r="3" data-node-color="blue" data-node-id="p3-out"/>
-        <circle class="fig-dot" cx="222" cy="75" r="3.2" data-node-color="blue" data-node-id="p3-out"/>
-        <circle class="fig-dot" cx="222" cy="153" r="3.2" data-node-color="red" data-node-id="p3-feedback"/>
-        <text class="fig-text fig-math" x="248" y="117" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="248" y="189" text-anchor="middle" font-size="14">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="36" y="45" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p3-in">X</text>
-        <text class="fig-text fig-math" x="293" y="57" text-anchor="middle" font-size="14" data-node-color="blue" data-node-id="p3-out">Y</text>
-        <text class="fig-text fig-math" x="192" y="139" text-anchor="middle" font-size="14" data-node-color="red" data-node-id="p3-feedback">X<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-
-
-        <text class="fig-text fig-loc" x="155" y="174" text-anchor="middle" font-size="17">㉠</text>
-      </svg><figcaption class="circuit-state">비반전 증폭기의 반전 입력으로 출력 분배 전압이 돌아와요.</figcaption></figure>
-<div data-subpart="a"><h4>(a) 실제 이득</h4><div data-answer-step="공칭 이득"><p><span class="loc">㉠</span> 분배점의 귀환율 $K$는 저항비로 정해져요. 원문의 공칭값 4는 큰 루프 이득에서의 전압 이득이에요.</p>$$1/K=4$$
-</div><div data-answer-final=""><p>유한한 $A_1$을 폐루프 식에 대입해요.</p>$$G=A_1/(1+KA_1)=1000/251\approx3.98$$
-</div></div>
-<div data-subpart="b"><h4>(b) 개루프 이득이 절반이 될 때</h4><div data-answer-step="변경 후 이득"><p>저항이 같으므로 $K=1/4$도 그대로예요.</p>$$G^*=500/(1+500/4)=250/63$$
-</div><div data-answer-final=""><p>변화율은 변경 전 실제 이득 $G$를 기준으로 구해요.</p>$$(G^*-G)/G=(250/63)/(1000/251)-1=-1/252\approx-0.4\%$$
-</div></div>
+  <figure class="figure circuit" data-answer-step="개루프 소신호 회로" data-answer-subpart="main">
+    <svg id="fig-p3-cs-cl" viewBox="0 0 436 185" role="img" aria-label="공통 소스 단의 고주파 소신호 모델. 왼쪽 게이트 입력 v g가 열린 판에 연결되고, 가운데에 아래쪽을 향한 제어 전류원 g m v g가 있으며, 그 오른쪽에 출력저항 r O와 부하 커패시턴스 C L이 드레인과 교류 접지 사이에 병렬로 놓여 맨 오른쪽 출력 단자 v out으로 이어져요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <path class="fig-ink" d="M36 56H76 M76 44V68 M148 56H400 M148 56V84 M148 124V156 M138 156H158 M142 161H154 M145 166H151 M254 56V80l-6 5 12 8-12 8 12 8-12 8 6 5V156 M244 156H264 M248 161H260 M251 166H257 M334 56V96 M322 96H346 M322 106H346 M334 106V156 M324 156H344 M328 161H340 M331 166H337"/>
+        <polygon class="fig-ink" points="148,84 162,104 148,124 134,104"/>
+        <path class="fig-ink" d="M148 93V113 M143 108L148 113L153 108"/>
+      </g>
+      <circle class="fig-dot" cx="36" cy="56" r="3.5" data-node="vg" data-node-color="blue"/>
+      <circle class="fig-dot" cx="254" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="334" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="400" cy="56" r="3.5" data-node="vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="36" y="34" text-anchor="middle" font-size="13" data-node="vg" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="174" y="108" font-size="13">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">g</tspan></text>
+      <text class="fig-text fig-math" x="273" y="108" font-size="13">r<tspan baseline-shift="sub" font-size="78%">O</tspan></text>
+      <text class="fig-text fig-math" x="358" y="106" font-size="13">C<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <text class="fig-text fig-math" x="400" y="34" text-anchor="middle" font-size="13" data-node="vout" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="294" y="40" font-size="17">㉠</text>
+    </svg>
+    <figcaption class="circuit-state">이상적 바이어스 전류원을 AC 개방한 드레인 출력에서 $r_O$와 부하 커패시턴스 $C_L$이 병렬로 걸린 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>목표 대역폭에서 귀환율 역산</h4>
+    <div data-answer-step="개루프 전달함수">
+      <p><span class="loc">㉠</span> 이상적 바이어스 전류원을 AC 개방하면 드레인 노드 $v_{out}$에서 교류 접지까지 $r_O$와 $C_L$이 병렬로 걸려요. 게이트 전압 $v_g$가 오르면 드레인으로 끌어가는 전류 $g_mv_g$가 늘어 $v_{out}$이 내려가므로 개루프 전달함수는 음의 부호를 가져요.</p>
+      <p>$$A_1(s)=-g_m\left(r_O\parallel\frac{1}{sC_L}\right)=\frac{-g_mr_O}{1+sr_OC_L}$$</p>
+    </div>
+    <div data-answer-step="폐루프 극점과 음귀환 부호">
+      <p>그림 12.82의 감산기가 $v_g=v_{in}-Kv_{out}$으로 빼므로 폐루프 전달함수는 $A_1(s)/[1+KA_1(s)]$예요. 저주파 개루프 이득 $A_1(0)=-g_mr_O$가 음수이므로 음귀환이 되어 대역폭을 넓히려면 루프 이득 $KA_1(0)=-Kg_mr_O>0$, 즉 $K\lt 0$이어야 해요.</p>
+      <p>$$A_{\mathrm{closed}}(s)=\frac{V_{out}}{V_{in}}(s)=\frac{-g_mr_O}{1-Kg_mr_O+sr_OC_L}=\frac{\dfrac{-g_mr_O}{1-Kg_mr_O}}{1+s\dfrac{r_OC_L}{1-Kg_mr_O}}$$</p>
+      <p>$$\omega_{-3\mathrm{dB}}=B=\frac{1-Kg_mr_O}{r_OC_L}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>목표 $-3\ \mathrm{dB}$ 대역폭 $B$는 각주파수($\mathrm{rad/s}$)예요. $\lambda>0$, 이상적 바이어스 전류원, $C_L$ 외 기생 커패시턴스 무시 조건에서 대역폭을 개루프 극점 $\frac{1}{r_OC_L}$보다 넓히는 경우($B>\frac{1}{r_OC_L}$) $K$는 음수예요. (만약 $B$를 헤르츠 단위 주파수 $f_{-3\mathrm{dB}}$로 보면 $B$ 자리에 $2\pi B$를 넣어 $K=\frac{1-2\pi Br_OC_L}{g_mr_O}$가 돼요.)</p>
+      <p>$$K=\frac{1-Br_OC_L}{g_mr_O}=-\frac{Br_OC_L-1}{g_mr_O}\ [\mathrm{V/V}]$$</p>
+    </div>
+    <p><a href="정리노트_1111_Sense_and_Return.html#s2-pole-shift">정리노트: 극점이 (1+루프 이득)배 높아져요</a>에서 단일 극점의 대역폭 확장 식을 다시 확인할 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">공칭 이득의 역수로 귀환율을 먼저 정해요.</p><p>변화율의 분모에는 변경 전의 실제 이득을 써요.</p></div>
+<div class="sum" hidden>
+  <p class="sum-lead">출력 노드에서 $r_O$와 $C_L$이 병렬을 이뤄 개루프 극점 $\omega_0=1/(r_OC_L)$을 정해요.</p>
+  <p>공통 소스 단이 반전($A_1(0)=-g_mr_O$)이고 감산기가 귀환 신호를 빼므로 음귀환으로 대역폭을 넓히려면 $K\lt 0$이어야 해요.</p>
+  <p>각주파수 목표 대역폭 $B$에 필요한 귀환율은 $K=(1-Br_OC_L)/(g_mr_O)$예요.</p>
+</div>

@@ -1,0 +1,24 @@
+=== P2: Equal-Component Sallen-Key Complex Poles & Oscillation Boundary (E15.17) ===
+Verify Fig 15.34 KCL matches Eq.(15.66) diff = 0
+Substitute R1=R2=R, C1=C2=C check diff        = 0
+Denominator D(s)                              = C**2*R**2*s**2 + s*(-C*K*R + 3*C*R) + 1
+Normalized char eq (u = R*C*s)                = u**2 + u*(3 - K) + 1 = 0
+Discriminant wrt u: Delta                     = (K - 5)*(K - 1)
+Normalized poles R*C*s                        = [K/2 - sqrt((K - 5)*(K - 1))/2 - 3/2, K/2 + sqrt((K - 5)*(K - 1))/2 - 3/2]
+wn                                            = 1/(C*R)
+Q                                             = 1/(3 - K)
+Regimes for physical passive resistors (R3 >= 0, R4 > 0 => K = 1 + R3/R4 >= 1):
+  - K = 1 (R3 = 0)        : Delta = 0, Q = 1/2, double real pole s = -1/(RC) (NOT complex).
+  - 1 < K < 3 (0 < R3/R4 < 2): Delta < 0 and (3-K) > 0, Q > 1/2 -> STABLE LHP complex conjugate poles.
+  - K = 3 (R3/R4 = 2)     : 3-K = 0, Q -> oo -> purely imaginary poles s = +-j/(RC) (oscillation boundary).
+  - 3 < K < 5 (2 < R3/R4 < 4): Delta < 0 and (3-K) < 0 -> UNSTABLE RHP complex conjugate poles.
+  - K >= 5 (R3/R4 >= 4)   : Delta >= 0 and (3-K) < 0 -> UNSTABLE positive real poles.
+  Summary: Complex poles exist iff 1 < K < 5; STABLE complex poles exist iff 1 < K < 3 (0 < R3/R4 < 2).
+Sample numerical poles (R=1, C=1):
+  K=  1: disc=     0, Q= 1/2, normalized poles RCs=[-1]
+  K=3/2: disc=  -7/4, Q= 2/3, normalized poles RCs=[-3/4 - sqrt(7)*I/4, -3/4 + sqrt(7)*I/4]
+  K=  2: disc=    -3, Q=   1, normalized poles RCs=[-1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2]
+  K=  3: disc=    -4, Q= zoo, normalized poles RCs=[-I, I]
+  K=  4: disc=    -3, Q=  -1, normalized poles RCs=[1/2 - sqrt(3)*I/2, 1/2 + sqrt(3)*I/2]
+  K=  5: disc=     0, Q=-1/2, normalized poles RCs=[1]
+  K=  6: disc=     5, Q=-1/3, normalized poles RCs=[3/2 - sqrt(5)/2, sqrt(5)/2 + 3/2]

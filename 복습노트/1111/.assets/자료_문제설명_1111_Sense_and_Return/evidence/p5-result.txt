@@ -1,8 +1,20 @@
-open-loop ratio 0.7905694150420949 T bound -20 + 38*sqrt(10)/5 4.033310217279683
-open-loop ratio 0.8740073734751262 T bound -20 + 114*sqrt(110)/55 1.7389470347995049
-open-loop ratio 1.1858541225631423 T bound 20 - 28*sqrt(10)/5 2.2912451030570757
-open-loop ratio 1.3110110602126894 T bound 20 - 84*sqrt(110)/55 3.981828500674049
-active bound -20 + 38*sqrt(10)/5 4.033310217279683
-small-signal approximation T > 4
+=== P5 (E12.09) Independent Verification (Qualitative + Pole/Impedance Proof) ===
 
-With ideal bias fixing ID, |A|≈gm ro∝√(μnCox)/λ. Worst ratios are rlow=√0.9/1.2 and rhigh=√1.1/0.8. Each gives T>(|r−1|/0.05−1)/r. The binding low-gain corner gives T>19/rlow−20=4.033310...; the high-gain corner gives ≈3.98. Linear sensitivity gives T>4. T denotes the nominal magnitude with negative-feedback polarity; for the illustrated inverting CS and subtractor the signed K must be negative.
+[A] Direct Wire Connection:
+  Transimpedance Vout/Iin(s) = RL*RS/(RL*RS*s*(CL + CS) + RL + RS)
+  DC current transfer Iout/Iin = RS/(RL + RS)
+  Single pole w_p,wire = (RL + RS)/(RL*RS*(CL + CS))
+  If RS -> oo: w_p,wire = 1/(RL*(CL + CS))
+
+[B] Common-Gate Current Buffer (Rin = 1/gm1, Rout = oo, AI = 1):
+  Transimpedance Vout/Iin(s) = RL*RS*gm1/((RS*(CS*s + gm1) + 1)*(CL*RL*s + 1))
+  DC current transfer Iout/Iin = RS*gm1/(RS*gm1 + 1)
+  Decoupled poles w_p,CG = [1/(CL*RL), (RS*gm1 + 1)/(CS*RS)]
+  Input pole (as RS -> oo): w_p,in = gm1/CS
+  Output pole: w_p,out = 1 / (RL * CL)
+
+Pole relocation factor (for CS-dominated node, RS -> oo, CL -> 0): w_p,in(CG) / w_p(wire) = RL*gm1
+
+--- Numerical Illustration (gm1=10mS -> Rin=100 Ohm, RS=100k, RL=10k, CS=10pF, CL=0.5pF) ---
+Wire DC Iout/Iin = 0.9091, f_p,wire = 1.667 MHz
+CG   DC Iout/Iin = 0.9990, f_p,in = 159.31 MHz, f_p,out = 31.83 MHz

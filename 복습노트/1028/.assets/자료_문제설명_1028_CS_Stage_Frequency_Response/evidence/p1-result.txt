@@ -1,10 +1,22 @@
-{
-  "p1:main": {
-    "method": "symbolic",
-    "conclusion": "MOSFET 출력 단락 상태에서 소신호 드레인 전류와 게이트 전류 크기가 같아지는 주파수가 f_T다. C_GD=0에서 i_g=jωC_GS v_gs, i_d=g_m v_gs이므로 ω_T=g_m/C_GS이고 f_T=ω_T/(2π). 포화 장채널 식을 대입한다.",
-    "values": {
-      "omega_T": "3*Vov*mu/(2*L**2)",
-      "f_T": "3*Vov*mu/(4*pi*L**2)"
-    }
-  }
-}
+=== P1 (2023-1_기말-Q6): MOSFET f_T 및 omega_T 독립 검산 ===
+
+[1] f_T 정의:
+  드레인(출력)을 교류 접지(v_d = 0)로 단락시켰을 때, 단락 전류 이득 |i_out/i_in| = |i_d/i_g|가 1(0 dB)이 되는 주파수.
+
+[2] omega_T (g_m, C_GS 식):
+  i_in(s) = C_GS*s*v_gs
+  i_out(s) = g_m*v_gs  (C_GD 무시, v_d=0이므로 r_o, C_DB 전류 = 0)
+  beta(s) = i_out(s)/i_in(s) = g_m/(C_GS*s)
+  |beta(j*omega_T)|^2 = g_m**2/(C_GS**2*omega_T**2) = 1  =>  omega_T = g_m/C_GS
+  f_T = g_m/(2*pi*C_GS)
+
+[3] 포화 영역 및 C_GS = (2/3)*W*L*C_ox 대입:
+  I_D = C_ox*W*mu_n*(V_GS - V_TH)**2/(2*L)
+  g_m = dI_D/dV_GS = C_ox*W*mu_n*(V_GS - V_TH)/L
+  C_GS = 2*C_ox*L*W/3
+  omega_T = 3*mu_n*(V_GS - V_TH)/(2*L**2)
+  f_T = 3*mu_n*(V_GS - V_TH)/(4*pi*L**2)
+
+[4] 수치 sanity check (mu_n=0.05 m^2/V-s, L=180 nm, V_GS-V_TH=0.5 V):
+  omega_T = 1.157407e+12 rad/s, f_T = 184.2071 GHz
+  단위 확인: [m^2/(V*s)] * [V] / [m^2] = 1/s = rad/s (일치)

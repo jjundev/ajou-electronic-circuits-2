@@ -1,29 +1,238 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="fig-p2-1" viewBox="0 0 480 222" role="img" aria-label="세 부하 (a)–(c)를 대표하는 공통 게이트 NMOS M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 입력 v in이 R S를 거쳐 소스 노드 X로 들어가고 C SB1(접지)과 C GS1(게이트 V b)이 붙는다. 드레인 노드 Y 위에는 부하 M2(a–c)가 V DD와 연결되고, Y에는 C GD1(V b)과 C DB1+C M2,k(접지)가 붙는다."><g data-symbol="vdd"><path class="fig-ink" d="M186 18H206"/></g><text class="fig-text fig-math" x="210" y="22">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M196 18V34 M196 68V86"/><rect class="fig-ink" x="160" y="34" width="72" height="34" rx="4" fill="none"/><text class="fig-text fig-math" x="196" y="55" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">2</tspan> (a–c)</text><g data-symbol="nmos"><path class="fig-ink" d="M220 132H214 M214 120V144 M209 117V147 M209 121H196V116 M209 143H196V148 M204 139.5L198.5 143L204 146.5"/></g><path class="fig-ink" d="M196 86V116"/><path class="fig-ink" d="M196 148V166"/><text class="fig-text fig-math" x="182" y="137" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M220 132H264"/><circle class="fig-dot" cx="264" cy="132" r="3.5"/><text class="fig-text fig-math" x="276" y="137">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><g data-symbol="res"><path class="fig-ink" d="M36 166H53 L55.6667 161 L61 171 L66.3333 161 L71.6667 171 L77 161 L82.3333 171 L85 166H102"/></g><text class="fig-text fig-math" x="69" y="154" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text><path class="fig-ink" d="M102 166H196"/><g data-symbol="cap"><path class="fig-ink" d="M148 166V182 M148 188V204"/><path class="fig-accent" d="M141 182H155 M141 188H155"/></g><g data-symbol="gnd"><path class="fig-ink" d="M139 204H157 M142.5 208.5H153.5 M145.8 213H150.2"/></g><text class="fig-text fig-math" x="132" y="189" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">SB1</tspan></text><g data-symbol="cap"><path class="fig-ink" d="M196 166H227 M233 166H264"/><path class="fig-accent" d="M227 159V173 M233 159V173"/></g><path class="fig-ink" d="M264 166V132"/><text class="fig-text fig-math" x="230" y="188" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text><path class="fig-ink" d="M196 86H436"/><g data-symbol="cap"><path class="fig-ink" d="M264 86V106 M264 112V132"/><path class="fig-accent" d="M257 106H271 M257 112H271"/></g><text class="fig-text fig-math" x="278" y="113">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text><g data-symbol="cap"><path class="fig-ink" d="M346 86V142 M346 148V204"/><path class="fig-accent" d="M339 142H353 M339 148H353"/></g><g data-symbol="gnd"><path class="fig-ink" d="M337 204H355 M340.5 208.5H351.5 M343.8 213H348.2"/></g><text class="fig-text fig-math" x="360" y="149" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">DB1</tspan>+C<tspan baseline-shift="sub" font-size="78%">M2,k</tspan></text><circle class="fig-dot" cx="36" cy="166" r="3.5" data-node="vin" data-node-color="blue"/><text class="fig-text fig-math" x="36" y="152" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text><circle class="fig-dot" cx="148" cy="166" r="3.5" data-node="X" data-node-color="red"/><circle class="fig-dot" cx="196" cy="166" r="3.5" data-node="X" data-node-color="red"/><text class="fig-text fig-math" x="148" y="152" text-anchor="middle" data-node="X" data-node-color="red">X</text><text class="fig-loc" x="120" y="152" font-size="16" text-anchor="middle">㉠</text><circle class="fig-dot" cx="196" cy="86" r="3.5" data-node="Y" data-node-color="blue"/><circle class="fig-dot" cx="264" cy="86" r="3.5" data-node="Y" data-node-color="blue"/><circle class="fig-dot" cx="346" cy="86" r="3.5" data-node="Y" data-node-color="blue"/><circle class="fig-dot" cx="436" cy="86" r="3.5" data-node="Y" data-node-color="blue"/><text class="fig-text fig-math" x="436" y="72" text-anchor="middle" data-node="Y" data-node-color="blue">Y (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text><text class="fig-loc" x="392" y="72" font-size="16" text-anchor="middle">㉡</text></svg><figcaption class="circuit-state">공통 게이트 $M_1$ 원 회로에 기생 커패시터를 덧그린 그림이에요. 출력 $Y$ 위 부하 $M_2$가 (a)–(c)의 $R_{L,k}$와 $C_{M2,k}$를 정해요.</figcaption></figure>
+  <figure class="figure circuit" data-circuit-group="cg-load" data-circuit-case="(a) NMOS 부하" data-answer-step="(a) NMOS 부하 원 회로" data-answer-subpart="main">
+    <svg id="fig-p2-a" viewBox="0 0 490 236" role="img" aria-label="(a) 게이트와 드레인이 V DD에 연결된 NMOS M2 부하를 둔 공통 게이트 M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 입력 v in이 R S를 거쳐 X로 들어가고, X에 C SB1과 C GS1이 붙는다. 출력 Y에는 C GD1과 M2의 C GS2, 그리고 접지로 C DB1+C SB2가 연결된다.">
+      <g data-symbol="vdd"><path class="fig-ink" d="M144 20H248" stroke-width="2.6"/></g>
+      <text class="fig-text fig-math" x="256" y="24">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <g data-symbol="nmos"><path class="fig-ink" d="M172 54H178 M178 42V66 M183 39V69 M183 43H196V38 M183 65H196V70 M186 61.5L191.5 65L186 68.5"/></g>
+      <path class="fig-ink" d="M196 20V38 M172 54H156V20 M196 70V86"/>
+      <text class="fig-text fig-math" x="212" y="59">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="nmos"><path class="fig-ink" d="M220 136H214 M214 124V148 M209 121V151 M209 125H196V120 M209 147H196V152 M204 143.5L198.5 147L204 150.5"/></g>
+      <path class="fig-ink" d="M196 86V120 M196 152V174"/>
+      <text class="fig-text fig-math" x="180" y="141" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M220 136H280"/>
+      <circle class="fig-muted" cx="280" cy="136" r="3.2"/>
+      <text class="fig-text fig-math" x="296" y="141">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <g data-symbol="res"><path class="fig-ink" d="M36 174H53 L55.6667 169 L61 179 L66.3333 169 L71.6667 179 L77 169 L82.3333 179 L85 174H102"/></g>
+      <text class="fig-text fig-math" x="69" y="152" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <path class="fig-ink" d="M102 174H196"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M146 174V190 M146 196V214"/><path class="fig-accent" d="M138 190H154 M138 196H154"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M137 214H155 M140.5 218.5H151.5 M143.8 223H148.2"/></g>
+      <text class="fig-text fig-math" x="130" y="198" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">SB1</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M196 174H235 M241 174H280"/><path class="fig-accent" d="M235 166V182 M241 166V182"/></g>
+      <path class="fig-ink" d="M280 174V136"/>
+      <text class="fig-text fig-math" x="238" y="200" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
+      <path class="fig-ink" d="M196 86H454"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M280 86V108 M280 114V136"/><path class="fig-accent" d="M272 108H288 M272 114H288"/></g>
+      <text class="fig-text fig-math" x="296" y="115">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M352 20V50 M352 56V86"/><path class="fig-accent" d="M344 50H360 M344 56H360"/></g>
+      <g data-symbol="vdd"><path class="fig-ink" d="M340 20H364"/></g>
+      <text class="fig-text fig-math" x="370" y="24">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <text class="fig-text fig-math" x="370" y="57">C<tspan baseline-shift="sub" font-size="78%">GS2</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M352 86V147 M352 153V214"/><path class="fig-accent" d="M344 147H360 M344 153H360"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M343 214H361 M346.5 218.5H357.5 M349.8 223H354.2"/></g>
+      <text class="fig-text fig-math" x="370" y="154">C<tspan baseline-shift="sub" font-size="78%">DB1</tspan>+C<tspan baseline-shift="sub" font-size="78%">SB2</tspan></text>
+      <circle class="fig-dot" cx="36" cy="174" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="36" y="156" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="146" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <circle class="fig-dot" cx="196" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <text class="fig-text fig-math" x="146" y="156" text-anchor="middle" data-node="vx" data-node-color="red">X</text>
+      <text class="fig-loc" x="120" y="156" font-size="16" text-anchor="middle">㉠</text>
+      <circle class="fig-dot" cx="196" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="280" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="352" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="454" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="454" y="68" text-anchor="middle" data-node="vy" data-node-color="blue">Y (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text>
+      <text class="fig-loc" x="412" y="68" font-size="16" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">(a) 게이트가 $V_{DD}$에 묶인 NMOS $M_2$ 부하 CG 원 회로와 기생 커패시터예요.</figcaption>
+  </figure>
 
-<div class="table-wrap"><table><caption>(a) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>0–X</td><td>0–Y</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>0–Y</td><td><s>0–0</s></td></tr><tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td><td><s>0–0</s></td></tr><tr><th scope="row">C<sub>SB</sub></th><td>X–0</td><td>Y–0</td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,a}=(1/g_{m2})\parallel r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p>
+  <figure class="figure circuit" data-circuit-group="cg-load" data-circuit-case="(b) PMOS 전류원" data-answer-step="(b) PMOS 전류원 원 회로" data-answer-subpart="main">
+    <svg id="fig-p2-b" viewBox="0 0 490 236" role="img" aria-label="(b) 게이트가 V b에 연결된 PMOS M2 전류원 부하를 둔 공통 게이트 M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 출력 Y에는 C GD1, C GD2, 그리고 접지로 향하는 C DB1+C DB2가 연결된다.">
+      <g data-symbol="pmos"><path class="fig-ink" d="M172 54H178 M178 42V66 M183 39V69 M183 43H196V38 M183 65H196V70 M191 39.5L185.5 43L191 46.5"/></g>
+      <g data-symbol="vdd"><path class="fig-ink" d="M184 20H208"/></g>
+      <text class="fig-text fig-math" x="214" y="24">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <path class="fig-ink" d="M196 20V38 M172 54H120 M196 70V86"/>
+      <circle class="fig-muted" cx="120" cy="54" r="3.2"/>
+      <text class="fig-text fig-math" x="106" y="58" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <text class="fig-text fig-math" x="212" y="59">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="nmos"><path class="fig-ink" d="M220 136H214 M214 124V148 M209 121V151 M209 125H196V120 M209 147H196V152 M204 143.5L198.5 147L204 150.5"/></g>
+      <path class="fig-ink" d="M196 86V120 M196 152V174"/>
+      <text class="fig-text fig-math" x="180" y="141" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M220 136H280"/>
+      <circle class="fig-muted" cx="280" cy="136" r="3.2"/>
+      <text class="fig-text fig-math" x="296" y="141">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <g data-symbol="res"><path class="fig-ink" d="M36 174H53 L55.6667 169 L61 179 L66.3333 169 L71.6667 179 L77 169 L82.3333 179 L85 174H102"/></g>
+      <text class="fig-text fig-math" x="69" y="152" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <path class="fig-ink" d="M102 174H196"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M146 174V190 M146 196V214"/><path class="fig-accent" d="M138 190H154 M138 196H154"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M137 214H155 M140.5 218.5H151.5 M143.8 223H148.2"/></g>
+      <text class="fig-text fig-math" x="130" y="198" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">SB1</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M196 174H235 M241 174H280"/><path class="fig-accent" d="M235 166V182 M241 166V182"/></g>
+      <path class="fig-ink" d="M280 174V136"/>
+      <text class="fig-text fig-math" x="238" y="200" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
+      <path class="fig-ink" d="M196 86H454"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M280 86V108 M280 114V136"/><path class="fig-accent" d="M272 108H288 M272 114H288"/></g>
+      <text class="fig-text fig-math" x="296" y="115">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M352 20V50 M352 56V86"/><path class="fig-accent" d="M344 50H360 M344 56H360"/></g>
+      <circle class="fig-muted" cx="352" cy="20" r="3.2"/>
+      <text class="fig-text fig-math" x="370" y="24">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <text class="fig-text fig-math" x="370" y="57">C<tspan baseline-shift="sub" font-size="78%">GD2</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M352 86V147 M352 153V214"/><path class="fig-accent" d="M344 147H360 M344 153H360"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M343 214H361 M346.5 218.5H357.5 M349.8 223H354.2"/></g>
+      <text class="fig-text fig-math" x="370" y="154">C<tspan baseline-shift="sub" font-size="78%">DB1</tspan>+C<tspan baseline-shift="sub" font-size="78%">DB2</tspan></text>
+      <circle class="fig-dot" cx="36" cy="174" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="36" y="156" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="146" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <circle class="fig-dot" cx="196" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <text class="fig-text fig-math" x="146" y="156" text-anchor="middle" data-node="vx" data-node-color="red">X</text>
+      <text class="fig-loc" x="120" y="156" font-size="16" text-anchor="middle">㉠</text>
+      <circle class="fig-dot" cx="196" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="280" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="352" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="454" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="454" y="68" text-anchor="middle" data-node="vy" data-node-color="blue">Y (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text>
+      <text class="fig-loc" x="412" y="68" font-size="16" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">(b) PMOS 전류원 부하 $M_2$를 둔 CG 원 회로와 기생 커패시터예요.</figcaption>
+  </figure>
 
-<div class="table-wrap"><table><caption>(b) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>0–X</td><td><s>0–0</s></td></tr><tr><th scope="row">C<sub>GD</sub></th><td>0–Y</td><td>0–Y</td></tr><tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td><td>Y–0</td></tr><tr><th scope="row">C<sub>SB</sub></th><td>X–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,b}=r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p>
+  <figure class="figure circuit" data-circuit-group="cg-load" data-circuit-case="(c) 전류원 + 다이오드" data-answer-step="(c) 전류원·다이오드 부하 원 회로" data-answer-subpart="main">
+    <svg id="fig-p2-c" viewBox="0 0 560 236" role="img" aria-label="(c) 상단 이상적 전류원 I1과 출력에서 접지로 향하는 다이오드 접속 NMOS M2를 부하로 둔 공통 게이트 M1 원 회로에 내부 기생 커패시터를 직접 덧그린 회로. 출력 Y에는 C GD1과 접지로 향하는 C DB1+C GS2+C DB2가 연결된다.">
+      <g data-symbol="isrc"><circle class="fig-ink" cx="196" cy="53" r="12"/><path class="fig-ink" d="M196 47V59 M192 55L196 59L200 55"/></g>
+      <g data-symbol="vdd"><path class="fig-ink" d="M184 20H208"/></g>
+      <text class="fig-text fig-math" x="214" y="24">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <path class="fig-ink" d="M196 20V41 M196 65V86"/>
+      <text class="fig-text fig-math" x="176" y="57" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <g data-symbol="nmos"><path class="fig-ink" d="M220 136H214 M214 124V148 M209 121V151 M209 125H196V120 M209 147H196V152 M204 143.5L198.5 147L204 150.5"/></g>
+      <path class="fig-ink" d="M196 86V120 M196 152V174"/>
+      <text class="fig-text fig-math" x="180" y="141" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M220 136H268"/>
+      <circle class="fig-muted" cx="268" cy="136" r="3.2"/>
+      <text class="fig-text fig-math" x="282" y="141">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <g data-symbol="res"><path class="fig-ink" d="M36 174H53 L55.6667 169 L61 179 L66.3333 169 L71.6667 179 L77 169 L82.3333 179 L85 174H102"/></g>
+      <text class="fig-text fig-math" x="69" y="152" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <path class="fig-ink" d="M102 174H196"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M146 174V190 M146 196V214"/><path class="fig-accent" d="M138 190H154 M138 196H154"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M137 214H155 M140.5 218.5H151.5 M143.8 223H148.2"/></g>
+      <text class="fig-text fig-math" x="130" y="198" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">SB1</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M196 174H229 M235 174H268"/><path class="fig-accent" d="M229 166V182 M235 166V182"/></g>
+      <path class="fig-ink" d="M268 174V136"/>
+      <text class="fig-text fig-math" x="232" y="200" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
+      <path class="fig-ink" d="M196 86H522"/>
+      <g data-symbol="cap"><path class="fig-ink" d="M268 86V108 M268 114V136"/><path class="fig-accent" d="M260 108H276 M260 114H276"/></g>
+      <text class="fig-text fig-math" x="282" y="115">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <g data-symbol="nmos"><path class="fig-ink" d="M362 154H368 M368 142V166 M373 139V169 M373 143H386V138 M373 165H386V170 M378 161.5L383.5 165L378 168.5"/></g>
+      <path class="fig-ink" d="M386 86V138 M362 154H344V116H386 M386 170V214"/>
+      <g data-symbol="gnd"><path class="fig-ink" d="M377 214H395 M380.5 218.5H391.5 M383.8 223H388.2"/></g>
+      <text class="fig-text fig-math" x="400" y="159">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="cap"><path class="fig-ink" d="M440 86V147 M440 153V214"/><path class="fig-accent" d="M432 147H448 M432 153H448"/></g>
+      <g data-symbol="gnd"><path class="fig-ink" d="M431 214H449 M434.5 218.5H445.5 M437.8 223H442.2"/></g>
+      <text class="fig-text fig-math" x="456" y="154">C<tspan baseline-shift="sub" font-size="78%">DB1</tspan>+C<tspan baseline-shift="sub" font-size="78%">GS2</tspan>+C<tspan baseline-shift="sub" font-size="78%">DB2</tspan></text>
+      <circle class="fig-dot" cx="36" cy="174" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="36" y="156" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="146" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <circle class="fig-dot" cx="196" cy="174" r="3.5" data-node="vx" data-node-color="red"/>
+      <text class="fig-text fig-math" x="146" y="156" text-anchor="middle" data-node="vx" data-node-color="red">X</text>
+      <text class="fig-loc" x="120" y="156" font-size="16" text-anchor="middle">㉠</text>
+      <circle class="fig-dot" cx="196" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="268" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="386" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="386" cy="116" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="440" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <circle class="fig-dot" cx="522" cy="86" r="3.5" data-node="vy" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="522" y="68" text-anchor="middle" data-node="vy" data-node-color="blue">Y (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text>
+      <text class="fig-loc" x="480" y="68" font-size="16" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">(c) 전류원 $I_1$과 다이오드 접속 $M_2$ 부하 CG 원 회로와 기생 커패시터예요.</figcaption>
+  </figure>
 
-<div class="table-wrap"><table><caption>(c) 부하 접속 · X는 소스 입력, Y는 드레인 출력</caption><thead><tr><th scope="col">기생 용량</th><th scope="col">M₁</th><th scope="col">M₂</th></tr></thead><tbody><tr><th scope="row">C<sub>GS</sub></th><td>0–X</td><td>Y–0</td></tr><tr><th scope="row">C<sub>GD</sub></th><td>0–Y</td><td><s>Y–Y</s></td></tr><tr><th scope="row">C<sub>DB</sub></th><td>Y–0</td><td>Y–0</td></tr><tr><th scope="row">C<sub>SB</sub></th><td>X–0</td><td><s>0–0</s></td></tr></tbody></table></div><p>0은 교류 접지예요. $R_Y=R_{L,c}=(1/g_{m2})\parallel r_{o2}$이고 $v_Y/v_X=+g_{m1}R_Y$예요.</p>
+  <div data-subpart="main">
+    <div data-answer-step="기생 커패시터의 두 단자">
+      <p>전원 $V_{DD}$, 바이어스 $V_b$, 두 소자의 벌크는 모두 교류 접지(0)예요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>(a) NMOS 부하 기생 용량</caption>
+          <thead><tr><th scope="col">기생 용량</th><th scope="col">$M_1$</th><th scope="col">$M_2$</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">$C_{GS}$</th><td>0–X</td><td>0–Y</td></tr>
+            <tr><th scope="row">$C_{GD}$</th><td>0–Y</td><td><s>0–0</s></td></tr>
+            <tr><th scope="row">$C_{DB}$</th><td>Y–0</td><td><s>0–0</s></td></tr>
+            <tr><th scope="row">$C_{SB}$</th><td>X–0</td><td>Y–0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>(b) PMOS 전류원 기생 용량</caption>
+          <thead><tr><th scope="col">기생 용량</th><th scope="col">$M_1$</th><th scope="col">$M_2$</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">$C_{GS}$</th><td>0–X</td><td><s>0–0</s></td></tr>
+            <tr><th scope="row">$C_{GD}$</th><td>0–Y</td><td>0–Y</td></tr>
+            <tr><th scope="row">$C_{DB}$</th><td>Y–0</td><td>Y–0</td></tr>
+            <tr><th scope="row">$C_{SB}$</th><td>X–0</td><td><s>0–0</s></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>(c) 전류원·다이오드 부하 기생 용량</caption>
+          <thead><tr><th scope="col">기생 용량</th><th scope="col">$M_1$</th><th scope="col">$M_2$</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">$C_{GS}$</th><td>0–X</td><td>Y–0</td></tr>
+            <tr><th scope="row">$C_{GD}$</th><td>0–Y</td><td><s>Y–Y</s></td></tr>
+            <tr><th scope="row">$C_{DB}$</th><td>Y–0</td><td>Y–0</td></tr>
+            <tr><th scope="row">$C_{SB}$</th><td>X–0</td><td><s>0–0</s></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
+    <div data-answer-step="전달비 분해와 입력 노드 X">
+      <p><span class="loc">㉠</span> $M_1$의 $\lambda=0$($r_{o1}\to\infty$)이고 게이트가 교류 접지라 $Y$의 부하가 $X$로 되먹임되지 않아요. 몸체 효과는 생략해요.</p>
+      $$H_k(s) = \frac{v_X}{v_{in}} \cdot \frac{v_Y}{v_X}$$
+      <p>$X$에서 교류 접지로 붙은 커패시터는 $C_{GS1}$과 $C_{SB1}$이에요.</p>
+      $$C_X = C_{GS1} + C_{SB1}$$
+      <p>$X$ 노드에서 나가는 전류의 KCL은 $\dfrac{v_X - v_{in}}{R_S} + g_{m1}v_X + sC_X v_X = 0$이므로 $R_X = R_S \parallel (1/g_{m1})$이라 두면 다음과 같아요.</p>
+      $$\frac{v_X}{v_{in}} = \frac{1}{1 + g_{m1}R_S + sR_S C_X}$$
+      $$\frac{v_X}{v_{in}} = \frac{1}{1 + g_{m1}R_S} \cdot \frac{1}{1 + sR_X C_X}$$
+    </div>
 
-<div data-subpart="main">
-<div data-answer-step="전달비 분해"><span class="loc">㉠</span> $M_1$의 $r_{o1}\to\infty$이고 게이트가 교류 접지라 Y의 부하가 X로 되먹임되지 않아요. 몸체 효과는 생략해요.
-$$H_k(s)=\frac{v_X}{v_{in}}\frac{v_Y}{v_X}$$
-$$C_X=C_{GS1}+C_{SB1}$$
-$$\frac{v_X}{v_{in}}=\frac{1}{1+R_S(g_{m1}+sC_X)}$$</div><div data-answer-step="세 회로의 출력 부하"><span class="loc">㉡</span> Y에서는 $g_{m1}v_X$가 $R_{L,k}\parallel 1/(sC_{Y,k})$로 흘러요. $M_2$의 유한 $r_{o2}$를 유지해요.
-$$\frac{v_Y}{v_X}=\frac{g_{m1}R_{L,k}}{1+sR_{L,k}C_{Y,k}}$$
-<p>(a) Y가 $M_2$의 소스이고 게이트·드레인은 $V_{DD}$(교류 접지)라 $C_{GD2}$·$C_{DB2}$는 단락되어 빠져요.</p>
-$$R_{L,a}=(1/g_{m2})\parallel r_{o2}$$
-$$C_{Y,a}=C_{GD1}+C_{DB1}+C_{GS2}+C_{SB2}$$
-<p>(b) Y가 $M_2$의 드레인이고 게이트와 소스는 모두 교류 접지라 $C_{GS2}$는 단락되어 빠져요.</p>
-$$R_{L,b}=r_{o2}$$
-$$C_{Y,b}=C_{GD1}+C_{DB1}+C_{GD2}+C_{DB2}$$
-<p>(c) Y가 다이오드 접속 $M_2$의 게이트·드레인이라 양단이 같은 $C_{GD2}$는 단락되어 빠져요.</p>
-$$R_{L,c}=(1/g_{m2})\parallel r_{o2}$$
-$$C_{Y,c}=C_{GD1}+C_{DB1}+C_{GS2}+C_{DB2}$$</div><div data-answer-final=""><p>각 회로 $k=a,b,c$에서</p>
-$$H_k(s)=\frac{g_{m1}R_{L,k}}{[1+g_{m1}R_S+sR_SC_X](1+sR_{L,k}C_{Y,k})}$$</div>
+    <div data-answer-step="세 회로의 출력 부하">
+      <p><span class="loc">㉡</span> $Y$에서는 $M_1$의 드레인 전류 $g_{m1}v_X$가 출력 부하 $R_{L,k} \parallel \dfrac{1}{sC_{Y,k}}$로 흘러요. $M_2$에는 유한 $r_{o2}$를 유지해요.</p>
+      $$\frac{v_Y}{v_X} = \frac{g_{m1}R_{L,k}}{1 + sR_{L,k}C_{Y,k}}$$
+      <p>(a) $M_2$의 게이트·드레인이 모두 $V_{DD}$(교류 접지)라 $C_{GD2}$·$C_{DB2}$는 단락되어 빠져요. 소스에서 위로 본 저항과 남은 용량은 다음과 같아요.</p>
+      $$R_{L,a} = \frac{1}{g_{m2}} \parallel r_{o2}$$
+      $$C_{Y,a} = C_{GD1} + C_{DB1} + C_{GS2} + C_{SB2}$$
+      <p>(b) $M_2$의 게이트($V_b$)와 소스가 모두 교류 접지라 $C_{GS2}$·$C_{SB2}$는 단락되어 빠져요. 드레인에서 위로 본 저항은 전류원 저항 $r_{o2}$예요.</p>
+      $$R_{L,b} = r_{o2}$$
+      $$C_{Y,b} = C_{GD1} + C_{DB1} + C_{GD2} + C_{DB2}$$
+      <p>(c) 이상적 전류원 $I_1$은 소신호 개방이고, 다이오드 접속 $M_2$의 게이트·드레인이 $Y$로 묶여 $C_{GD2}$가, 소스·벌크가 접지라 $C_{SB2}$가 단락되어 빠져요.</p>
+      $$R_{L,c} = \frac{1}{g_{m2}} \parallel r_{o2}$$
+      $$C_{Y,c} = C_{GD1} + C_{DB1} + C_{GS2} + C_{DB2}$$
+    </div>
+
+    <div data-answer-final="">
+      $$H_k(s) = \frac{g_{m1}R_{L,k}}{1 + g_{m1}R_S} \cdot \frac{1}{(1 + sR_X C_X)(1 + sR_{L,k}C_{Y,k})}$$
+      $$R_X = R_S \parallel \frac{1}{g_{m1}}$$
+      $$C_X = C_{GS1} + C_{SB1}$$
+      $$R_{L,a} = \frac{1}{g_{m2}} \parallel r_{o2}$$
+      $$C_{Y,a} = C_{GD1} + C_{DB1} + C_{GS2} + C_{SB2}$$
+      $$R_{L,b} = r_{o2}$$
+      $$C_{Y,b} = C_{GD1} + C_{DB1} + C_{GD2} + C_{DB2}$$
+      $$R_{L,c} = \frac{1}{g_{m2}} \parallel r_{o2}$$
+      $$C_{Y,c} = C_{GD1} + C_{DB1} + C_{GS2} + C_{DB2}$$
+      <p>$M_1$의 $\lambda=0$과 몸체 효과 생략 조건에서 $k=a,b,c$ 각각에 대해 성립해요.</p>
+    </div>
+  </div>
 </div>
+<div class="sum" hidden>
+  <p class="sum-lead">입력 극점은 세 회로가 같고, 출력 저항과 용량은 부하 $M_2$의 단자 접속으로 정해져요.</p>
+  <p class="panel-label">핵심 식</p>
+  <p>$$H_k(s) = \frac{A_{0,k}}{(1 + sR_X C_X)(1 + sR_{L,k}C_{Y,k})}$$</p>
+  <p>여기서 $A_{0,k} = \frac{g_{m1}R_{L,k}}{1 + g_{m1}R_S}$, $R_X = R_S \parallel \frac{1}{g_{m1}}$, $C_X = C_{GS1} + C_{SB1}$이에요.</p>
+  <p>(a)는 $R_{L,a} = \frac{1}{g_{m2}} \parallel r_{o2}$, $C_{Y,a} = C_{GD1} + C_{DB1} + C_{GS2} + C_{SB2}$예요.</p>
+  <p>(b)는 $R_{L,b} = r_{o2}$, $C_{Y,b} = C_{GD1} + C_{DB1} + C_{GD2} + C_{DB2}$예요.</p>
+  <p>(c)는 $R_{L,c} = \frac{1}{g_{m2}} \parallel r_{o2}$, $C_{Y,c} = C_{GD1} + C_{DB1} + C_{GS2} + C_{DB2}$예요.</p>
+  <p>$M_1$ $\lambda=0$·몸체 효과 생략 조건에서 양단 전압이 0인 커패시턴스는 출력 용량에서 제외해요.</p>
 </div>
-<div class="sum" hidden><p class="sum-lead">입력 분압은 세 회로에서 같고, 출력 저항과 용량은 M₂의 접속으로 정해져요.</p></div>

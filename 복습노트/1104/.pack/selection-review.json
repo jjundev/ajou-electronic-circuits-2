@@ -2,41 +2,100 @@
   "candidates": [
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "입력 영점화→CS 전단 r_O1∥r_O2 추출→출력 시험원 KCL로 유리함수 Z_out(s)를 유도하는 3단계 회로 해석",
+        "exam_anchors": [
+          "2021-1_기말-Q2",
+          "2023-1_기말-Q1"
+        ]
+      },
       "id": "E11.24",
-      "reason": "Lec5 s48과 같은 회로에서 전단의 병렬 출력저항을 먼저 묶고 소스 팔로워의 시험원 식을 적용한다.",
+      "reason": "1104 s48 수업과 같은 이단 증폭기에서 전단 출력저항 r_O1∥r_O2와 시험원 KCL을 결합해 Z_out(s)를 도출한다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
-      "id": "X11.24",
-      "reason": "선행 E11.24와 같은 회로에서 유한한 팔로워 출력저항이 시험 단자에 직접 병렬로 붙는지 확인한다.",
-      "scope": "in_scope"
-    },
-    {
-      "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "Z_B=R_B∥(1/sC_μ)와 Z_π=r_π∥(1/sC_π)를 이미터 KCL에 대입해 2차 출력 임피던스 식과 영점·극점을 도출하는 3단계 해석",
+        "exam_anchors": [
+          "2023-1_기말-Q1"
+        ]
+      },
       "id": "P11.48",
-      "reason": "기출에 없는 이미터 팔로워의 출력 측정을 연습한다. s49의 베이스 KCL에 베이스-접지 기생 성분을 병렬로 추가하고 임피던스 개형을 판단한다.",
+      "reason": "C_μ를 포함한 이미터 팔로워의 Z_out(s)를 베이스·이미터 KCL로 유도하고 영점·두 극점 및 고주파 감쇠 개형까지 판정하는 3단계 해석이다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "circuit_analysis",
+        "difficulty_note": "기생 저항 R_p∥(1/g_m2) 합성, 국소 이득 −g_m1 R_Y, 밀러 분할 및 세 노드 극점 식을 구하는 3단계 해석으로 2021-1 중간 Q2·기말 Q1과 동급",
+        "exam_anchors": [
+          "2021-1_기말-Q1",
+          "2021-1_중간-Q2"
+        ]
+      },
       "id": "P11.50",
-      "reason": "기출은 능동 가지나 차동쌍을 요구하므로, s51의 세 노드와 같은 커패시턴스 구성에서 중간 노드의 저항만 바뀌는 문제로 국소 이득과 세 극을 연습한다.",
+      "reason": "중간 노드 기생 저항 R_p가 생긴 MOS 캐스코드에서 R_Y, 국소 이득, C_GD1 밀러 분할, 세 노드 극점을 모두 도출한다.",
       "scope": "in_scope"
     },
     {
       "disposition": "selected",
+      "exam_fit": {
+        "archetype": "parameter_design",
+        "difficulty_note": "토폴로지와 바이어스(I_D, V_ov, L, M1=M2)가 고정되어 W·소신호 용량→R_G,max·R_D,max·|A_v|가 유일하게 역산되는 4단계 고정 회로 설계",
+        "exam_anchors": [
+          "2021-1_기말-Q1",
+          "2023-1_기말-Q4"
+        ]
+      },
       "id": "P11.58",
-      "reason": "같은 캐스코드 근사를 쓰되 세 극의 순방향 계산과 달리 입력·출력 극 사양으로 허용 저항과 이득을 정하는 도전 문제다.",
+      "reason": "고정 MOS 캐스코드에서 I_D·V_ov로 W·g_m·C_GS·C_GD를 먼저 확정하고 입력·출력 극점 사양에서 최대 R_G, R_D와 이득을 유일하게 역산한다.",
       "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "difficulty_mismatch",
+      "id": "X11.24",
+      "reason": "선행 E11.24 결과에 M3의 유한 r_O3만 병렬(r_O3∥Z_out)로 한 번 더 붙이는 1단계 확인용 연습문제(X)라 배제한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "redundant_variant",
+      "id": "P11.59",
+      "reason": "P11.58에서 W_2=4W_1로 바꾼 반복 변형이며 V_ov=200 mV 조건이 M2에 양립하지 않는 단서 추가가 필요한 중복 설계 문항이다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "non_exam_style",
+      "id": "E11.25",
+      "reason": "1028 범위에서 제외된 E11.18 수치에 의존하며 CS 대비 캐스코드 보데 응답 작도 비교를 요구한다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "exclude_code": "non_exam_style",
+      "id": "X11.25",
+      "reason": "제외된 E11.25→E11.18 의존 사슬에 묶인 보데 응답 반복 변형이다.",
+      "scope": "in_scope"
+    },
+    {
+      "disposition": "excluded",
+      "id": "2021-1_기말-Q7",
+      "reason": "MOSFET f_T 정의·유도로 1104 범위(팔로워 출력 임피던스·수동 캐스코드) 밖이며 1028의 2023-1_기말-Q6과 동일 기출이다.",
+      "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
       "id": "2021-1_기말-Q1",
       "missing_concepts": [
-        "중간 노드에 접속한 능동 전류원 가지의 바이어스 전류 분배 및 기생 커패시턴스"
+        "중간 노드에 접속한 능동 전류원 가지(M3)의 바이어스 전류 분배 및 기생 커패시턴스"
       ],
-      "reason": "Fig Q1의 M3 드레인이 Y에 이어져 M3가 공급하는 전류와 Y의 C_GD3·C_DB3를 반영해야 한다. s51은 M1·M2 두 소자의 Y 모델까지만 다뤘다.",
+      "reason": "M3 전류원 가지가 Y 노드에 붙는 캐스코드 기출로 1106 수업 범위다(1106에서 기선발).",
       "scope": "out_of_scope"
     },
     {
@@ -46,44 +105,62 @@
         "중간 노드의 추가 NMOS 능동 가지와 기생 커패시턴스",
         "MOS 차동쌍의 고주파 반회로와 전달함수"
       ],
-      "reason": "(a)는 M3 소스가 Y에 붙고 다이오드 부하가 출력에 붙는다. (b)는 유한 r_o를 갖는 MOS 차동쌍의 고주파 반회로 극과 전달함수를 요구한다. 원문 전체를 보류한다.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "2021-1_기말-Q7",
-      "reason": "원문은 드레인 단락 전류 이득의 단위 이득 주파수 정의와 식 유도다. 1104의 팔로워 출력 임피던스·캐스코드 극과 범위가 다르고, 1028의 2023-1 기말 Q6과 같은 요구다.",
+      "reason": "능동 가지 캐스코드 및 MOS 차동쌍 주파수 응답 기출로 1106 수업 범위다(1106에서 기선발).",
       "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
       "id": "E11.21",
       "missing_concepts": [
-        "소스 팔로워의 부하 포함 전압 전달함수"
+        "소스 팔로워의 부하 포함 2차 전압 전달함수"
       ],
-      "reason": "E11.18 사용 이력(1028)이 있고 부하가 있는 소스 팔로워의 이차 전압 전달함수와 응답을 요구한다.",
+      "reason": "E11.18에 의존하며 2차 전압 전달함수·복소 극점 응답을 요구한다.",
       "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
       "id": "E11.22",
       "missing_concepts": [
-        "소스 팔로워의 다중 기생 성분을 포함한 전압 전달함수"
+        "소스 팔로워의 다중 기생 포함 2차 전압 전달함수"
       ],
-      "reason": "전류원 부하와 여러 기생 성분을 넣은 소스 팔로워의 전체 전압 전달함수를 요구한다.",
+      "reason": "소스 팔로워 전압 전달함수 유도는 수업에서 생략했다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "X11.21",
+      "missing_concepts": [
+        "소스 팔로워 2차 전압 전달함수의 중근 조건"
+      ],
+      "reason": "E11.21 및 E11.18에 의존한다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "deferred",
+      "id": "X11.22",
+      "missing_concepts": [
+        "소스 팔로워의 전체 전압 전달함수와 극점"
+      ],
+      "reason": "E11.22 및 E11.18에 의존한다.",
       "scope": "out_of_scope"
     },
     {
       "disposition": "excluded",
       "id": "E11.23",
-      "reason": "1030에 수록된 소스 팔로워 입력 커패시턴스 문항이다. 이번 수업의 출력 측정과 다르다.",
+      "reason": "1030에 수록된 소스 팔로워 입력 커패시턴스 문항이다.",
       "scope": "out_of_scope"
     },
     {
       "disposition": "excluded",
-      "id": "E11.25",
-      "reason": "MOS의 세 극 수치·개략 응답에 s51의 노드별 근사를 쓸 수 있으나, 1028에 수록된 E11.18의 소자값과 응답 결과를 직접 가져와 비교한다. 전제 문제의 재수록이 금지되어 함께 제외한다.",
-      "scope": "in_scope"
+      "id": "X11.23",
+      "reason": "1030 범위의 팔로워 입력 커패시턴스 변형 문항이다.",
+      "scope": "out_of_scope"
+    },
+    {
+      "disposition": "excluded",
+      "id": "P11.47",
+      "reason": "1030에 수록된 다이오드 부하 팔로워 입력 커패시턴스 문항이다.",
+      "scope": "out_of_scope"
     },
     {
       "disposition": "deferred",
@@ -91,38 +168,8 @@
       "missing_concepts": [
         "중간 노드에 접속한 능동 전류원 가지의 바이어스 전류 분배 및 기생 커패시턴스"
       ],
-      "reason": "Fig 11.54의 M3가 Y에 공급하는 바이어스와 두 드레인 기생 성분이 필요하다.",
+      "reason": "M3 전류원 가지가 Y 노드에 붙는 1106 범위 예제(2021-1_기말-Q1의 원전)다.",
       "scope": "out_of_scope"
-    },
-    {
-      "disposition": "deferred",
-      "id": "X11.21",
-      "missing_concepts": [
-        "소스 팔로워 전압 전달함수의 복소·중복 극"
-      ],
-      "reason": "E11.21 및 그 전제 E11.18이 필요하고, 이차 전압 전달함수의 중근 조건을 사용한다.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "deferred",
-      "id": "X11.22",
-      "missing_concepts": [
-        "소스 팔로워의 전체 전압 전달함수와 극"
-      ],
-      "reason": "E11.22의 전압 전달함수와 1028 사용 E11.18의 값을 함께 요구한다.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "X11.23",
-      "reason": "이번 수업에서 복습에 해당하는 입력 커패시턴스 문제이고 전제 E11.23이 1030에 수록됐다.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "X11.25",
-      "reason": "E11.25의 폭 변경 연습으로 s51의 근사를 적용할 수 있으나, 전제 E11.25가 다른 회차 사용 E11.18을 직접 참조한다.",
-      "scope": "in_scope"
     },
     {
       "disposition": "deferred",
@@ -130,13 +177,7 @@
       "missing_concepts": [
         "중간 노드에 접속한 능동 전류원 가지의 기생 커패시턴스"
       ],
-      "reason": "E11.26의 M3 전류원 캐스코드와 1028 사용 E11.18의 소자값이 필요하다.",
-      "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "P11.47",
-      "reason": "다이오드 부하 팔로워의 입력 커패시턴스 문제이며 1030 수록이다.",
+      "reason": "E11.26 및 E11.18에 의존한다.",
       "scope": "out_of_scope"
     },
     {
@@ -146,7 +187,7 @@
         "BJT 캐스코드의 세 노드 저항 및 기생 커패시턴스",
         "중간 노드의 능동 전류원 가지"
       ],
-      "reason": "Q3가 바이어스의 75%를 공급하는 BJT 캐스코드에서 세 극 전부를 요구한다. 수업에서 BJT는 입력 밀러 성분만 다뤘다.",
+      "reason": "Q3 능동 가지가 붙는 바이폴라 캐스코드로 1106 수업 범위다(1106에서 기선발).",
       "scope": "out_of_scope"
     },
     {
@@ -155,29 +196,16 @@
       "missing_concepts": [
         "중간 노드의 추가 NMOS 능동 가지와 기생 커패시턴스"
       ],
-      "reason": "Y에 M3 소스가 접속된다. 능동 가지가 Y 저항과 기생 커패시턴스를 함께 바꾼다.",
+      "reason": "M3 NMOS 능동 가지가 Y 노드에 붙는 1106 범위 문항이다.",
       "scope": "out_of_scope"
-    },
-    {
-      "disposition": "excluded",
-      "id": "P11.59",
-      "reason": "P11.58에서 폭이 4배인 M2의 g_m·C_GD2 변경을 추적할 수 있으나, P11.58과 함께 넣으면 설계 문제 최대 1개를 초과한다. 선행 문항 P11.58을 채택한다.",
-      "scope": "in_scope"
     }
   ],
-  "catalog_sha256": "8cf47e716c01d0539fc75f5ecb95058860bfcde80828dfdf70c21fbd706577e8",
+  "catalog_sha256": "356062ac0fd86e5632567da849526a4030fd86fa3d0973ebc253181d3d6947dc",
   "coverage": [
     {
       "goal": "입력을 영점화하고 전단의 병렬 저항을 팔로워의 출력 임피던스 모델에 적용한다",
       "problem_ids": [
         "E11.24"
-      ]
-    },
-    {
-      "gap_reason": "유한 r_O3는 s48 기본 가정의 변경이므로 추가 연습 X11.24로 다룬다.",
-      "goal": "유한한 팔로워 출력저항을 시험 단자에서 보이는 병렬 가지로 반영한다",
-      "problem_ids": [
-        "X11.24"
       ]
     },
     {
@@ -193,25 +221,15 @@
       ]
     },
     {
-      "gap_reason": "극 사양 역산은 추가 도전 P11.58로 다룬다.",
+      "gap_reason": "고정 토폴로지 캐스코드 극점 사양 역산은 추가 도전 P11.58로 다룬다.",
       "goal": "캐스코드의 입력과 출력 극 사양에서 허용 저항과 이득을 역산한다",
       "problem_ids": [
         "P11.58"
       ]
     },
     {
-      "gap_reason": "직접 피킹을 묻는 미사용 범위 내 문항은 없다. P11.48은 출력 구동점 임피던스의 개형을 묻는다.",
-      "goal": "소스 팔로워의 유도성 동작과 부하 커패시터에 따른 피킹 가능성을 구분한다",
-      "problem_ids": []
-    },
-    {
-      "gap_reason": "P11.49의 BJT 세 극과 능동 가지를 분리 수록할 수 없다. 본 노트에서 입력 성분을 설명한다.",
-      "goal": "동일 g_m인 BJT 캐스코드의 입력 밀러 성분을 구한다",
-      "problem_ids": []
-    },
-    {
-      "gap_reason": "P11.50은 비교에 필요한 세 극을 기호로 요구하지만 수치 순서는 정해지지 않는다. E11.25 수치 비교는 사용된 전제 E11.18이 필요하다.",
-      "goal": "가장 큰 노드 시정수가 지배극임을 판단한다",
+      "gap_reason": "능동 가지·BJT 캐스코드(P11.49·2021-1_기말-Q1·2023-1_기말-Q1)는 1106 범위이며 유한 r_O3 1단계 확인 X11.24는 제외해 정리노트 s0-buffer-limit와 s1-local-gain으로 보완한다.",
+      "goal": "소스 팔로워의 유도성 동작·피킹 및 BJT 캐스코드 입력 밀러 성분",
       "problem_ids": []
     }
   ],
@@ -229,13 +247,13 @@
       "P11.51"
     ],
     "missing_types": [
-      "1014–1030은 소자 기생 성분, 밀러, f_T, CS·CE·CG 및 팔로워 입력을 다뤘다. 1104는 팔로워 출력과 수동 변형 MOS 캐스코드 극을 보완한다.",
-      "능동 가지 캐스코드, BJT 캐스코드의 전체 극, 차동쌍 주파수 응답은 현재 팩 미수록."
+      "1단계 확인용 X11.24(유한 r_O3 병렬 추가)와 중복 설계 P11.59, 보데 플롯 의존 E11.25·X11.25를 제외했다.",
+      "능동 가지 캐스코드·BJT 캐스코드 전체 극·차동쌍 주파수 응답(2021-1_기말-Q1, 2023-1_기말-Q1, P11.49, E11.27)은 1106에서 다룬다."
     ],
     "repeated_types": [
-      "2021-1 기말 Q7과 1028의 2023-1 기말 Q6은 f_T 정의와 동일 유도다.",
-      "1030의 E11.23·P11.47은 팔로워 입력 C다. 이번 E11.24·X11.24·P11.48은 입력 영점에서 출력 시험원을 사용한다."
+      "1030의 팔로워 입력 커패시턴스(E11.23·P11.47·P11.56)와 달리 1104는 출력 시험원 기반 Z_out(s)(E11.24·P11.48)에 집중했다.",
+      "1104 P11.50(수동 기생 R_P 캐스코드)은 1106의 능동 가지 캐스코드(2021-1_기말-Q1, 2023-1_기말-Q1(1))와 겹치지 않도록 선행 분리했다."
     ]
   },
-  "policy": "exam-first-v2"
+  "policy": "exam-first-v3"
 }

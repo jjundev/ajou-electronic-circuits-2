@@ -1,1 +1,37 @@
-T= RD*RM*gm1/(RL + RM + 1/gm2) Iout/Vin= RD*gm1*gm2/(RD*RM*gm1*gm2 + RL*gm2 + RM*gm2 + 1) Zin= (RD*RM*gm1*gm2 + RL*gm2 + RM*gm2 + 1)/(gm1*(RL*gm2 + RM*gm2 + 1)) Zout across removed laser= RD*RM*gm1 + RM + 1/gm2
+=== P1 (2021-1 기말 Q4): CG(M1) + Source Follower(M2) C-V 귀환 (lambda = 0) ===
+
+[1] Direct Small-Signal (Exact)
+A_closed_exact = I_out / V_in = R_D*g_m1*g_m2/(R_D*R_M*g_m1*g_m2 + R_L*g_m2 + R_M*g_m2 + 1)
+Z_in_closed_exact = V_in / I_in = R_D*R_M*g_m2/(R_L*g_m2 + R_M*g_m2 + 1) + 1/g_m1
+
+[2] Razavi C-V Feedback Method
+A_open = R_D*g_m1*g_m2/(g_m2*(R_L + R_M) + 1)
+K = V_F / I_out = R_M
+Loop gain T = K * A_open = R_D*R_M*g_m1*g_m2/(g_m2*(R_L + R_M) + 1)  (return ratio with negative sign = -T)
+A_closed_fb = R_D*g_m1*g_m2/(R_D*R_M*g_m1*g_m2 + R_L*g_m2 + R_M*g_m2 + 1)
+Z_in_open = 1/g_m1
+Z_in_closed_fb = (R_D*R_M*g_m1*g_m2 + g_m2*(R_L + R_M) + 1)/(g_m1*(g_m2*(R_L + R_M) + 1))
+Symbolic check (A_closed_exact - A_closed_fb) = 0
+Symbolic check (Z_in_closed_exact - Z_in_closed_fb) = 0
+
+[3] Output Impedance Analysis
+Z_out_open (across Laser terminals S2-VF, R_L removed) = R_M + 1/g_m2
+Z_out_closed (Exact / Blackman across Laser terminals S2-VF) = R_D*R_M*g_m1 + R_M + 1/g_m2
+  = (1/g_m2 + R_M) * (1 + T_sc), where T_sc = T(R_L=0) = R_D*R_M*g_m1*g_m2/(R_M*g_m2 + 1)
+  Check (Z_out_closed_exact - Blackman) = 0
+  Check ((Z_out_open + R_L)*(1 + L_loop) - R_L - Exact) = 0
+Z_out_closed (Textbook formula Z_out_open*(1 + K*A_open) with R_L inside A_open) = (R_M*g_m2 + 1)*(R_D*R_M*g_m1*g_m2 + g_m2*(R_L + R_M) + 1)/(g_m2*(g_m2*(R_L + R_M) + 1))
+  (Note: coincides with Exact when R_L -> 0, or if R_L is included then subtracted)
+Z_S2_to_GND (reference: S2 node to GND with R_L+R_M attached) = (R_L + R_M)/(R_D*R_M*g_m1*g_m2 + R_L*g_m2 + R_M*g_m2 + 1)
+
+[4] Numerical Verification (gm1=2mS, gm2=4mS, RD=5k, RL=50, RM=200)
+A_open = 0.02 A/V
+K = 200.0 Ohm
+L = K*A_open = 4.0
+A_closed = 0.004 A/V
+Z_in_open = 500.0 Ohm
+Z_in_closed = 2500.0 Ohm
+Z_out_open (Laser port) = 450.0 Ohm
+Z_out_closed (Exact Laser port) = 2450.0 Ohm
+Z_out_closed (Textbook formula w/ R_L in A_open) = 2250.0 Ohm
+Max KCL/KVL numerical residual = 5.551e-17

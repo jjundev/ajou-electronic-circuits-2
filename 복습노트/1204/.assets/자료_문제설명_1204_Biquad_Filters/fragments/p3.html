@@ -1,71 +1,111 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="R3–R4 귀환이 있는 Sallen-Key 회로" data-answer-subpart="main">
-    <svg id="fig-p3-sk-gain" viewBox="0 0 372 276" role="img" aria-label="Sallen-Key 저역 통과 필터. 왼쪽 전압원 V in에서 저항 R 1을 지나 노드 Y, 저항 R 2를 지나 노드 X에 닿고, X가 op amp의 플러스 입력이에요. C 2는 X와 접지 사이, C 1은 Y에서 위로 올라가 출력 V out으로 이어져요. op amp 출력은 R 3을 지나 마이너스 입력 분기점으로 돌아오고, 그 분기점에서 R 4가 접지로 내려가 비반전 증폭기를 이뤄요. 노드 점은 V in과 X가 파랑, Y와 V out이 빨강이에요.">
-      <path class="fig-ink" d="M30 147V120H57 M93 120H130 M166 120H240 M112 120V55H204 M210 55H305V210 M192 120V150 M192 157V178 M292 135H345 M30 173V185"/>
-      <path class="fig-ink" d="M240 150H226V210H250 M286 210H305 M226 210V218 M226 246V254"/>
-      <circle class="fig-ink" cx="30" cy="160" r="13"/>
-      <path class="fig-ink" d="M30 151v6 M27 154h6 M27 166h6"/>
-      <path class="fig-ink" d="M20 185H40 M24 190H36 M27 195H33"/>
-      <path class="fig-ink" d="M57 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
-      <path class="fig-ink" d="M130 120l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
-      <path class="fig-ink" d="M250 210l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/>
-      <path class="fig-ink" d="M226 218l-6 3 12 6 -12 6 12 6 -12 6 6 3"/>
-      <path class="fig-ink" d="M204 45V65 M210 45V65"/>
-      <path class="fig-ink" d="M181 150H203 M181 157H203"/>
-      <path class="fig-ink" d="M182 178H202 M186 183H198 M189 188H195"/>
-      <path class="fig-ink" d="M216 254H236 M220 259H232 M223 264H229"/>
-      <path class="fig-ink" d="M240 100L292 135L240 170Z"/>
-      <path class="fig-ink" d="M245 120h8 M249 116v8 M245 150h8"/>
-      <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="30" cy="120" r="3.5"/>
-      <circle class="fig-dot" data-node="y" data-node-color="red" cx="112" cy="120" r="3.5"/>
-      <circle class="fig-dot" data-node="x" data-node-color="blue" cx="192" cy="120" r="3.5"/>
-      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="305" cy="135" r="3.5"/>
-      <circle class="fig-dot" data-node="vout" data-node-color="red" cx="345" cy="135" r="3.5"/>
-      <circle class="fig-dot" cx="226" cy="210" r="3"/>
-      <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="30" y="102" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="75" y="98" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" data-node="y" data-node-color="red" x="112" y="146" text-anchor="middle">Y</text>
-      <text class="fig-text fig-math" x="148" y="98" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" data-node="x" data-node-color="blue" x="198" y="108">X</text>
-      <text class="fig-text fig-math" x="207" y="30" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="172" y="168" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="268" y="190" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
-      <text class="fig-text fig-math" x="210" y="237" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
-      <text class="fig-text fig-math" data-node="vout" data-node-color="red" x="345" y="117" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-loc" x="258" y="248" font-size="17">㉠</text>
-      <text class="fig-loc" x="232" y="44" font-size="17">㉡</text>
+  <figure class="figure circuit" data-answer-step="첫 연산증폭기 합산단" data-answer-subpart="1">
+    <svg id="fig-khn-summer" viewBox="0 0 460 236" role="img" aria-label="V_Y는 R3를 거쳐, V_out은 R6를 거쳐 반전 입력 노드 V마이너스에 모여요. V_in은 R4를 거쳐, V_X는 R5를 거쳐 비반전 입력 노드 V플러스에 모여요. 연산증폭기 출력이 V_out이고 R6가 출력에서 반전 입력으로 되돌아가요.">
+      <path class="fig-ink" d="M48 95 H100 M140 95 H250"/>
+      <path class="fig-ink" d="M48 145 H100 M140 145 H250"/>
+      <path class="fig-ink" d="M48 195 H100 M140 195 H210 V145"/>
+      <path class="fig-ink" d="M210 95 V40 H265 M305 40 H360 V120"/>
+      <path class="fig-ink" d="M330 120 H410"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M100 95 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M100 145 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M100 195 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M265 40 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l4 7"/></g>
+      <g data-symbol="opamp"><path class="fig-ink" d="M250 70 V170 L330 120 Z"/><text class="fig-text fig-math" x="262" y="100" text-anchor="middle">−</text><text class="fig-text fig-math" x="262" y="150" text-anchor="middle">+</text></g>
+      <circle class="fig-dot" data-node="VY" data-node-color="blue" cx="48" cy="95" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="red" cx="48" cy="145" r="3.5"/>
+      <circle class="fig-dot" data-node="VX" data-node-color="blue" cx="48" cy="195" r="3.5"/>
+      <circle class="fig-dot" data-node="Vminus" data-node-color="red" cx="210" cy="95" r="3.5"/>
+      <circle class="fig-dot" data-node="Vplus" data-node-color="blue" cx="210" cy="145" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="360" cy="120" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="410" cy="120" r="3.5"/>
+      <text class="fig-text fig-math" x="36" y="100" text-anchor="end" data-node="VY" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+      <text class="fig-text fig-math" x="36" y="150" text-anchor="end" data-node="Vin" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="36" y="200" text-anchor="end" data-node="VX" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="200" y="78" text-anchor="end" data-node="Vminus" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">−</tspan></text>
+      <text class="fig-text fig-math" x="200" y="127" text-anchor="end" data-node="Vplus" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">+</tspan></text>
+      <text class="fig-text fig-math" x="424" y="125" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="120" y="72" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="120" y="122" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="120" y="223" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <text class="fig-text fig-math" x="285" y="18" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">6</tspan></text>
+      <text class="fig-loc" x="218" y="172" font-size="17">㉠</text>
+      <text class="fig-loc" x="218" y="82" font-size="17">㉡</text>
+      <text class="fig-loc" x="52" y="227" font-size="17">㉢</text>
+      <text class="fig-loc" x="52" y="80" font-size="17">㉣</text>
     </svg>
-    <figcaption class="circuit-state">Fig 15.34 원 회로에서 $R_3=R_4$, $R_1=R_2$, $C_1=C_2$로 둔 상태(이상 op amp)</figcaption>
+    <figcaption class="circuit-state">첫 연산증폭기 합산단 ($V_X$, $V_Y$는 두 적분기 출력, 이상 연산증폭기)</figcaption>
   </figure>
-  <div data-subpart="main">
-    <h4>비반전 이득 $K$에서 $Q$와 극점으로</h4>
-    <div data-answer-step="비반전 증폭기 이득 K">
-      <p><span class="loc">㉠</span> 출력이 $R_3$–$R_4$ 분압을 거쳐 − 입력으로 돌아오는 비반전 증폭기(non-inverting amplifier)라 $V_{out}=KV_X$예요. $R_3=R_4$면 이득이 2가 돼요.</p>
-      <p>$$K=1+\frac{R_3}{R_4}=1+1=2$$</p>
+  <div data-subpart="1">
+    <h4>(1) 합산단의 $V_{out}$과 대역 통과 전달 함수</h4>
+    <div data-answer-step="두 입력 노드의 분압">
+      <p>원문에 연산증폭기 가정이 없어 이상 연산증폭기(입력 전류 $0$, $V_+=V_-$)로 풀어요.</p>
+      <p><span class="loc">㉠</span> 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(superposition)돼요.</p>
+      <p>$$V_+=\frac{R_5}{R_4+R_5}V_{in}+\frac{R_4}{R_4+R_5}V_X=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>
+      <p><span class="loc">㉡</span> 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.</p>
+      <p>$$V_-=\frac{R_6}{R_3+R_6}V_Y+\frac{R_3}{R_3+R_6}V_{out}=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>
+      <p>가상 단락(virtual short) $V_-=V_+$를 세워 양변에 $(R_3+R_6)$을 곱한 뒤 $V_{out}$ 항만 남겨요.</p>
+      <p>$$\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}=V_+ \quad\Rightarrow\quad R_3V_{out}=(R_3+R_6)V_+-R_6V_Y$$</p>
+      <p>양변을 $R_3$로 나누면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합으로 정리돼요.</p>
+      <p>$$V_{out}=\frac{R_3+R_6}{R_3}V_+-\frac{R_6}{R_3}V_Y=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+      <p>여기에 위에서 구한 $V_+$ 식을 대입하면 합산단의 $V_{out}$ 식이 완성돼요.</p>
+      <p>$$\begin{aligned}V_{out}&=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}\\&\quad+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y\end{aligned}$$</p>
+      <p>복잡한 저항비 계수를 매 줄 끌고 가지 않도록 세 상수 $a$, $b$, $c$로 묶어둬요.</p>
+      <p>$$V_{out}=aV_{in}+bV_X-cV_Y$$</p>
+      <p>$$a=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}$$</p>
+      <p>$$b=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}$$</p>
+      <p>$$c=\frac{R_6}{R_3}$$</p>
     </div>
-    <div data-answer-step="C1 양귀환으로 줄어든 감쇠와 Q">
-      <p><span class="loc">㉡</span> $C_1$은 노드 Y에 출력 $KV_X$를 되돌리는 양귀환(positive feedback) 경로라 $K$가 클수록 감쇠 항이 줄어요. $R_1=R_2$, $C_1=C_2$에서 이 효과가 식 (15.68)이에요.</p>
-      <p>$$\frac{1}{Q}=3-K=2-\frac{R_3}{R_4}=1$$</p>
-      <p>$$Q=1$$</p>
-    </div>
-    <div data-answer-step="고유 각주파수">
-      <p>같은 값 소자라 근호 안이 완전제곱이 돼요.</p>
-      <p>$$\omega_n=\frac{1}{\sqrt{R_1R_2C_1C_2}}=\frac{1}{R_1C_1}$$</p>
-    </div>
-    <div data-answer-step="2차 분모의 근">
-      <p>분모 $s^2+(\omega_n/Q)s+\omega_n^2=0$의 근이에요. $Q=1&gt;1/2$이라 판별식이 음수여서 켤레 복소 극점이에요.</p>
-      <p>$$s_{1,2}=-\frac{\omega_n}{2Q}\pm j\,\omega_n\sqrt{1-\frac{1}{4Q^2}}$$</p>
+    <div data-answer-step="두 적분기 역방향 치환 (V_Y=1)과 계수 치환 정리">
+      <p>선형 회로이므로 맨 뒤 저역 통과 출력 노드를 $V_Y=1$로 두면 분수 $1/(sRC)$ 없이 거꾸로 올라갈 수 있어요.</p>
+      <p><span class="loc">㉣</span> $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력($V_Y=-\frac{1}{sR_2C_2}V_X$)이라 거꾸로 풀면 $V_X=-sR_2C_2V_Y$예요.</p>
+      <p>$$V_X=-sR_2C_2$$</p>
+      <p><span class="loc">㉢</span> $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력($V_X=-\frac{1}{sR_1C_1}V_{out}$)이라 $V_{out}=-sR_1C_1V_X$예요.</p>
+      <p>$$V_{out}=-sR_1C_1(-sR_2C_2)=s^2R_1R_2C_1C_2$$</p>
+      <p>합산단 식을 $aV_{in}$에 대해 넘긴 뒤 $V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.</p>
+      <p>$$aV_{in}=V_{out}-bV_X+cV_Y=s^2R_1R_2C_1C_2+b\,sR_2C_2+c$$</p>
+      <p>목표 전달함수를 $\dfrac{V_X}{V_{in}}=\dfrac{aV_X}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 $R_2C_2$가 약분되며 표준 2차형이 바로 완성돼요.</p>
+      <p>$$\begin{aligned}H_{BP}(s)=\frac{V_X}{V_{in}}=\frac{aV_X}{aV_{in}}&=\frac{-a\,sR_2C_2}{s^2R_1R_2C_1C_2+b\,sR_2C_2+c}\\&=\frac{-\dfrac{a}{R_1C_1}\,s}{s^2+\dfrac{b}{R_1C_1}\,s+\dfrac{c}{R_1R_2C_1C_2}}\end{aligned}$$</p>
+      <p>분자의 $a/b=R_5/R_4$이므로 $a=b\,(R_5/R_4)$이고, 마지막에 $a$, $b$, $c$ 자리에 원래 저항비를 되돌리면 표준형이 완성돼요.</p>
+      <p>검산: $s\to0$과 $s\to\infty$에서 $H_{BP}(s)\to0$이고, 공진 주파수 $s=j\omega_n$에서는 $s^2+\omega_n^2=0$이라 $H_{BP}(j\omega_n)=-R_5/R_4$가 돼요.</p>
     </div>
     <div data-answer-final="">
-      <p>$$s_{1,2}=\omega_n\left(-\frac{1}{2}\pm j\frac{\sqrt{3}}{2}\right)=-\frac{1}{2R_1C_1}\pm j\frac{\sqrt{3}}{2R_1C_1}$$</p>
-      <p>$$\boxed{|s_{1,2}|=\omega_n=\frac{1}{R_1C_1}\ [\mathrm{rad/s}]}$$</p>
-      <p>두 극점은 크기 $\omega_n$인 원 위에서 음의 실수축과 $\pm60^\circ$(양의 실수축 기준 $\pm120^\circ$)를 이뤄요. 검산: 두 근의 곱 $|s_{1,2}|^2=\omega_n^2\left(\frac14+\frac34\right)=\omega_n^2$으로 분모의 상수항과 같아요.</p>
+      <p>$$\begin{aligned}V_{out}&=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}\\&\quad+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y\end{aligned}$$</p>
+      <p>$$\begin{aligned}H_{BP}(s)=\frac{V_X}{V_{in}}&=\frac{-\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_5}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s}{s^2+\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_4}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s+\dfrac{R_6}{R_3R_1R_2C_1C_2}}\\&=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}\end{aligned}$$</p>
+      <p>$$\omega_n^2=\frac{c}{R_1R_2C_1C_2}=\frac{R_6}{R_3R_1R_2C_1C_2}$$</p>
+      <p>$$\frac{\omega_n}{Q}=\frac{b}{R_1C_1}=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
+      <p>성립 조건: 이상 연산증폭기 가정(원문 미제시, 가상 단락 및 입력 전류 $0$).</p>
+    </div>
+  </div>
+  <div data-subpart="2">
+    <h4>(2) $\omega_n=200\ \mathrm{M\,rad/s}$, $Q=4$인 $R_5$, $R_6$</h4>
+    <div data-answer-step="적분기 시정수">
+      <p>$$R_1C_1=R_2C_2=1\ \mathrm{k\Omega}\cdot10\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
+      <p>$$\frac{1}{R_1C_1}=\frac{1}{R_2C_2}=100\ \mathrm{M\,rad/s}$$</p>
+    </div>
+    <div data-answer-step="ωn으로 c와 R6 결정">
+      <p>$\omega_n^2=\dfrac{c}{R_1R_2C_1C_2}$에는 $R_5$가 없어 $\omega_n$이 $c=R_6/R_3$만 정해요.</p>
+      <p>$$c=\left(\omega_nR_1C_1\right)^2=\left(200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}\right)^2=2^2=4$$</p>
+      <p>$$c=\frac{R_6}{R_3}=4 \quad\Rightarrow\quad R_6=4R_3=4\ \mathrm{k\Omega}$$</p>
+    </div>
+    <div data-answer-step="Q로 b와 R5 연쇄 역산">
+      <p>$\dfrac{\omega_n}{Q}=\dfrac{b}{R_1C_1}$에서 $b$를 먼저 구한 뒤, $b=\dfrac{1+c}{1+R_5/R_4}$에 $c=4$를 넣어 $R_5$를 역산해요.</p>
+      <p>$$b=\frac{\omega_nR_1C_1}{Q}=\frac{2}{4}=0.5$$</p>
+      <p>$$b=\frac{1+c}{1+R_5/R_4}=\frac{5}{1+R_5/R_4}=0.5 \quad\Rightarrow\quad 1+\frac{R_5}{R_4}=10$$</p>
+      <p>$$\frac{R_5}{R_4}=9 \quad\Rightarrow\quad R_5=9R_4=9\ \mathrm{k\Omega}$$</p>
+      <p>검산: $Q=\dfrac{\omega_nR_1C_1}{b}=\dfrac{2}{0.5}=4$로 목표와 같아요.</p>
+    </div>
+    <div data-answer-final="">
+      <p>$$R_6=4\ \mathrm{k\Omega}$$</p>
+      <p>$$R_5=9\ \mathrm{k\Omega}$$</p>
+      <p>성립 조건: 이상 연산증폭기 가정(원문 미제시) 및 $R_1=R_2=R_3=R_4=1\ \mathrm{k\Omega}$, $C_1=C_2=10\ \mathrm{pF}$.</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden>
-  <p class="sum-lead">$R_3=R_4$면 비반전 이득 $K=2$라 $1/Q=2-R_3/R_4=1$이고, 극점은 크기 $\omega_n$인 켤레 복소쌍이에요.</p>
-  <p>$$\omega_n=\frac{1}{R_1C_1}$$</p>
-  <p>$$s_{1,2}=\omega_n\left(-\frac12\pm j\frac{\sqrt3}{2}\right)$$</p>
-  <p>$Q=1&gt;1/2$이면 극점이 실수축을 벗어나 복소 극점이 돼요.</p>
+  <p class="sum-lead">원문에 가정이 없어 이상 연산증폭기로 두고, 합산단 저항비를 $a$, $b$, $c$로 묶어 $V_Y=1$부터 역방향으로 대입해요.</p>
+  <p>$$V_{out}=aV_{in}+bV_X-cV_Y$$</p>
+  <p>$$aV_{in}=s^2R_1R_2C_1C_2+b\,sR_2C_2+c$$</p>
+  <p>$$\omega_n^2=\frac{c}{R_1R_2C_1C_2}$$</p>
+  <p>$$\frac{\omega_n}{Q}=\frac{b}{R_1C_1}$$</p>
+  <p>설계 순서: $\omega_n$으로 $c=R_6/R_3$를 먼저 구한 뒤 $b=\frac{1+c}{1+R_5/R_4}$로 $R_5$를 연쇄 역산해요.</p>
 </div>

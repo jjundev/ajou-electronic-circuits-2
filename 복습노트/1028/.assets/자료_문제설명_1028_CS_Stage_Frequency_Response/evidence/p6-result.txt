@@ -1,43 +1,23 @@
-{
-  "p6:a": {
-    "method": "symbolic",
-    "conclusion": "A=g_m,drive R은 노드간 이득의 절댓값. 표기한 ω는 극의 양의 크기. (b)는 벌크 AC 접지이며 소스-벌크 접합용량/바디효과를 생략하는 모델이면 C_SB2 또는 g_mb2를 0으로 둔다.",
-    "values": {
-      "R": "1/(g_m2 + 1/r_o2 + 1/r_o1)",
-      "Av": "-g_m1/(g_m2 + 1/r_o2 + 1/r_o1)",
-      "Cin": "C_GD1*(g_m1/(g_m2 + 1/r_o2 + 1/r_o1) + 1) + C_GS1",
-      "Cout": "C_DB1 + C_DB2 + C_GD1*(1 + (g_m2 + 1/r_o2 + 1/r_o1)/g_m1) + C_GS2",
-      "omega_in": "1/(R_S*(C_GD1*(g_m1/(g_m2 + 1/r_o2 + 1/r_o1) + 1) + C_GS1))",
-      "omega_out": "(g_m2 + 1/r_o2 + 1/r_o1)/(C_DB1 + C_DB2 + C_GD1*(1 + (g_m2 + 1/r_o2 + 1/r_o1)/g_m1) + C_GS2)"
-    }
-  },
-  "p6:b": {
-    "method": "symbolic",
-    "conclusion": "A=g_m,drive R은 노드간 이득의 절댓값. 표기한 ω는 극의 양의 크기. (b)는 벌크 AC 접지이며 소스-벌크 접합용량/바디효과를 생략하는 모델이면 C_SB2 또는 g_mb2를 0으로 둔다.",
-    "values": {
-      "R": "1/(g_m2 + g_mb2 + 1/r_o2 + 1/r_o1)",
-      "Av": "-g_m1/(g_m2 + g_mb2 + 1/r_o2 + 1/r_o1)",
-      "Cin": "C_GD1*(g_m1/(g_m2 + g_mb2 + 1/r_o2 + 1/r_o1) + 1) + C_GS1",
-      "Cout": "C_DB1 + C_GD1*(1 + (g_m2 + g_mb2 + 1/r_o2 + 1/r_o1)/g_m1) + C_GS2 + C_SB2",
-      "omega_in": "1/(R_S*(C_GD1*(g_m1/(g_m2 + g_mb2 + 1/r_o2 + 1/r_o1) + 1) + C_GS1))",
-      "omega_out": "(g_m2 + g_mb2 + 1/r_o2 + 1/r_o1)/(C_DB1 + C_GD1*(1 + (g_m2 + g_mb2 + 1/r_o2 + 1/r_o1)/g_m1) + C_GS2 + C_SB2)"
-    }
-  },
-  "p6:c": {
-    "method": "symbolic",
-    "conclusion": "A=g_m,drive R은 노드간 이득의 절댓값. 표기한 ω는 극의 양의 크기. (b)는 벌크 AC 접지이며 소스-벌크 접합용량/바디효과를 생략하는 모델이면 C_SB2 또는 g_mb2를 0으로 둔다.",
-    "values": {
-      "R": "1/(1/r_o2 + 1/r_o1)",
-      "Av": "-g_m2/(1/r_o2 + 1/r_o1)",
-      "Cin": "C_GD2*(g_m2/(1/r_o2 + 1/r_o1) + 1) + C_GS2",
-      "Cout": "C_DB1 + C_DB2 + C_GD1 + C_GD2*(1 + (1/r_o2 + 1/r_o1)/g_m2)",
-      "omega_in": "1/(R_S*(C_GD2*(g_m2/(1/r_o2 + 1/r_o1) + 1) + C_GS2))",
-      "omega_out": "(1/r_o2 + 1/r_o1)/(C_DB1 + C_DB2 + C_GD1 + C_GD2*(1 + (1/r_o2 + 1/r_o1)/g_m2))"
-    }
-  },
-  "p6:main": {
-    "method": "symbolic",
-    "conclusion": "(a) 다이오드 접속 PMOS, (b) 게이트·드레인 AC 접지 NMOS 소스 부하, (c) PMOS 입력과 고정 바이어스 NMOS 부하. 각 값은 p6:a,b,c. 고이득 출력 근사 시 1+1/A를 1로 둔다.",
-    "values": {}
-  }
-}
+=== P6 (P11.44): 게이트를 묶은 NMOS-PMOS 단(Fig 11.86) 전달함수 직접 해석 ===
+직접 KCL 풀이와 통합 모델(Eq. 11.73) 대조 결과: diff == 0 (완전 일치)
+
+[1] 등가 소자 대응:
+  R_Thev = R_S
+  R_out  = r_o1 || r_o2 = (r_o1*r_o2)/(r_o1+r_o2)
+  g_m,tot = g_m1 + g_m2
+  C_in   = C_GS1 + C_GS2
+  C_XY   = C_GD1 + C_GD2
+  C_out  = C_DB1 + C_DB2
+
+[2] 전달함수 H(s) = V_out(s) / V_in(s):
+  H(s) = ((C_GD1 + C_GD2)*s - (g_m1 + g_m2))*(r_o1 || r_o2) / (a*s^2 + b*s + 1)
+  여기서:
+    a = R_S*(r_o1||r_o2)*((C_GS1+C_GS2)*(C_GD1+C_GD2) + (C_DB1+C_DB2)*(C_GD1+C_GD2) + (C_GS1+C_GS2)*(C_DB1+C_DB2))
+    b = (1 + (g_m1+g_m2)*(r_o1||r_o2))*(C_GD1+C_GD2)*R_S + R_S*(C_GS1+C_GS2) + (r_o1||r_o2)*(C_GD1+C_GD2+C_DB1+C_DB2)
+
+[3] SymPy 원시 전개 식 확인:
+  정규화 분자: -g_m1*r_o1*r_o2/(r_o1 + r_o2) - g_m2*r_o1*r_o2/(r_o1 + r_o2) + s*(C_GD1*r_o1*r_o2/(r_o1 + r_o2) + C_GD2*r_o1*r_o2/(r_o1 + r_o2))
+  a (s^2 계수): R_S*r_o1*r_o2*(C_DB1*C_GD1 + C_DB1*C_GD2 + C_DB1*C_GS1 + C_DB1*C_GS2 + C_DB2*C_GD1 + C_DB2*C_GD2 + C_DB2*C_GS1 + C_DB2*C_GS2 + C_GD1*C_GS1 + C_GD1*C_GS2 + C_GD2*C_GS1 + C_GD2*C_GS2)/(r_o1 + r_o2)
+  b (s^1 계수): C_DB1*r_o1*r_o2/(r_o1 + r_o2) + C_DB2*r_o1*r_o2/(r_o1 + r_o2) + C_GD1*r_o1*r_o2/(r_o1 + r_o2) + C_GD2*r_o1*r_o2/(r_o1 + r_o2) + R_S*(C_GD1*g_m1*r_o1*r_o2/(r_o1 + r_o2) + C_GD1*g_m2*r_o1*r_o2/(r_o1 + r_o2) + C_GD1*r_o1/(r_o1 + r_o2) + C_GD1*r_o2/(r_o1 + r_o2) + C_GD2*g_m1*r_o1*r_o2/(r_o1 + r_o2) + C_GD2*g_m2*r_o1*r_o2/(r_o1 + r_o2) + C_GD2*r_o1/(r_o1 + r_o2) + C_GD2*r_o2/(r_o1 + r_o2) + C_GS1*r_o1/(r_o1 + r_o2) + C_GS1*r_o2/(r_o1 + r_o2) + C_GS2*r_o1/(r_o1 + r_o2) + C_GS2*r_o2/(r_o1 + r_o2))
+  저주파 이득 H(0): r_o1*r_o2*(-g_m1 - g_m2)/(r_o1 + r_o2)
+  우반면 영점 s_z: (g_m1 + g_m2)/(C_GD1 + C_GD2)

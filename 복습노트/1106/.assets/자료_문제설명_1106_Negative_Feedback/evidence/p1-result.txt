@@ -1,6 +1,13 @@
-Ax/base = -gm1/(gm2 + gpi2)  = -4; ordinary value -1
-pole [rad/s] = -(RB + rpi1)*(gm2 + gpi2)/(RB*rpi1*(Cmu1*gm1 + Cmu1*gm2 + Cmu1*gpi2 + Cpi1*gm2 + Cpi1*gpi2))
-pole [rad/s] = -gm1*(gm2 + gpi2)/(Cmu1*gm1 + Cmu1*gm2 + Cmu1*gpi2 + Cmu3*gm1 + Cpi2*gm1)
-pole [rad/s] = -1/(Cmu2*RC)
-
-Q2 emitter current = IC1/4, so Gx=gm2+1/rπ2=gm1/4. Miller ac gain x/base=-4 versus -1 for conventional cascode. Pole magnitudes in rad/s are 1/[(RB||rπ1)(Cπ1+5Cμ1)], (gm2+1/rπ2)/[Cπ2+Cμ3+1.25Cμ1], and 1/(RC Cμ2). Add collector–substrate or load capacitances at their respective nodes if retained. Miller input loading increases. Frequencies in Hz divide by 2π.
+=== P1 (P11.49) Independent Verification ===
+IC2/IC1 = 1/4
+gm2/gm1 = 1/4
+Av,XY = -4 (standard cascode Fig. 11.50(a): -1)
+Miller input factor (1 - Av,XY) = 5 (vs standard: 2)
+Miller Y factor (1 - 1/Av,XY) = 5/4
+wp_in  = (R_B + r_pi1)/(R_B*r_pi1*(5*C_mu1 + C_pi1))
+wp_Y   = g_m1/(4*C_CS1 + 4*C_CS3 + 5*C_mu1 + 4*C_mu3 + 4*C_pi2)
+wp_out = 1/(R_C*(C_CS2 + C_mu2))
+Exact DC gain Vout/Vin(0) = -R_C*g_m1*r_pi1/(R_B + r_pi1)
+Exact ZVTC a1 = (4*C_CS1*R_B + 4*C_CS1*r_pi1 + C_CS2*R_B*R_C*g_m1 + C_CS2*R_C*g_m1*r_pi1 + 4*C_CS3*R_B + 4*C_CS3*r_pi1 + 5*C_mu1*R_B*g_m1*r_pi1 + 4*C_mu1*R_B + 4*C_mu1*r_pi1 + C_mu2*R_B*R_C*g_m1 + C_mu2*R_C*g_m1*r_pi1 + 4*C_mu3*R_B + 4*C_mu3*r_pi1 + C_pi1*R_B*g_m1*r_pi1 + 4*C_pi2*R_B + 4*C_pi2*r_pi1)/(g_m1*(R_B + r_pi1))
+Miller tau_sum - a1_exact = C_mu1/g_m1 (purely C_mu1/gm1 double-counting of C_mu1 at Y)
+Miller effect comparison: MORE significant than standard cascode (5*C_mu1 vs 2*C_mu1, 2.5x larger).

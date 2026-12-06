@@ -1,5 +1,12 @@
-gm1, gm2, Ayx: 1/50 1/100 -2
-omega_X 1/(300*Cgd1 + 100*Cgs1)
-omega_Y 1/(100*(Cdb1 + Cdb3 + 3*Cgd1/2 + Cgd3 + Cgs2 + Csb2))
-
-ID2=1 mA. Ignoring body transconductance gives gm1=20 mS and gm2=10 mS, AY/X=-2. Miller pole magnitudes ωX=1/[100(Cgs1+3Cgd1)], ωY=1/[100(Cdb1+Cgs2+Csb2+Cgd3+Cdb3+1.5Cgd1)]. Angular to Hz: divide by 2π. Source–bulk Csb2 may be omitted in a gate-capacitance-only or source-tied-body model (also omit the other junction terms in a gate-only model).
+=== P2 (2021-1_final-Q1) Independent Verification ===
+ID2 = 1 mA
+gm1 = 20 mS (1/gm1 = 50 Ohm), gm2 = 10 mS (1/gm2 = 100 Ohm), gm3 = 10 mS
+Vov1 = 1/5 V, Vov2 = 1/5 V, |Vov3| = 1/5 V
+Av,XY = -2
+RX = 100 Ohm, CX = 3*C_gd1 + C_gs1
+RY = 100 Ohm, CY = C_db1 + C_db3 + 3*C_gd1/2 + C_gd3 + C_gs2 + C_sb2
+wp_X = 1/(100*(3*C_gd1 + C_gs1)) [rad/s], fp_X = 1/(200*pi*(3*C_gd1 + C_gs1)) [Hz]
+wp_Y = 1/(50*(2*C_db1 + 2*C_db3 + 3*C_gd1 + 2*C_gd3 + 2*C_gs2 + 2*C_sb2)) [rad/s], fp_Y = 1/(100*pi*(2*C_db1 + 2*C_db3 + 3*C_gd1 + 2*C_gd3 + 2*C_gs2 + 2*C_sb2)) [Hz]
+Exact DC gain = -10 (RL=500 Ohm decouples from X and Y poles cleanly)
+Exact (X,Y) ZVTC a1 = 100*C_db1 + 100*C_db3 + 400*C_gd1 + 100*C_gd3 + 100*C_gs1 + 100*C_gs2 + 100*C_sb2
+Miller tau_X + tau_Y = 100*C_db1 + 100*C_db3 + 450*C_gd1 + 100*C_gd3 + 100*C_gs1 + 100*C_gs2 + 100*C_sb2

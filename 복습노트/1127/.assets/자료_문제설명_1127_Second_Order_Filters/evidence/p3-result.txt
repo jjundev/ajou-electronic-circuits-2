@@ -1,6 +1,10 @@
-Passive omega_p - omega_z = (C_1*R_1 - C_2*R_2)/(C_1*R_1*R_2*(C_1 + C_2))
-Active omega_p - omega_z = (C_1*R_1 - C_2*R_2)/(C_1*C_2*R_1*R_2)
-Both denominators are strictly positive, so coincidence is equivalent to R_1 C_1 = R_2 C_2.
-At that equality both admittances share the factor 1+s R_1 C_1.
-Passive: H(s) = R_2/(R_1 + R_2) = C_1/(C_1+C_2), constant.
-Active: H(s) = -R_2/R_1 = -C_1/C_2, constant and inverting.
+=== P3 (P15.09 / Pole-Zero Coincidence Comparison) ===
+Passive pole=zero condition : C2 = C1*R1/R2  <=>  R1*C1 = R2*C2
+Active  pole=zero condition : C2 = C1*R1/R2  <=>  R1*C1 = R2*C2
+Matched H_passive(s)        = R2/(R1 + R2) = C1/(C1 + C2)  (always in (0, 1), 0 deg, attenuator)
+Matched H_active(s) [ideal] = -R2/R1 = -C1/C2  (180 deg inverting, can amplify if R2>R1 / C1>C2)
+Matched H_active(s) [finA0] = -A0*R2/(A0*R1 + R1 + R2)  (still frequency-independent if A0 is constant)
+Relation: H_passive = |H_active| / (1 + |H_active|)
+Example (R1=1k, R2=4k, C1=4nF, C2=1nF):
+  H_passive(j*w) at w=[1, 1e5, 1e9] = [0.800000000000000, 0.800000000000000, 0.800000000000000]
+  H_active(j*w)  at w=[1, 1e5, 1e9] = [-4.00000000000000, -4.00000000000000, -4.00000000000000]

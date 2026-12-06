@@ -8,10 +8,9 @@
 
 - [문항별 설명](#problems)
   - [P1. 공통 소스 뒤에 붙은 소스 팔로워의 출력 임피던스](#p1)
-  - [P2. 유한 출력저항을 포함한 소스 팔로워의 출력 임피던스](#p2)
-  - [P3. 베이스–컬렉터 커패시턴스가 있는 이미터 팔로워](#p3)
-  - [P4. 중간 노드에 기생 저항이 생긴 MOS 캐스코드](#p4)
-  - [P5. 입력과 출력 극 사양을 맞추는 MOS 캐스코드 설계](#p5)
+  - [P2. 베이스–컬렉터 커패시턴스가 있는 이미터 팔로워](#p2)
+  - [P3. 중간 노드에 기생 저항이 생긴 MOS 캐스코드](#p3)
+  - [P4. 입력과 출력 극 사양을 맞추는 MOS 캐스코드 설계](#p4)
 
 <a id="problems"></a>
 
@@ -44,27 +43,27 @@ E11.24 · 예제 11.24 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%
 
 ![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 노드 G3(V G)를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지 0)의 게이트와 소스 사이에 내부 기생 커패시터 C GS3를 직접 덧붙인 출력 임피던스 시험 회로. 오른쪽 끝 소스 단자 Y(V X)(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p1-fig-p1-1.svg)
 
-*입력을 0으로 둔 소스 팔로워 원 회로($M_3$)에 $C_{GS3}$를 직접 덧붙인 출력 시험 회로예요.*
+*입력을 0으로 두고 이상적 바이어스 전류원을 개방한 소스 팔로워 원 회로($M_3$)에 $C_{GS3}$를 직접 덧붙인 출력 시험 회로예요.*
+
+입력을 영점($V_{in}=0$)으로 두고 바이어스($V_b$, $V_{DD}$)와 벌크를 교류 접지(0)로 보아요. $M_1$·$M_2$의 게이트–소스·소스–벌크와 $M_3$의 드레인–벌크는 양단이 교류 접지라 단락되어 빠지고, 문제 조건에 따라 $G_3$–$Y$ 사이의 $C_{GS3}$만 유지해요.
 
 | 기생 용량 | M₁ | M₂ | M₃ |
 |---|---|---|---|
 | C<sub>GS</sub> | 0–0 | 0–0 | G₃–Y |
-| C<sub>GD</sub> | 0–G₃ | 0–G₃ | G₃–0 |
-| C<sub>DB</sub> | G₃–0 | G₃–0 | 0–0 |
-| C<sub>SB</sub> | 0–0 | 0–0 | Y–0 |
+| C<sub>GD</sub> | 0–G₃ (무시) | 0–G₃ (무시) | G₃–0 (무시) |
+| C<sub>DB</sub> | G₃–0 (무시) | G₃–0 (무시) | 0–0 |
+| C<sub>SB</sub> | 0–0 | 0–0 | Y–0 (무시) |
 
-입력을 0으로 두고 커패시터를 열어요. 전단 공통 드레인 G₃는 $R_G=r_{o1}\parallel r_{o2}$를 거쳐 접지되고, 문제에서 유지하는 용량은 G₃–Y의 $C_{GS3}$ 하나예요. $R_Y=Z_{out}(0)=1/g_{m3}$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.
-
-㉠ 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트에는 두 출력저항만 남아요.
+㉠ 입력을 0으로 두면 $M_1,M_2$의 제어 전류가 사라져 게이트 $G_3$에는 두 출력저항만 병렬로 남아요.
 
 $$
-R_G=r_{o1}\parallel r_{o2}
+R_G=r_{O1}\parallel r_{O2}
 $$
 
-유지하는 커패시터가 $C_{GS3}$ 하나뿐인 1차 회로예요. $C_{GS3}$를 열면($s\to0$, $\lambda=0$) $V_G=0$이고, 단락하면($s\to\infty$) $V_{GS3}=0$이 되어 제어 전류가 사라져요.
+유지하는 커패시터가 $C_{GS3}$ 하나뿐이고 $M_3$의 $\lambda=0$인(몸체 효과 무시, 바이어스 전류원 개방) 1차 회로예요. $C_{GS3}$를 개방($s\to0$)하면 $V_G=0$이고, 단락($s\to\infty$)하면 $V_{GS3}=0$이 되어 제어 전류가 사라져요.
 
 $$
-Z_{out}(0)=1/g_{m3}
+Z_{out}(0)=\frac{1}{g_{m3}}
 $$
 
 $$
@@ -77,96 +76,35 @@ $$
 \tau_z=R_GC_{GS3}
 $$
 
-1차 임피던스 비율식으로 극점 시정수를 바로 구해요.
+1차 임피던스 비율식으로 극점 시정수를 구해요.
 
 $$
 \tau_p=\tau_z\cdot\frac{Z_{out}(0)}{Z_{out}(\infty)}=\frac{C_{GS3}}{g_{m3}}
 $$
 
+검산: 커패시터를 뺀 출력 총 컨덕턴스 $A=g_{m3}$와 $B=A\cdot Z_{out}(0)=1$로 $(R_GC_{GS3}s+B)/(C_{GS3}s+A)$를 세워도 같아요.
+
 $$
-Z_{out}(s)=Z_{out}(0)\frac{1+s\tau_z}{1+s\tau_p}=\frac{1}{g_{m3}}\frac{1+sR_GC_{GS3}}{1+sC_{GS3}/g_{m3}}=\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}
+\begin{aligned} Z_{out}(s) &= Z_{out}(0)\frac{1+s\tau_z}{1+s\tau_p} \\ &= \frac{1}{g_{m3}}\frac{1+sR_GC_{GS3}}{1+sC_{GS3}/g_{m3}} \\ &= \frac{(r_{O1}\parallel r_{O2})C_{GS3}s+1}{C_{GS3}s+g_{m3}} \end{aligned}
 $$
 
-저주파에서는 $1/g_{m3}$, 고주파에서는 $R_G$로 수렴해요.
+저주파에서는 $1/g_{m3}$, 고주파에서는 $r_{O1}\parallel r_{O2}$로 수렴하며, 보통 $r_{O1}\parallel r_{O2}>1/g_{m3}$이므로 주파수가 오르면 크기가 커져 유도성으로 보여요.
 
 **페이지 요약**
 
-커패시터가 하나인 1차 회로이므로 저주파·고주파 극한과 영점 시정수로 출력 임피던스를 바로 조립해요.
+커패시터가 하나인 1차 회로이므로 저주파·고주파 극한과 영점 시정수로 출력 임피던스를 조립해요.
+
+$$
+Z_{out}(s)=\frac{(r_{O1}\parallel r_{O2})C_{GS3}s+1}{C_{GS3}s+g_{m3}}
+$$
+
+보통 $r_{O1}\parallel r_{O2}>1/g_{m3}$여서 고주파에서 임피던스가 커지며 유도성으로 보여요.
 
 ---
 
 <a id="p2"></a>
 
-### P2. 유한 출력저항을 포함한 소스 팔로워의 출력 임피던스
-
-X11.24 · 연습문제 11.24 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1104_Cascode_Frequency_Response-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 예제 11.24의 회로: Fig 11.49(a) 이단 증폭기 (CS 단 $M_1$, $M_2$ + 소스 폴로어 $M_3$)
-- 변경: $M_1$–$M_3$ 모두 $\lambda \neq 0$ (예제는 $M_3$의 $\lambda = 0$)
-- 그 밖의 가정 ($C_{GS3}$를 제외한 모든 커패시턴스 무시)은 예제와 같다고 봄
-
-#### 구할 것
-
-- 예제 11.24의 회로에서 $Z_{out}$
-
-![그림 X11.24](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1104_Cascode_Frequency_Response/987fa03d89679685-fig11-49-a.png)
-
-<details><summary>원문 보기</summary>
-
-$M_1 \sim M_3$에 대하여 $\lambda \neq 0$일 때, 위의 예제에서 $Z_{out}$을 결정하라.
-
-</details>
-
-![입력 영점에서 전단 등가저항 R G가 접지와 M3 게이트 G3(V G)를 잇고, 원 회로 NMOS M3(드레인 V DD 교류 접지 0)의 게이트–소스 사이에 C GS3, 소스–접지 사이에 유한 출력저항 r o3를 병렬로 덧붙인 시험 회로. 오른쪽 끝 출력 단자 Y(V X)(+)로 시험전류 I X가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p2-fig-p2-1.svg)
-
-*유한한 $r_{o3}$ 가지를 포함한 소스 팔로워 원 회로($M_3$)와 $C_{GS3}$ 시험 회로예요.*
-
-| 기생 용량 | M₁ | M₂ | M₃ |
-|---|---|---|---|
-| C<sub>GS</sub> | 0–0 | 0–0 | G₃–Y |
-| C<sub>GD</sub> | 0–G₃ | 0–G₃ | G₃–0 |
-| C<sub>DB</sub> | G₃–0 | G₃–0 | 0–0 |
-| C<sub>SB</sub> | 0–0 | 0–0 | Y–0 |
-
-입력을 0으로 두고 커패시터를 열어요. 전단 공통 드레인 G₃는 $R_G=r_{o1}\parallel r_{o2}$를 거쳐 접지되고, 문제에서 유지하는 용량은 G₃–Y의 $C_{GS3}$ 하나예요. $R_Y=Z_{out}(0)=(1/g_{m3})\parallel r_{o3}$예요. 주파수가 올라가면 게이트로 시험 전류가 흘러 $Z_{out}(s)$가 달라져요.
-
-㉠ 입력을 영점에 두면 게이트 종단은 $R_G=r_{o1}\parallel r_{o2}$이고, ㉡ $r_{o3}$가 소스에서 접지로 병렬 연결돼요. $C_{GS3}$를 개방($s\to0$)하거나 단락($s\to\infty$, $V_{GS3}=0$)하면
-
-$$
-Z_{out}(0)=r_{o3}\parallel\frac{1}{g_{m3}}=\frac{r_{o3}}{1+g_{m3}r_{o3}}
-$$
-
-$$
-Z_{out}(\infty)=r_{o3}\parallel R_G=\frac{r_{o3}R_G}{r_{o3}+R_G}
-$$
-
-출력을 접지로 단락($V_X=0$)하면 $r_{o3}$ 양단이 묶여 사라지고 $C_{GS3}$가 보는 저항은 $R_G$ 그대로예요.
-
-$$
-\tau_z=R_GC_{GS3}
-$$
-
-$$
-\tau_p=\tau_z\cdot\frac{Z_{out}(0)}{Z_{out}(\infty)}=\frac{r_{o3}+R_G}{1+g_{m3}r_{o3}}\,C_{GS3}
-$$
-
-$$
-Z_{out}(s)=Z_{out}(0)\frac{1+s\tau_z}{1+s\tau_p}=\frac{r_{o3}(1+sR_GC_{GS3})}{1+g_{m3}r_{o3}+s(r_{o3}+R_G)C_{GS3}}=r_{o3}\parallel\frac{1+sR_GC_{GS3}}{g_{m3}+sC_{GS3}}
-$$
-
-저주파에서는 $r_{o3}\parallel(1/g_{m3})$, 고주파에서는 $r_{o3}\parallel R_G$로 수렴해요.
-
-**페이지 요약**
-
-유한 $r_{o3}$가 병렬로 붙어도 커패시터가 하나인 1차 회로여서 두 극한과 같은 영점 시정수로 바로 구해요.
-
----
-
-<a id="p3"></a>
-
-### P3. 베이스–컬렉터 커패시턴스가 있는 이미터 팔로워
+### P2. 베이스–컬렉터 커패시턴스가 있는 이미터 팔로워
 
 P11.48 · 장말문제 11.48 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1104_Cascode_Frequency_Response-%EB%AC%B8%EC%A0%9C.pdf)
 
@@ -188,9 +126,11 @@ Determine the output impedance of the emitter follower depicted in Fig. 11.90, i
 
 </details>
 
-![입력 영점에서 R B가 접지와 Q1 베이스 노드 X(v b)를 잇고, 컬렉터가 V CC(교류 접지 0)에 연결된 원 회로 NPN Q1 이미터 팔로워. 내부 기생 커패시터 C 뮤는 베이스와 컬렉터(교류 접지) 사이, C 파이는 베이스와 이미터 사이에 직접 연결된다. 오른쪽 끝 이미터 단자 Y(v t)(+)로 시험전류 i t가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-fig-p3-1.svg)
+![입력 영점에서 R B가 접지와 Q1 베이스 노드 X(v b)를 잇고, 컬렉터가 V CC(교류 접지 0)에 연결된 원 회로 NPN Q1 이미터 팔로워. 내부 기생 커패시터 C 뮤는 베이스와 컬렉터(교류 접지) 사이, C 파이는 베이스와 이미터 사이에 직접 연결된다. 오른쪽 끝 이미터 단자 Y(v t)(+)로 시험전류 i t가 왼쪽 방향으로 들어온다.](figures_문제설명_1104_Cascode_Frequency_Response/p2-fig-p2-1.svg)
 
-*컬렉터를 교류 접지($V_{CC}$)로 둔 이미터 팔로워 원 회로($Q_1$)에 $C_\mu, C_\pi$를 직접 덧붙인 시험 회로예요.*
+*입력을 0으로 두고 이상적 바이어스 전류원을 개방한 이미터 팔로워 원 회로($Q_1$)에 $C_\mu, C_\pi$를 직접 덧붙인 출력 시험 회로예요.*
+
+입력을 0으로 두고 컬렉터($V_{CC}$)와 기판을 교류 접지(0)로 보아요. $C_\pi$는 베이스–이미터($X$–$Y$), $C_\mu$는 베이스–교류 접지($X$–0)에 걸리고, $C_{CS}$는 컬렉터와 기판이 모두 교류 접지라 단락되어 빠져요.
 
 | 기생 용량 | Q₁ |
 |---|---|
@@ -198,71 +138,81 @@ Determine the output impedance of the emitter follower depicted in Fig. 11.90, i
 | C<sub>μ</sub> | X–0 |
 | C<sub>CS</sub> | 0–0 |
 
-입력을 0으로 두고 컬렉터($V_{CC}$)와 기판을 교류 접지(0)로 보면 $C_\pi$는 베이스–이미터(X–Y), $C_\mu$는 베이스–접지(X–0) 사이에 놓이고 $C_{CS}$는 양단이 접지라 소거돼요. 독립 커패시터가 2개이고 고주파에서 $C_\pi\to C_\mu\to 0$으로 출력이 접지에 단락되어 $Z_{out}(\infty)=0$이므로, 1차 극한 공식 대신 저주파 출력저항 공식에 가지 임피던스를 치환해 구해요.
+독립 커패시터가 2개이고 고주파($s\to\infty$)에서는 $C_\pi$와 $C_\mu$가 출력 $Y$를 접지로 단락해 $Z_{out}(\infty)=0$이 돼요. 따라서 1차 극한 공식 대신 저주파 출력저항 공식에 가지 임피던스를 치환해요.
 
-㉠ 커패시터가 없을 때(저주파) 베이스 쪽 저항은 이미터에서 $1/(\beta+1)$배로 작게 보여요. 익숙한 근사 꼴에서 $1/g_m=r_\pi/\beta$, $\beta=g_m r_\pi$로 정확식을 정리해요.
+㉠ $V_A=\infty$이고 커패시터가 없을 때(저주파) 베이스 쪽 저항 $R_B$는 이미터에서 $1/(\beta+1)$배로 작게 보여요. $\frac{1}{g_m}=\frac{r_\pi}{\beta}$, $\beta=g_mr_\pi$로 정리해요.
 
 $$
 R_{out}\approx\frac{1}{g_m}+\frac{R_B}{\beta+1}
 $$
 
 $$
-R_{out}=\frac{r_\pi+R_B}{\beta+1}=\frac{r_\pi+R_B}{1+g_m r_\pi}
+R_{out}=\frac{r_\pi+R_B}{\beta+1}=\frac{r_\pi+R_B}{1+g_mr_\pi}
 $$
 
-이제 커패시터를 고려해 두 **가지 임피던스**를 정의해요. 특정 노드에서 본 전체 임피던스가 아니라, 어느 두 노드 사이에 병렬로 걸린 소자들만 묶은 값이에요.
-
-**$Z_B$**는 트랜지스터 쪽을 제외하고 **베이스(X)–교류 접지(0) 사이**에 병렬로 걸린 $R_B$와 $C_\mu$만 묶은 가지 임피던스예요.
+두 가지 임피던스는 특정 노드에서 본 전체 임피던스가 아니라 두 노드 사이에 병렬로 걸린 소자만 묶은 값이에요. $Z_B$는 트랜지스터 쪽을 빼고 **베이스(X)–교류 접지(0) 사이**에 걸린 $R_B$와 $C_\mu$의 병렬 가지예요.
 
 $$
 Z_B=R_B\parallel\frac{1}{sC_\mu}=\frac{R_B}{1+sR_BC_\mu}
 $$
 
-**$Z_\pi$**는 **베이스(X)–이미터(Y) 두 단자 사이**에 병렬로 걸린 $r_\pi$와 $C_\pi$만 묶은 가지 임피던스예요.
+$Z_\pi$는 **베이스(X)–이미터(Y) 사이**에 걸린 $r_\pi$와 $C_\pi$의 병렬 가지예요.
 
 $$
 Z_\pi=r_\pi\parallel\frac{1}{sC_\pi}=\frac{r_\pi}{1+sr_\pi C_\pi}
 $$
 
-㉡ 저주파 출력저항 공식에서 $R_B\to Z_B$, $r_\pi\to Z_\pi$로 치환해요. 이때 분모의 $\beta=g_m r_\pi$도 상수로 두지 않고 $g_m Z_\pi$로 함께 바뀌어요.
+㉡ 저주파 출력저항 공식에서 $R_B\to Z_B$, $r_\pi\to Z_\pi$로 치환해요. 이때 분모의 $\beta=g_mr_\pi$도 상수로 두지 않고 $g_mZ_\pi$로 함께 바꿔요.
 
 $$
-Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_m Z_\pi}=\frac{\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)+\left(R_B\parallel\dfrac{1}{sC_\mu}\right)}{1+g_m\left(r_\pi\parallel\dfrac{1}{sC_\pi}\right)}
+\begin{aligned} Z_{out}(s) &= \frac{Z_\pi+Z_B}{1+g_mZ_\pi} \\ &= \frac{\dfrac{r_\pi}{1+sr_\pi C_\pi}+\dfrac{R_B}{1+sR_BC_\mu}}{1+g_m\dfrac{r_\pi}{1+sr_\pi C_\pi}} \end{aligned}
 $$
 
-분자·분모에 $(1+sR_BC_\mu)(1+sr_\pi C_\pi)$를 곱해 통분하고 $\beta=g_m r_\pi$로 정리하면 유리함수 꼴이 돼요.
+분자·분모에 $(1+sR_BC_\mu)(1+sr_\pi C_\pi)$를 곱해 통분하고 $\beta=g_mr_\pi$를 대입하면 2차 유리함수 꼴이 돼요.
 
-영점과 두 극점의 각주파수 크기는
+$$
+Z_{out}(s)=\frac{r_\pi+R_B+sr_\pi R_B(C_\pi+C_\mu)}{(1+sR_BC_\mu)(\beta+1+sr_\pi C_\pi)}
+$$
+
+극한 검산: $s\to0$이면 $Z_{out}(0)=\frac{r_\pi+R_B}{\beta+1}$이고, $s\to\infty$이면 $Z_{out}(s)\to\frac{C_\pi+C_\mu}{sC_\pi C_\mu}=\frac{1}{sC_s}$($C_s=\frac{C_\pi C_\mu}{C_\pi+C_\mu}$, 두 커패시터의 직렬 합)로 수렴해요.
+
+분자와 분모의 1차 인자에서 영점과 두 극점의 각주파수 크기를 읽어요.
 
 $$
 \omega_z=\frac{1}{(R_B\parallel r_\pi)(C_\pi+C_\mu)}
 $$
 
 $$
-\omega_B=1/(R_B C_\mu)
+\omega_B=\frac{1}{R_BC_\mu}
 $$
 
 $$
-\omega_\pi=(\beta+1)/(r_\pi C_\pi)
+\omega_\pi=\frac{\beta+1}{r_\pi C_\pi}
 $$
 
 $$
-Z_{out}(s)=\frac{r_\pi+R_B+s r_\pi R_B(C_\pi+C_\mu)}{(1+sR_B C_\mu)(\beta+1+s r_\pi C_\pi)}
+Z_{out}(s)=\frac{r_\pi+R_B+sr_\pi R_B(C_\pi+C_\mu)}{(1+sR_BC_\mu)(\beta+1+sr_\pi C_\pi)}
 $$
 
-![영점이 두 극점보다 낮을 때 보드 크기 선도는 저주파 평탄, 영점 이후 상승, 첫 극점 이후 평탄, 둘째 극점 이후 하강합니다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-svg2-fig-p3-2.svg)
+![영점이 두 극점보다 낮을 때 보드 크기 선도는 저주파 평탄, 영점 이후 상승, 첫 극점 이후 평탄, 둘째 극점 이후 하강합니다.](figures_문제설명_1104_Cascode_Frequency_Response/p2-svg2-fig-p2-2.svg)
 
-*저주파 크기는 $(r_\pi+R_B)/(\beta+1)$이고 고주파에서는 $0$으로 떨어져요. 그림은 영점이 먼저인 경우예요. 첫 극점이 영점보다 낮으면 기울기는 차례로 $0,-20,0,-20\;\mathrm{dB/dec}$예요.*
+*보통($1/g_m<R_B<r_\pi,\;C_\mu\ll C_\pi$)처럼 $\omega_z$가 두 극점 $\omega_B,\omega_\pi$보다 낮을 때 $(r_\pi+R_B)/(\beta+1)$ 평탄 $\to\omega_z$부터 $+20\;\mathrm{dB/dec}$ 상승 $\to$ 두 극점 사이 평탄 $\to$ 둘째 극점 이후 $1/(\omega C_s)$로 $-20\;\mathrm{dB/dec}$ 감소해요. 첫 극점이 영점보다 낮고 영점이 둘째 극점보다 낮으면 기울기는 $0,-20,0,-20\;\mathrm{dB/dec}$예요.*
 
 **페이지 요약**
 
 저주파 출력저항 공식에 베이스–접지($Z_B$)와 베이스–이미터($Z_\pi$) 가지 임피던스를 치환해 두 극점을 구해요.
 
+$$
+Z_{out}(s)=\frac{r_\pi+R_B+sr_\pi R_B(C_\pi+C_\mu)}{(1+sR_BC_\mu)(\beta+1+sr_\pi C_\pi)}
+$$
+
+영점이 가장 낮으면 평탄 $\to$ 상승 $\to$ 두 극점 사이 평탄 $\to$ $1/(\omega C_s)$ 감소로 꺾여요.
+
 ---
 
-<a id="p4"></a>
+<a id="p3"></a>
 
-### P4. 중간 노드에 기생 저항이 생긴 MOS 캐스코드
+### P3. 중간 노드에 기생 저항이 생긴 MOS 캐스코드
 
 P11.50 · 장말문제 11.50 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1104_Cascode_Frequency_Response-%EB%AC%B8%EC%A0%9C.pdf)
 
@@ -283,9 +233,15 @@ Due to manufacturing error, a parasitic resistor $R_p$ has appeared in the casco
 
 </details>
 
-![NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D, 중간 노드 Y에 기생 저항 R P) 위에 내부 기생 커패시터를 직접 덧그린 밀러 분리 전 회로. 입력 X(v X)에 C GS1(접지), X와 Y(v Y) 사이에 브리지 C GD1, Y에 C Y0(접지), 출력에 C GD2와 C DB2(접지)가 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p4-fig-p4-1.svg)
+![① 변환 전: NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D, 중간 노드 Y에 기생 저항 R p) 위에 내부 기생 커패시터를 직접 덧그린 회로. 입력 X(v X)에 C GS1(접지), X와 Y(v Y) 사이에 브리지 C GD1, Y에 C Y0(접지), 출력 v out에 C GD2와 C DB2(접지)가 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p3-fig-p3-miller-before.svg)
 
-*밀러 분리 전의 캐스코드 원 회로와 내부 기생 캡이에요. ($C_{Y0}=C_{DB1}+C_{GS2}+C_{SB2}$)*
+*① 변환 전: 브리지 $C_{GD1}$을 유지한 캐스코드 원 회로예요($C_{Y0}=C_{DB1}+C_{GS2}+C_{SB2}$, 원 그림 Fig. 11.92 표기는 $R_P$).*
+
+![② 변환 후: 같은 NMOS 캐스코드 원 회로에서 브리지 C GD1을 제거하고 입력 X에 밀러 커패시터 C in,M(접지), 중간 노드 Y에 C Y,M(접지)를 분리한 회로.](figures_문제설명_1104_Cascode_Frequency_Response/p3-svg2-fig-p3-miller-after.svg)
+
+*② 변환 후: 브리지 $C_{GD1}$을 $C_{in,M}=(1-A_{XY})C_{GD1}$과 $C_{Y,M}=(1-1/A_{XY})C_{GD1}$로 분리한 회로예요.*
+
+$V_{DD}$, $V_b$와 두 벌크는 교류 접지(0)예요. $M_1$의 소스와 벌크가 모두 접지이므로 $C_{SB1}$은 단락되어 빠지고, $X$–$Y$ 사이의 $C_{GD1}$만 두 신호 노드를 이어 밀러 정리를 적용해요.
 
 | 기생 용량 | M₁ | M₂ |
 |---|---|---|
@@ -294,61 +250,65 @@ Due to manufacturing error, a parasitic resistor $R_p$ has appeared in the casco
 | C<sub>DB</sub> | Y–0 | 출력–0 |
 | C<sub>SB</sub> | 0–0 | Y–0 |
 
-0은 교류 접지예요. 중간 노드의 기생 저항을 포함하면 $R_Y=R_P\parallel(1/g_{m2})$예요. 이 저항이 X–Y의 $C_{GD1}$에 쓸 국소 이득 $-g_{m1}R_Y$를 정해요.
-
-㉠ $\lambda=0$이고 몸체 효과를 생략하면 Y에서 $M_2$의 소스를 본 저항에 $R_P$가 병렬로 걸려요. $M_1$은 이 부하를 구동하는 공통 소스 단이에요.
+㉠ $\lambda=0$이고 몸체 효과를 무시하면 중간 노드 $Y$에서 $M_2$ 소스를 본 저항 $1/g_{m2}$와 기생 저항 $R_p$가 병렬로 걸려요.
 
 $$
-R_Y=R_P\parallel(1/g_{m2})
+R_Y=R_p\parallel\frac{1}{g_{m2}}=\frac{R_p}{1+g_{m2}R_p}
 $$
 
-$$
-A_{XY}=v_Y/v_X=-g_{m1}R_Y
-$$
-
-![왼쪽은 X와 Y 사이에 연결된 C_GD1입니다. 오른쪽은 X와 Y에 각각 접지로 연결된 밀러 커패시터입니다.](figures_문제설명_1104_Cascode_Frequency_Response/p4-svg2-fig-p4-2.svg)
-
-*X–Y 사이의 $C_{GD1}$을 저주파 이득으로 양쪽 접지 가지에 나눠요.*
+$M_1$이 이 부하 $R_Y$를 구동하는 공통 소스 단이므로 $X$에서 $Y$까지의 저주파 국소 이득은
 
 $$
-C_X=C_{GS1}+(1-A_{XY})C_{GD1}
+A_{XY}=\frac{v_Y}{v_X}=-g_{m1}R_Y
 $$
 
-$$
-C_Y=C_{Y0}+(1-1/A_{XY})C_{GD1}
-$$
+기생 저항 $R_p$ 때문에 표준 캐스코드의 $-g_{m1}/g_{m2}$보다 이득 크기가 작아져요.
 
-㉡ $M_2$의 게이트·벌크는 교류 접지이므로 출력 두 용량이 병렬이에요. $r_{o2}$는 개방되어 출력 저항은 $R_D$예요.
+브리지 $C_{GD1}$을 국소 이득 $A_{XY}$로 분리해 $X$와 $Y$에 각각 접지 가지 $C_{in,M}=(1-A_{XY})C_{GD1}$과 $C_{Y,M}=(1-1/A_{XY})C_{GD1}$을 연결해요. $Y$에서는 $M_2$ 게이트($V_b$)와 벌크가 교류 접지라 $C_{DB1}, C_{GS2}, C_{SB2}$가 밀러 배수 없이 $Y$–접지($C_{Y0}$)로 남아요.
 
 $$
-C_{out}=C_{DB2}+C_{GD2}
-$$
-
-![입력 X, 중간 Y, 출력에서 각각 노드 저항과 접지 기준 커패시턴스가 병렬로 연결된 세 개의 자연응답 회로](figures_문제설명_1104_Cascode_Frequency_Response/p4-svg3-fig-p4-3.svg)
-
-*입력을 0으로 두었을 때 각 노드가 보는 저항과 용량*
-
-$$
-p_X\approx-1/(R_S C_X)
+\begin{aligned} C_X &\approx C_{GS1}+(1-A_{XY})C_{GD1} \\ &= C_{GS1}+(1+g_{m1}R_Y)C_{GD1} \end{aligned}
 $$
 
 $$
-p_Y\approx-1/(R_Y C_Y)
+\begin{aligned} C_Y &\approx C_{DB1}+C_{GS2}+C_{SB2} \\ &\quad+\left(1+\frac{1}{g_{m1}R_Y}\right)C_{GD1} \end{aligned}
+$$
+
+㉡ $M_2$의 게이트($V_b$)와 벌크가 교류 접지이므로 출력 노드에는 $C_{GD2}$와 $C_{DB2}$가 병렬로 붙고, $\lambda=0$이라 출력 저항은 $R_D$예요.
+
+$$
+C_{out}=C_{GD2}+C_{DB2}
+$$
+
+입력 독립 전압원을 0으로 두면 각 노드의 저항은 $R_S$, $R_Y$, $R_D$이므로 세 극점 각주파수 크기는 다음과 같아요 (복소평면 극은 $s_{p,k}=-\omega_{p,k}$).
+
+$$
+\omega_{p,in}\approx\frac{1}{R_S\left[C_{GS1}+(1+g_{m1}R_Y)C_{GD1}\right]}
 $$
 
 $$
-p_{out}=-1/(R_D C_{out})
+\begin{aligned} \omega_{p,Y} &\approx \frac{1}{R_YC_Y} \\ C_Y &= C_{DB1}+C_{GS2}+C_{SB2} \\ &\quad +\left(1+\frac{1}{g_{m1}R_Y}\right)C_{GD1} \end{aligned}
+$$
+
+$$
+\omega_{p,out}=\frac{1}{R_D(C_{DB2}+C_{GD2})}
+$$
+
+$$
+R_Y=\frac{R_p}{1+g_{m2}R_p}
 $$
 
 **페이지 요약**
 
-기생 저항이 중간 노드의 저항과 밀러 분배를 함께 바꿔요.
+기생 저항 $R_p$가 중간 노드의 저항 $R_Y=R_p\parallel(1/g_{m2})$와 밀러 이득 $-g_{m1}R_Y$를 함께 낮춰요.
+
+입력·$Y$ 극점은 $R_Y$를 반영한 밀러 커패시턴스로 정해지고, $\lambda=0$에서 출력 극점 $\omega_{p,out}=1/[R_D(C_{DB2}+C_{GD2})]$는 $R_p$와 무관해요.
 
 ---
 
-<a id="p5"></a>
+<a id="p4"></a>
 
-### P5. 입력과 출력 극 사양을 맞추는 MOS 캐스코드 설계
+### P4. 입력과 출력 극 사양을 맞추는 MOS 캐스코드 설계
 
 P11.58 · 장말문제 11.58 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1104_Cascode_Frequency_Response-%EB%AC%B8%EC%A0%9C.pdf)
 
@@ -375,70 +335,116 @@ We wish to design the MOS cascode of Fig. 11.97 for an input pole of $5\ \text{G
 
 </details>
 
-![NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D)에서 C GD1을 밀러 분리한 뒤 각 노드의 접지 기생 커패시터를 표시한 회로. 입력 X(v X)에 C GS1과 C in,M, 중간 노드 Y(v Y)에 C out,M과 C GS2, 출력에 C GD2가 접지로 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p5-fig-p5-1.svg)
+![① 변환 전: NMOS 캐스코드 M1, M2 원 회로(V DD 교류 접지 0, M2 게이트 V b 교류 접지 0, 부하 R D) 위에 값이 주어진 기생 커패시터를 직접 덧그린 회로. 입력 X(v X)에 C GS1(접지), X와 Y(v Y) 사이에 브리지 C GD1, Y에 C GS2(접지), 출력 v out에 C GD2(접지)가 연결된다.](figures_문제설명_1104_Cascode_Frequency_Response/p4-fig-p4-miller-before.svg)
 
-*밀러 분리 후 캐스코드 원 회로에서 입력 $X$, 중간 $Y$, 출력에 남는 기생 용량과 저항이에요.*
+*① 변환 전: 브리지 $C_{GD1}$을 유지한 캐스코드 원 회로예요($C_{DB},C_{SB}$는 미제시로 생략).*
+
+![② 변환 후: 같은 NMOS 캐스코드 원 회로에서 브리지 C GD1을 제거하고 입력 X에 밀러 커패시터 C in,M(접지), 중간 노드 Y에 C Y,M(접지)를 분리한 회로.](figures_문제설명_1104_Cascode_Frequency_Response/p4-svg2-fig-p4-miller-after.svg)
+
+*② 변환 후: 브리지 $C_{GD1}$을 $C_{in,M}=2C_{GD1}$과 $C_{Y,M}=2C_{GD1}$로 분리한 회로예요.*
+
+$V_{DD}$, $V_b$와 두 벌크는 교류 접지(0)예요. $M_1$의 소스와 벌크가 모두 접지여서 $C_{SB1}$은 단락되어 빠지고, 값이 주어지지 않은 $C_{DB},C_{SB}$는 0으로 두어 $C_{GS},C_{GD}$만 사용해요.
 
 | 기생 용량 | M₁ | M₂ |
 |---|---|---|
 | C<sub>GS</sub> | X–0 | 0–Y |
 | C<sub>GD</sub> | X–Y | 0–출력 |
-| C<sub>DB</sub> | Y–0 | 출력–0 |
-| C<sub>SB</sub> | 0–0 | Y–0 |
+| C<sub>DB</sub> | Y–0 (미제시·무시) | 출력–0 (미제시·무시) |
+| C<sub>SB</sub> | 0–0 | Y–0 (미제시·무시) |
 
-0은 교류 접지예요. 이 설계에서는 값이 주어진 GS·GD 용량만 사용해요. $R_Y=1/g_{m2}$이고 두 소자가 같아서 $A_{XY}=-g_{m1}R_Y=-1$이에요.
-
-㉠ 두 소자가 같고 $\lambda=0$이므로 Y의 공통 게이트 입력저항은 $1/g_{m2}$예요. 여기에 $M_1$이 전류를 흘려요.
+MOS 공정·바이어스 값을 기본 단위($\mathrm{V, mA, k\Omega, mS}$)로 맞춰요. $\mu_n C_{ox}=100\,\mu\mathrm{A/V^2}=0.1\,\mathrm{mA/V^2}$, $V_{ov}=200\,\mathrm{mV}=0.2\,\mathrm{V}$예요.
 
 $$
-A_{XY}=-g_{m1}/g_{m2}=-1
+\frac{W}{L}=\frac{2I_D}{\mu_n C_{ox}V_{ov}^2}=\frac{2(0.5\,\mathrm{mA})}{(0.1\,\mathrm{mA/V^2})(0.2\,\mathrm{V})^2}=250
 $$
 
 $$
-W=\frac{2I_D L}{\mu_n C_{ox}V_{ov}^2}=45\,\mu\mathrm m
+W=\left(\frac{W}{L}\right)L=250\times0.18\,\mu\mathrm{m}=45\,\mu\mathrm{m}
 $$
 
 $$
-g_{m1}=g_{m2}=2I_D/V_{ov}=5\,\mathrm{mS}
+g_{m1}=g_{m2}=\frac{2I_D}{V_{ov}}=\frac{2(0.5\,\mathrm{mA})}{0.2\,\mathrm{V}}=5\,\mathrm{mS}
 $$
 
 $$
-C_{GS}=\tfrac23 WLC_{ox}=64.8\,\mathrm{fF}
+\begin{gathered} C_{GS1} = C_{GS2} = \frac{2}{3}WLC_{ox} \\ = \frac{2}{3}(45\,\mu\mathrm{m})(0.18\,\mu\mathrm{m})(12\,\mathrm{fF/\mu m^2}) \\ = 64.8\,\mathrm{fF} \end{gathered}
 $$
 
 $$
-C_{GD}=C_0W=9\,\mathrm{fF}
+C_{GD1}=C_{GD2}=C_0W=(0.2\,\mathrm{fF/\mu m})(45\,\mu\mathrm{m})=9\,\mathrm{fF}
 $$
 
-![밀러 분리 전후](figures_문제설명_1104_Cascode_Frequency_Response/p5-svg2-fig-p5-2.svg)
-
-*$A_{XY}=-1$이므로 $C_{GD1}$이 양쪽에서 각각 두 배로 보여요.*
+㉠ $\lambda=0$이고 몸체 효과를 무시하면 노드 $Y$에서 $M_2$ 소스를 본 저항은 $R_Y=1/g_{m2}$이고, 두 소자가 같아 $X$–$Y$ 국소 이득은
 
 $$
-C_X\approx C_{GS1}+2C_{GD1}=82.8\,\mathrm{fF}
+A_{XY}=\frac{v_Y}{v_X}=-\frac{g_{m1}}{g_{m2}}=-1
 $$
 
-㉡ 주어진 용량만 고려하면 출력에는 $C_{GD2}$가 접지로 이어져요. 각 극점 주파수가 목표값과 같을 때 허용 저항이 가장 커요. 저주파에서는 게이트 전류가 0이므로 $v_X=v_{in}$이에요.
+브리지 $C_{GD1}$을 밀러 분리하면 입력 쪽 접지 등가 용량은 $C_{in,M}=(1-A_{XY})C_{GD1}=2C_{GD1}$이므로
 
 $$
-A_v=\frac{v_Y}{v_{in}}\frac{v_{out}}{v_Y}=\left(-\frac{g_{m1}}{g_{m2}}\right)g_{m2}R_D=-g_{m1}R_D
+C_X\approx C_{GS1}+2C_{GD1}=64.8\,\mathrm{fF}+2(9\,\mathrm{fF})=82.8\,\mathrm{fF}
 $$
 
-$$
-R_{G,\max}\approx\frac{1}{2\pi(5\,\mathrm{GHz})C_X}\approx384.43\,\Omega
-$$
+입력 극점 사양 $f_{p,in}\approx\frac{1}{2\pi R_GC_X}\ge5\,\mathrm{GHz}$에서 허용 저항의 상한 $R_{G,\max}$를 역산해요.
 
 $$
-R_{D,\max}=\frac{1}{2\pi(10\,\mathrm{GHz})C_{GD2}}\approx1.77\,\mathrm{k}\Omega
+\begin{gathered} R_{G,\max} \approx \frac{1}{2\pi(5\,\mathrm{GHz})C_X} \\ = \frac{1}{2\pi(5\times10^9\,\mathrm{Hz})(82.8\times10^{-15}\,\mathrm{F})} \\ \approx 384.43\,\Omega \end{gathered}
 $$
 
 $$
-A_v\big|_{R_{D,\max}}\approx-8.84\,\mathrm{V/V}
+R_G \le R_{G,\max} \approx 384.43\,\Omega
+$$
+
+㉡ $M_2$ 게이트($V_b$)가 교류 접지이므로 출력 노드에는 $C_{GD2}$만 접지로 붙고($\lambda=0$), 출력 극점 사양 $f_{p,out}=\frac{1}{2\pi R_DC_{GD2}}\ge10\,\mathrm{GHz}$에서 $R_{D,\max}$를 역산해요.
+
+$$
+\begin{gathered} R_{D,\max} = \frac{1}{2\pi(10\,\mathrm{GHz})C_{GD2}} \\ = \frac{1}{2\pi(10\times10^9\,\mathrm{Hz})(9\times10^{-15}\,\mathrm{F})} \\ = \frac{50}{9\pi}\,\mathrm{k}\Omega \approx 1.77\,\mathrm{k}\Omega \end{gathered}
+$$
+
+$$
+R_D \le R_{D,\max} \approx 1.77\,\mathrm{k}\Omega
+$$
+
+저주파에서 게이트 전류가 0이라 $v_X/v_{in}=1$이고, $v_{out}/v_Y=+g_{m2}R_D$이므로 연쇄 곱으로 전체 이득을 구해요. 반올림 전의 $R_{D,\max}=\frac{50}{9\pi}\,\mathrm{k}\Omega$를 그대로 대입해요.
+
+$$
+\begin{aligned} A_v &= \frac{v_X}{v_{in}}\frac{v_Y}{v_X}\frac{v_{out}}{v_Y} \\ &= 1\cdot\left(-\frac{g_{m1}}{g_{m2}}\right)(g_{m2}R_D) \\ &= -g_{m1}R_D \end{aligned}
+$$
+
+$$
+A_v\big|_{R_{D,\max}}=-(5\,\mathrm{mS})\left(\frac{50}{9\pi}\,\mathrm{k}\Omega\right)=-\frac{250}{9\pi}\approx-8.84\ [\mathrm{V/V}]
+$$
+
+검산: $R_G=R_{G,\max}$, $R_D=R_{D,\max}$에서 $f_{p,in}\approx5\,\mathrm{GHz}$, $f_{p,out}=10\,\mathrm{GHz}$를 만족하고, $R_G\le384.43\,\Omega$, $R_D\le1.77\,\mathrm{k}\Omega$이면 두 극점이 사양 이상으로 유지돼요.
+
+$$
+R_{G,\max}\approx384.43\,\Omega
+$$
+
+$$
+R_{D,\max}=\frac{50}{9\pi}\,\mathrm{k}\Omega\approx1.77\,\mathrm{k}\Omega
+$$
+
+$$
+A_v\big|_{R_{D,\max}}\approx-8.84\ [\mathrm{V/V}]\quad(|A_v|\approx8.84\ [\mathrm{V/V}])
 $$
 
 **페이지 요약**
 
-입력은 밀러 용량을 포함하고, 출력은 위쪽 소자의 게이트–드레인 용량을 보아요.
+입력은 밀러 용량 $C_{GS1}+2C_{GD1}$로 $R_{G,\max}$를, 출력은 $C_{GD2}$로 $R_{D,\max}$를 정해요.
+
+$$
+R_{G,\max}\approx384.43\,\Omega
+$$
+
+$$
+R_{D,\max}\approx1.77\,\mathrm{k}\Omega
+$$
+
+$$
+A_v\big|_{R_{D,\max}}\approx-8.84\ [\mathrm{V/V}]
+$$
 
 ---
 

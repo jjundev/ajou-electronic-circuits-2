@@ -1,41 +1,95 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit" data-answer-step="수동과 능동 회로의 임피던스 위치" data-answer-subpart="main">
-<svg id="p3-compare-cancellation" viewBox="0 0 396 150" role="img" aria-label="왼쪽 수동 회로의 입력과 출력 사이에 Z1, 출력과 접지 사이에 Z2가 있어요. 오른쪽 능동 회로의 입력과 반전 노드 사이에 Z1, 반전 노드와 출력 사이에 Z2가 있어요. 비반전 단자는 접지예요.">
-  <text class="fig-text" x="85" y="18" text-anchor="middle">수동</text>
-  <text class="fig-text" x="290" y="18" text-anchor="middle">능동</text>
-  <path class="fig-ink" d="M20 72h33m34 0h57m-29 0v20m0 24v18m-9 0h18m-15 4h12m-9 4h6"/>
-  <rect class="fig-ink" x="53" y="61" width="34" height="22" rx="2"/>
-  <rect class="fig-ink" x="102" y="92" width="26" height="24" rx="2"/>
-  <circle class="fig-dot" data-node="passive-in" data-node-color="blue" cx="20" cy="72" r="3"/>
-  <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="115" cy="72" r="3"/>
-  <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="144" cy="72" r="3"/>
-  <text class="fig-text fig-math" data-node="passive-in" data-node-color="blue" x="20" y="55" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-  <text class="fig-text fig-math" data-node="passive-out" data-node-color="red" x="144" y="55" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-  <text class="fig-text fig-math" x="70" y="76" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-  <text class="fig-text fig-math" x="115" y="108" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-  <text class="fig-text fig-loc" x="70" y="101" text-anchor="middle">㉠</text>
-  <text class="fig-text fig-loc" x="142" y="108" text-anchor="middle">㉡</text>
-  <path class="fig-ink" d="M194 85h23m34 0h42m-16 0V43h28m34 0h16v57m-13 0h38m-87 14h-17v18m-9 0h18m-15 4h12m-9 4h6"/>
-  <path class="fig-ink" d="M293 71l49 29-49 29zM299 85h9m-9 29h9m-4.5-4.5v9"/>
-  <rect class="fig-ink" x="217" y="74" width="34" height="22" rx="2"/>
-  <rect class="fig-ink" x="305" y="32" width="34" height="22" rx="2"/>
-  <circle class="fig-dot" data-node="active-in" data-node-color="blue" cx="194" cy="85" r="3"/>
-  <circle class="fig-dot" data-node="active-out" data-node-color="red" cx="355" cy="100" r="3"/>
-  <circle class="fig-dot" data-node="active-out" data-node-color="red" cx="380" cy="100" r="3"/>
-  <circle class="fig-dot" cx="277" cy="85" r="3"/>
-  <text class="fig-text fig-math" data-node="active-in" data-node-color="blue" x="194" y="68" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-  <text class="fig-text fig-math" data-node="active-out" data-node-color="red" x="378" y="83" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-  <text class="fig-text fig-math" x="234" y="89" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-  <text class="fig-text fig-math" x="322" y="47" text-anchor="middle">Z<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-  <text class="fig-text fig-loc" x="234" y="114" text-anchor="middle">㉢</text>
-  <text class="fig-text fig-loc" x="322" y="68" text-anchor="middle">㉣</text>
-</svg>
-<figcaption class="circuit-state">각 회로에서 Z<sub>1</sub>은 R<sub>1</sub>과 C<sub>1</sub>의 병렬, Z<sub>2</sub>는 R<sub>2</sub>와 C<sub>2</sub>의 병렬 가지</figcaption>
-</figure>
-<div data-subpart="main">
-<h4>공통 1차 인자를 약분해요</h4>
-<div data-answer-step="극점·영점 일치 조건"><p><span class="loc">㉠</span> 입력 쪽 $R_1C_1$은 두 회로의 영점을 정해요. 수동에서는 <span class="loc">㉡</span> 접지 쪽 가지까지 포함한 분압비를 써요. 능동에서는 <span class="loc">㉢</span> 입력 임피던스에 대한 <span class="loc">㉣</span> 귀환 임피던스의 비를 써요.</p><p>$$H_{\mathrm{passive}}=\frac{Z_2}{Z_1+Z_2}$$</p><p>$$H_{\mathrm{active}}=-\frac{Z_2}{Z_1}$$</p><p>각 전달 함수의 극점에 대응하는 시정수를 $R_1C_1$과 같게 놓아요.</p><p>$$R_1C_1=(R_1\parallel R_2)(C_1+C_2)\quad\text{(수동)}$$</p><p>$$R_1C_1=R_2C_2\quad\text{(이상적 OP-amp)}$$</p></div>
-<div data-answer-final=""><p>수동 조건도 $R_1C_1=R_2C_2$로 정리돼요. 공통 시정수를 $\tau$로 두면 두 임피던스에 같은 인자 $1/(1+s\tau)$가 곱해져요.</p><p>$$Z_i=\frac{R_i}{1+s\tau}\quad(i=1,2)$$</p><p>분압비와 반전 이득에서 이 인자가 약분되므로 두 응답 모두 주파수에 무관해요.</p><p>$$H_{\mathrm{passive}}(s)=\frac{R_2}{R_1+R_2}=\frac{C_1}{C_1+C_2}$$</p><p>$$H_{\mathrm{active}}(s)=-\frac{R_2}{R_1}=-\frac{C_1}{C_2}$$</p></div>
+  <figure class="figure circuit" data-circuit-group="compare" data-circuit-case="① 수동 필터 (Fig 15.17(a))" data-answer-step="수동 필터 비교 회로" data-answer-subpart="main">
+    <svg id="fig-p3-passive" viewBox="0 0 330 190" role="img" aria-label="수동 RC 필터. 왼쪽 입력 V in에서 R 1과 C 1이 병렬로 연결된 직렬 가지 Z 1을 지나 출력 노드 V out에 이르고, V out에서 R 2와 C 2가 병렬로 연결된 분로 가지 Z 2가 접지로 이어져요.">
+      <path class="fig-ink" d="M30 90H86 M122 90H300 M60 90V50H101 M107 50H150V90 M190 90V108 M190 144V160 M245 90V122 M245 129V160"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M86 90l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M101 40V60M107 40V60"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M190 108l6 3 -12 6 12 6 -12 6 12 6 -12 6 6 3"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M233 122H257M233 129H257"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M180 160H200M184 165H196M187 170H193"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M235 160H255M239 165H251M242 170H248"/></g>
+      <circle class="fig-dot" data-node="passive-in" data-node-color="blue" cx="30" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="passive-in" data-node-color="blue" cx="60" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="150" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="190" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="245" cy="90" r="3.5"/>
+      <circle class="fig-dot" data-node="passive-out" data-node-color="red" cx="300" cy="90" r="3.5"/>
+      <text class="fig-text fig-math" data-node="passive-in" data-node-color="blue" x="30" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" data-node="passive-out" data-node-color="red" x="300" y="72" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="104" y="21" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="104" y="118" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="172" y="132" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="269" y="132" text-anchor="start">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-loc" x="74" y="126" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-text fig-loc" x="215" y="144" font-size="17" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">수동 필터(Fig 15.17(a)): 입력–출력 가지 $Z_1=R_1\parallel(1/sC_1)$와 출력–접지 가지 $Z_2=R_2\parallel(1/sC_2)$ (무부하 출력)</figcaption>
+  </figure>
+  <figure class="figure circuit" data-circuit-group="compare" data-circuit-case="② 능동 필터 (Fig 15.18(a))" data-answer-step="능동 필터 비교 회로" data-answer-subpart="main">
+    <svg id="fig-p3-active" viewBox="0 0 336 214" role="img" aria-label="능동 반전 RC 필터. 왼쪽 입력 전압원 V in에서 R 1과 C 1이 병렬로 연결된 입력 가지 Z 1을 지나 연산증폭기 반전 단자로 연결되고, 반전 단자와 출력 V out 사이에 R 2와 C 2가 병렬로 연결된 귀환 가지 Z 2가 놓여요.">
+      <path class="fig-ink" d="M34 156V130H80 M116 130H186 M64 130V100H96 M102 100H134V130 M150 130V50H210 M216 50H276V145 M150 82H194 M230 82H276 M246 145H310 M186 160H170V178 M34 184V196"/>
+      <g data-symbol="source"><circle class="fig-ink" cx="34" cy="170" r="14"/><path class="fig-ink" d="M34 158v8M30 162h8M30 178h8"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M24 196H44M28 201H40M31 206H37"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M80 130l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M96 92V108M102 92V108"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M194 82l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g>
+      <g data-symbol="capacitor"><path class="fig-ink" d="M210 42V58M216 42V58"/></g>
+      <g data-symbol="amp"><path class="fig-ink" stroke-width="3" d="M186 112L246 145L186 178Z"/><path class="fig-ink" d="M191 130h8M191 160h8M195 156v8"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M160 178H180M164 183H176M167 188H173"/></g>
+      <circle class="fig-dot" data-node="active-in" data-node-color="blue" cx="64" cy="130" r="3.5"/>
+      <circle class="fig-dot" data-node="active-minus" data-node-color="red" cx="134" cy="130" r="3.5"/>
+      <circle class="fig-dot" data-node="active-minus" data-node-color="red" cx="150" cy="130" r="3.5"/>
+      <circle class="fig-dot" data-node="active-minus" data-node-color="red" cx="150" cy="82" r="3.5"/>
+      <circle class="fig-dot" data-node="active-out" data-node-color="blue" cx="276" cy="82" r="3.5"/>
+      <circle class="fig-dot" data-node="active-out" data-node-color="blue" cx="276" cy="145" r="3.5"/>
+      <circle class="fig-dot" data-node="active-out" data-node-color="blue" cx="310" cy="145" r="3.5"/>
+      <text class="fig-text fig-math" data-node="active-in" data-node-color="blue" x="52" y="112" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" data-node="active-out" data-node-color="blue" x="310" y="128" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="99" y="72" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="96" y="157" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="213" y="22" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="212" y="108" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-loc" x="128" y="162" font-size="17" text-anchor="middle">㉢</text>
+      <text class="fig-text fig-loc" x="250" y="72" font-size="17" text-anchor="middle">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">능동 필터(Fig 15.18(a)): 입력 가지 $Z_1=R_1\parallel(1/sC_1)$와 귀환 가지 $Z_2=R_2\parallel(1/sC_2)$ (이상적 연산증폭기)</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>공통 시정수로 극점과 영점을 약분해요</h4>
+    <div data-answer-step="수동 필터의 극점·영점 일치와 약분">
+      <p>출력 무부하 조건의 수동 필터에서는 <span class="loc">㉠</span> $Z_1$과 <span class="loc">㉡</span> $Z_2$의 전압 분배로 전달함수가 정해져요.</p>
+      <p>$$\begin{aligned}H_{\mathrm{passive}}(s)&amp;=\frac{Z_2}{Z_1+Z_2}\\&amp;=\frac{R_2(1+R_1C_1s)}{R_1R_2(C_1+C_2)s+R_1+R_2}\end{aligned}$$</p>
+      <p>영점 각주파수 $\omega_z=1/(R_1C_1)$과 극점 각주파수 $\omega_p=(R_1+R_2)/[R_1R_2(C_1+C_2)]$가 같아지는 조건을 정리해요.</p>
+      <p>$$\frac{1}{R_1C_1}=\frac{R_1+R_2}{R_1R_2(C_1+C_2)}$$</p>
+      <p>$$(R_1+R_2)C_1=R_2(C_1+C_2)\implies R_1C_1=R_2C_2$$</p>
+      <p>$\tau=R_1C_1=R_2C_2$로 두면 $Z_1=\dfrac{R_1}{1+s\tau}$와 $Z_2=\dfrac{R_2}{1+s\tau}$의 분모 $(1+s\tau)$가 같아져 분압비에서 약분되고, $R_2/R_1=C_1/C_2$이므로 두 비가 일치해요.</p>
+      <p>$$\begin{aligned}H_{\mathrm{passive}}(s)&amp;=\frac{R_2/(1+s\tau)}{R_1/(1+s\tau)+R_2/(1+s\tau)}\\&amp;=\frac{R_2}{R_1+R_2}=\frac{C_1}{C_1+C_2}\end{aligned}$$</p>
+    </div>
+    <div data-answer-step="능동 필터의 극점·영점 일치와 약분">
+      <p>개방루프 이득이 충분히 큰 이상적 연산증폭기($A_0\to\infty$)를 가정한 능동 필터는 반전 단자 가상 접지($v_-=0$)에 의해 <span class="loc">㉢</span> $Z_1$에 대한 <span class="loc">㉣</span> $Z_2$의 비가 돼요.</p>
+      <p>$$H_{\mathrm{active}}(s)=-\frac{Z_2}{Z_1}=-\frac{R_2}{R_1}\frac{1+R_1C_1s}{1+R_2C_2s}$$</p>
+      <p>영점 $\omega_z=1/(R_1C_1)$과 극점 $\omega_p=1/(R_2C_2)$가 일치하면 같은 시정수 조건을 얻어요.</p>
+      <p>$$\frac{1}{R_1C_1}=\frac{1}{R_2C_2}\implies R_1C_1=R_2C_2=\tau$$</p>
+      <p>분자·분모에서 공통 인자 $(1+s\tau)$가 그대로 약분되어 주파수에 무관한 반전 상수 이득이 남아요.</p>
+      <p>$$H_{\mathrm{active}}(s)=-\frac{R_2}{R_1}\frac{1+s\tau}{1+s\tau}=-\frac{R_2}{R_1}=-\frac{C_1}{C_2}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>두 회로 모두 극점과 영점이 일치할 조건은 $R_1C_1=R_2C_2$($\Leftrightarrow R_2/R_1=C_1/C_2$)이며, 극점–영점 상쇄로 두 전달함수 모두 주파수에 무관한 평탄한 상수 이득으로 변해요.</p>
+      <p>$$H_{\mathrm{passive}}(s)=\frac{R_2}{R_1+R_2}=\frac{C_1}{C_1+C_2}$$</p>
+      <p>$$H_{\mathrm{active}}(s)=-\frac{R_2}{R_1}=-\frac{C_1}{C_2}$$</p>
+      <p><strong>수동 필터</strong>(무부하 출력)는 크기가 항상 $1$보다 작은 양의 감쇠 상수가 되고, <strong>능동 필터</strong>(이상적 연산증폭기 대역폭 내)는 부호가 반전되며 $R_2/R_1\gt1$로 두면 크기가 $1$보다 큰 증폭 상수도 될 수 있어요.</p>
+    </div>
+  </div>
 </div>
+<div class="sum" hidden>
+  <p class="sum-lead">극점과 영점이 일치하면 두 회로 모두 $R_1C_1=R_2C_2$ 조건에서 1차 인자가 약분되어 주파수에 무관한 상수 이득이 돼요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">수동 필터 (무부하 출력)</span>$$\begin{aligned}H_{\mathrm{passive}}(s)&amp;=\frac{R_2}{R_1+R_2}\\&amp;=\frac{C_1}{C_1+C_2}\end{aligned}$$</li>
+    <li><span class="eq-name">능동 필터 (이상적 연산증폭기)</span>$$H_{\mathrm{active}}(s)=-\frac{R_2}{R_1}=-\frac{C_1}{C_2}$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 비교</p>
+  <p>두 회로 모두 일치 조건은 $R_1C_1=R_2C_2$($R_2/R_1=C_1/C_2$)예요.</p>
+  <p>수동 필터는 출력 무부하 조건에서 양의 부호와 크기 $1$ 미만의 감쇠 상수로 남아요.</p>
+  <p>능동 필터는 이상적 연산증폭기(가상 접지, 무한 대역폭) 가정에서 음의 반전 상수 이득이 되며 크기를 $1$보다 크게 설계할 수 있어요.</p>
 </div>
-<div class="sum" hidden><p class="sum-lead">두 RC 시정수가 같아 극점과 영점이 상쇄되면 수동은 양의 분압비가 남고 이상적 OP-amp를 쓰는 능동 회로는 음의 반전 이득이 남아요.</p></div>

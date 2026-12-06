@@ -1,3 +1,41 @@
-loop: incremental source current + -> vs + -> vx + -> vo - -> returned current -
-RF open -RD1*RD2*gm2 ohm
-large RF -RD1*RD2*RF*gm2/(RD1*RD2*gm2 + RF) ohm; exact -RD2*(RD1*RF*gm1*gm2 - 1)/(RD1*RD2*gm1*gm2 + RD2*gm1 + RF*gm1 + 1) ohm
+P1 (P12.27) Independent SymPy Verification
+============================================================
+1. Exact Symmetric Closed-Loop Gain & Output Impedance:
+   Av_sym   = g_m12*g_m5*r_O12*r_O34*r_O5*(2*g_m34*r_O34 + 1)/(2*g_m12*g_m34*g_m5*r_O12*r_O34**2*r_O5 + g_m12*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O34**2*r_O5 + 2*g_m34*r_O12*r_O34 + 2*g_m34*r_O34**2 + 2*g_m5*r_O12*r_O5 + 2*g_m5*r_O34*r_O5 + 2*r_O12 + 2*r_O34)
+   1-Av_sym = 2*(r_O12 + r_O34)*(g_m34*r_O34 + 1)*(g_m5*r_O5 + 1)/(2*g_m12*g_m34*g_m5*r_O12*r_O34**2*r_O5 + g_m12*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O34**2*r_O5 + 2*g_m34*r_O12*r_O34 + 2*g_m34*r_O34**2 + 2*g_m5*r_O12*r_O5 + 2*g_m5*r_O34*r_O5 + 2*r_O12 + 2*r_O34)
+   Rout_sym = 2*r_O5*(r_O12 + r_O34)*(g_m34*r_O34 + 1)/(2*g_m12*g_m34*g_m5*r_O12*r_O34**2*r_O5 + g_m12*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O12*r_O34*r_O5 + 2*g_m34*g_m5*r_O34**2*r_O5 + 2*g_m34*r_O12*r_O34 + 2*g_m34*r_O34**2 + 2*g_m5*r_O12*r_O5 + 2*g_m5*r_O34*r_O5 + 2*r_O12 + 2*r_O34)
+
+2. Open-loop & Feedback Identity Check (K = 1):
+   Av_ol (vout/vin | vf=0) = g_m12*g_m5*r_O12*r_O34*r_O5*(2*g_m34*r_O34 + 1)/(2*(r_O12 + r_O34)*(g_m34*r_O34 + 1)*(g_m5*r_O5 + 1))
+   Av_ol (vout/vf  | vin=0) = -g_m12*g_m5*r_O12*r_O34*r_O5*(2*g_m34*r_O34 + 1)/(2*(r_O12 + r_O34)*(g_m34*r_O34 + 1)*(g_m5*r_O5 + 1))
+   Common-mode sum (Av_vin + Av_vf) = 0
+   Rout_ol = r_O5/(g_m5*r_O5 + 1)
+   Av_sym - Av_ol/(1+Av_ol)     = 0
+   Rout_sym - Rout_ol/(1+Av_ol) = 0
+
+3. Standard 2-Stage Textbook Approximation (Av1 = gm12*(rO12||rO34)):
+   Av_cl_std   = g_m12*g_m5*r_O12*r_O34*r_O5/(g_m12*g_m5*r_O12*r_O34*r_O5 + g_m5*r_O12*r_O5 + g_m5*r_O34*r_O5 + r_O12 + r_O34)
+   1-Av_cl_std = (r_O12 + r_O34)*(g_m5*r_O5 + 1)/(g_m12*g_m5*r_O12*r_O34*r_O5 + g_m5*r_O12*r_O5 + g_m5*r_O34*r_O5 + r_O12 + r_O34)
+   Rout_cl_std = r_O5*(r_O12 + r_O34)/(g_m12*g_m5*r_O12*r_O34*r_O5 + g_m5*r_O12*r_O5 + g_m5*r_O34*r_O5 + r_O12 + r_O34)
+
+4. Simple Source Follower (M5 alone, lambda > 0, gamma = 0):
+   Av_SF   = g_m5*r_O5/(g_m5*r_O5 + 1)
+   1-Av_SF = 1/(g_m5*r_O5 + 1)
+   Rout_SF = r_O5/(g_m5*r_O5 + 1)
+   Rout_SF / Rout_cl_std = (g_m12*g_m5*r_O12*r_O34*r_O5 + g_m5*r_O12*r_O5 + g_m5*r_O34*r_O5 + r_O12 + r_O34)/((r_O12 + r_O34)*(g_m5*r_O5 + 1))
+
+5. Large Intrinsic Gain Asymptotics (gm*rO = G >> 1, equal gm=gm0):
+   1 - Av_sym    ~ -1/G**2 + 2/G + O(G**(-3), (G, oo))
+   1 - Av_cl_std ~ -2/G**2 + 2/G + O(G**(-3), (G, oo))
+   1 - Av_SF     ~ -1/G**2 + 1/G + O(G**(-3), (G, oo))
+   Rout_sym      ~ -3/(G**2*g_m0) + 2/(G*g_m0) + O(G**(-3), (G, oo))
+   Rout_cl_std   ~ -4/(G**2*g_m0) + 2/(G*g_m0) + O(G**(-3), (G, oo))
+   Rout_SF       ~ 1/(G**2*g_m0) - 1/(G*g_m0) + 1/g_m0 + O(G**(-3), (G, oo))
+
+6. Numerical Sanity Check (gm = 1 mS, rO = 100 kOhm, gm*rO = 100):
+   Av_sym   = 0.98010341  (1 - Av = 1.989659e-02)
+   Av_std   = 0.98019996  (1 - Av = 1.980004e-02)
+   Av_SF    = 0.99009901  (1 - Av = 9.900990e-03)
+   Rout_sym = 19.699591 Ohm
+   Rout_std = 19.603999 Ohm
+   Rout_SF  = 990.099010 Ohm  (reduction factor = 50.260x)

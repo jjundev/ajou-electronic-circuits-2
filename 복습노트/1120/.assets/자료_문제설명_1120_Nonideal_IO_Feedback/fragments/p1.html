@@ -1,32 +1,97 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p1-fig-circuit-s2-cg-feedback" viewBox="0 0 300 226" role="img" aria-label="소스로 입력 Vin을 받는 M1의 드레인이 RD를 거쳐 VDD에 닿고 출력 Vout이 돼요. 출력과 접지 사이에 R1과 R2가 직렬이고 그 가운데 노드가 M1 게이트에 연결돼요."><g data-symbol="rail"><path class="fig-ink" d="M64 18H96"/></g><text class="fig-text fig-math" text-anchor="start" x="108" y="23">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M80 18L80 28 M80 64L80 124 M80 84L250.5 84 M80 148L80 188L35.5 188 M100 136L190 136 M190 84L190 92 M190 128L190 148 M190 184L190 196"/><g data-symbol="part"><path class="fig-ink" d="M80 28l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M190 92l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M190 148l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M180 196h20M184 201h12M187 206h6"/></g><path class="fig-ink" d="M80 124H94M80 148H94"/><g data-symbol="mos"><path class="fig-ink" d="M94 120V152M100 123V149M88 143L83 148L88 153"/></g><circle class="fig-dot" data-node-color="red" cx="80" cy="84" r="3.5"/><circle class="fig-dot" data-node-color="red" cx="190" cy="84" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="190" cy="136" r="3.5"/><circle class="fig-ink" cx="254" cy="84" r="3.5"/><circle class="fig-ink" cx="32" cy="188" r="3.5"/><text class="fig-text fig-math" text-anchor="end" x="64" y="51">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text><text class="fig-text fig-math" text-anchor="end" x="66" y="141">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="206" y="115">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="206" y="171">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="254" y="66" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="32" y="170">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="150" y="118">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-loc" text-anchor="middle" x="96" y="184" font-size="17">㉠</text><text class="fig-loc" text-anchor="middle" x="64" y="104" font-size="17">㉡</text><text class="fig-loc" text-anchor="middle" x="170" y="158" font-size="17">㉢</text></svg><figcaption class="circuit-state">분배기 귀환이 연결된 원래 회로<span class="circuit-key"> · <span class="loc">㉠</span> $M_1$ 소스(입력) · <span class="loc">㉡</span> 드레인(출력) · <span class="loc">㉢</span> 분배기 가운데 노드와 게이트 (강의노트 s53 왼쪽)</span></figcaption></figure>
-<div data-subpart="a"><h4>(a) 귀환의 네 성분</h4>
-<div data-answer-step="게이트와 소스의 전압 차"><p>$R_1$–$R_2$가 <span class="loc">㉡</span> 출력 전압을 나눠 <span class="loc">㉢</span> 게이트에 돌려줘요. <span class="loc">㉠</span> 소스에 $v_{in}$이 들어와요.</p>
-    $$K=\frac{R_2}{R_1+R_2}$$
-    $$v_F=Kv_{out}$$
-    $$i_D=g_m(v_F-v_{in})$$</div>
-<div data-answer-final=""><p>순방향은 $M_1$과 $R_D$로 이루어진 CG 단, 출력 감지와 귀환은 $R_1$–$R_2$ 분압기, 전압 비교는 $M_1$이 맡아요.</p></div></div>
-<div data-subpart="b"><h4>(b) 전압 이득</h4>
-<div data-answer-step="출력 단락과 개루프 부하"><p>개루프에서 게이트를 AC 접지하고 출력을 단락해요. 드레인으로 들어가는 전류가 양의 방향이에요.</p>
-    <div data-gain-route="gm-rout">
-      <div data-gain-stage="gm">$$G_m=-g_m$$</div>
-      <div data-gain-stage="rout">
-        <p>입력을 0으로 둬요. $\lambda=0$이고 $R_1+R_2\gg R_D$이므로 출력 부하는 $R_D$로 근사해요.</p>
-        $$R_{out,\mathrm{open}}\approx R_D$$
+  <figure class="figure circuit" data-answer-step="개루프 회로" data-answer-subpart="main">
+    <svg id="fig-p1-cg-open-loop" viewBox="0 0 330 222" role="img" aria-label="루프를 끊은 공통 게이트 개루프 회로예요. 출력에 감지 복제 R1과 R2 직렬 분압기가 달리고 가운데 단자는 개방돼 있어요. M1 게이트에는 반송 복제의 가운데 노드가 붙고 R1 위 끝과 R2 아래 끝이 접지돼 있어요.">
+      <g data-symbol="rail"><path class="fig-ink" d="M54 14H86"/></g>
+      <text class="fig-text fig-math" text-anchor="start" x="98" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <path class="fig-ink" d="M70 14V22 M70 58V124 M70 74H304 M70 148V188H24 M90 136H150 M150 132V140 M150 96V90H188V102 M150 176V186 M250 74V82 M250 118V138 M250 174V186 M250 128H227.5"/>
+      <g data-symbol="part"><path class="fig-ink" d="M70 22l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M150 96l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M150 140l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M178 102h20M182 107h12M185 112h6"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M140 186h20M144 191h12M147 196h6"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M250 82l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M250 138l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M240 186h20M244 191h12M247 196h6"/></g>
+      <path class="fig-ink" d="M70 124H84 M70 148H84"/>
+      <g data-symbol="mos"><path class="fig-ink" d="M84 120V152 M90 123V149 M78 143L73 148L78 153"/></g>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="70" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="250" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="304" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="VG" data-node-color="blue" cx="150" cy="136" r="3.5"/>
+      <circle class="fig-dot" data-node="Vsense" data-node-color="blue" cx="250" cy="128" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="24" cy="188" r="3.5"/>
+      <circle class="fig-ink" cx="224" cy="128" r="3.5"/>
+      <text class="fig-text fig-math" text-anchor="end" x="54" y="45">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <text class="fig-text fig-math" text-anchor="end" x="56" y="141">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="end" x="133" y="118">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="166" y="163">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="266" y="105">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="266" y="161">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" text-anchor="middle" x="300" y="52" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" text-anchor="middle" x="24" y="166" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text" text-anchor="middle" x="218" y="157">개방</text>
+      <text class="fig-loc" text-anchor="middle" x="292" y="133" font-size="17">㉠</text>
+      <text class="fig-loc" text-anchor="middle" x="185" y="137" font-size="17">㉡</text>
+      <text class="fig-loc" text-anchor="middle" x="116" y="158" font-size="17">㉢</text>
+      <text class="fig-loc" text-anchor="middle" x="88" y="178" font-size="17">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">감지·반송 복제를 붙인 CG 개루프 회로</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>복제 회로에서 첫 식 세우기</h4>
+    <div data-answer-step="감지·반송 복제와 개루프 입력저항">
+      <p>분배기 부하를 포함하고 $\lambda=0$, 몸체 효과는 생략해요. 출력 전압을 감지해 게이트–소스 전압으로 직렬 비교하는 전압–전압(V-V) 귀환이에요.</p>
+      <p><span class="loc">㉠</span> 감지 복제의 가운데 포트를 개방하면 출력에서 접지까지 $R_1+R_2$가 보여요.</p>
+      <p><span class="loc">㉡</span> 반송 복제의 $V_{out}$ 쪽 포트를 단락(접지)하면 <span class="loc">㉢</span> 게이트에 $R_1\parallel R_2$가 연결돼요. 게이트 전류가 0이므로 게이트는 교류 접지예요.</p>
+      <p><span class="loc">㉣</span> 소스가 입력이고 $\lambda=0$이므로 개루프 입력 임피던스는 바로 읽혀요.</p>
+      $$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}$$
+    </div>
+    <div data-answer-step="개루프 이득" data-gain-route="gm-rout">
+      <div data-gain-stage="gm">
+        <p><span class="loc">㉣</span> 소스로 $v_{in}$을 넣고 출력을 단락($v_{out}=0$)한 뒤 드레인으로 들어가는 전류를 양으로 잡아요.</p>
+        $$G_m=-g_{m1}$$
       </div>
-      <div data-gain-stage="gain">$$A_{\mathrm{open}}=-G_mR_{out,\mathrm{open}}\approx g_mR_D\ [\mathrm{V/V}]$$</div>
-    </div></div>
-<div data-answer-final="">$$A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$</div></div>
-<div data-subpart="c"><h4>(c) 입출력 임피던스</h4>
-<div data-answer-step="전압 직렬 비교와 병렬 감지"><p>출력 개루프 저항은 (b)의 값이에요. 전압을 직렬로 비교하는 입력은 $1+KA_{\mathrm{open}}$배, 전압을 병렬로 감지하는 출력은 그 값으로 나눠요.</p></div>
-<div data-answer-final="">$$R_{in,\mathrm{open}}=\frac{1}{g_m}$$
-    $$R_{in,\mathrm{closed}}\approx R_{in,\mathrm{open}}(1+KA_{\mathrm{open}})$$
-    $$R_{out,\mathrm{closed}}\approx\frac{R_{out,\mathrm{open}}}{1+KA_{\mathrm{open}}}$$</div></div>
+      <div data-gain-stage="rout">
+        <p>입력 $v_{in}=0$(교류 접지)으로 두면 <span class="loc">㉠</span> 감지 복제 $R_1+R_2$와 $R_D$가 같은 출력 노드와 교류 접지 사이에 병렬이에요.</p>
+        $$R_{\mathrm{out,open}}=R_D\parallel(R_1+R_2)$$
+      </div>
+      <div data-gain-stage="gain">
+        $$\begin{aligned}
+        A_{\mathrm{open}}&=-G_mR_{\mathrm{out,open}}\\
+        &=g_{m1}[R_D\parallel(R_1+R_2)]\ [\mathrm{V/V}]
+        \end{aligned}$$
+      </div>
+    </div>
+    <div data-answer-step="귀환율과 루프 이득">
+      <p>분압기만 떼어 입력 포트에 $V_1$을 걸고 개방한 출력 단자의 전압 $V_2$를 읽어요.</p>
+      $$K=\frac{V_2}{V_1}=\frac{R_2}{R_1+R_2}$$
+      $$KA_{\mathrm{open}}=\frac{R_2}{R_1+R_2}g_{m1}[R_D\parallel(R_1+R_2)]$$
+    </div>
+    <h4>폐루프 답</h4>
+    <div data-answer-final="">
+      <p>귀환망을 통한 직접 전달을 생략하는 복제 종단 모델의 결과예요.</p>
+      $$\begin{gathered}
+      A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\\
+      =\frac{g_{m1}[R_D\parallel(R_1+R_2)]}{1+\dfrac{R_2}{R_1+R_2}g_{m1}[R_D\parallel(R_1+R_2)]}
+      \end{gathered}$$
+      $$\begin{gathered}
+      R_{\mathrm{in,closed}}=R_{\mathrm{in,open}}(1+KA_{\mathrm{open}})\\
+      =\frac{1}{g_{m1}}\Bigl\{1+\frac{R_2}{R_1+R_2}\\
+      \times g_{m1}[R_D\parallel(R_1+R_2)]\Bigr\}
+      \end{gathered}$$
+      $$\begin{gathered}
+      R_{\mathrm{out,closed}}=\frac{R_{\mathrm{out,open}}}{1+KA_{\mathrm{open}}}\\
+      =\frac{R_D\parallel(R_1+R_2)}{1+\dfrac{R_2}{R_1+R_2}g_{m1}[R_D\parallel(R_1+R_2)]}
+      \end{gathered}$$
+    </div>
+    <p><strong>검산</strong> $R_1+R_2\gg R_D$ 극한이면 $R_{\mathrm{out,open}}\approx R_D$가 되어 분배기 로딩을 무시한 이상적 귀환 결과와 일치해요.</p>
+  </div>
 </div>
-<div class="sum" hidden="">
-  <p class="sum-lead">출력 분압 전압과 소스 입력을 $M_1$이 비교해요.</p>
+<div class="sum" hidden>
+  <p class="sum-lead">감지 복제를 개방하고 반송 복제를 단락해 출력 부하에 $R_1+R_2$를 남겨요.</p>
   <div class="summary-group">
-    <h4>개루프에서 남는 부하</h4>
-    <p>$R_1+R_2\gg R_D$이므로 $R_{out,\mathrm{open}}\approx R_D$예요.</p>
+    <h4>개루프와 폐루프 핵심</h4>
+    <p>$R_{\mathrm{out,open}}=R_D\parallel(R_1+R_2)$이고 $R_{\mathrm{in,open}}=1/g_{m1}$이에요.</p>
+    <p>분압비 $K=R_2/(R_1+R_2)$를 $1+KA_{\mathrm{open}}$에 넣어 폐루프 이득과 임피던스를 구해요.</p>
   </div>
 </div>

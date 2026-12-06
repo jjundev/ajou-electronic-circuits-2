@@ -1,54 +1,111 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg id="fig-circuit-s3-closed" viewBox="0 0 340 254" role="img" aria-label="M1은 소스로 Iin을 받는 공통 게이트이고 드레인 X가 RD1과 M2 게이트에 연결돼요. M2 드레인은 RD2가 달린 출력이에요. 출력에서 RF가 M1 소스로 연결되고, 귀환 전류 IF는 입력 노드에서 RF로 빠지는 방향이 양이에요."><g data-symbol="rail"><path class="fig-ink" d="M70 20H260"/></g><text class="fig-text fig-math" text-anchor="start" x="272" y="25">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M100 20L100 32 M100 68L100 124 M100 96L206 96 M100 148L100 186L50 186L50 198 M50 226L50 236 M120 136L151.5 136 M226 20L226 24 M226 60L226 84 M226 72L304 72 M226 108L226 120 M276 72L276 186L212 186 M176 186L100 186"/><g data-symbol="part"><path class="fig-ink" d="M100 32l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M40 236h20M44 241h12M47 246h6"/></g><g data-symbol="part"><path class="fig-ink" d="M226 24l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M216 120h20M220 125h12M223 130h6"/></g><g data-symbol="part"><path class="fig-ink" d="M176 186l3 -7 6 14 6 -14 6 14 6 -14 6 14 3 -7"/></g><path class="fig-ink" d="M100 124H114M100 148H114"/><g data-symbol="mos"><path class="fig-ink" d="M114 120V152M120 123V149M108 143L103 148L108 153"/></g><path class="fig-ink" d="M226 84H212M226 108H212"/><g data-symbol="mos"><path class="fig-ink" d="M212 80V112M206 83V109M218 103L223 108L218 113"/></g><g data-symbol="source"><circle class="fig-ink" cx="50" cy="212" r="14"/><path class="fig-ink" d="M50 220V204m-5 6l5 -6 5 6"/></g><circle class="fig-dot" data-node-color="red" cx="100" cy="96" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="100" cy="186" r="3.5"/><circle class="fig-dot" data-node="out" data-node-color="blue" cx="226" cy="72" r="3.5"/><circle class="fig-dot" data-node="out" data-node-color="blue" cx="276" cy="72" r="3.5"/><circle class="fig-dot" data-node="out" data-node-color="blue" cx="304" cy="72" r="3.5"/><circle class="fig-dot" data-node="bias" data-node-color="red" cx="151.5" cy="136" r="3.5"/><text class="fig-text fig-math" text-anchor="end" x="84" y="55">R<tspan baseline-shift="sub" font-size="78%">D1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="242" y="47">R<tspan baseline-shift="sub" font-size="78%">D2</tspan></text><text class="fig-text fig-math" text-anchor="end" x="84" y="91" data-node-color="red">X</text><text class="fig-text fig-math" text-anchor="end" x="84" y="141">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="244" y="101">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="start" x="164" y="141" data-node="bias" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="302" y="54" data-node="out" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" text-anchor="end" x="28" y="217">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="194" y="170">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><g data-symbol="arrow"><path class="fig-accent" d="M136 180L145 186L136 192"/></g><text class="fig-text fig-math" text-anchor="middle" x="140" y="168">I<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-loc" x="73" y="181" font-size="17">㉠</text><text class="fig-loc" x="125" y="84" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">공통 게이트 입력과 공통 소스 출력 사이를 귀환 저항이 연결해요.</figcaption>
+<figure class="figure circuit" data-answer-step="개루프 회로" data-answer-subpart="main">
+<svg id="fig-p1-open-loop" viewBox="0 0 470 225" role="img" aria-label="전류 거울 부하 차동쌍 M1~M4의 M1 게이트에 입력 v_in을 넣고, M2 게이트에서 귀환을 끊어 교류 접지에 연결한 개루프 회로. M4와 M2 드레인이 만나는 노드 X가 NMOS 소스 폴로어 M5의 게이트를 구동하고, M5 소스가 오른쪽 끝 출력 v_out이에요. 이상적 테일 전류원 I_SS와 출력 전류원은 개방돼 있어요.">
+<path class="fig-ink" d="M68 18H390 M100 18V44 M100 68V118 M220 18V44 M220 68V118 M120 56H200 M144 56V92H100 M36 130H80 M240 130H272V148 M100 142V170H220V142 M160 170V192 M220 96H336 M356 18V84 M356 108V138H434 M356 138V176"/>
+<path class="fig-ink" d="M100 44H114 M100 68H114 M114 40V72 M120 43V69 M105 39L111 44L105 49"/>
+<path class="fig-ink" d="M220 44H206 M220 68H206 M206 40V72 M200 43V69 M215 39L209 44L215 49"/>
+<path class="fig-ink" d="M100 118H86 M100 142H86 M86 114V146 M80 117V143 M91 137L97 142L91 147"/>
+<path class="fig-ink" d="M220 118H234 M220 142H234 M234 114V146 M240 117V143 M229 137L223 142L229 147"/>
+<path class="fig-ink" d="M356 84H342 M356 108H342 M342 80V112 M336 83V109 M347 103L353 108L347 113"/>
+<path class="fig-ink" d="M262 148H282 M266 153H278 M270 158H274"/>
+<circle class="fig-ink" cx="160" cy="196" r="4"/>
+<circle class="fig-ink" cx="356" cy="180" r="4"/>
+<circle class="fig-dot" cx="144" cy="56" r="3.5"/>
+<circle class="fig-dot" cx="100" cy="92" r="3.5"/>
+<circle class="fig-dot" cx="160" cy="170" r="3.5"/>
+<circle class="fig-dot" data-node="vin" data-node-color="blue" cx="36" cy="130" r="3.5"/>
+<circle class="fig-dot" data-node="X" data-node-color="red" cx="220" cy="96" r="3.5"/>
+<circle class="fig-dot" data-node="out" data-node-color="blue" cx="356" cy="138" r="3.5"/>
+<circle class="fig-dot" data-node="out" data-node-color="blue" cx="434" cy="138" r="3.5"/>
+<text class="fig-text fig-math" x="400" y="23" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+<text class="fig-text fig-math" x="82" y="60" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+<text class="fig-text fig-math" x="236" y="60" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+<text class="fig-text fig-math" x="114" y="134" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+<text class="fig-text fig-math" x="206" y="134" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+<text class="fig-text fig-math" x="372" y="92" text-anchor="start">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+<text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="36" y="111" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-math" data-node="X" data-node-color="red" x="268" y="82" text-anchor="middle">X</text>
+<text class="fig-text fig-math" data-node="out" data-node-color="blue" x="434" y="118" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+<text class="fig-text fig-math" x="176" y="200" text-anchor="start">I<tspan baseline-shift="sub" font-size="78%">SS</tspan> 개방</text>
+<text class="fig-text fig-math" x="372" y="184" text-anchor="start">전류원 개방</text>
+<text class="fig-loc" x="268" y="120" font-size="17" text-anchor="middle">㉠</text>
+<text class="fig-loc" x="310" y="82" font-size="17" text-anchor="middle">㉡</text>
+<text class="fig-loc" x="398" y="124" font-size="17" text-anchor="middle">㉢</text>
+</svg>
+<figcaption class="circuit-state">$M_2$ 게이트에서 루프를 열어 교류 접지에 둔 개루프 회로 ($V_{DD}$는 교류 접지, 이상 전류원은 개방)</figcaption>
 </figure>
-<div data-subpart="a">
-<h4>(a) 귀환의 극성</h4>
-<div data-answer-step="입력 노드로 돌아오는 변화">
-<p><span class="loc">㉠</span> 입력 전류가 늘면 $M_1$의 소스 전압이 올라 드레인 전류가 줄어요. <span class="loc">㉡</span> 드레인 $X$의 전압이 오르면 $M_2$가 더 많은 전류를 끌어 출력 전압은 내려가요.</p>
-</div>
-<div data-answer-final="">
-<p>출력에서 $R_F$를 거쳐 입력으로 들어오는 전류가 줄어 처음 변화를 상쇄하므로 부귀환이에요.</p>
-</div>
-</div>
-<div data-subpart="b">
-<h4>(b) 개루프 트랜스임피던스</h4>
-<div data-answer-step="중간 노드에서 나눈 두 단">
-<p>$R_F\gg 1/g_{m1},\,R_{D2}$이므로 개루프 계산에서는 두 포트에 붙는 $R_F$의 부하를 생략해요. $\lambda=0$에서 공통 게이트 단에 들어간 전류는 $R_{D1}$의 전압을 올리고, 둘째 단은 반전해요.</p>
-$$R_0=\frac{v_X}{i_{in}}\frac{v_{out}}{v_X}$$
-$$\frac{v_X}{i_{in}}\approx R_{D1}$$
-$$\frac{v_{out}}{v_X}\approx -g_{m2}R_{D2}$$
-</div>
-<div data-answer-final="">
-$$R_0\approx -g_{m2}R_{D1}R_{D2}$$
-</div>
-</div>
-<figure class="figure circuit">
-<svg id="p1-feedback-return-test" viewBox="0 0 378 115" role="img" aria-label="출력에 테스트 전압을 걸면 R F와 공통 게이트 소스 저항이 직렬이에요. i F는 접지 쪽에서 출력 쪽으로 가는 오른쪽 화살표예요.">
-    <path class="fig-ink" d="M46 42H86l5-7 8 14 8-14 8 14 8-14 8 14 5-7H221l5-7 8 14 8-14 8 14 8-14 8 14 5-7H332 M46 42v25 m-12 0h24 m-19 5h14 m-12 5h10 M111 72H267m-7-5 7 5-7 5"/>
-    <circle class="fig-dot" data-node="s" data-node-color="blue" cx="175" cy="42" r="3.5"/>
-    <circle class="fig-dot" data-node="out" data-node-color="red" cx="332" cy="42" r="3.5"/>
-    <text class="fig-text fig-math" x="110" y="16" text-anchor="middle">1/g<tspan baseline-shift="sub" font-size="78%">m1</tspan></text>
-    <text class="fig-text fig-math" x="175" y="16" text-anchor="middle" data-node="s" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">s</tspan></text>
-    <text class="fig-text fig-math" x="245" y="16" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-    <text class="fig-text fig-math" x="332" y="16" text-anchor="middle" data-node="out" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-    <text class="fig-text fig-math" x="188" y="96" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-loc" x="216" y="65" font-size="17">㉢</text></svg>
-<figcaption class="circuit-state">독립 입력 전류원을 개방하고 출력에 시험전압을 걸었어요. 귀환 전류의 양의 방향은 입력에서 출력 쪽이에요.</figcaption>
-</figure>
-<div data-subpart="c">
-<h4>(c) 폐루프 트랜스임피던스</h4>
-<div data-answer-step="반송 전류의 시험 방향">
-<p><span class="loc">㉢</span> 독립 입력 전류원을 열고 출력을 구동하면 $R_F$와 $M_1$의 소스 저항이 직렬이에요. $i_F$는 입력에서 빠져나오는 방향이 양이므로 양의 시험전압에 대해 음수예요.</p>
-$$K=\frac{i_F}{v_{out}}=-\frac{1}{R_F+1/g_{m1}}\approx-\frac1{R_F}$$
-</div>
-<div data-answer-final="">
-$$\frac{v_{out}}{i_{in}}=\frac{R_0}{1+KR_0}\approx\frac{-g_{m2}R_{D1}R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$$
-</div>
+<div data-subpart="main">
+  <h4>귀환 구조와 개루프 출력 임피던스</h4>
+  <div data-answer-step="귀환 극성과 개루프 부하">
+    <p><span class="loc">㉠</span> 출력 $v_{out}$이 $M_2$ 게이트로 바로 연결된 단위 이득 전압–전압(V-V) 귀환이에요. $v_{in}$이 오르면 $M_1$과 거울 $M_3\text{–}M_4$의 전류가 늘어 $v_X$가 오르고, 소스 폴로어 $M_5$의 $v_{out}$도 올라 $v_{in}-v_{out}$을 줄이므로 부귀환이에요. $M_2$ 게이트에는 전류가 흐르지 않아 개루프 양쪽 포트에 로딩이 남지 않으며 귀환율은 $K=1$이에요.</p>
+    $$K=\frac{v_F}{v_{out}}=1$$
+  </div>
+  <div data-answer-step="개루프 출력 임피던스">
+    <figure class="figure">
+      <svg id="fig-p1-sf-rout" viewBox="0 0 430 188" role="img" aria-label="입력을 0으로 두어 M5 게이트 v_X가 교류 접지가 된 상태에서 출력에 시험전압 v_t를 건 소신호 등가회로. 제어 전류원 g_m5 v_gs5가 왼쪽, 출력 저항 r_O5가 오른쪽에 병렬로 놓이고, 맨 오른쪽 끝 점에 v_t(+)와 그 왼쪽에 왼쪽 방향 시험전류 i_t가 있어요.">
+        <path class="fig-ink" d="M50 152H384 M192 46H384 M192 46V78 M192 114V152 M296 46V78 M296 114V152 M384 46V82 M384 112V152 M50 152V162"/>
+        <path class="fig-ink" d="M40 162H60 M44 167H56 M48 172H52"/>
+        <path class="fig-ink" d="M296 78l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/>
+        <polygon class="fig-ink" points="192,78 207,96 192,114 177,96"/>
+        <path class="fig-ink" d="M192 106V86 M187 92L192 86L197 92"/>
+        <circle class="fig-ink" cx="384" cy="97" r="15"/>
+        <path class="fig-ink" d="M99.5 46H192"/>
+        <circle class="fig-ink" cx="96" cy="46" r="3.5"/>
+        <circle class="fig-dot" cx="192" cy="46" r="3.5"/>
+        <circle class="fig-dot" cx="296" cy="46" r="3.5"/>
+        <circle class="fig-dot" data-node="vt" data-node-color="blue" cx="384" cy="46" r="3.5"/>
+        <path class="fig-accent" d="M350 40L340 46L350 52"/>
+        <text class="fig-text fig-math" x="50" y="130" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">X</tspan> = 0</text>
+        <text class="fig-text fig-math" x="96" y="71" text-anchor="middle">−</text>
+        <text class="fig-text fig-math" x="96" y="104" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">gs5</tspan></text>
+        <text class="fig-text fig-math" x="96" y="136" text-anchor="middle">+</text>
+        <text class="fig-text fig-math" x="215" y="100" text-anchor="start">g<tspan baseline-shift="sub" font-size="78%">m5</tspan>v<tspan baseline-shift="sub" font-size="78%">gs5</tspan></text>
+        <text class="fig-text fig-math" x="312" y="100" text-anchor="start">r<tspan baseline-shift="sub" font-size="78%">O5</tspan></text>
+        <text class="fig-text fig-math" x="345" y="78" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+        <text class="fig-text fig-math" data-node="vt" data-node-color="blue" x="384" y="26" text-anchor="middle">v<tspan baseline-shift="sub" font-size="78%">t</tspan>(+)</text>
+        <text class="fig-text fig-math" x="406" y="90" text-anchor="middle">+</text>
+        <text class="fig-text fig-math" x="406" y="116" text-anchor="middle">−</text>
+      </svg>
+      <figcaption class="circuit-state">$v_{in}=0$에서 $M_5$ 게이트($v_X=0$)와 드레인($V_{DD}$)이 교류 접지이고 출력 전류원은 개방된 $R_{\mathrm{out,open}}$ 시험 회로</figcaption>
+    </figure>
+    <p><span class="loc">㉢</span> 입력을 0으로 두면 $v_X=0$이고, $M_5$ 드레인($V_{DD}$)은 교류 접지이며 출력 바이어스 전류원은 개방돼요. 몸체 효과를 무시하면 $v_{gs5}=-v_t$이므로 출력 끝점 $v_t$의 KCL에서 개루프 출력 임피던스가 나와요.</p>
+    $$i_t=\frac{v_t}{r_{O5}}-g_{m5}v_{gs5}=\left(g_{m5}+\frac{1}{r_{O5}}\right)v_t$$
+    $$R_{\mathrm{out,open}}=\frac{v_t}{i_t}=\frac{1}{g_{m5}}\parallel r_{O5}=\frac{r_{O5}}{1+g_{m5}r_{O5}}$$
+  </div>
+  <h4>두 단의 연쇄 개루프 이득</h4>
+  <div data-answer-step="차동쌍과 소스 폴로어의 개루프 이득">
+    <p>중간 노드 $X$를 기준으로 두 단의 전압 이득을 곱해요.</p>
+    $$A_{\mathrm{open}}=\frac{v_X}{v_{in}}\frac{v_{out}}{v_X}\ [\mathrm{V/V}]$$
+    <p><span class="loc">㉡</span> 대칭 차동쌍($g_{m1}=g_{m2}=g_{mN}$, $r_{O1}=r_{O2}=r_{ON}$)과 1:1 전류 거울($r_{O3}=r_{O4}=r_{OP}$), 이상적 $I_{SS}$, 거울 근사 $g_{mP}r_{OP}\gg1$에서 $M_5$ 게이트가 전류를 끌지 않으므로 첫째 단 이득은 다음과 같아요.</p>
+    $$\frac{v_X}{v_{in}}\approx g_{mN}(r_{ON}\parallel r_{OP})$$
+    <p><span class="loc">㉢</span> 둘째 단 $M_5$의 소신호 KCL은 $g_{m5}(v_X-v_{out})=v_{out}/r_{O5}$이므로 앞서 구한 $R_{\mathrm{out,open}}$을 써서 소스 폴로어 이득을 얻어요.</p>
+    $$\frac{v_{out}}{v_X}=g_{m5}R_{\mathrm{out,open}}=\frac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}$$
+    $$A_{\mathrm{open}}\approx g_{mN}(r_{ON}\parallel r_{OP})\,\frac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}\ [\mathrm{V/V}]$$
+  </div>
+  <h4>단순한 소스 폴로어와 비교</h4>
+  <div data-answer-step="단순한 소스 폴로어의 이득과 출력 임피던스">
+    <p>이상 전류원 부하를 단 단순한 소스 폴로어($M_5$ 단독, $\lambda\gt0$, 몸체 효과 무시)의 이득과 출력 임피던스는 개루프 둘째 단과 같아요.</p>
+    $$A_{v,\mathrm{SF}}=\frac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}$$
+    $$R_{\mathrm{out,SF}}=\frac{1}{g_{m5}}\parallel r_{O5}=\frac{r_{O5}}{1+g_{m5}r_{O5}}$$
+  </div>
+  <div data-answer-final="">
+    <p>$K=1$인 V-V 부귀환이므로 폐루프 이득과 출력 임피던스는 다음과 같아요.</p>
+    $$A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\approx\frac{g_{mN}(r_{ON}\parallel r_{OP})\,\dfrac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}}{1+g_{mN}(r_{ON}\parallel r_{OP})\,\dfrac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}}$$
+    $$R_{\mathrm{out,closed}}=\frac{R_{\mathrm{out,open}}}{1+KA_{\mathrm{open}}}\approx\frac{\frac{1}{g_{m5}}\parallel r_{O5}}{1+g_{mN}(r_{ON}\parallel r_{OP})\,\dfrac{g_{m5}r_{O5}}{1+g_{m5}r_{O5}}}$$
+    <p>수업 기본 근사 $g_mr_O\gg1$($g_{m5}r_{O5}\gg1$, $g_{mN}(r_{ON}\parallel r_{OP})\gg1$)을 적용하면 $A_{\mathrm{open}}\approx g_{mN}(r_{ON}\parallel r_{OP})$와 $R_{\mathrm{out,open}}\approx1/g_{m5}$가 되어 식이 간단해져요.</p>
+    $$A_{\mathrm{closed}}\approx\frac{g_{mN}(r_{ON}\parallel r_{OP})}{1+g_{mN}(r_{ON}\parallel r_{OP})}\approx 1$$
+    $$R_{\mathrm{out,closed}}\approx\frac{1/g_{m5}}{1+g_{mN}(r_{ON}\parallel r_{OP})}\approx\frac{1}{g_{m5}\,g_{mN}(r_{ON}\parallel r_{OP})}$$
+    <p><strong>비교(단순 소스 폴로어 대비)</strong>: (1) 무부하 이득은 둘 다 $g_mr_O\gg1$에서 $1$에 가깝지만, 몸체 효과나 유한 부하가 붙으면 단순 소스 폴로어($A_{v,\mathrm{SF}}$)는 이득이 떨어지는 반면 귀환 증폭기는 오차가 $1+A_{\mathrm{open}}$배 억제되어 $1$에 가깝게 유지돼요. (2) 출력 임피던스는 단순 소스 폴로어가 $R_{\mathrm{out,SF}}=\frac{1}{g_{m5}}\parallel r_{O5}\approx\frac{1}{g_{m5}}$인 데 비해, 귀환 증폭기는 루프 이득 $1+A_{\mathrm{open}}\approx g_{mN}(r_{ON}\parallel r_{OP})$배만큼 줄어들어 훨씬 낮아요.</p>
+  </div>
 </div>
 </div>
 <div class="sum" hidden>
-<p class="sum-lead">공통 게이트 단은 비반전, 공통 소스 단은 반전이어서 순방향 트랜스임피던스는 음수예요.</p>
-<p>입력에서 빠져나가는 전류를 기준으로 잡으면 귀환율도 음수여서 $KR_0>0$이에요.</p>
+  <p class="sum-lead">차동쌍과 소스 폴로어를 $K=1$ 부귀환으로 묶으면 개루프 이득의 근사 $1$배에 출력 임피던스가 $1+A_{\mathrm{open}}$배 줄어요.</p>
+  <div class="summary-group">
+    <h4>핵심 식과 비교</h4>
+    <p>몸체 효과를 무시하고 $g_mr_O\gg1$을 쓰면 $A_{\mathrm{open}}\approx g_{mN}(r_{ON}\parallel r_{OP})$와 $R_{\mathrm{out,open}}\approx 1/g_{m5}$를 얻어요.</p>
+    $$A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+A_{\mathrm{open}}}\approx 1$$
+    $$R_{\mathrm{out,closed}}\approx\frac{1/g_{m5}}{1+g_{mN}(r_{ON}\parallel r_{OP})}\approx\frac{1}{g_{m5}\,g_{mN}(r_{ON}\parallel r_{OP})}$$
+    <p>단순 소스 폴로어의 $R_{\mathrm{out,SF}}\approx 1/g_{m5}$보다 출력 임피던스가 $g_{mN}(r_{ON}\parallel r_{OP})$배 작아요.</p>
+  </div>
 </div>

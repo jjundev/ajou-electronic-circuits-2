@@ -1,8 +1,34 @@
-Effective differential transconductance gmN and Z=roN||roP||(R1+R2) give A0=gmN Z, k=R2/(R1+R2), D=1+kA0. Av=A0/D, Rin0=Rin=∞, Rout0=Z, Rout=Z/D in the matched mirror-loaded stage model.
-K = R2/(R1 + R2)
-Aopen = gm/(1/(R1 + R2) + 1/roP + 1/roN)
-Rin_open = oo
-Rout_open = 1/(1/(R1 + R2) + 1/roP + 1/roN)
-Aclosed = gm/((R2*gm/((R1 + R2)*(1/(R1 + R2) + 1/roP + 1/roN)) + 1)*(1/(R1 + R2) + 1/roP + 1/roN))
-Rin_closed = oo
-Rout_closed = 1/((R2*gm/((R1 + R2)*(1/(R1 + R2) + 1/roP + 1/roN)) + 1)*(1/(R1 + R2) + 1/roP + 1/roN))
+=== P6 (2021-1 Final Q3): CG + NMOS Source Follower with Resistive Feedback (Positive Feedback) ===
+Circuit: Input Iin into M1 source (NMOS CG, Vg=Vb=ac gnd, load RD), M2 (NMOS SF, drain=VDD, source=Vout), load RM, feedback RF (lambda=0).
+Feedback type: Current-Voltage (Shunt-Shunt) POSITIVE Feedback (M2 SF is non-inverting).
+
+[0] Open-loop helper parameters (6-step replica termination):
+  Rin_open  = RF||(1/gm1) = RF/(RF*gm1 + 1)
+  Rout_open = (1/gm2)||RM||RF = RF*RM/(RF*RM*gm2 + RF + RM)
+  A_open    = +RD*RF**2*RM*gm1*gm2/((RF*gm1 + 1)*(RF*RM*gm2 + RF + RM)) (> 0, non-inverting due to NMOS SF M2)
+
+[1] Subpart (1) Feedback factor & Closed-loop gain (6-step):
+  K (If/Vout with Ie=Iin-If) = -1/RF  (or K_pos = +1/RF with Ie=Iin+If; loop is POSITIVE feedback)
+  Loop gain K*A_open = -RD*RF*RM*gm1*gm2/((RF*gm1 + 1)*(RF*RM*gm2 + RF + RM)) < 0 => denominator = 1 + K*A_open = 1 - T_mag
+  T_mag = |K*A_open| = RD*RF*RM*gm1*gm2/((RF*gm1 + 1)*(RF*RM*gm2 + RF + RM))
+  A_closed (6-step) = A_open / (1 - T_mag) = (RD*RF**2*RM*gm1*gm2)/(-RD*RF*RM*gm1*gm2 + RF**2*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF*RM*gm2 + RF + RM)
+
+[2] Subpart (2) Closed-loop input & output impedances (6-step):
+  Rin_closed  = Rin_open  / (1 - T_mag) = (RF*(RF*RM*gm2 + RF + RM))/(-RD*RF*RM*gm1*gm2 + RF**2*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF*RM*gm2 + RF + RM)
+  Rout_closed = Rout_open / (1 - T_mag) = (RF*RM*(RF*gm1 + 1))/(-RD*RF*RM*gm1*gm2 + RF**2*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF*RM*gm2 + RF + RM)
+  Stability note: Positive feedback increases Rin and Rout by 1/(1 - T_mag) when T_mag < 1; if T_mag >= 1, circuit becomes unstable/latched (negative denom).
+
+[3] Exact KCL/KVL comparison (feedforward y12 = 1/RF included):
+  A_closed_exact    = (RM*(RD*RF*gm1*gm2 + 1))/(-RD*RM*gm1*gm2 + RF*RM*gm1*gm2 + RF*gm1 + RM*gm1 + RM*gm2 + 1)
+  Rin_closed_exact  = (RF*RM*gm2 + RF + RM)/(-RD*RM*gm1*gm2 + RF*RM*gm1*gm2 + RF*gm1 + RM*gm1 + RM*gm2 + 1)
+  Rout_closed_exact = (RM*(RF*gm1 + 1))/(-RD*RM*gm1*gm2 + RF*RM*gm1*gm2 + RF*gm1 + RM*gm1 + RM*gm2 + 1)
+  Identity verified: Exact KCL replaces (gm1*gm2*RD) in 6-step with (gm1*gm2*RD + 1/RF).
+  When gm1*gm2*RD*RF >> 1 (feedforward negligible), Exact KCL reduces to 6-step.
+
+[4] Numerical sanity check in stable region (gm1=10mS, gm2=10mS, RD=1k, RF=5k, RM=2k => gm1*gm2*RD*RF=500 >> 1):
+  A_open    = 916.254352 Ohm
+  Rin_open  = 98.039216 Ohm, Rout_open = 93.457944 Ohm
+  T_mag     = 0.183251 (< 1, stable)
+  A_closed:   6step=1121.830828 Ohm, exact=1124.579125 Ohm, rel_diff=2.443845e-03
+  Rin_closed: 6step=120.035899 Ohm, exact=120.089787 Ohm, rel_diff=4.487323e-04
+  Rout_closed:6step=114.426744 Ohm, exact=114.478114 Ohm, rel_diff=4.487323e-04

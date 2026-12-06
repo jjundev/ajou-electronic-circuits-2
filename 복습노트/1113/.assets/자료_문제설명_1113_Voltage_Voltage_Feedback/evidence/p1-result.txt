@@ -1,3 +1,47 @@
-(a) 출력전압을 RF로 검출하고, 베이스와 Iin이 만나는 노드에 (vo−vb)/RF 전류를 병렬 귀환한다.
-(b) RF 오른쪽 단자가 출력전압을 검출하며 왼쪽 단자는 M1 게이트와 Iin이 만나는 노드로 전류를 보낸다. 꼬리 노드와 RF 선의 교차에는 연결점이 없다.
-dI_return / dVout (input node fixed) = 1/RF
+=== P12.28 Independent SymPy Verification ===
+
+[1] General exact return ratio vout / vt (with Gss, Gload, gmb):
+vout/vt = gm2*gm5*ro2*ro4*ro5*(Gss*gm3*ro1*ro3 + Gss*ro1 + Gss*ro3 + gm1*gm3*ro1*ro3 + gm1*gm4*ro1*ro3 + gm1*ro1 + gm3*gmb1*ro1*ro3 + gm3*ro3 + gm4*gmb1*ro1*ro3 + gm4*ro3 + gmb1*ro1 + 1)/(Gload*Gss*gm3*ro1*ro2*ro3*ro5 + Gload*Gss*gm3*ro1*ro3*ro4*ro5 + Gload*Gss*ro1*ro2*ro5 + Gload*Gss*ro1*ro4*ro5 + Gload*Gss*ro2*ro3*ro5 + Gload*Gss*ro3*ro4*ro5 + Gload*gm1*gm3*ro1*ro2*ro3*ro5 + Gload*gm1*gm3*ro1*ro3*ro4*ro5 + Gload*gm1*gm4*ro1*ro3*ro4*ro5 + Gload*gm1*ro1*ro2*ro5 + Gload*gm1*ro1*ro4*ro5 + Gload*gm2*gm3*ro1*ro2*ro3*ro5 + Gload*gm2*ro1*ro2*ro5 + Gload*gm2*ro2*ro3*ro5 + Gload*gm3*gmb1*ro1*ro2*ro3*ro5 + Gload*gm3*gmb1*ro1*ro3*ro4*ro5 + Gload*gm3*gmb2*ro1*ro2*ro3*ro5 + Gload*gm3*ro1*ro3*ro5 + Gload*gm3*ro2*ro3*ro5 + Gload*gm3*ro3*ro4*ro5 + Gload*gm4*gmb1*ro1*ro3*ro4*ro5 + Gload*gm4*ro3*ro4*ro5 + Gload*gmb1*ro1*ro2*ro5 + Gload*gmb1*ro1*ro4*ro5 + Gload*gmb2*ro1*ro2*ro5 + Gload*gmb2*ro2*ro3*ro5 + Gload*ro1*ro5 + Gload*ro2*ro5 + Gload*ro3*ro5 + Gload*ro4*ro5 + Gss*gm3*ro1*ro2*ro3 + Gss*gm3*ro1*ro3*ro4 + Gss*ro1*ro2 + Gss*ro1*ro4 + Gss*ro2*ro3 + Gss*ro3*ro4 + gm1*gm3*ro1*ro2*ro3 + gm1*gm3*ro1*ro3*ro4 + gm1*gm4*ro1*ro3*ro4 + gm1*ro1*ro2 + gm1*ro1*ro4 + gm2*gm3*ro1*ro2*ro3 + gm2*ro1*ro2 + gm2*ro2*ro3 + gm3*gmb1*ro1*ro2*ro3 + gm3*gmb1*ro1*ro3*ro4 + gm3*gmb2*ro1*ro2*ro3 + gm3*ro1*ro3 + gm3*ro2*ro3 + gm3*ro3*ro4 + gm4*gmb1*ro1*ro3*ro4 + gm4*ro3*ro4 + gmb1*ro1*ro2 + gmb1*ro1*ro4 + gmb2*ro1*ro2 + gmb2*ro2*ro3 + ro1 + ro2 + ro3 + ro4)
+
+[2] Exact expressions with ideal tail & load sources (Gss=0, Gload=0, gmb=0):
+vx/vt       = gm2*ro2*ro4*(-gm1*gm3*ro1*ro3 - gm1*gm4*ro1*ro3 - gm1*ro1 - gm3*ro3 - gm4*ro3 - 1)/(gm1*gm3*ro1*ro2*ro3 + gm1*gm3*ro1*ro3*ro4 + gm1*gm4*ro1*ro3*ro4 + gm1*ro1*ro2 + gm1*ro1*ro4 + gm2*gm3*ro1*ro2*ro3 + gm2*ro1*ro2 + gm2*ro2*ro3 + gm3*ro1*ro3 + gm3*ro2*ro3 + gm3*ro3*ro4 + gm4*ro3*ro4 + ro1 + ro2 + ro3 + ro4)
+vout/vx     = -gm5*ro5
+vout/vt     = gm2*gm5*ro2*ro4*ro5*(gm1*gm3*ro1*ro3 + gm1*gm4*ro1*ro3 + gm1*ro1 + gm3*ro3 + gm4*ro3 + 1)/(gm1*gm3*ro1*ro2*ro3 + gm1*gm3*ro1*ro3*ro4 + gm1*gm4*ro1*ro3*ro4 + gm1*ro1*ro2 + gm1*ro1*ro4 + gm2*gm3*ro1*ro2*ro3 + gm2*ro1*ro2 + gm2*ro2*ro3 + gm3*ro1*ro3 + gm3*ro2*ro3 + gm3*ro3*ro4 + gm4*ro3*ro4 + ro1 + ro2 + ro3 + ro4)
+
+[3] Exact expressions with matched pairs (gm1=gm2=gmn, ro1=ro2=ron, gm3=gm4=gmp, ro3=ro4=rop):
+vx/vt (sym)   = gmn*ron*rop*(-2*gmp*rop - 1)/(2*(gmp*ron*rop + gmp*rop**2 + ron + rop))
+vout/vt (sym) = gm5*gmn*ro5*ron*rop*(2*gmp*rop + 1)/(2*(gmp*ron*rop + gmp*rop**2 + ron + rop))
+Check factored form == exact sym? diff = 0
+
+[4] Positivity / sign check for exact unmatched expression:
+vx/vt numerator   = -gm2*ro2*ro4*(gm1*ro1 + 1)*(gm3*ro3 + gm4*ro3 + 1)
+vx/vt denominator = gm1*gm3*ro1*ro2*ro3 + gm1*gm3*ro1*ro3*ro4 + gm1*gm4*ro1*ro3*ro4 + gm1*ro1*ro2 + gm1*ro1*ro4 + gm2*gm3*ro1*ro2*ro3 + gm2*ro1*ro2 + gm2*ro2*ro3 + gm3*ro1*ro3 + gm3*ro2*ro3 + gm3*ro3*ro4 + gm4*ro3*ro4 + ro1 + ro2 + ro3 + ro4
+vout/vt numerator   = gm2*gm5*ro2*ro4*ro5*(gm1*ro1 + 1)*(gm3*ro3 + gm4*ro3 + 1)
+vout/vt denominator = gm1*gm3*ro1*ro2*ro3 + gm1*gm3*ro1*ro3*ro4 + gm1*gm4*ro1*ro3*ro4 + gm1*ro1*ro2 + gm1*ro1*ro4 + gm2*gm3*ro1*ro2*ro3 + gm2*ro1*ro2 + gm2*ro2*ro3 + gm3*ro1*ro3 + gm3*ro2*ro3 + gm3*ro3*ro4 + gm4*ro3*ro4 + ro1 + ro2 + ro3 + ro4
+Is vx/vt < 0 identically for all positive gm, ro?   True
+Is vout/vx < 0 identically for all positive gm, ro? True
+Is vout/vt > 0 identically for all positive gm, ro? True
+
+[5] High intrinsic gain approximation (gm*ro >> 1):
+vx/vt   ~= -gmn*ron*rop/(ron + rop) = -gmn * (ron || rop)
+vout/vx ~= -gm5*ro5
+vout/vt ~= gm5*gmn*ro5*ron*rop/(ron + rop) = +gmn * gm5 * ro5 * (ron || rop)
+Difference (sym asymptotic - gmn*(ron||rop)*gm5*ro5) = 0
+Unmatched vx/vt (gm*ro >> 1)              = -gm1*gm2*ro2*ro4*(gm3 + gm4)/(gm1*gm3*ro2 + gm1*gm3*ro4 + gm1*gm4*ro4 + gm2*gm3*ro2)
+Unmatched vout/vt (gm*ro >> 1)            = gm1*gm2*gm5*ro2*ro4*ro5*(gm3 + gm4)/(gm1*gm3*ro2 + gm1*gm3*ro4 + gm1*gm4*ro4 + gm2*gm3*ro2)
+Matched-gm vout/vt (distinct ro1..ro4)    = gm12*gm5*ro2*ro4*ro5/(ro2 + ro4) == gm12*gm5*ro5*(ro2 || ro4)
+
+[6] Numerical sanity check (typical CMOS values: gm~1mS, ro~50-100kOhm):
+Exact vout/vt      = 3307.692308
+Approx vout/vt     = 3333.333333
+Relative diff      = 7.751938e-03 (because gm*ro ~ 64..100 >> 1)
+With Rss=200kOhm   = 3307.756396 (still strongly positive)
+
+[7] Feedback polarity & loop-gain conventions:
+Return ratio (open-loop transfer vout/vt) = +gm1,2 * (ro2 || ro4) * gm5 * ro5 > 0
+Inverting stages around the loop: 2 inversions ((1) M2 gate -> drain node X; (2) M5 PMOS CS gate -> drain Vout)
+Total phase shift around loop = 180 + 180 = 360 deg (0 deg, in-phase) => Positive feedback
+Under negative-feedback convention LG = -vout/vt: LG = -gm1,2 * (ro2 || ro4) * gm5 * ro5 < 0 (=> positive feedback)
+
+[8] Contrast with NMOS source follower (Fig 12.92):
+NMOS SF return ratio vout/vt ~= -gm5*gmn*ro5*ron*rop/((ron + rop)*(gm5*ro5 + 1)) < 0 (negative feedback)

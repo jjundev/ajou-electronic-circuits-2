@@ -1,29 +1,91 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit"><svg id="p2-fig-circuit-s2-cg-duplicates" viewBox="0 0 330 218" role="img" aria-label="루프를 끊은 CG 단. 출력에 감지 복제 R1–R2가 달리고 그 가운데 단자는 열려 있어요. 게이트에는 반송 복제의 가운데 노드가 붙고 R1 위 끝과 R2 아래 끝이 접지돼요."><g data-symbol="rail"><path class="fig-ink" d="M54 14H86"/></g><text class="fig-text fig-math" text-anchor="start" x="98" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M70 14L70 22 M70 58L70 124 M70 74L300.5 74 M70 148L70 188L27.5 188 M90 136L150 136 M150 132L150 140 M150 96L150 90L188 90L188 102 M150 176L150 186 M250 74L250 82 M250 118L250 138 M250 174L250 186 M250 128L227.5 128"/><g data-symbol="part"><path class="fig-ink" d="M70 22l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M150 96l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M150 140l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M178 102h20M182 107h12M185 112h6"/></g><g data-symbol="part"><path class="fig-ink" d="M140 186h20M144 191h12M147 196h6"/></g><g data-symbol="part"><path class="fig-ink" d="M250 82l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M250 138l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g><g data-symbol="part"><path class="fig-ink" d="M240 186h20M244 191h12M247 196h6"/></g><path class="fig-ink" d="M70 124H84M70 148H84"/><g data-symbol="mos"><path class="fig-ink" d="M84 120V152M90 123V149M78 143L73 148L78 153"/></g><circle class="fig-dot" data-node-color="red" cx="70" cy="74" r="3.5"/><circle class="fig-dot" data-node-color="red" cx="250" cy="74" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="150" cy="136" r="3.5"/><circle class="fig-dot" data-node-color="blue" cx="250" cy="128" r="3.5"/><circle class="fig-ink" cx="304" cy="74" r="3.5"/><circle class="fig-ink" cx="24" cy="188" r="3.5"/><circle class="fig-ink" cx="224" cy="128" r="3.5"/><text class="fig-text fig-math" text-anchor="end" x="54" y="45">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text><text class="fig-text fig-math" text-anchor="end" x="56" y="141">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="end" x="136" y="118">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="166" y="163">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="start" x="266" y="105">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" text-anchor="start" x="266" y="161">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="300" y="56" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="24" y="170">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" text-anchor="middle" x="220" y="152">개방</text><text class="fig-loc" text-anchor="middle" x="290" y="133" font-size="17">㉠</text><text class="fig-loc" text-anchor="middle" x="171" y="136" font-size="17">㉡</text><text class="fig-loc" text-anchor="middle" x="116" y="158" font-size="17">㉢</text><text class="fig-loc" text-anchor="middle" x="86" y="184" font-size="17">㉣</text></svg><figcaption class="circuit-state">감지·반송 복제를 붙인 개루프 회로<span class="circuit-key"> · <span class="loc">㉠</span> 감지 복제 · <span class="loc">㉡</span> 반송 복제 · <span class="loc">㉢</span> 게이트 · <span class="loc">㉣</span> $M_1$ 소스(입력) (강의노트 s53 오른쪽)</span></figcaption></figure>
-<div data-subpart="main"><h4>복제 회로에서 첫 식 세우기</h4>
-<div data-answer-step="감지·반송 복제와 개루프 변수"><p>분압기 부하를 포함하고 $\lambda=0$으로 가정해요.</p>
-    <p><span class="loc">㉠</span> 감지 복제의 가운데 포트를 열면 출력에서 접지까지 $R_1+R_2$가 보여요.</p>
-    <p><span class="loc">㉡</span> 반송 복제의 위쪽 포트를 접지하면 <span class="loc">㉢</span> 게이트에 $R_1\parallel R_2$가 달려요. 게이트 전류가 0이므로 게이트는 AC 접지예요.</p>
-    <h4>개루프 이득과 귀환율</h4>
-    <div data-gain-route="gm-rout">
-      <div data-gain-stage="gm"><p><span class="loc">㉣</span> 소스가 입력이에요. 출력을 단락하고 드레인으로 들어가는 전류를 양으로 잡아요.</p>$$G_m=-g_{m1}$$</div>
-      <div data-gain-stage="rout"><p>입력을 0으로 두고 <span class="loc">㉠</span> 감지 복제와 $R_D$를 병렬로 합쳐요.</p>$$R_{out,\mathrm{open}}=R_D\parallel(R_1+R_2)$$</div>
-      <div data-gain-stage="gain">$$A_{\mathrm{open}}=-G_mR_{out,\mathrm{open}}\ [\mathrm{V/V}]$$</div>
+  <figure class="figure circuit" data-answer-step="개루프 회로" data-answer-subpart="main">
+    <svg id="fig-p2-cb-open-loop" viewBox="0 0 330 222" role="img" aria-label="공통 베이스 개루프 회로예요. 감지 복제의 직렬 분압기는 컬렉터 출력에, 반송 복제의 병렬 분압기는 베이스에 붙어요.">
+      <g data-symbol="rail"><path class="fig-ink" d="M54 14H86"/></g>
+      <text class="fig-text fig-math" text-anchor="start" x="98" y="19">V<tspan baseline-shift="sub" font-size="78%">CC</tspan></text>
+      <path class="fig-ink" d="M70 14V22 M70 58V124 M70 74H304 M70 148V188H24 M90 136H150 M150 132V140 M150 96V90H188V102 M150 176V186 M250 74V82 M250 118V138 M250 174V186 M250 128H227.5"/>
+      <g data-symbol="part"><path class="fig-ink" d="M70 22l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M150 96l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M150 140l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M178 102h20M182 107h12M185 112h6"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M140 186h20M144 191h12M147 196h6"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M250 82l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M250 138l-7 3 14 6 -14 6 14 6 -14 6 14 6 -7 3"/></g>
+      <g data-symbol="part"><path class="fig-ink" d="M240 186h20M244 191h12M247 196h6"/></g>
+      <g data-symbol="bjt"><path class="fig-ink" d="M70 124L84 132 M70 148L84 140 M84 120V152 M84 136H90 M75 143L71 147L76 148"/></g>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="70" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="250" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="red" cx="304" cy="74" r="3.5"/>
+      <circle class="fig-dot" data-node="VB" data-node-color="blue" cx="150" cy="136" r="3.5"/>
+      <circle class="fig-dot" data-node="Vsense" data-node-color="blue" cx="250" cy="128" r="3.5"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="24" cy="188" r="3.5"/>
+      <circle class="fig-ink" cx="224" cy="128" r="3.5"/>
+      <text class="fig-text fig-math" text-anchor="end" x="54" y="45">R<tspan baseline-shift="sub" font-size="78%">C</tspan></text>
+      <text class="fig-text fig-math" text-anchor="end" x="56" y="141">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="end" x="133" y="118">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="166" y="163">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="266" y="105">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" text-anchor="start" x="266" y="161">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" text-anchor="middle" x="300" y="52" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" text-anchor="middle" x="24" y="166" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text" text-anchor="middle" x="218" y="157">개방</text>
+      <text class="fig-loc" font-size="17" text-anchor="middle" x="126" y="166">㉠</text>
+      <text class="fig-loc" font-size="17" text-anchor="middle" x="292" y="133">㉡</text>
+      <text class="fig-loc" font-size="17" text-anchor="middle" x="88" y="178">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">베이스에 반송 복제가 붙은 CB 개루프 회로</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>이미터에서 보는 저항과 복제 부하</h4>
+    <div data-answer-step="두 복제의 부하와 개루프 입력저항">
+      <p><span class="loc">㉠</span> 반송 복제의 $V_{out}$ 쪽 포트를 단락하면 베이스에 $R_B$가 교류 접지로 붙어요. <span class="loc">㉡</span> 감지 복제의 가운데 포트를 개방하면 출력에 $R_1+R_2$가 붙어요. $V_A=\infty$이므로 $r_o$는 생략해요.</p>
+      $$R_B=R_1\parallel R_2$$
+      <p><span class="loc">㉢</span> 이미터에서 보면 $1\ll\beta\lt\infty$ 조건에서 베이스 저항 $R_B$가 $\beta$로 나뉘어 $1/g_m$에 직렬로 더해져요.</p>
+      $$R_{\mathrm{in,open}}=\frac{r_\pi+R_B}{\beta+1}\approx\frac{1}{g_m}+\frac{R_B}{\beta}$$
     </div>
-    $$R_{in,\mathrm{open}}=\frac{1}{g_{m1}}$$
-    <p>분압기만 떼어 위쪽에 $V_1$을 걸고 열린 가운데 단자의 $V_2$를 읽어요.</p>
-    $$K=\frac{V_2}{V_1}=\frac{R_2}{R_1+R_2}$$</div>
-<div data-answer-final=""><h4>폐루프 답</h4>
-    $$A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$
-    $$R_{in,\mathrm{closed}}=R_{in,\mathrm{open}}(1+KA_{\mathrm{open}})$$
-    $$R_{out,\mathrm{closed}}=\frac{R_{out,\mathrm{open}}}{1+KA_{\mathrm{open}}}$$</div>
-    <p><strong>검산</strong> $R_1+R_2\gg R_D$이면 $R_{out,\mathrm{open}}\approx R_D$이므로 P1과 같은 출력 부하가 돼요.</p>
+    <div data-answer-step="개루프 이득" data-gain-route="gm-rout">
+      <div data-gain-stage="gm">
+        <p><span class="loc">㉢</span> 이미터를 입력으로 두고 출력을 단락($v_{out}=0$)하며 컬렉터로 들어가는 전류를 양으로 잡아요. 베이스가 바로 교류 접지면 $R_B=0$이라 $-g_m$으로 줄어요.</p>
+        $$G_m=-\frac{1}{1/g_m+R_B/\beta}$$
+      </div>
+      <div data-gain-stage="rout">
+        <p>입력 $v_{in}=0$(교류 접지)으로 두면 $V_A=\infty$에서 $R_C$와 <span class="loc">㉡</span> 감지 복제 $R_1+R_2$가 병렬이에요.</p>
+        $$R_{\mathrm{out,open}}=R_C\parallel(R_1+R_2)$$
+      </div>
+      <div data-gain-stage="gain">
+        $$A_{\mathrm{open}}=-G_mR_{\mathrm{out,open}}=\frac{R_{\mathrm{out,open}}}{1/g_m+R_B/\beta}\ [\mathrm{V/V}]$$
+      </div>
     </div>
+    <div data-answer-step="귀환율과 루프 이득">
+      <p>분압기만 떼어 입력에 $V_1$을 걸고 개방한 출력 단자의 전압 $V_2$를 읽어요.</p>
+      $$K=\frac{R_2}{R_1+R_2}$$
+      $$KA_{\mathrm{open}}=\frac{R_2}{R_1+R_2}A_{\mathrm{open}}$$
+    </div>
+    <h4>폐루프 답</h4>
+    <div data-answer-final="">
+      <p>$1\ll\beta\lt\infty$와 직접 전달을 생략하는 복제 종단 모델의 결과예요.</p>
+      $$\begin{gathered}
+      A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\\
+      =\frac{\frac{R_C\parallel(R_1+R_2)}{1/g_m+(R_1\parallel R_2)/\beta}}{1+\frac{R_2}{R_1+R_2}\frac{R_C\parallel(R_1+R_2)}{1/g_m+(R_1\parallel R_2)/\beta}}
+      \end{gathered}$$
+      $$\begin{gathered}
+      R_{\mathrm{in,closed}}\approx R_{\mathrm{in,open}}(1+KA_{\mathrm{open}})\\
+      \approx\frac{1}{g_m}+\frac{R_1\parallel R_2}{\beta}\\
+      \quad+\frac{R_2}{R_1+R_2}\bigl[R_C\parallel(R_1+R_2)\bigr]
+      \end{gathered}$$
+      $$\begin{gathered}
+      R_{\mathrm{out,closed}}\approx\frac{R_{\mathrm{out,open}}}{1+KA_{\mathrm{open}}}\\
+      =\frac{R_C\parallel(R_1+R_2)}{1+\frac{R_2}{R_1+R_2}\frac{R_C\parallel(R_1+R_2)}{1/g_m+(R_1\parallel R_2)/\beta}}
+      \end{gathered}$$
+    </div>
+    <p><strong>검산</strong> $R_B=0$ 또는 $\beta\to\infty$ 극한에서 $1/g_m+R_B/\beta\to1/g_m$이 되어 P1의 MOS 공통 게이트 결과와 같은 꼴이 돼요.</p>
+  </div>
 </div>
-<div class="sum" hidden="">
-  <p class="sum-lead">감지 복제의 $R_1+R_2$가 출력 부하에 들어가요.</p>
+<div class="sum" hidden>
+  <p class="sum-lead">반송 복제 $R_B=R_1\parallel R_2$가 베이스에 붙어 이미터 쪽 저항이 $1/g_m+R_B/\beta$가 돼요.</p>
   <div class="summary-group">
-    <h4>개루프에서 남는 부하</h4>
-    <p>$R_{out,\mathrm{open}}=R_D\parallel(R_1+R_2)$예요.</p>
+    <h4>개루프 핵심 값</h4>
+    <p>$G_m=-1/(1/g_m+R_B/\beta)$와 $R_{\mathrm{out,open}}=R_C\parallel(R_1+R_2)$로 $A_{\mathrm{open}}$을 구해요.</p>
+    <p>$1\ll\beta\lt\infty$에서 $R_{\mathrm{in,open}}\approx1/g_m+R_B/\beta$를 써서 폐루프 이득과 임피던스를 얻어요.</p>
   </div>
 </div>

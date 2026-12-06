@@ -1,0 +1,14 @@
+=== P1: Sallen-Key Low-Pass Filter with Passband Gain K (2021-1 Final Q6) ===
+Vout/Vin (with constant term 1 in denom) = ((R3 + R4)/R4) / (C1*C2*R1*R2*s**2 + s*(-C1*R1*R3/R4 + C2*R1 + C2*R2) + 1)
+Vout/Vin (cleared R4 in denom)         = (R3 + R4) / (C1*C2*R1*R2*R4*s**2 + R4 + s*(-C1*R1*R3 + C2*R1*R4 + C2*R2*R4))
+Vout/Vin (monic denom)                 = ((R3 + R4)/(C1*C2*R1*R2*R4)) / (s**2 + s*(-R3/(C2*R2*R4) + 1/(C1*R2) + 1/(C1*R1)) + 1/(C1*C2*R1*R2))
+Vout/Vin (in terms of K = 1 + R3/R4)   = (K) / (C1*C2*R1*R2*s**2 + s*(-C1*K*R1 + C1*R1 + C2*R1 + C2*R2) + 1)
+DC gain H(0)                           = (R3 + R4)/R4
+wn^2                                   = 1/(C1*C2*R1*R2)
+wn                                     = 1/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2))
+wn/Q                                   = -R3/(C2*R2*R4) + 1/(C1*R2) + 1/(C1*R1)
+Q                                      = sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2)*R4/(-C1*R1*R3 + C2*R1*R4 + C2*R2*R4)
+Special case R3=0 (K=1)                = 1/(C1*C2*R1*R2*s**2 + C2*R1*s + C2*R2*s + 1)
+Limit s->0                             = (R3 + R4)/R4
+Limit s->oo                            = 0
+KCL/op-amp numerical residuals         = [0, 0, 0, 0]

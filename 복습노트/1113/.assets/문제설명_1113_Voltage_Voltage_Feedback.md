@@ -7,15 +7,7 @@
 **목차**
 
 - [문항별 설명](#problems)
-  - [P1. R_F 귀환 증폭기 두 개(BJT, MOS)의 감지·반송 방식](#p1)
-  - [P2. 전류 입력 귀환 증폭기 네 개의 감지·반송 방식](#p2)
-  - [P3. 능동 부하 차동쌍과 저항 분배기 귀환의 극성](#p3)
-  - [P4. R1을 M1 드레인에 연결했을 때의 귀환 극성](#p4)
-  - [P5. 두 단 CS 증폭기와 소스 귀환 분배기의 극성](#p5)
-  - [P6. 둘째 단을 CG 단으로 바꿨을 때의 귀환 극성](#p6)
-  - [P7. CS 단과 귀환 트랜지스터의 극성](#p7)
-  - [P8. R_S 입력 귀환 단 네 개의 귀환 극성](#p8)
-  - [P9. 귀환 증폭기 열여섯 개의 귀환 극성](#p9)
+  - [P1. 소스 폴로어를 PMOS CS 단으로 바꾼 귀환 증폭기의 정궤환 증명과 루프 이득](#p1)
 
 <a id="problems"></a>
 
@@ -23,432 +15,235 @@
 
 <a id="p1"></a>
 
-### P1. R_F 귀환 증폭기 두 개(BJT, MOS)의 감지·반송 방식
+### P1. 소스 폴로어를 PMOS CS 단으로 바꾼 귀환 증폭기의 정궤환 증명과 루프 이득
 
-P12.21 · 장말문제 12.21 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림
-
-#### 구할 것
-
-- (a), (b) 각 증폭기의 감지 방식과 반송 방식
-
-![그림 P12.21](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/8e70e99aec661c2d-fig12-88.png)
-
-<details><summary>원문 보기</summary>
-
-Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.88.
-
-</details>
-
-![(a)의 BJT 베이스와 컬렉터 사이에 귀환 저항이 달리고 입력 전류원이 베이스에 연결된 공통 이미터 회로.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-1.svg)
-
-*(a) 공통 이미터 단. (b)에서도 같은 귀환 저항의 양 끝을 따라가요.*
-
-#### 귀환 저항의 두 끝
-
-㉠ (a) $R_F$의 한쪽 끝은 $Q_1$ 컬렉터의 출력 노드에서 갈라져요. (b)에서는 $M_3$ 소스의 출력 노드에서 갈라져요. 두 경우 모두 출력 전류의 경로가 그대로 이어져요.
-
-㉡ 다른 쪽 끝은 (a)의 베이스, (b)의 $M_1$ 게이트에서 입력 전류원과 만나요. (b)에서 꼬리 전류원 도선과의 교차점에는 접속점이 없어요.
-
-(a), (b) 모두 출력 전압을 병렬로 감지하고, 입력 전류원과 같은 노드에 전류를 병렬로 반송해요.
-
-**페이지 요약**
-
-$R_F$의 출력 쪽 끝은 출력 전압을 읽고, 입력 쪽 끝은 입력 전류원과 한 노드에서 만나요.
-
----
-
-<a id="p2"></a>
-
-### P2. 전류 입력 귀환 증폭기 네 개의 감지·반송 방식
-
-P12.20 · 장말문제 12.20 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
+P12.28 · 장말문제 12.28 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
 
 #### 주어진 조건
 
-- 감지 방식: 출력 전압을 감지하는지(병렬) 출력 전류를 감지하는지(직렬), 반송 방식: 입력에 전압으로 반송하는지(직렬) 전류로 반송하는지(병렬)를 가림
+- 참고 회로 (문제 12.27의 Fig 12.92): 같은 차동 쌍·전류 거울 부하 뒤에 NMOS 소스 폴로어 $M_5$ (드레인 $V_{DD}$, 게이트 = $M_4$ 드레인, 소스 = $V_{out}$, 전류원 부하)
+- 이 증폭기는 잘 동작하지 않음
+- 소자 값은 주어지지 않음 (답은 $g_m$, $r_O$의 식으로)
 
 #### 구할 것
 
-- (a)–(d) 각 증폭기의 감지 방식과 반송 방식
+- (a) 귀환이 정귀환임을 관찰로 증명
+- (b) $M_2$의 게이트에서 루프를 끊고 루프 이득을 구해 귀환이 정귀환임을 증명
 
-![그림 P12.20](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/7f164869d6296646-fig12-87.png)
-
-<details><summary>원문 보기</summary>
-
-Identify the sense and return mechanisms in each amplifier depicted in Fig. 12.87.
-
-</details>
-
-![(a) 회로: 공통 소스 M1과 NMOS 소스 팔로워 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 소스가 입력 노드 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-2.svg)
-
-*(a) $M_2$가 NMOS 소스 팔로워로 게이트에서 $v_{out}$을 감지해 소스로 $X$에 반송*
-
-![(b) 회로: 공통 소스 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M2의 게이트가 출력 v_out에 연결되고 드레인이 입력 노드 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-3.svg)
-
-*(b) $M_2$가 PMOS로 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
-
-![(c) 회로: 공통 소스 M1과 소스 입력 PMOS 반송 트랜지스터 M2. M2의 게이트는 V_b로 고정되고 소스가 출력 v_out에 연결돼 드레인으로 X에 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-4.svg)
-
-*(c) $M_2$가 바이어스된 게이트의 PMOS로 소스에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
-
-![(d) 회로: 공통 게이트 M1과 게이트 입력 PMOS 반송 트랜지스터 M2. M1은 소스로 X의 신호를 받고, M2는 게이트로 v_out을 감지해 드레인으로 X에 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-5.svg)
-
-*(d) 순방향 $M_1$이 공통 게이트이고, PMOS $M_2$가 게이트에서 $v_{out}$을 감지해 드레인으로 $X$에 반송*
-
-#### 반송 트랜지스터의 두 단자
-
-㉠ (a)는 $M_2$의 게이트로 출력을 받아 소스로 $X$에 전류를 보내요. (b)와 (d)는 게이트로 출력을 받아 드레인으로 $X$에 전류를 보내요. (d)에서는 순방향 $M_1$의 입력만 소스로 바뀌어요.
-
-㉡ (c)는 바이어스된 게이트 대신 **소스**가 출력에 붙어요. $M_2$ 가지가 출력 노드에서 갈라지므로 이 가지가 받아들이는 전압은 $v_{out}$이에요. 드레인은 입력 전류원과 같은 $X$에 붙어요.
-
-(a)–(d) 모두 출력 전압을 병렬로 감지하고 입력 노드에 전류를 병렬로 반송해요.
-
-**페이지 요약**
-
-(c)는 소스에 전류가 흘러도 출력에 병렬로 달려 있어 전압을 감지해요.
-
-반송 쪽에서는 네 회로 모두 $M_2$ 전류가 입력 전류원과 같은 노드에서 합쳐져요.
-
----
-
-<a id="p3"></a>
-
-### P3. 능동 부하 차동쌍과 저항 분배기 귀환의 극성
-
-E12.12 · 예제 12.12 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 입력 $v_{in}$은 $M_1$ 게이트
-- 소자 값은 주어지지 않음 (답은 정성적 판정)
-
-#### 구할 것
-
-- 귀환의 극성 (부귀환인지 정귀환인지)
-
-![그림 E12.12](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/ab255774050829bf-fig12-28.png)
+![그림 P12.28](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/d9240b3677090ce1-fig12-93.png)
 
 <details><summary>원문 보기</summary>
 
-그림 12.28의 회로에서 귀환의 극성을 결정하라.
+An adventurous student replaces the NMOS source follower in Fig. 12.92 with a PMOS common-source stage (Fig. 12.93). Unfortunately, the amplifier does not operate well.
+
+(a) Prove by inspection that the feedback is positive.
+
+(b) Breaking the loop at the gate of $M_2$, determine the loop gain and prove that the feedback is positive.
 
 </details>
 
-![PMOS 전류 거울 M3, M4를 부하로 둔 NMOS 차동쌍 M1, M2와 꼬리 전류원 ISS. 출력 Vout을 R1과 R2로 나눈 VX가 M2 게이트로 돌아가요.](figures_문제설명_1113_Voltage_Voltage_Feedback/p3-fig-circuit-s3-polarity-ex1.svg)
+![Fig. 12.93 폐루프 원 회로: 전류 거울 M3-M4를 부하로 갖는 NMOS 차동쌍 M1-M2의 출력 노드 X가 반전 PMOS 공통 소스 출력단 M5의 게이트를 구동하고, 출력 Vout이 반전 입력 M2의 게이트로 직접 귀환한다.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-1.svg)
 
-*전류 거울 부하 차동쌍의 오른쪽 드레인에서 분압기로 되먹임해요.*
+*(a) 폐루프 원 회로 ($V_{in}\to M_1$ 입력, $M_3$–$M_4$ 거울, 반전 PMOS CS $M_5$, $V_{out}\to M_2$ 단위 귀환)*
 
-#### 오른쪽 드레인에서 되돌아오는 변화
+![M2 게이트에서 루프를 절단한 소신호 시험 회로: Vin과 VDD를 소신호 접지로 두고 M2 게이트의 주입 노드 M에 Vtest를 인가하며, 개방된 M5 드레인 관측 노드 N에서 VN을 측정한다.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-2.svg)
 
-㉠ $v_{in}$이 오르면 꼬리 전류가 $M_1$ 쪽으로 옮겨가요. ㉡ 오른쪽 출력에서 $M_4$가 공급하는 전류는 늘고 $M_2$가 빼는 전류는 줄어 $v_{out}$이 올라요.
+*(b) $M_2$ 게이트 루프 절단 시험 회로 ($V_{in}=0$ 접지, $M$에 $V_{\mathrm{test}}$ 인가, 개방된 $N$에서 $V_N$ 관측)*
 
-㉢ 출력이 오르면 분압된 $v_X$도 올라요.
+#### (a) 관찰(inspection)을 통한 정귀환 증명
+
+모든 트랜지스터는 포화 영역에서 동작하며 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 일정한 직류 전류를 흘린다고 두어요. 입력 $V_{in}$은 $M_1$ 게이트에, 출력 $V_{out}$은 귀환선㉢을 통해 $M_2$ 게이트에 연결돼요.
+
+$V_{in}$을 고정한 채 잡음 등으로 $M_2$ 게이트 전압이 $\Delta V_{G2} \gt 0$만큼 올라갔다고 두어요.
+
+$V_{G2}\uparrow$이면 $M_2$ 드레인 전류 $I_{D2}\uparrow$가 되고, 꼬리 전류 합 $I_{D1}+I_{D2}=I_{SS}$가 일정하므로 $I_{D1}\downarrow$가 돼요. 전류 거울 $M_3$–$M_4$가 $I_{D1}\downarrow$를 복사해 $|I_{D4}|\downarrow$로 줄어들고 $M_2$는 더 많이 끌어내리므로, 차동쌍 출력 노드 $X$㉠에서 전류가 빠져나가 $V_X\downarrow$로 내려가요.
+
+PMOS 공통 소스(CS) 출력단 $M_5$㉡에서 $V_{SG5}=V_{DD}-V_X$이므로 $V_X\downarrow$는 $V_{SG5}\uparrow$와 $|I_{D5}|\uparrow$를 만들어요. 아래쪽 정전류원이 일정한 전류를 뽑아가므로 남은 여분 전류가 출력 노드를 충전해 $V_{out}\uparrow$로 올라가요.
+
+출력 $V_{out}$이 귀환선㉢으로 $M_2$ 게이트에 직접 묶여 있으므로, 되돌아온 변화 $V_{out}\uparrow$가 처음 변동 $\Delta V_{G2}\uparrow$와 같은 방향으로 작용해 변동을 증폭해요.
+
+신호 반전 수로 세어도 $M_2$ 게이트 $\to X$ (1회 반전)와 $X\to V_{out}$ (PMOS CS $M_5$, 1회 반전)를 합쳐 루프 안에 반전이 총 2회(짝수 번) 있어서 일주 위상이 $360^\circ$ 동상이 돼요. 입력 $V_{in}\uparrow$에서 출발해 비교하면 $V_X\uparrow$까지는 비반전 출력단(NMOS 소스 팔로워 $M_5$)을 쓴 경우와 같지만, 여기서는 반전 PMOS CS $M_5$㉡ 때문에 $V_{out}\downarrow$가 되므로 $M_2$ 게이트㉢로 돌아온 $V_{out}\downarrow$가 차동 입력 $V_{in}-V_{G2}$를 줄이지 않고 오히려 더 벌려 변화를 부추겨요.
+
+$M_2$ 게이트의 증가분($\Delta V_{G2}\gt 0$)이 노드 $X$㉠와 반전 PMOS 공통 소스단 $M_5$㉡를 거쳐 두 번 반전된 뒤 귀환선㉢을 통해 같은 부호($\Delta V_{out}\gt 0$)로 되돌아와 초기 변동을 강화하므로, 이 회로는 **정귀환(positive feedback)**이에요.
+
+#### (b) $M_2$ 게이트 루프 절단과 소신호 루프 이득
+
+회로 해석에 필요한 소신호 가정을 먼저 고정해요. 모든 트랜지스터는 포화 영역에 있고 채널 길이 변조가 존재한다고 두며($\lambda \gt 0$, $r_{ON},r_{OP}\lt\infty$, 참고로 $\lambda=0$이면 루프 이득이 $\infty$로 발산), 대칭 차동쌍 $M_1, M_2$에 $g_{m1}=g_{m2}=g_{mN}$·$r_{O1}=r_{O2}=r_{ON}$을, 대칭 전류 거울 $M_3, M_4$에 $g_{m3}=g_{m4}=g_{mP}$·$r_{O3}=r_{O4}=r_{OP}$를 둬요. 꼬리 전류원 $I_{SS}$와 출력단 정전류원은 이상적이므로 소신호 개방이고, $g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하되 먼저 정확한 비근사 식부터 유도해요.
+
+입력 $V_{in}=0$ 소신호 접지로 두고 $M_2$ 게이트에서 루프를 절단해요㉣. 저주파에서 MOS 게이트 전류는 $0$($R_{in,M2}=\infty$)이므로 레플리카 부하(replica loading) 없이 절단해도 출력단 부하 조건이 변하지 않아요. 주입 노드 $M$($M_2$ 게이트)에 시험 전압 $V_{\mathrm{test}}$를 인가하고 개방된 관측 노드 $N$($M_5$ 드레인)의 전압 $V_N$을 구해요.
+
+그림 (b)의 화살표 방향대로 $M_1, M_2$ 드레인으로 흘러 들어가는 소신호 전류 $i_{d1}, i_{d2}$를 적어요($v_{G1}=0$, $v_{G2}=V_{\mathrm{test}}$).
 
 $$
-\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{out}
+i_{d1}=-g_{mN}v_P+\frac{v_{n1}-v_P}{r_{ON}}
 $$
 
-$v_X$는 $M_2$ 게이트에 돌아와 차동 입력 $v_{in}-v_X$의 증가를 줄여요. 따라서 부귀환이에요.
-
-**페이지 요약**
-
-오른쪽 드레인 전압이 오르면 분압된 신호가 반대쪽 입력 $M_2$ 게이트를 올려 차동 입력의 변화를 줄여요.
-
----
-
-<a id="p4"></a>
-
-### P4. R1을 M1 드레인에 연결했을 때의 귀환 극성
-
-X12.12 · 연습문제 12.12 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 예제 12.12와 같은 회로: Fig 12.28 (능동 부하 차동쌍 $M_1$–$M_4$, 꼬리 전류원 $I_{SS}$, $R_1$–$R_2$ 분배기, 가운데 노드 $X$가 $M_2$ 게이트로)
-- 바뀐 점: $R_1$의 위 단자가 $M_2$의 드레인(출력 $v_{out}$) 대신 $M_1$의 드레인(그림의 n1, $M_3$ 다이오드 연결 노드)에 연결됨
-- 소자 값은 주어지지 않음 (답은 정성적 판정)
-
-#### 구할 것
-
-- 귀환의 극성
-
-![그림 X12.12](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/ab255774050829bf-fig12-28.png)
-
-<details><summary>원문 보기</summary>
-
-$R_1$의 위 단자가 $M_2$의 드레인 대신 $M_1$의 드레인에 연결되었다고 가정하라. 귀환의 극성을 결정하라.
-
-</details>
-
-![연습문제 12.12의 바뀐 회로. 위쪽 V DD 레일에 PMOS M3과 M4의 소스가 붙어 있어요. 두 PMOS 게이트는 가로선으로 이어지고, 그 선에서 내려온 도선이 M3 드레인 노드 V D1에 닿아 M3이 다이오드 연결이에요. M3 드레인 V D1 아래에 NMOS M1이 있고, M1 게이트는 왼쪽 입력 v in에 연결돼요. 오른쪽 열은 M4 드레인이 출력 노드 v out이고, 그 아래에 NMOS M2가 있으며, v out은 오른쪽 출력 단자로만 나가요. M1과 M2의 소스는 아래 가로선에서 만나 꼬리 전류원 I SS를 거쳐 접지로 가요. V D1 노드에서 오른쪽으로 나온 도선이 가운데의 R1 위 단자로 가고, R1 아래 노드 X에서 R2가 접지로 내려가며, X는 오른쪽으로 M2 게이트에 연결돼요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-6.svg)
-
-*분압기의 위 끝을 왼쪽 드레인으로 옮긴 회로*
-
-#### 왼쪽 드레인을 감지할 때
-
-㉠ $v_{in}$이 오르면 $M_1$의 전류가 늘어 다이오드 연결 $M_3$에 더 큰 $V_{SG3}$가 필요해요. 따라서 $M_1$의 드레인 전압 $v_{D1}$은 내려가요.
-
-㉡ 분압기가 이제 왼쪽 드레인을 읽으므로 $M_2$ 게이트 전압도 내려가요.
-
 $$
-\Delta v_X=\frac{R_2}{R_1+R_2}\Delta v_{D1}
+i_{d2}=g_{mN}(V_{\mathrm{test}}-v_P)+\frac{v_X-v_P}{r_{ON}}
 $$
 
-$v_X$가 내려가면 $v_{in}-v_X$가 더 커져요. 처음의 전류 이동을 강화하므로 정귀환이에요.
+이상적 꼬리 전류원 $I_{SS}$는 소신호 개방이므로 꼬리 노드 $P$의 KCL을 세우고, 위 두 식의 차에서 $v_P$를 소거해요.
+
+$$
+i_{d1}+i_{d2}=0
+$$
+
+$$
+i_{d1}-i_{d2}=-g_{mN}V_{\mathrm{test}}+\frac{v_{n1}-v_X}{r_{ON}}
+$$
+
+전류 거울 PMOS $M_3, M_4$의 소스는 $V_{DD}=0$ 소신호 접지이고 게이트가 공통으로 노드 $n_1$에 묶여 있으므로 제어 전압은 같고, 각 트랜지스터의 소스에서 드레인으로 흐르는 가지 전류 $i_{sd3}, i_{sd4}$는 다음과 같아요.
+
+$$
+v_{sg3}=v_{sg4}=0-v_{n1}=-v_{n1}
+$$
+
+$$
+i_{sd3}=g_{mP}v_{sg3}-\frac{v_{n1}}{r_{OP}}=-\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}
+$$
+
+$$
+i_{sd4}=g_{mP}v_{sg4}-\frac{v_X}{r_{OP}}=-g_{mP}v_{n1}-\frac{v_X}{r_{OP}}
+$$
+
+거울 노드 $n_1$의 KCL ($i_{d1}-i_{sd3}=0$)과 차동쌍 출력 노드 $X$㉠의 KCL ($i_{d2}-i_{sd4}=0$)을 각각 적어요.
+
+$$
+i_{d1}+\left(g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}=0
+$$
+
+$$
+i_{d2}+g_{mP}v_{n1}+\frac{v_X}{r_{OP}}=0
+$$
+
+$n_1$과 $X$의 두 KCL 식을 더하면 $i_{d1}+i_{d2}=0$이 소거돼 $v_{n1}$을 $v_X$로 풀 수 있어요.
+
+$$
+\left(2g_{mP}+\frac{1}{r_{OP}}\right)v_{n1}+\frac{v_X}{r_{OP}}=0
+$$
+
+$$
+v_{n1}=-\frac{v_X}{2g_{mP}r_{OP}+1}
+$$
+
+$i_{d1}=-i_{d2}$이므로 $i_{d1}-i_{d2}=-2i_{d2}$이고, 여기에 $X$ 노드 KCL의 $i_{d2}=-g_{mP}v_{n1}-v_X/r_{OP}$를 대입해요.
+
+$$
+\begin{aligned} 2g_{mP}v_{n1}+\frac{2v_X}{r_{OP}} &= -g_{mN}V_{\mathrm{test}} \\ &\quad +\frac{v_{n1}-v_X}{r_{ON}} \end{aligned}
+$$
+
+위 식에 $v_{n1}=-\dfrac{v_X}{2g_{mP}r_{OP}+1}$을 넣고 $v_X$ 항을 왼쪽으로 모아요.
+
+$$
+\begin{aligned} \Bigl(&-\frac{2g_{mP}}{2g_{mP}r_{OP}+1}+\frac{2}{r_{OP}} \\ &+\frac{1}{(2g_{mP}r_{OP}+1)r_{ON}}+\frac{1}{r_{ON}}\Bigr)v_X \\ &= -g_{mN}V_{\mathrm{test}} \end{aligned}
+$$
+
+앞의 두 항과 뒤의 두 항을 각각 통분해요.
+
+$$
+\begin{aligned} \Bigl[&\frac{2(g_{mP}r_{OP}+1)}{r_{OP}(2g_{mP}r_{OP}+1)} \\ &+\frac{2(g_{mP}r_{OP}+1)}{r_{ON}(2g_{mP}r_{OP}+1)}\Bigr]v_X \\ &= -g_{mN}V_{\mathrm{test}} \end{aligned}
+$$
+
+$\dfrac{1}{r_{OP}}+\dfrac{1}{r_{ON}}=\dfrac{1}{{(r_{ON}\parallel r_{OP})}}$로 묶어요.
+
+$$
+\frac{2(g_{mP}r_{OP}+1)}{2g_{mP}r_{OP}+1}\cdot\frac{v_X}{{(r_{ON}\parallel r_{OP})}}=-g_{mN}V_{\mathrm{test}}
+$$
+
+양변을 나눠 1단($M\to X$) 정확한 전압비를 얻어요.
+
+$$
+\begin{aligned} \frac{v_X}{V_{\mathrm{test}}} &= -g_{mN}{(r_{ON}\parallel r_{OP})} \\ &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0 \end{aligned}
+$$
+
+이제 기본 근사 $g_{mP}r_{OP}\gg 1$을 적용하면 $\dfrac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\approx 1$이 돼요.
+
+$$
+\frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\lt 0
+$$
+
+출력단 PMOS 공통 소스 $M_5$㉡의 소스는 $V_{DD}=0$ 소신호 접지이므로 제어 전압은 $v_{sg5}=-v_X$이고, 출력 정전류원과 개방 단자 $N$으로는 전류가 흐르지 않으므로 $M_5$ 가지 전류와 노드 $N$의 KCL을 세워요.
+
+$$
+i_{sd5}=g_{m5}v_{sg5}-\frac{V_N}{r_{O5}}=-g_{m5}v_X-\frac{V_N}{r_{O5}}=0
+$$
+
+$$
+g_{m5}v_X+\frac{V_N}{r_{O5}}=0
+$$
+
+2단($X\to N$) 전압비를 구하면 음의 부호를 가져요.
+
+$$
+\frac{V_N}{v_X}=-g_{m5}r_{O5}\lt 0
+$$
+
+음귀환 기준 루프 이득 $LG=-V_N/V_{\mathrm{test}}$를 $M$에서 $N$까지 부호 있는 두 노드 전압비의 곱으로 먼저 쓰고, 정의의 마이너스를 곱 앞에 한 번 붙여요.
+
+$$
+LG=-\frac{V_N}{V_{\mathrm{test}}}=-\left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right)
+$$
+
+앞에서 구한 두 음의 전압비를 대입해요.
+
+$$
+\begin{aligned} LG &= -\Bigl(-g_{mN}{(r_{ON}\parallel r_{OP})}\Bigr) \\ &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)} \\ &\quad\times (-g_{m5}r_{O5}) \end{aligned}
+$$
+
+부호를 정리하면 전체 루프 이득의 정확한 비근사 식이 음수가 돼요.
+
+$$
+\begin{aligned} LG &= -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5} \\ &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0 \end{aligned}
+$$
+
+$g_{mP}r_{OP}\gg 1$ 기본 근사를 적용하면 다음 식이 돼요.
+
+$$
+LG\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0
+$$
+
+마이너스를 뺀 일주 전압 전달비 자체는 두 음수 비의 곱이므로 양수예요.
+
+$$
+\begin{aligned} \frac{V_N}{V_{\mathrm{test}}} &= \left(\frac{v_X}{V_{\mathrm{test}}}\right)\left(\frac{V_N}{v_X}\right) \\ &\approx +g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\gt 0 \end{aligned}
+$$
+
+따라서 $LG \lt 0$($V_N/V_{\mathrm{test}} \gt 0$)이므로 루프 전달함수 분모 $1+LG=1-V_N/V_{\mathrm{test}}$의 귀환 신호가 $V_{\mathrm{test}}$와 동상으로 더해져 정귀환이 증명돼요.
+
+$M_2$ 게이트에서 루프를 끊은 소신호 루프 이득은 $g_{mP}r_{OP}\gg 1$ 근사 아래 $LG=-\frac{V_N}{V_{\mathrm{test}}}$ $\approx -g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}\lt 0$ (비근사 식은 $-g_{mN}{(r_{ON}\parallel r_{OP})}\,g_{m5}r_{O5}$ $\times\frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)}\lt 0$, 일주 전달비 $\frac{V_N}{V_{\mathrm{test}}}\gt 0$)이므로, **루프 이득이 음수(귀환 전압이 동상)인 정귀환**임을 증명해요.
 
 **페이지 요약**
 
-분압기가 연결된 왼쪽 드레인은 입력 증가에 대해 내려가요.
+Fig. 12.93은 반전 PMOS 공통 소스 출력단 $M_5$ 때문에 루프 반전이 두 번 일어나 정귀환이 되는 회로예요.
 
-반대쪽 게이트로 낮아진 전압이 돌아와 차동 입력을 더 키워요.
+*핵심 식*
 
----
+- 1단 전압비 ($M\to X$, 근사 전)
 
-<a id="p5"></a>
+  $$
+  \begin{aligned} \frac{v_X}{V_{\mathrm{test}}} &= -g_{mN}{(r_{ON}\parallel r_{OP})} \\ &\quad\times \frac{2g_{mP}r_{OP}+1}{2(g_{mP}r_{OP}+1)} \end{aligned}
+  $$
+- 1단 전압비 ($g_{mP}r_{OP}\gg 1$)
 
-### P5. 두 단 CS 증폭기와 소스 귀환 분배기의 극성
+  $$
+  \frac{v_X}{V_{\mathrm{test}}}\approx -g_{mN}{(r_{ON}\parallel r_{OP})}
+  $$
+- 2단 전압비 ($X\to N$)
 
-E12.13 · 예제 12.13 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
+  $$
+  \frac{V_N}{v_X}=-g_{m5}r_{O5}
+  $$
+- 루프 이득 ($M_2$ 절단, $g_{mP}r_{OP}\gg 1$)
 
-#### 주어진 조건
+  $$
+  \begin{aligned} LG &= -\frac{V_N}{V_{\mathrm{test}}} \\ &\approx -g_{mN}{(r_{ON}\parallel r_{OP})} \\ &\quad\times g_{m5}r_{O5}\lt 0 \end{aligned}
+  $$
 
-- 입력 $v_{in}$은 $M_1$ 게이트
-- 소자 값은 주어지지 않음 (답은 정성적 판정)
+$M_2$ 게이트가 올라가면 노드 $X$가 내려가고 PMOS $M_5$가 출력을 다시 올려 동상 귀환을 만들어요.
 
-#### 구할 것
+$M_2$ 게이트는 저주파 전류가 $0$이므로 레플리카 부하 없이 절단할 수 있어요.
 
-- 귀환의 극성
-
-![그림 E12.13](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/8bf74234a7afe374-fig12-29.png)
-
-<details><summary>원문 보기</summary>
-
-그림 12.29의 회로에서 귀환의 극성을 결정하라.
-
-</details>
-
-![공통 소스 두 단. M1의 드레인 A가 M2 게이트를 구동하고, M2 드레인이 출력이에요. 출력에서 RF1과 RF2로 나눈 노드 X가 M1 소스로 돌아가요.](figures_문제설명_1113_Voltage_Voltage_Feedback/p5-fig-circuit-s3-polarity-ex2.svg)
-
-*공통 소스 두 단과 $M_1$ 소스에 연결된 귀환 분압기*
-
-#### 두 번의 반전과 소스 반송
-
-㉠ $v_{in}$이 올라 $M_1$의 전류가 늘면 ㉡ 첫째 단 드레인 $A$는 내려가요. $A$가 $M_2$ 게이트를 내리므로 ㉢ 둘째 단 출력은 올라가요.
-
-㉣ 출력에서 $M_1$ 소스로 이어진 분압기가 소스 전압 $v_X$를 올려요.
-
-$v_{GS1}=v_{in}-v_X$에서 소스 전압 상승은 처음의 게이트 전압 상승을 상쇄해요. 따라서 부귀환이에요.
-
-**페이지 요약**
-
-공통 소스 두 단을 지나면 출력은 입력과 같은 방향으로 변해요.
-
-그 전압을 첫째 단 소스에 돌려주면 $v_{GS1}$의 변화가 줄어요.
-
----
-
-<a id="p6"></a>
-
-### P6. 둘째 단을 CG 단으로 바꿨을 때의 귀환 극성
-
-X12.13 · 연습문제 12.13 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 예제 12.13과 같은 회로: Fig 12.29 (두 단 증폭기 $M_1$–$R_{D1}$, $M_2$–$R_{D2}$, 출력 $v_{out}$에서 $R_{F1}$–$R_{F2}$ 분배기, 가운데 노드 $X$가 $M_1$ 소스)
-- 바뀐 점: $M_2$가 CG 단 — 소스가 노드 $A$에, 게이트가 바이어스 전압에 연결
-- $M_2$의 드레인은 그대로 $R_{D2}$와 출력 $v_{out}$에 연결
-- 소자 값은 주어지지 않음 (답은 정성적 판정)
-
-#### 구할 것
-
-- 귀환의 극성
-
-![그림 X12.13](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/8bf74234a7afe374-fig12-29.png)
-
-<details><summary>원문 보기</summary>
-
-$M_2$가 CG 단으로 바뀌었을 때, 다시 말하면 소스가 노드 $A$에 연결되고 게이트가 바이어스 전압에 연결되었을 때 위의 예제를 다시 풀어라.
-
-</details>
-
-![V_DD 레일에 R_D1과 R_D2가 매달려 있어요. R_D1 아래 노드 A는 M1 드레인에 붙고, 오른쪽으로 나간 도선이 아래로 돌아 M2 소스에 붙어요. M1 게이트는 왼쪽 입력 v_in에, M1 소스는 아래 도선을 따라 오른쪽 노드 X에 붙어요. M2 게이트는 고정 바이어스 V_b 단자에, M2 드레인은 R_D2 아래 노드에 붙고 그 노드는 오른쪽으로 분배기 위쪽 접속점을 지나 맨 오른쪽 출력 v_out 단자로 이어져요. 분배기는 v_out 접속점에서 R_F1, 노드 X, R_F2를 거쳐 접지로 내려가요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-7.svg)
-
-*둘째 단의 게이트를 고정하고, 첫째 단 드레인 $A$를 둘째 단 소스에 연결한 회로*
-
-#### 둘째 단을 공통 게이트로 바꿀 때
-
-㉠ $v_{in}$이 오르면 $M_1$ 전류가 늘고 $v_A$가 내려가요. $A$는 이제 게이트가 고정된 $M_2$의 **소스**예요. 소스가 내려가면 $v_{GS2}$가 커지고 $R_{D2}$의 전압 강하가 늘어 $v_{out}$도 내려가요.
-
-㉡ 출력의 하강이 분압기를 거쳐 $M_1$의 소스 전압 $v_X$를 내려요.
-
-$v_{GS1}=v_{in}-v_X$가 더 커져 처음의 전류 증가를 키우므로 정귀환이에요.
-
-**페이지 요약**
-
-공통 게이트인 둘째 단은 소스 전압의 하강을 같은 방향으로 출력에 전달해요.
-
-내려간 전압이 첫째 단 소스로 돌아와 게이트–소스 전압을 더 키워요.
-
----
-
-<a id="p7"></a>
-
-### P7. CS 단과 귀환 트랜지스터의 극성
-
-E12.14 · 예제 12.14 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-- 소자 값은 주어지지 않음 (답은 정성적 판정)
-
-#### 구할 것
-
-- 귀환의 극성
-
-![그림 E12.14](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/7e6cea94861ee400-fig12-30.png)
-
-<details><summary>원문 보기</summary>
-
-그림 12.30의 회로에서 귀환의 극성을 결정하라.
-
-</details>
-
-![그림 12.30을 다시 그린 회로. 왼쪽 입력 전류원 I in은 아래가 접지이고 위로 노드 X에 전류를 넣어요. 노드 X는 오른쪽으로 M1 게이트에 연결되고 아래로 M2 드레인에 연결돼요. M1은 소스가 접지이고 드레인이 R D1을 거쳐 V DD에 연결되며, 그 드레인 노드가 오른쪽 출력 V out이에요. V out 도선은 오른쪽에서 갈라져 아래로 내려가 왼쪽으로 꺾여 M2 게이트에 연결돼요. M2는 소스가 접지예요. R D1에는 아래로 흐르는 I D1, X에서 M2 드레인으로는 아래로 흐르는 I D2가 표시돼 있어요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-8.svg)
-
-*출력 전압이 $M_2$ 게이트를 구동하고 드레인 전류가 입력 노드에서 빠져나가요.*
-
-#### 입력에서 빠지는 전류의 변화
-
-㉠ $i_{in}$이 늘어 $v_X$가 올라가면 $M_1$의 드레인 전류가 늘어요. ㉡ $R_{D1}$의 전압 강하가 커지면서 $v_{out}$이 내려가요.
-
-$v_{out}$은 소스가 접지된 $M_2$의 게이트 전압이에요. 이 전압이 내려가면 $M_2$가 $X$에서 빼는 전류도 줄어요.
-
-$X$에서 빠지는 전류가 줄면 $v_X$는 더 올라가요. 돌아온 변화가 처음의 $v_X$ 상승을 키우므로 정귀환이에요.
-
-**페이지 요약**
-
-출력이 내려가면 $M_2$가 입력에서 빼는 전류가 줄어 처음의 입력 전압 상승을 강화해요.
-
----
-
-<a id="p8"></a>
-
-### P8. R_S 입력 귀환 단 네 개의 귀환 극성
-
-P12.22 · 장말문제 12.22 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-#### 구할 것
-
-- (a)–(d) 각 단의 귀환 극성 (부귀환인지 정귀환인지)
-
-![그림 P12.22](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/ebf1de46ec9b36dd-fig12-89.png)
-
-<details><summary>원문 보기</summary>
-
-Determine the polarity of feedback in each of the stages illustrated in Fig. 12.89.
-
-</details>
-
-![(a) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, NMOS 소스 팔로워 M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-9.svg)
-
-*(a) 공통 소스 $M_1$ + NMOS 소스 팔로워 $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
-
-![(b) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-10.svg)
-
-*(b) 공통 소스 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 증가 → 정귀환)*
-
-![(c) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 소스 M1 게이트에 연결되고, 소스 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-11.svg)
-
-*(c) 공통 소스 $M_1$ + 소스 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
-
-![(d) 회로: 입력 저항 R_S를 거쳐 노드 X가 공통 게이트 M1 소스에 연결되고, 게이트 입력 PMOS M2가 v_out에서 X로 전류를 반송해요.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-12.svg)
-
-*(d) 공통 게이트 $M_1$ + 게이트 입력 PMOS $M_2$ ($v_X$ 상승 시 반송 전류 감소 → 부귀환)*
-
-#### 처음 올린 입력 노드로 돌아오는 변화
-
-㉠ $R_S$를 통해 $v_X$를 올리면 (a)–(c)의 $M_1$ 게이트가 올라가 $v_{out}$은 내려가요. 이제 $M_2$가 $X$에 넣는 전류를 비교해요.
-
-(a) 소스 팔로워의 게이트가 내려가 $X$에 넣는 전류가 줄어요.
-
-(b) PMOS의 게이트가 내려가 $v_{SG2}$가 커져요. $X$에 넣는 전류도 늘어요.
-
-(c) 게이트가 고정된 PMOS의 소스가 내려가 $v_{SG2}$가 작아져요. $X$에 넣는 전류가 줄어요.
-
-㉡ (d)는 $X$가 $M_1$ 소스여서 $v_X$ 상승이 $v_{GS1}$을 낮추고 $v_{out}$을 올려요. PMOS $M_2$의 게이트가 오르면 $X$에 넣는 전류가 줄어요.
-
-(a), (c), (d)는 $X$를 다시 낮추는 **부귀환**이에요. (b)는 $X$를 더 올리는 **정귀환**이에요.
-
-**페이지 요약**
-
-$X$를 올린 뒤 $M_2$가 $X$로 공급하는 전류를 추적해요.
-
-그 전류가 증가하면 정귀환, 감소하면 부귀환이에요.
-
----
-
-<a id="p9"></a>
-
-### P9. 귀환 증폭기 열여섯 개의 귀환 극성
-
-P12.24 · 장말문제 12.24 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1113_Voltage_Voltage_Feedback-%EB%AC%B8%EC%A0%9C.pdf)
-
-#### 주어진 조건
-
-#### 구할 것
-
-- 각 회로의 귀환 극성 (부귀환인지 정귀환인지)
-
-![그림 P12.24](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/77804bf74233a04a-fig12-85.png)
-
-![그림 P12.24](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/2eab9383a45bbf2f-fig12-86.png)
-
-![그림 P12.24](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/7f164869d6296646-fig12-87.png)
-
-![그림 P12.24](figures_%EB%AC%B8%EC%A0%9C%EC%84%A4%EB%AA%85_1113_Voltage_Voltage_Feedback/8e70e99aec661c2d-fig12-88.png)
-
-<details><summary>원문 보기</summary>
-
-Determine the polarity of feedback in the circuits depicted in Figs. 12.85–12.88.
-
-</details>
-
-![그림 12.85(e)의 차동쌍. M2의 드레인에서 분압기가 출력을 감지해 M2 게이트로 반송한다.](figures_문제설명_1113_Voltage_Voltage_Feedback/explain-fig-13.svg)
-
-*그림 12.85(e). 오른쪽 게이트로 되돌아온 전압이 차동쌍의 처음 전류 변화를 키우는지 확인해요.*
-
-#### 그림마다 한 노드를 정해 극성 판정
-
-㉠ $v_{in}$을 올리면 꼬리 전류가 $M_1$ 쪽으로 옮겨가 $I_{D2}$가 줄고 오른쪽 드레인 전압이 올라요. 귀환이 $M_2$ 게이트를 올리면 $I_{D2}$가 회복되고, 내리면 더 줄어요.
-
-(a), (d)의 소스 팔로워와 (e)의 저항 분압기는 오른쪽 게이트를 올려요. (b), (c)의 PMOS 공통 소스 단은 게이트를 내려요. (f)도 $M_4$의 전류가 줄면 $M_3$의 복사 전류와 $R_1$의 전압이 줄어 게이트가 내려가요.
-
-$M_1$ 소스의 입력 전압을 올리면 $v_{GS1}$과 $I_{D1}$이 줄고 드레인 전압은 올라요. (a)의 소스 팔로워는 $M_1$ 게이트를 올려 $v_{GS1}$을 회복시켜요. (b), (c)의 PMOS 공통 소스 단은 게이트를 내려요. (d)도 줄어든 $I_{D1}$을 거울이 복사해 게이트를 내려요.
-
-$X$가 올라가면 (a)–(c)의 순방향 공통 소스 단은 출력을 내려요. (a) 소스 팔로워와 (c) 게이트 고정 PMOS는 $X$에 넣는 전류를 줄이고, (b) 게이트가 내려간 PMOS는 늘려요. (d)의 공통 게이트 단은 출력을 올리므로 반송 PMOS가 $X$에 넣는 전류가 줄어요.
-
-입력 노드를 올리면 (a)의 공통 이미터 단은 출력을 내려 $R_F$가 입력으로 보내는 전류를 줄여요. (b)는 $M_2$의 전류가 줄고 오른쪽 드레인과 $M_3$ 소스가 올라, $R_F$가 입력으로 보내는 전류를 늘려요.
-
-**12.85** 부귀환 (a), (d), (e) · 정귀환 (b), (c), (f)
-
-**12.86** 부귀환 (a) · 정귀환 (b), (c), (d)
-
-**12.87** 부귀환 (a), (c), (d) · 정귀환 (b)
-
-**12.88** 부귀환 (a) · 정귀환 (b)
-
-**페이지 요약**
-
-먼저 입력 변화가 만든 전류나 노드 전압 하나를 고르고, 루프를 한 바퀴 돈 뒤 같은 양의 변화 방향을 비교해요.
-
-처음 변화를 줄이면 부귀환, 키우면 정귀환이에요.
+두 반전 단의 곱으로 $V_N/V_{\mathrm{test}}\gt 0$이 되어 루프 이득 $LG=-V_N/V_{\mathrm{test}}\lt 0$인 정귀환이 성립해요.
 
 ---
 

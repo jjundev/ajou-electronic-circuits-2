@@ -1,8 +1,83 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-<div data-subpart="main"><h4>공칭 루프 이득의 하한</h4><div data-answer-step="변경 전후의 이득비"><p>귀환율 $K$를 고정하고 공칭 루프 이득을 $T=KA_1$, 개루프 상대 변화를 $\delta=(A_1^*-A_1)/A_1$로 둬요.</p>$$G^*/G=(1+\delta)(1+T)/[1+(1+\delta)T]$$
-$$(G^*-G)/G=\delta/[1+(1+\delta)T]$$
-</div><div data-answer-step="최악의 방향"><p>분자의 크기는 두 방향 모두 0.2예요. 감소할 때 변경 후 루프 이득이 $0.8T$로 더 작아 분모가 작아져요.</p>$$0.2/(1+0.8T)\lt0.01$$
-</div><div data-answer-final=""><p>감소를 견디면 증가 조건도 만족해요. 경계에서는 변화가 정확히 1%이므로 공칭 루프 이득은 경계보다 커야 해요.</p>$$T=KA_1>23.75$$
-</div></div>
+  <figure class="figure circuit" data-answer-step="단락 출력의 Gm 측정 회로" data-answer-subpart="main">
+    <svg id="fig-p4-gm" viewBox="0 0 468 165" role="img" aria-label="NMOS 캐스코드의 Gm 측정 소신호 회로. 왼쪽에 아래쪽을 향한 제어 전류원 gm1 vin, 그 오른쪽에 rO1이 노드 X와 접지 사이에 병렬로 있어요. X에서 오른쪽으로 M2를 대신한 저항 1/gm2 병렬 rO2를 지나 맨 오른쪽 출력 노드로 가고, 출력 노드는 단락선으로 접지에 이어져 vout은 0이에요. 출력 단락점 왼쪽 도선에 왼쪽을 향한 iout 화살표가 있어요." font-family="Pretendard, sans-serif" font-weight="600">
+      <g fill="none" stroke-width="2">
+        <polygon class="fig-ink" points="130,80 146,100 130,120 114,100"/>
+        <path class="fig-ink" d="M130 88V111 M125 106L130 111L135 106"/>
+        <path class="fig-ink" d="M130 120V136 M120 136H140 M124 141H136 M128 146H132"/>
+        <path class="fig-ink" d="M130 80V50H270"/>
+        <path class="fig-ink" d="M210 50V62"/>
+        <path class="fig-ink" d="M210 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+        <path class="fig-ink" d="M210 130V136 M200 136H220 M204 141H216 M208 146H212"/>
+        <path class="fig-ink" d="M270 50h10l4 -8l8 16l8 -16l8 16l8 -16l8 16l4 -8h10"/>
+        <path class="fig-ink" d="M338 50H404V136 M394 136H414 M398 141H410 M402 146H406"/>
+        <path class="fig-accent" d="M378 44L370 50L378 56"/>
+      </g>
+      <circle class="fig-dot" data-node="x" data-node-color="blue" cx="210" cy="50" r="3.5"/>
+      <circle class="fig-dot" data-node="out" data-node-color="red" cx="404" cy="50" r="3.5"/>
+      <text class="fig-text fig-math" x="98" y="105" text-anchor="end" font-size="13">g<tspan baseline-shift="sub" font-size="78%">m1</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="230" y="102" font-size="13">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+      <text class="fig-text fig-math" data-node="x" data-node-color="blue" x="204" y="26" text-anchor="end" font-size="13">X, v<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+      <text class="fig-text fig-math" x="304" y="21" text-anchor="middle" font-size="13">1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan> ‖ r<tspan baseline-shift="sub" font-size="78%">O2</tspan></text>
+      <text class="fig-text fig-math" data-node="out" data-node-color="red" x="404" y="26" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">out</tspan> = 0</text>
+      <text class="fig-text fig-math" x="372" y="78" text-anchor="middle" font-size="13">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="238" y="34" font-size="17">㉠</text>
+    </svg>
+    <figcaption class="circuit-state">$V_b$를 교류 접지하고 출력을 단락($v_{out}=0$)한 상태에서 위 소자 $M_2$의 소스 저항을 묶은 소신호 회로예요.</figcaption>
+  </figure>
+  <div data-subpart="main">
+    <h4>캐스코드의 전달 컨덕턴스 모델</h4>
+    <div data-answer-step="입출력 포트 분류와 입력 저항">
+      <p>입력 $v_{in}$이 $M_1$의 게이트로 들어가고 출력은 $M_2$의 드레인 유입 전류 $i_{out}$이므로, 그림 12.18(e)에 해당하는 전달 컨덕턴스 증폭기(transconductance amplifier)예요. 저주파에서는 게이트가 개방되어 입력 저항이 무한대예요.</p>
+      <p>$$R_{in}=\infty$$</p>
+    </div>
+    <div data-answer-step="단락 출력의 전달 컨덕턴스">
+      <p><span class="loc">㉠</span> 출력을 단락($v_{out}=0$)하고 $V_b$를 교류 접지로 두면, 내부 노드 $X$에서 $M_2$의 소스를 올려다본 저항 $R_{up}$과 $r_{O1}$이 병렬로 놓여요. $M_1$의 제어 전류 $g_{m1}v_{in}$ 중 $R_{up}$ 쪽으로 나뉘어 들어가는 몫이 그대로 드레인 유입 단락 전류 $i_{out,sc}$가 되며, $g_{m2}r_{O1}\gg1$이면 $R_{up}\ll r_{O1}$이라 거의 전부 전달돼요.</p>
+      <p>$$R_{up}=\frac{1}{g_{m2}}\parallel r_{O2}$$</p>
+      <p>$$G_m=\frac{i_{out,sc}}{v_{in}}=g_{m1}\frac{r_{O1}}{r_{O1}+R_{up}}\approx g_{m1}$$</p>
+    </div>
+    <div data-answer-step="입력 영점에서 출력저항">
+      <p>그림 12.84의 원 회로에서 게이트 입력을 영으로 두고($v_{in}=0$) $V_b$를 교류 접지한 뒤 $M_2$ 드레인을 개방해 들여다보면, $M_1$의 제어 전류가 $g_{m1}v_{in}=0$이 되어 $M_2$의 소스 아래에 축퇴 저항 $R_s^*=r_{O1}$이 남아요. $g_{m2}r_{O1}\gg1$, $g_{m2}r_{O2}\gg1$ 조건에서 캐스코드 출력저항 주항에는 위 소자의 $g_{m2}r_{O2}$가 곱해져요.</p>
+      <p>$$R_s^*=r_{O1}$$</p>
+      <p>$$R_{out}\approx g_{m2}r_{O2}r_{O1}$$</p>
+    </div>
+    <div data-answer-final="">
+      <p>몸체효과를 무시하고 $g_{m2}r_{O1}\gg1$, $g_{m2}r_{O2}\gg1$을 만족하는 저주파 소신호 모델이에요. (몸체효과를 고려하면 $R_{up}$과 $R_{out}$의 $g_{m2}$ 자리에 $g_{m2}+g_{mb2}$가 들어가요.)</p>
+      <p>$$R_{in}=\infty$$</p>
+      <p>$$G_m\approx g_{m1}$$</p>
+      <p>$$R_{out}\approx g_{m2}r_{O2}r_{O1}$$</p>
+      <figure class="figure">
+        <svg id="fig-p4-norton" viewBox="0 0 468 165" role="img" aria-label="NMOS 캐스코드의 전달 컨덕턴스 증폭기 모델. 왼쪽 입력 단자 v in에서 R in이 접지로 내려가고 값은 무한대예요. 오른쪽에는 아래쪽을 향한 종속 전류원 G m v in이 왼쪽에, 출력 저항 R out이 그 오른쪽에 출력 노드와 접지 사이에 병렬로 있어요. 맨 오른쪽이 출력 단자이고, 그 왼쪽 도선에 왼쪽을 향한 i out 화살표가 있어요." font-family="Pretendard, sans-serif" font-weight="600">
+          <g fill="none" stroke-width="2">
+            <path class="fig-ink" d="M34 50H84V62"/>
+            <path class="fig-ink" d="M84 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+            <path class="fig-ink" d="M84 130V136 M74 136H94 M78 141H90 M82 146H86"/>
+            <polygon class="fig-ink" points="282,80 298,100 282,120 266,100"/>
+            <path class="fig-ink" d="M282 120V136 M272 136H292 M276 141H288 M280 146H284"/>
+            <path class="fig-ink" d="M282 88V111 M277 106L282 111L287 106"/>
+            <path class="fig-ink" d="M282 80V50H434"/>
+            <path class="fig-ink" d="M364 50V62"/>
+            <path class="fig-ink" d="M364 62v10l8 4l-16 8l16 8l-16 8l16 8l-16 8l8 4v10"/>
+            <path class="fig-ink" d="M364 130V136 M354 136H374 M358 141H370 M362 146H366"/>
+            <path class="fig-accent" d="M408 44L400 50L408 56"/>
+          </g>
+          <circle class="fig-dot" data-node="vin" data-node-color="blue" cx="34" cy="50" r="3.5"/>
+          <circle class="fig-dot" data-node="out" data-node-color="red" cx="364" cy="50" r="3.5"/>
+          <circle class="fig-dot" data-node="out" data-node-color="red" cx="434" cy="50" r="3.5"/>
+          <text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="34" y="28" text-anchor="middle" font-size="13">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+          <text class="fig-text fig-math" x="104" y="102" font-size="13">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = ∞</text>
+          <text class="fig-text fig-math" x="384" y="102" font-size="13">R<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <text class="fig-text fig-math" x="404" y="24" text-anchor="middle" font-size="13">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <text class="fig-text fig-math" x="254" y="105" text-anchor="end" font-size="13">G<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        </svg>
+        <figcaption>캐스코드의 전달 컨덕턴스 증폭기(노턴) 모델. 출력 전류 $i_{out}$은 드레인으로 들어가는 방향이에요.</figcaption>
+      </figure>
+    </div>
+    <p><a href="정리노트_1111_Sense_and_Return.html#s4-examples">정리노트: 네 형태를 트랜지스터로 만들면</a>에서 네 가지 증폭기 모델의 입출력 포트 구성을 볼 수 있어요.</p>
+  </div>
 </div>
-<div class="sum" hidden><p class="sum-lead">변화율의 분모에는 변경 후 루프 이득이 들어가요.</p><p>증가와 감소의 크기가 같으면 이득이 감소하는 경우가 하한을 정해요.</p></div>
+<div class="sum" hidden>
+  <p class="sum-lead">NMOS 캐스코드는 게이트 전압 입력과 드레인 전류 출력을 갖는 전달 컨덕턴스 증폭기($R_{in}=\infty$)예요.</p>
+  <p>단락 출력에서는 $M_2$ 소스 저항 $R_{up}\ll r_{O1}$ 덕분에 $G_m\approx g_{m1}$이 거의 전부 전달돼요.</p>
+  <p>입력을 영으로 두면 $M_2$가 $r_{O1}$을 축퇴로 키워 출력저항이 $R_{out}\approx g_{m2}r_{O2}r_{O1}$이 돼요.</p>
+</div>

@@ -1,0 +1,12 @@
+(1) Ideal H(s) = Vout/Vin = C1*C2*R1*R2*s**2/(C1*C2*R1*R2*s**2 + C1*R2*s + C2*R2*s + 1)
+    Finite-gain limit (A -> oo) matches exactly: C1*C2*R1*R2*s**2/(C1*C2*R1*R2*s**2 + C1*R2*s + C2*R2*s + 1)
+    Monic form: (s**2) / (s**2 + s*(C1 + C2)/(C1*C2*R1) + 1/(C1*C2*R1*R2))
+    omega_n = 1/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2))
+    Q       = sqrt(C1)*sqrt(C2)*sqrt(R1)/(sqrt(R2)*(C1 + C2))
+    When C1=C2=C, Q = sqrt(R1)/(2*sqrt(R2))
+
+(2) Given: C1 = C2 = 1 pF, R2 = 10 kOhm, omega_n = 50e6 rad/s
+    R1 = 40000 Ohm = 40.0000000000000 kOhm
+    Q  = 1
+    Substituted H(s) = s**2/(s**2 + 50000000*s + 2500000000000000)
+    H(j*omega_n) = I, |H(j*omega_n)| = 1

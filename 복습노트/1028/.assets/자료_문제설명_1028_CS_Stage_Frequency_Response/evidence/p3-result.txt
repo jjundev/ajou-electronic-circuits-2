@@ -1,16 +1,24 @@
-{
-  "p3:a": {
-    "method": "symbolic",
-    "conclusion": "동일 과구동 전압에서 I_D를 유지하려면 W/L 일정.",
-    "values": {
-      "new_width": "2*W"
-    }
-  },
-  "p3:b": {
-    "method": "symbolic",
-    "conclusion": "g_m은 그대로이고 C_GS는 네 배이므로 f_T는 1/4. 채널 길이 변조는 1차 설계식에서 무시한다.",
-    "values": {
-      "speed_ratio": "1/4"
-    }
-  }
-}
+=== P3 (2021-1_기말-Q2): pnp 전류원 부하 CE 단의 입력·출력 극점 독립 검산 ===
+
+[1] 소신호 파라미터 계산 (I_C1 = |I_C2| = 0.5 mA, V_T = 25 mV, beta = 200, V_An=V_Ap=5 V):
+  g_m1 = I_C1 / V_T = 20.0000 mS (1/50 S)
+  r_pi1 = beta / g_m1 = 10.0000 kOhm
+  r_o1 = V_An / I_C1 = 10.0000 kOhm
+  r_o2 = V_Ap / I_C2 = 10.0000 kOhm
+  R_in = R_S || r_pi1 = 5.0000 kOhm (5000 ohm)
+  R_out = r_o1 || r_o2 = 5.0000 kOhm (5000 ohm)
+  저주파 이득 A_v = -g_m1 * (r_o1 || r_o2) = -100
+  (Q2의 베이스(V_b)와 이미터(V_CC)가 모두 AC 접지이므로 v_pi2=0, C_pi2와 r_pi2는 단락되어 극점에 기여하지 않음)
+
+[2] 밀러 정리에 의한 입력·출력 노드 극점:
+  C_in = 101*C_mu1 + C_pi1
+  omega_p,in = 1/(5000*(101*C_mu1 + C_pi1))  [rad/s]
+  f_p,in     = 1/(10000*pi*(101*C_mu1 + C_pi1))  [Hz]
+  C_out (exact Miller 1-1/A_v = 101/100) = C_CS1 + C_CS2 + 101*C_mu1/100 + C_mu2
+  omega_p,out (exact Miller) = 1/(50*(100*C_CS1 + 100*C_CS2 + 101*C_mu1 + 100*C_mu2))  [rad/s] = 1 / (5000*(1.01*C_mu1 + C_mu2 + C_CS1 + C_CS2))
+  f_p,out     (exact Miller) = 1/(100*pi*(100*C_CS1 + 100*C_CS2 + 101*C_mu1 + 100*C_mu2))  [Hz]
+  [참고: 1-1/A_v ~ 1 근사 시] C_out = C_CS1 + C_CS2 + C_mu1 + C_mu2, omega_p,out = 1/(5000*(C_CS1 + C_CS2 + C_mu1 + C_mu2)) [rad/s], f_p,out = 1/(10000*pi*(C_CS1 + C_CS2 + C_mu1 + C_mu2)) [Hz]
+
+[3] KCL 직접 해석 전달함수 정규화 분모 (1 + b*s + a*s^2) 검증:
+  b = 5000*(C_CS1 + C_CS2 + 102*C_mu1 + C_mu2 + C_pi1)
+  a = 25000000*(C_CS1*C_mu1 + C_CS1*C_pi1 + C_CS2*C_mu1 + C_CS2*C_pi1 + C_mu1*C_mu2 + C_mu1*C_pi1 + C_mu2*C_pi1)

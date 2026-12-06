@@ -1,1 +1,16 @@
-exact (RD2 + RF)/(RD1*RD2*gm1*gm2 + RD2*gm1 + RF*gm1 + 1) ohm; reduced RF/(gm1*(RD1*RD2*gm2 + RF)) ohm
+P3 (E12.19) Independent SymPy Verification
+============================================================
+Open-loop input impedance (large R_F): R_in = 1/g_m1
+Open-loop input impedance (loaded):    R_in,loaded = R_F/(R_F*g_m1 + 1)
+Feedback denominator (large R_F):      1 + K*R0 = 1 + R_D1*R_D2*g_m2/R_F
+Closed-loop Rin (approx, Eq. 12.78):   R_F/(g_m1*(R_D1*R_D2*g_m2 + R_F))
+Closed-loop Rin (loaded, Y21=0):       R_F*(R_D2 + R_F)/(R_D1*R_D2*R_F*g_m1*g_m2 + R_D2*R_F*g_m1 + R_D2 + R_F**2*g_m1 + R_F)
+Closed-loop Rin (exact full KCL):      (R_D2 + R_F)/(R_D1*R_D2*g_m1*g_m2 + R_D2*g_m1 + R_F*g_m1 + 1)
+1/Rin_exact - 1/Rin_cl_loaded =        -R_D2/(R_F*(R_D2 + R_F))
+Limit (Rin_exact / Rin_cl_approx) as R_F -> oo (T fixed) = 1
+
+Numerical Sanity Check (gm1=gm2=2 mS, RD1=RD2=5 kOhm, RF=50 kOhm):
+   R_in (open-loop)   = 500.0000 Ohm
+   R_in,cl (approx)   = 250.0000 Ohm
+   R_in,cl (loaded)   = 260.5400 Ohm
+   R_in,cl (exact)    = 260.6635 Ohm

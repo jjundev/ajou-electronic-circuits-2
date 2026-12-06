@@ -1,4 +1,14 @@
-Miller estimates (rad/s): 1/(Rs*(Cgd1*(gm1/gm3 + 1) + Cgs1)) gm3/(Cdb1 + Cgd1*(1 + gm3/gm1) + Cgs3 + Csb3) 1/(Rd*(Cdb3 + Cgd3))
-equal gm: 2 2
-
-Under odd-mode differential excitation the common-source node is virtual ground. For a matched pair with large ro and negligible body effect, ωg=1/{Rs[Cgs1+(1+gm1/gm3)Cgd1]}, ωx=gm3/[Cdb1+Cgs3+Csb3+(1+gm3/gm1)Cgd1], ωo=1/[RD(Cgd3+Cdb3)]. Add any externally specified load to output capacitance. For identical cascode and input gm, each Miller factor is 2. The source–bulk term depends on body connection/model.
+=== P3 (E11.27, Fig. 11.56(a)) Independent Verification ===
+Differential half-circuit low-freq gain Av,XY (no body eff) = -g_m1/g_m3, (with g_mb3) = -g_m1/(g_m3 + g_mb3)
+Differential low-freq gain Av0 = -R_D*g_m1
+General poles (r_o -> oo, g_mb3 = 0):
+  wp_in  = g_m3/(R_S*(C_gd1*(g_m1 + g_m3) + C_gs1*g_m3))
+  wp_Y   = g_m1*g_m3/(C_gd1*(g_m1 + g_m3) + g_m1*(C_db1 + C_gs3 + C_sb3))
+  wp_out = 1/(R_D*(C_db3 + C_gd3))
+With body effect g_mb3 retained:
+  wp_in  = (g_m3 + g_mb3)/(R_S*(C_gd1*(g_m1 + g_m3 + g_mb3) + C_gs1*(g_m3 + g_mb3)))
+  wp_Y   = g_m1*(g_m3 + g_mb3)/(C_gd1*(g_m1 + g_m3 + g_mb3) + g_m1*(C_db1 + C_gs3 + C_sb3))
+If gm1 = gm3 (Av,XY = -1):
+  wp_in  = 1/(R_S*(2*C_gd1 + C_gs1))
+  wp_Y   = g_m1/(C_db1 + 2*C_gd1 + C_gs3 + C_sb3)
+Output pole (1 + s*R_D*(C_gd3 + C_db3)) factors cleanly from exact half-circuit denominator.

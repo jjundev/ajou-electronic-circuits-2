@@ -1,10 +1,30 @@
-Textbook unilateral replica: P=R1||R2, Z=RD2||(R1+R2), A0=gm1 RD1 gm2 Z/(1+gm1 P); k=R2/(R1+R2), D=1+kA0; Av=A0/D, Rin0=Rin=∞, Rout0=Z, Rout=Z/D. Exact bidirectional-divider KCL in result file retains forward passive transmission from source node to output.
-K = R2/(R1 + R2)
-Aopen = D1*g1*g2/((g1/(1/R2 + 1/R1) + 1)*(1/(R1 + R2) + 1/D2))
-Rin_open = oo
-Rout_open = 1/(1/(R1 + R2) + 1/D2)
-Av_replica = D1*g1*g2/((g1/(1/R2 + 1/R1) + 1)*(D1*R2*g1*g2/((R1 + R2)*(g1/(1/R2 + 1/R1) + 1)*(1/(R1 + R2) + 1/D2)) + 1)*(1/(R1 + R2) + 1/D2))
-Rin_closed = oo
-Rout_replica = 1/((D1*R2*g1*g2/((R1 + R2)*(g1/(1/R2 + 1/R1) + 1)*(1/(R1 + R2) + 1/D2)) + 1)*(1/(R1 + R2) + 1/D2))
-Av_exact = D2*g1*(D1*R1*g2 + D1*R2*g2 + R2)/(D1*D2*R2*g1*g2 + D2*R2*g1 + D2 + R1*R2*g1 + R1 + R2)
-Rout_exact = D2*(R1*R2*g1 + R1 + R2)/(D1*D2*R2*g1*g2 + D2*R2*g1 + D2 + R1*R2*g1 + R1 + R2)
+=== P5 (2023-1 Final Q2): CG + PMOS CS TIA with Resistive Shunt-Shunt Feedback ===
+Circuit: Input Iin into M1 source (NMOS CG, Vg=Vb=ac gnd, load RD), M2 (PMOS CS, source=VDD), load RM, feedback RF (lambda=0).
+Feedback type: Current-Voltage (Shunt-Shunt) Negative Feedback.
+
+[1] Subpart (1) Open-loop parameters (6-step replica termination):
+  A_open (Vout/Iin) = -RD*RF**2*RM*gm1*gm2/((RF + RM)*(RF*gm1 + 1))
+  Rin_open          = RF||(1/gm1) = RF/(RF*gm1 + 1)
+  Rout_open         = RM||RF = RF*RM/(RF + RM)
+
+[2] Subpart (2) Feedback factor & Closed-loop parameters (6-step):
+  K (If/Vout, Ie=Iin-If) = -1/RF  (negative since A_open < 0 => T = K*A_open > 0, negative feedback)
+  Loop gain T = K*A_open = RD*RF*RM*gm1*gm2/((RF + RM)*(RF*gm1 + 1))
+  A_closed    = -RD*RF**2*RM*gm1*gm2/(RD*RF*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF + RM)
+  Rin_closed  = RF*(RF + RM)/(RD*RF*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF + RM)
+  Rout_closed (ref) = RF*RM*(RF*gm1 + 1)/(RD*RF*RM*gm1*gm2 + RF**2*gm1 + RF*RM*gm1 + RF + RM)
+
+[3] Exact KCL/KVL comparison (feedforward y12 = 1/RF included):
+  A_closed_exact   = -RM*(RD*RF*gm1*gm2 - 1)/(RD*RM*gm1*gm2 + RF*gm1 + RM*gm1 + 1)
+  Rin_closed_exact = (RF + RM)/(RD*RM*gm1*gm2 + RF*gm1 + RM*gm1 + 1)
+  Rout_closed_exact= RM*(RF*gm1 + 1)/(RD*RM*gm1*gm2 + RF*gm1 + RM*gm1 + 1)
+  Identity verified: Exact KCL replaces (gm1*gm2*RD) in 6-step with (gm1*gm2*RD - 1/RF).
+  When gm1*gm2*RD*RF >> 1 (feedforward negligible), Exact KCL reduces to 6-step.
+
+[4] Numerical sanity check (gm1=2mS, gm2=4mS, RD=5k, RF=10k, RM=5k => gm1*gm2*RD*RF = 400 >> 1):
+  A_open    = -63492.063492 Ohm
+  Rin_open  = 476.190476 Ohm
+  Rout_open = 3333.333333 Ohm
+  K         = -1.000000e-04 S, Loop gain T = 6.349206
+  A_closed:   6step=-8639.308855 Ohm, exact=-8636.363636 Ohm, rel_diff=3.410253e-04
+  Rin_closed: 6step=64.794816 Ohm, exact=64.935065 Ohm, rel_diff=2.159827e-03

@@ -1,0 +1,25 @@
+Ideal H(s) = Vout/Vin = 1/(C2*R1*s + 1)
+Ideal Vx/Vin = 1/(C2*R1*s + 1)
+
+Finite-gain H(s; A) = A/(A*C2*R1*s + A + C1*C2*R1*R2*s**2 + C1*R1*s + C1*R2*s + C2*R1*s + 1)
+Finite-gain V_C1 / Vin = (Vp - Vout)/Vin = 1/(A*C2*R1*s + A + C1*C2*R1*R2*s**2 + C1*R1*s + C1*R2*s + C2*R1*s + 1)
+Finite-gain I_R2 / Vin = (Vx - Vp)/(R2*Vin) = C1*s/(A*C2*R1*s + A + C1*C2*R1*R2*s**2 + C1*R1*s + C1*R2*s + C2*R1*s + 1)
+
+Limit as A -> oo:
+  H(s) = 1/(C2*R1*s + 1)
+  V_C1 / Vin = 0
+  I_R2 / Vin = 0
+
+Feedback analysis (Vin=0):
+  beta_+(s) = Vp/Vout = C1*s*(C2*R1*R2*s + R1 + R2)/(C1*C2*R1*R2*s**2 + C1*R1*s + C1*R2*s + C2*R1*s + 1)
+  beta_net(s) = beta_- - beta_+ = (C2*R1*s + 1)/(C1*C2*R1*R2*s**2 + C1*R1*s + C1*R2*s + C2*R1*s + 1)
+  lim_(s->oo) beta_+(s)   = 1
+  lim_(s->oo) beta_net(s) = 0
+
+Comparison with correct Sallen-Key LPF:
+  Correct SK LPF H_SK(s) = 1/(C1*C2*R1*R2*s**2 + C2*R1*s + C2*R2*s + 1) (2nd order, -40 dB/dec, complex poles possible)
+  Swapped Fig.15.60 H(s) = 1/(C2*R1*s + 1) (1st order, -20 dB/dec, R2 & C1 idle)
+
+With single-pole/integrator op amp A(s) = wt/s:
+  H(s) = wt/(C1*C2*R1*R2*s**3 + C1*R1*s**2 + C1*R2*s**2 + C2*R1*s**2 + C2*R1*s*wt + s + wt)
+  Numerator degree in s: 0, Denominator degree in s: 3

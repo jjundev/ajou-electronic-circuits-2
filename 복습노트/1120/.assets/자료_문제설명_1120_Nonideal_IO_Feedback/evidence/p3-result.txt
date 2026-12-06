@@ -1,8 +1,26 @@
-Ideal current-source load is open for AC: Z=S=R1+R2, k=R2/S. A0=gm S, D=1+gm R2. Av=gm S/D, Rin0=1/gm, Rout0=S, Rin=D/gm, Rout=S/D (no transistor output resistance specified).
-K = R2/(R1 + R2)
-Aopen = gm*(R1 + R2)
-Rin_open = 1/gm
-Rout_open = R1 + R2
-Aclosed = gm*(R1 + R2)/(R2*gm + 1)
-Rin_closed = (R2*gm + 1)/gm
-Rout_closed = (R1 + R2)/(R2*gm + 1)
+=== P3 (E12.27): Differential Pair with Active Load and Divider Feedback ===
+Circuit: 5-TR OTA (NMOS pair M1, M2 with gmN, rON; PMOS mirror M3, M4 with rOP; ideal tail ISS) + R1-R2 divider.
+
+[1] Verification of 5-TR OTA small-signal equivalent (high intrinsic gain limit):
+  Exact 5-TR Rout_amp(k->oo) = rON*rOP/(rON + rOP) == rON||rOP (verified)
+  Exact 5-TR Av_ol / [gmN*(rON||rOP)] (k->oo) = 1 (verified)
+
+[2] Open-loop parameters (6-step replica termination):
+  Av_open   = gmN * (rON||rOP||(R1+R2)) = gmN*rON*rOP*(R1 + R2)/(R1*rON + R1*rOP + R2*rON + R2*rOP + rON*rOP)
+  Rin_open  = oo
+  Rout_open = rON||rOP||(R1+R2) = rON*rOP*(R1 + R2)/(R1*rON + R1*rOP + R2*rON + R2*rOP + rON*rOP)
+  K         = R2/(R1 + R2)
+  Loop gain T = K * Av_open = R2*gmN*rON*rOP/(R1*rON + R1*rOP + R2*rON + R2*rOP + rON*rOP)
+
+[3] Closed-loop parameters (6-step == Exact macro-model KCL):
+  Av_closed   = gmN*rON*rOP*(R1 + R2)/(R1*rON + R1*rOP + R2*gmN*rON*rOP + R2*rON + R2*rOP + rON*rOP)
+  Rin_closed  = oo
+  Rout_closed = rON||rOP||(R1+R2)||((R1+R2)/(gmN*R2)) = rON*rOP*(R1 + R2)/(R1*rON + R1*rOP + R2*gmN*rON*rOP + R2*rON + R2*rOP + rON*rOP)
+  diff(6step - macro_KCL) = 0 for Av and Rout (verified)
+
+[4] Numerical sanity check (gmN=gmP=2mS, rON=rOP=50k, R1=30k, R2=10k):
+  Av_open         = 30.769231 V/V
+  Av_closed(6step)= 3.539823 V/V
+  Av_closed(5TR)  = 3.537020 V/V (rel_diff=7.924977e-04)
+  Rout_open       = 15384.615385 Ohm
+  Rout_closed     = 1769.911504 Ohm

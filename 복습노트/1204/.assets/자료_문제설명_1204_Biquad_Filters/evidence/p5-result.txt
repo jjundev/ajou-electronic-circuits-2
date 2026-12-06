@@ -1,0 +1,13 @@
+=== P5: Tow-Thomas Low-Pass Transfer Function (2023-1 Final Q5) ===
+Vy/Vin (polynomial denom) = (R3*R4/R1) / (C1*C2*R2*R3*R4*s**2 + C2*R2*R4*s + R3)
+Vy/Vin (cleared R1*...)   = (R3*R4) / (C1*C2*R1*R2*R3*R4*s**2 + C2*R1*R2*R4*s + R1*R3)
+Vy/Vin (monic denom)      = (1/(C1*C2*R1*R2)) / (s**2 + s/(C1*R3) + 1/(C1*C2*R2*R4))
+Check BP Vout/Vin         = (-C2*R2*R3*R4*s/R1) / (C1*C2*R2*R3*R4*s**2 + C2*R2*R4*s + R3)
+DC gain H_lp(0)           = R4/R1
+wn^2                      = 1/(C1*C2*R2*R4)
+wn                        = 1/(sqrt(C1)*sqrt(C2)*sqrt(R2)*sqrt(R4))
+wn/Q                      = 1/(C1*R3)
+Q                         = sqrt(C1)*R3/(sqrt(C2)*sqrt(R2)*sqrt(R4))
+Limit s->0                = R4/R1
+Limit s->oo               = 0
+KCL numerical residuals   = [0, 0, 0]

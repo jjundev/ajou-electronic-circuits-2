@@ -1,3 +1,28 @@
-signed returned/test: -A1*K negative-feedback loop gain: A1*K
+=== P2 (P12.08) Independent Verification ===
+gm = sqrt(2)*sqrt(ID)*sqrt(WL)*sqrt(muCox)
+rO = 1/(ID*lam)
+Open-loop gain magnitude A1 = gm * rO = sqrt(2)*sqrt(WL)*sqrt(muCox)/(sqrt(ID)*lam)
+Sensitivity of A1 to muCox: 1/2
+Sensitivity of A1 to lam:   -1
+First-order worst-case |dA1/A1| = 1/4 (25.00%)
+[Method 1: First-order desensitization] 25.00% / (1 + L) < 5% => L > 4
 
-Break the feedback connection at the subtractor negative input, set the independent input to zero, and inject v. The path gives −v→−A1v→−KA1v. The signed return ratio is −KA1, so T=KA1.
+Exact relative CL change for r = A1'/A1 = sqrt(u)/v: (sqrt(u) - v)/(L*sqrt(u) + v)
+Corner u=1.1 (+10%), v=0.8 (-20%) [max A1]:
+  r = A1'/A1 = sqrt(110)/8 = 1.311011 (+31.1011%)
+  Exact |dH/H| < 5% requires L > 20 - 84*sqrt(110)/55 = 3.981829
+Corner u=0.9 (-10%), v=1.2 (+20%) [min A1]:
+  r = A1'/A1 = sqrt(10)/4 = 0.790569 (-20.9431%)
+  Exact |dH/H| < 5% requires L > -20 + 38*sqrt(10)/5 = 4.033310
+Corner u=1.1 (+10%), v=1.2 (+20%):
+  r = A1'/A1 = sqrt(110)/12 = 0.874007 (-12.5993%)
+  Exact |dH/H| < 5% requires L > -20 + 114*sqrt(110)/55 = 1.738947
+Corner u=0.9 (-10%), v=0.8 (-20%):
+  r = A1'/A1 = 3*sqrt(10)/8 = 1.185854 (+18.5854%)
+  Exact |dH/H| < 5% requires L > 20 - 28*sqrt(10)/5 = 2.291245
+
+--- Numerical corner check ---
+L=4.000, u=1.1 (+10%), v=0.8 (-20%) [max A1]: exact CL change = +4.9809%
+L=4.000, u=0.9 (-10%), v=1.2 (+20%) [min A1]: exact CL change = -5.0316%
+L=4.034, u=1.1 (+10%), v=0.8 (-20%) [max A1]: exact CL change = +4.9456%
+L=4.034, u=0.9 (-10%), v=1.2 (+20%) [min A1]: exact CL change = -4.9993%

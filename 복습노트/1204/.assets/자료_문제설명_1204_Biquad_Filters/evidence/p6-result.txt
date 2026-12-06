@@ -1,0 +1,21 @@
+=== P6: Tow-Thomas Biquad Independent Tuning of wn and Q (E15.20) ===
+Denominator check (derived - Eq.15.114) = 0
+wn       = 1/(sqrt(C1)*sqrt(C2)*sqrt(R2)*sqrt(R4))
+wn / Q   = 1/(C1*R3)
+Q        = sqrt(C1)*R3/(sqrt(C2)*sqrt(R2)*sqrt(R4))
+H_bp(j*wn) = -R3/R1,   H_lp(0) = R4/R1
+--- Independence Proof ---
+d(wn)/dR3 = 0  (wn is strictly independent of R3)
+d(Q)/dR3  = sqrt(C1)/(sqrt(C2)*sqrt(R2)*sqrt(R4))   (Q scales linearly with R3)
+d(wn/Q)/dR3 = -1/(C1*R3**2) (bandwidth depends only on R3, C1)
+d(wn)/dR1 = 0, d(Q)/dR1 = 0 (gain resistor R1 affects neither wn nor Q)
+If C1=C2=C: wn=1/(C*sqrt(R2)*sqrt(R4)), Q=R3/(sqrt(R2)*sqrt(R4)), dQ/dC=0
+Triangular Jacobian det d(wn, Q, H_lp(0))/d(R2, R3, R1) = 1/(2*C2*R1**2*R2**2) (nonzero everywhere)
+Sequential independent tuning protocol:
+  1) Set wn via R2, R4, C1, C2 (without using R3 or R1).
+  2) Set Q independently via R3 (leaves wn unchanged because d(wn)/dR3 = 0).
+  3) Set gain independently via R1 (leaves both wn and Q unchanged).
+Numerical demonstration (R1=R2=R4=1k, C1=C2=1nF):
+  R3= 1000 Ohm -> wn=1.000e+06 rad/s (constant!), Q=1.00, H_lp(0)=1.00, H_bp(j*wn)=-1.00
+  R3= 5000 Ohm -> wn=1.000e+06 rad/s (constant!), Q=5.00, H_lp(0)=1.00, H_bp(j*wn)=-5.00
+  R3=10000 Ohm -> wn=1.000e+06 rad/s (constant!), Q=10.00, H_lp(0)=1.00, H_bp(j*wn)=-10.00

@@ -1,0 +1,11 @@
+=== P4: KHN High-Pass Filter with Feedback Resistor R5 Omitted (P15.29) ===
+Direct open-R5 Vout/Vin (monic denom) = (s**2*(R3 + R6)/R3) / (s**2 + R6/(C1*C2*R1*R2*R3))
+Limit R5->oo from full KHN diff      = 0
+alpha (numerator coeff of s^2)       = (R3 + R6)/R3
+wn^2                                 = R6/(C1*C2*R1*R2*R3)
+wn                                   = sqrt(R6)/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2)*sqrt(R3))
+s^1 coeff (wn/Q)                     = 0
+Q                                    = oo (1/Q = 0, zero damping; lossless oscillator)
+Poles                                = [-I*sqrt(R6)/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2)*sqrt(R3)), I*sqrt(R6)/(sqrt(C1)*sqrt(C2)*sqrt(R1)*sqrt(R2)*sqrt(R3))] = +/- j*wn
+Limit s->oo (high-freq gain)         = (R3 + R6)/R3
+Limit s->0                           = 0

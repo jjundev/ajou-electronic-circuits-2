@@ -1,1 +1,39 @@
-Textbook Aopen= -b*ro2/((gm1 + 1/(RF + RM))*(RF*RM/(RF + RM) + RL + ro2)) K= -RM/(RF + RM) Zin0= 1/(gm1 + 1/(RF + RM)) Zout0= RF*RM/(RF + RM) + ro2 gain=A/(1-k*A); Zin=Z/(1-k*A); stated textbook Zout=(r+P)(1-k*A). For unloaded port evaluate A with RL=0. Exact nodal replacement Ae= (-RM/(RF + RM) - b*ro2)/((gm1 + 1/(RF + RM))*(RF*RM/(RF + RM) + RL + ro2))
+=== P3 (E12.32, Fig 12.61(a)): C-C 귀환 레이저 드라이버 (r_O2 < oo) ===
+
+[1] Direct Small-Signal (Exact)
+A_I_closed_exact = -(R_D*R_F*g_m1*g_m2*r_O2 + R_D*R_M*g_m1*g_m2*r_O2 + R_M)/(R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_L*g_m1 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_L*R_M*g_m1 + R_L + R_M*g_m1*r_O2 + R_M + r_O2)
+R_in_closed_exact = (R_F*R_L + R_F*R_M + R_F*r_O2 + R_L*R_M + R_M*r_O2)/(R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_L*g_m1 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_L*R_M*g_m1 + R_L + R_M*g_m1*r_O2 + R_M + r_O2)
+R_out_closed_exact (Laser terminals D2-P) = (R_D*R_M*g_m1*g_m2*r_O2 + R_F*R_M*g_m1 + R_F*g_m1*r_O2 + R_M*g_m1*r_O2 + R_M + r_O2)/(R_F*g_m1 + R_M*g_m1 + 1)
+
+[2] Razavi 2-Port C-C Feedback Method
+R_in_open = (R_F + R_M)/(g_m1*(R_F + R_M) + 1)
+R_out_open = (R_F*R_M + r_O2*(R_F + R_M))/(R_F + R_M)
+A_I_open = -R_D*g_m1*g_m2*r_O2*(R_F + R_M)**2/((R_F*R_M + (R_F + R_M)*(R_L + r_O2))*(g_m1*(R_F + R_M) + 1))
+K = -R_M/(R_F + R_M)
+Loop gain L = K * A_I_open = R_D*R_M*g_m1*g_m2*r_O2*(R_F + R_M)/((R_F*R_M + (R_F + R_M)*(R_L + r_O2))*(g_m1*(R_F + R_M) + 1))
+A_I_closed (2-port) = -R_D*g_m1*g_m2*r_O2*(R_F + R_M)**2/(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_D*R_M**2*g_m1*g_m2*r_O2 + R_F**2*R_L*g_m1 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + 2*R_F*R_L*R_M*g_m1 + R_F*R_L + R_F*R_M**2*g_m1 + 2*R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_L*R_M**2*g_m1 + R_L*R_M + R_M**2*g_m1*r_O2 + R_M*r_O2)
+R_in_closed (2-port) = (R_F + R_M)*(R_F*R_L + R_F*R_M + R_F*r_O2 + R_L*R_M + R_M*r_O2)/(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_D*R_M**2*g_m1*g_m2*r_O2 + R_F**2*R_L*g_m1 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + 2*R_F*R_L*R_M*g_m1 + R_F*R_L + R_F*R_M**2*g_m1 + 2*R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_L*R_M**2*g_m1 + R_L*R_M + R_M**2*g_m1*r_O2 + R_M*r_O2)
+R_out_closed (Razavi textbook: R_out_open*(1 - RM/(RM+RF)*A_I_open)) = (R_F*R_M + R_F*r_O2 + R_M*r_O2)*(R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_D*R_M**2*g_m1*g_m2*r_O2 + R_F**2*R_L*g_m1 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + 2*R_F*R_L*R_M*g_m1 + R_F*R_L + R_F*R_M**2*g_m1 + 2*R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_L*R_M**2*g_m1 + R_L*R_M + R_M**2*g_m1*r_O2 + R_M*r_O2)/((R_F + R_M)*(R_F*g_m1 + R_M*g_m1 + 1)*(R_F*R_L + R_F*R_M + R_F*r_O2 + R_L*R_M + R_M*r_O2))
+R_out_closed (2-port w/ R_L=0 loop gain) = (R_D*R_F*R_M*g_m1*g_m2*r_O2 + R_D*R_M**2*g_m1*g_m2*r_O2 + R_F**2*R_M*g_m1 + R_F**2*g_m1*r_O2 + R_F*R_M**2*g_m1 + 2*R_F*R_M*g_m1*r_O2 + R_F*R_M + R_F*r_O2 + R_M**2*g_m1*r_O2 + R_M*r_O2)/((R_F + R_M)*(R_F*g_m1 + R_M*g_m1 + 1))
+
+[3] Feedthrough & Approximation Comparison
+Exact A_I numerator             = -R_D*R_F*g_m1*g_m2*r_O2 - R_D*R_M*g_m1*g_m2*r_O2 - R_M
+2-port A_I numerator / (RF+RM)  = -R_D*g_m1*g_m2*r_O2*(R_F + R_M)
+Numerator diff (Exact - 2-port) = -R_M
+Denominator diff (Exact - 2-port/(RF+RM)) = R_M**2/(R_F + R_M)
+Limit R_F -> oo check: Exact and 2-port match identically!
+R_out_closed_exact - R_out_closed_2port(R_L=0) = R_M**2/(R_F**2*g_m1 + 2*R_F*R_M*g_m1 + R_F + R_M**2*g_m1 + R_M)
+Limit g_m1 -> oo of that difference (normalized by 1) = 0
+
+[4] Numerical Verification (gm1=2mS, gm2=5mS, RD=5k, ro2=20k, RF=10k, RM=200, RL=50)
+R_in_open = 476.6355140186916 Ohm
+R_out_open = 20196.07843137255 Ohm
+A_I_open = -23.542115359985733 A/A
+K = -0.0196078431372549
+L = K * A_I_open = 0.46161010509775946
+A_I_closed (Exact) = -16.107189666335053 vs (2-port) = -16.106973588836215
+R_in_closed (Exact) = 326.10103115574714 Ohm vs (2-port) = 326.1030505716242 Ohm
+R_out_closed (Exact) = 29542.05607476635 Ohm
+R_out_closed (Razavi textbook) = 29518.79231864102 Ohm
+R_out_closed (2-port, R_L=0) = 29541.87282389591 Ohm
+Max KCL/KVL numerical residual = 3.469e-18

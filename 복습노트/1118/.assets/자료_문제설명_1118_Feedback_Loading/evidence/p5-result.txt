@@ -1,11 +1,24 @@
-P12.33, Fig. 12.97: intact-loop KCL with a test current at the output
-  Eq(g_m1*v_s + g_m2*v_g, I_in)
-  Eq(-g_m1*v_s + v_out/R_D + (-v_g + v_out)/R_1, I_test)
-  Eq(v_g/R_2 + (v_g - v_out)/R_1, 0)
-R_L = R_D || (R_1 + R_2) = R_D*(R_1 + R_2)/(R_1 + R_2 + R_D); beta = R_2/(R_1 + R_2)
-Gate-cut signed return = -R_2*R_D*g_m2/(R_1 + R_2 + R_D) = -g_m2*beta*R_L
-Take R_1 + R_2 -> infinity with beta fixed.
-Vout/Iin (I_test=0) = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2 + R_D); large-divider limit = R_D/(R_D*beta*g_m2 + 1)
-Zin (I_test=0) = (R_1 + R_2 + R_D)/(g_m1*(R_1 + R_2*R_D*g_m2 + R_2 + R_D)); large-divider limit = 1/(g_m1*(R_D*beta*g_m2 + 1))
-Zout (I_in=0) = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2 + R_D); large-divider limit = R_D/(R_D*beta*g_m2 + 1)
-PASS: signed return, three closed-loop quantities, and their limits agree.
+P5 (P12.33) Independent SymPy Verification
+============================================================
+1. Feedback Polarity & Parameters (Shunt-Shunt, lambda=0):
+   R0 (approx, R1+R2 >> R_D) = R_D > 0
+   K  = i_F / v_out          = R_2*g_m2/(R_1 + R_2) > 0
+   Loop gain K*R0 (approx)   = R_2*R_D*g_m2/(R_1 + R_2) > 0 (Negative feedback)
+   1 + K*R0 (approx)         = 1 + R_2*R_D*g_m2/(R_1 + R_2)
+
+2. Large (R1 + R2) Closed-Loop Results:
+   Gain V_out / I_in = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2)
+   Input impedance   = (R_1 + R_2)/(g_m1*(R_1 + R_2*R_D*g_m2 + R_2))
+   Output impedance  = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2)
+
+3. Exact KCL (= Exact Feedback Loading Model, zero residual):
+   Av_exact   = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2 + R_D)  (diff from loaded FB = 0)
+   Rin_exact  = (R_1 + R_2 + R_D)/(g_m1*(R_1 + R_2*R_D*g_m2 + R_2 + R_D))  (diff from loaded FB = 0)
+   Rout_exact = R_D*(R_1 + R_2)/(R_1 + R_2*R_D*g_m2 + R_2 + R_D)  (diff from loaded FB = 0)
+   Asymptotic limits (R1+R2 -> oo, R2/(R1+R2)=alpha fixed): Av=1, Rin=1, Rout=1
+
+4. Numerical Sanity Check (gm1=gm2=2 mS, RD=5 kOhm, R1=80 kOhm, R2=20 kOhm):
+   K*R0 (approx) = 2.0000
+   Av_approx     = 1666.6667 Ohm   | Av_exact   = 1639.3443 Ohm
+   Rin_approx    = 166.6667 Ohm   | Rin_exact  = 172.1311 Ohm
+   Rout_approx   = 1666.6667 Ohm   | Rout_exact = 1639.3443 Ohm

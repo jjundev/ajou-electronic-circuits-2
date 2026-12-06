@@ -1,199 +1,100 @@
 <div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-answer-step="단위 이득 Sallen-Key 회로" data-answer-subpart="a">
-    <svg id="fig-p4-sallen-key" viewBox="0 0 450 205" role="img" aria-label="입력 V_in이 R1을 거쳐 노드 Y로, Y에서 R2를 거쳐 노드 X로 가요. X에서 C2가 접지로 내려가고 X는 연산 증폭기의 플러스 입력이에요. C1은 노드 Y와 출력 V_out 사이에 걸려 있고, 출력은 마이너스 입력으로 되돌아가 단위 이득 버퍼를 이뤄요.">
-      <path class="fig-ink" d="M52 126V110H80 M80 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M128 110H172 M172 110h8l4 -8l8 16l8 -16l8 16l4 -8h8 M220 110H280"/>
-      <circle class="fig-ink" cx="52" cy="140" r="14" fill="none"/>
-      <path class="fig-ink" d="M52 154V164 M42 164H62 M46 169H58 M50 174H54"/>
-      <path class="fig-ink" d="M240 110V140 M240 150V170 M230 170H250 M234 175H246 M238 180H242"/>
-      <path class="fig-ink" d="M228 140H252 M228 150H252"/>
-      <path class="fig-ink" d="M150 110V60H286 M296 60H372V130"/>
-      <path class="fig-ink" d="M286 48V72 M296 48V72"/>
-      <path class="fig-ink" d="M280 92V168L350 130Z" fill="none"/>
-      <path class="fig-ink" d="M350 130H420 M372 130V188H266V150H280"/>
-      <text class="fig-text" x="52" y="137" text-anchor="middle" font-size="11">+</text>
-      <text class="fig-text" x="52" y="151" text-anchor="middle" font-size="11">−</text>
-      <text class="fig-text" x="290" y="115" text-anchor="middle" font-size="13">+</text>
-      <text class="fig-text" x="290" y="155" text-anchor="middle" font-size="13">−</text>
-      <circle class="fig-dot" data-node="Y" data-node-color="blue" cx="150" cy="110" r="3.5"/>
-      <circle class="fig-dot" data-node="X" data-node-color="red" cx="240" cy="110" r="3.5"/>
-      <circle class="fig-dot" cx="372" cy="130" r="3"/>
-      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="420" cy="130" r="3.5"/>
-      <text class="fig-text fig-math" x="30" y="145" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-      <text class="fig-text fig-math" x="104" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="196" y="88" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="222" y="150" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-      <text class="fig-text fig-math" x="291" y="36" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-      <text class="fig-text fig-math" x="140" y="98" text-anchor="end" data-node="Y" data-node-color="blue">Y</text>
-      <text class="fig-text fig-math" x="248" y="98" data-node="X" data-node-color="red">X</text>
-      <text class="fig-text fig-math" x="420" y="116" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-      <text class="fig-loc" x="380" y="172" font-size="17">㉠</text>
-      <text class="fig-loc" x="216" y="96" font-size="17">㉡</text>
-      <text class="fig-loc" x="156" y="88" font-size="17">㉢</text>
+  <figure class="figure circuit" data-answer-step="R5를 뺀 KHN 회로" data-answer-subpart="main">
+    <svg id="fig-khn-no-r5" viewBox="0 0 640 236" role="img" aria-label="입력 V_in이 R4를 거쳐 첫 연산 증폭기 A1의 플러스 입력 노드 P에 연결되고, R5가 빠져 P에는 다른 가지가 없어요. A1의 마이너스 입력 노드 N은 R6를 거쳐 A1 출력 V_out에, R3를 거쳐 맨 오른쪽 적분기 출력 Y에 연결돼요. V_out은 R1과 C1로 된 반전 적분기를 지나 노드 X가 되고, X는 R2와 C2로 된 두 번째 반전 적분기를 지나 Y가 돼요. 두 적분기의 플러스 입력은 접지이고, V_out은 아래쪽 도선으로 오른쪽 출력 단자까지 이어져요.">
+      <path class="fig-ink" d="M34 148 H44 M92 148 H150"/>
+      <path class="fig-ink" d="M150 116 H128 V16 H416 M464 16 H560 V164 H540"/>
+      <path class="fig-ink" d="M128 70 H146 M194 70 H222 V132"/>
+      <path class="fig-ink" d="M202 132 H256 M304 132 H330"/>
+      <path class="fig-ink" d="M236 132 V222 H610"/>
+      <path class="fig-ink" d="M316 132 V84 H350 M360 84 H400 V148"/>
+      <path class="fig-ink" d="M330 164 H318 V178"/>
+      <path class="fig-ink" d="M382 148 H418 M466 148 H488"/>
+      <path class="fig-ink" d="M474 148 V100 H508 M518 100 H560"/>
+      <path class="fig-ink" d="M488 180 H476 V192"/>
+      <g data-symbol="resistor" id="R4"><path class="fig-ink" d="M44 148h8l4 -8l8 16l8 -16l8 16l4 -8h8"/></g>
+      <g data-symbol="resistor" id="R6"><path class="fig-ink" d="M146 70h8l4 -8l8 16l8 -16l8 16l4 -8h8"/></g>
+      <g data-symbol="resistor" id="R3"><path class="fig-ink" d="M416 16h8l4 -8l8 16l8 -16l8 16l4 -8h8"/></g>
+      <g data-symbol="resistor" id="R1"><path class="fig-ink" d="M256 132h8l4 -8l8 16l8 -16l8 16l4 -8h8"/></g>
+      <g data-symbol="resistor" id="R2"><path class="fig-ink" d="M418 148h8l4 -8l8 16l8 -16l8 16l4 -8h8"/></g>
+      <g data-symbol="capacitor" id="C1"><path class="fig-ink" d="M350 72V96 M360 72V96"/></g>
+      <g data-symbol="capacitor" id="C2"><path class="fig-ink" d="M508 88V112 M518 88V112"/></g>
+      <g data-symbol="opamp" id="A1"><path class="fig-ink" d="M150 100V164L202 132Z"/><text class="fig-text fig-math" x="157" y="120" text-anchor="middle">−</text><text class="fig-text fig-math" x="157" y="152" text-anchor="middle">+</text></g>
+      <g data-symbol="opamp" id="A2"><path class="fig-ink" d="M330 116V180L382 148Z"/><text class="fig-text fig-math" x="337" y="136" text-anchor="middle">−</text><text class="fig-text fig-math" x="337" y="168" text-anchor="middle">+</text></g>
+      <g data-symbol="opamp" id="A3"><path class="fig-ink" d="M488 132V196L540 164Z"/><text class="fig-text fig-math" x="495" y="152" text-anchor="middle">−</text><text class="fig-text fig-math" x="495" y="184" text-anchor="middle">+</text></g>
+      <g data-symbol="ground" id="G1"><path class="fig-ink" d="M308 178H328 M312 183H324 M316 188H320"/></g>
+      <g data-symbol="ground" id="G2"><path class="fig-ink" d="M466 192H486 M470 197H482 M474 202H478"/></g>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="34" cy="148" r="3.5"/>
+      <circle class="fig-dot" data-node="VP" data-node-color="red" cx="112" cy="148" r="3.5"/>
+      <circle class="fig-dot" data-node="VN" data-node-color="blue" cx="128" cy="70" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="222" cy="132" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="236" cy="132" r="3.5"/>
+      <circle class="fig-dot" cx="316" cy="132" r="3"/>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="400" cy="148" r="3.5"/>
+      <circle class="fig-dot" cx="474" cy="148" r="3"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="blue" cx="560" cy="100" r="3.5"/>
+      <circle class="fig-dot" data-node="Y" data-node-color="blue" cx="560" cy="164" r="3.5"/>
+      <circle class="fig-dot" data-node="Vout" data-node-color="blue" cx="610" cy="222" r="3.5"/>
+      <text class="fig-text fig-math" x="34" y="128" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="108" y="128" text-anchor="middle" data-node="VP" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">P</tspan></text>
+      <text class="fig-text fig-math" x="116" y="76" text-anchor="end" data-node="VN" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">N</tspan></text>
+      <text class="fig-text fig-math" x="410" y="130" data-node="X" data-node-color="red">X</text>
+      <text class="fig-text fig-math" x="570" y="169" data-node="Y" data-node-color="blue">Y</text>
+      <text class="fig-text fig-math" x="610" y="203" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="68" y="122" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <text class="fig-text fig-math" x="170" y="46" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">6</tspan></text>
+      <text class="fig-text fig-math" x="440" y="46" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <text class="fig-text fig-math" x="280" y="108" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="355" y="56" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="442" y="180" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-text fig-math" x="513" y="72" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text class="fig-loc" x="100" y="178" font-size="17">㉠</text>
+      <text class="fig-loc" x="100" y="44" font-size="17">㉡</text>
+      <text class="fig-loc" x="438" y="124" font-size="17">㉢</text>
     </svg>
-    <figcaption class="circuit-state">$C_1$이 노드 Y와 출력 사이에 걸린 단위 이득 Sallen-Key(이상 연산 증폭기)</figcaption>
+    <figcaption class="circuit-state">$R_5$를 뺀 Fig 15.36(b) KHN 바이쿼드(이상 연산 증폭기). $P$·$N$은 A1의 +·− 입력이에요.</figcaption>
   </figure>
-  <div data-subpart="a">
-    <h4>(a) $R_1$을 0에서 $\infty$까지</h4>
-    <div data-answer-step="전달함수와 두 극점">
-      <p><span class="loc">㉠</span> 출력이 − 입력에 묶인 단위 이득 버퍼(unity-gain buffer)라 $V_{out}=V_X$예요.</p>
-      <p><span class="loc">㉡</span> + 입력은 전류를 받지 않으니 $R_2$ 전류가 모두 $C_2$로 흘러요.</p>
-      <p>$$\frac{V_Y-V_X}{R_2}=sC_2V_X$$</p>
-      <p>$$V_Y=\left(1+sR_2C_2\right)V_X$$</p>
-      <p><span class="loc">㉢</span> $C_1$ 양단 전압 $V_Y-V_{out}$도 $V_Y-V_X$라 $R_2$와 같아요. Y 노드 KCL에서 $R_1$ 전류가 $R_2$와 $C_1$으로 나뉘어요.</p>
-      <p>$$\frac{V_{in}-V_Y}{R_1}=\left(\frac{1}{R_2}+sC_1\right)\left(V_Y-V_X\right)=\left(1+sR_2C_1\right)sC_2V_X$$</p>
-      <p>$V_Y$를 대입해 정리하면 분모 $D(s)$가 나와요.</p>
-      <p>$$\frac{V_{out}}{V_{in}}=\frac{1}{R_1R_2C_1C_2s^2+\left(R_1+R_2\right)C_2s+1}$$</p>
-      <p>$$s_{1,2}=\frac{-\left(R_1+R_2\right)C_2\pm\sqrt{\left(R_1+R_2\right)^2C_2^2-4R_1R_2C_1C_2}}{2R_1R_2C_1C_2}$$</p>
-      <p>궤적은 근의 합과 곱으로 읽어요. 복소 극점이면 합의 절반이 실수부, 곱이 $|s|^2$예요.</p>
-      <p>$$s_1+s_2=-\frac{R_1+R_2}{R_1R_2C_1}$$</p>
-      <p>$$s_1s_2=\frac{1}{R_1R_2C_1C_2}$$</p>
-      <p>근호 안이 음수일 때, 즉 $(R_1+R_2)^2C_2\lt 4R_1R_2C_1$일 때 복소 극점이에요.</p>
+  <div data-subpart="main">
+    <h4>$R_5$를 뺀 KHN의 전달 함수</h4>
+    <div data-answer-step="+ 입력 전압">
+      <p><span class="loc">㉠</span> $R_5$가 빠지면 A1의 + 입력 노드 $P$에는 $R_4$만 남아요. 이상 연산증폭기 입력 전류가 $0$이라 $R_4$에 전압 강하가 없고, 대역 통과 출력 $X$를 $P$로 되돌리던 경로도 사라져요.</p>
+      <p>$$V_P=V_{in}$$</p>
     </div>
-    <div data-answer-step="R1 양 끝의 극점">
-      <p>$R_1\to0$이면 $s^2$ 항이 사라져 극점 하나만 유한하게 남아요.</p>
-      <p>$$R_1\to0:\ s=-\frac{1}{R_2C_2},\ -\infty$$</p>
-      <p>$R_1\to\infty$이면 $D/R_1\to R_2C_1C_2s^2+C_2s$예요.</p>
-      <p>$$R_1\to\infty:\ s=0,\ -\frac{1}{R_2C_1}$$</p>
+    <div data-answer-step="− 입력의 중첩과 계수 치환">
+      <p><span class="loc">㉡</span> − 입력 노드 $N$은 $R_6$로 $V_{out}$, $R_3$로 $V_Y$에 이어져 두 전압의 중첩(superposition)이에요. 가상 단락(virtual short)으로 $V_N=V_P=V_{in}$이에요.</p>
+      <p>$$V_N=\frac{R_3V_{out}+R_6V_Y}{R_3+R_6}=V_{in}$$</p>
+      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_{in}-\frac{R_6}{R_3}V_Y$$</p>
+      <p>P3과 같은 틀로 계수를 $a$, $c$로 묶어둬요($R_5$ 귀환이 빠져 $b=0$인 경우예요).</p>
+      <p>$$V_{out}=aV_{in}-cV_Y$$</p>
+      <p>$$a=1+\frac{R_6}{R_3}$$</p>
+      <p>$$c=\frac{R_6}{R_3}$$</p>
     </div>
-    <div data-answer-step="복소 구간의 원 궤적">
-      <p>$(R_1+R_2)^2/(R_1R_2)$는 $R_1=R_2$에서 최소 4라서 $C_1\gt C_2$일 때만 복소 구간이 생겨요.</p>
-      <p>$$\frac{\left(R_1+R_2\right)^2}{R_1R_2}\lt \frac{4C_1}{C_2}$$</p>
-      <p>$s=\sigma+j\omega$로 두고 합·곱 두 식에서 $1/R_1$을 지워요.</p>
-      <p>$$\sigma=-\frac{1}{2C_1}\left(\frac{1}{R_1}+\frac{1}{R_2}\right)$$</p>
-      <p>$$\sigma^2+\omega^2=\frac{1}{R_1R_2C_1C_2}$$</p>
-      <p>$$\left(\sigma+\frac{1}{R_2C_2}\right)^2+\omega^2=\frac{1}{\left(R_2C_2\right)^2}\left(1-\frac{C_2}{C_1}\right)$$</p>
+    <div data-answer-step="두 반전 적분기 (V_Y=1)">
+      <p><span class="loc">㉢</span> 선형 회로이므로 $V_Y=1$로 두고 $R_2C_2$, $R_1C_1$ 반전 적분기(inverting integrator)를 거꾸로 올라가면 분수 없이 표현돼요.</p>
+      <p>$$V_X=-sR_2C_2$$</p>
+      <p>$$V_{out}=-sR_1C_1V_X=s^2R_1R_2C_1C_2$$</p>
     </div>
-    <figure class="figure" data-answer-step="s평면 극점 궤적">
-      <svg id="fig-p4-locus-a" viewBox="0 0 490 210" role="img" aria-label="s평면에서 R1이 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R2C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 실축에서 만나고, 중심이 마이너스 1 나누기 R2C2인 원을 위아래로 돌아 다시 실축에서 만난 뒤 하나는 원점, 하나는 마이너스 1 나누기 R2C1로 가요.">
-        <path class="fig-ink" d="M20 105H470 M440 200V10"/>
-        <path class="fig-accent" d="M20 105H200 M280 105H200 M360 105H440 M360 105H320" fill="none"/>
-        <path class="fig-accent" d="M200 105A80 80 0 0 1 360 105 M200 105A80 80 0 0 0 360 105" fill="none"/>
-        <path class="fig-accent" d="M104 99L110 105L104 111 M246 99L240 105L246 111 M274 19L280 25L274 31 M274 179L280 185L274 191 M394 99L400 105L394 111 M346 99L340 105L346 111" fill="none"/>
-        <path class="fig-accent" d="M274 99L286 111 M286 99L274 111"/>
-        <circle class="fig-accent" cx="320" cy="105" r="4" fill="none"/>
-        <circle class="fig-accent" cx="440" cy="105" r="4" fill="none"/>
-        <text class="fig-text fig-math" x="280" y="132" text-anchor="middle">−1/R<tspan baseline-shift="sub" font-size="78%">2</tspan>C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="320" y="88" text-anchor="middle">−1/R<tspan baseline-shift="sub" font-size="78%">2</tspan>C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="448" y="124">0</text>
-        <text class="fig-text fig-math" x="474" y="110">σ</text>
-        <text class="fig-text fig-math" x="448" y="22">jω</text>
-      </svg>
-      <figcaption>$C_1\gt C_2$의 개형($C_1=\frac43C_2$로 그림). ×는 $R_1=0$의 출발점, ○는 $R_1\to\infty$의 도착점이에요.</figcaption>
-    </figure>
+    <div data-answer-step="대입과 표준형 정리">
+      <p>$aV_{in}=V_{out}+cV_Y$에 $V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.</p>
+      <p>$$aV_{in}=s^2R_1R_2C_1C_2+c$$</p>
+      <p>목표 전달함수를 $\dfrac{V_{out}}{V_{in}}=\dfrac{aV_{out}}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 표준형이 바로 나와요. $R_4$는 전류가 흐르지 않아 답에서 사라져요.</p>
+      <p>$$\begin{aligned}\frac{V_{out}}{V_{in}}=\frac{aV_{out}}{aV_{in}}&=\frac{a\,s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+c}\\&=\frac{a\,s^2}{s^2+\dfrac{c}{R_1R_2C_1C_2}}\end{aligned}$$</p>
+      <p>검산: $s\to0$이면 적분기 출력이 커져 저주파가 막히므로 $V_{out}/V_{in}\to0$이고, $s\to\infty$이면 $V_X,V_Y\to0$이라 비반전 이득 $V_{out}/V_{in}\to1+R_6/R_3=\alpha$와 같아요.</p>
+    </div>
     <div data-answer-final="">
-      <p>$C_1\gt C_2$: $-1/(R_2C_2)$에서 왼쪽으로, $-\infty$에서 오른쪽으로 온 두 극점이 실축에서 만나고, 중심 $-1/(R_2C_2)$·반지름 $\frac{1}{R_2C_2}\sqrt{1-C_2/C_1}$인 원을 따라 켤레로 돈 뒤 다시 실축에서 갈라져 $0$과 $-1/(R_2C_1)$로 가요.</p>
-      <p>$$\text{만나는 점: } s=-\frac{1}{R_2C_2}\left(1\pm\sqrt{1-\frac{C_2}{C_1}}\right)$$</p>
-      <p>$C_1\le C_2$: 두 극점이 끝까지 실축에 있어요. $-1/(R_2C_2)$는 $0$으로, $-\infty$에서 온 극점은 $-1/(R_2C_1)$로 가요.</p>
-    </div>
-  </div>
-  <div data-subpart="b">
-    <h4>(b) $R_2$를 0에서 $\infty$까지</h4>
-    <div data-answer-step="R1과 R2의 대칭">
-      <p>(a)의 $D(s)$는 $R_1R_2$와 $R_1+R_2$로만 이뤄져 $R_1\leftrightarrow R_2$를 바꿔도 같아요. (a)의 결과에서 $R_2$ 자리에 $R_1$을 넣어요.</p>
-      <p>$$R_2\to0:\ s=-\frac{1}{R_1C_2},\ -\infty$$</p>
-      <p>$$R_2\to\infty:\ s=0,\ -\frac{1}{R_1C_1}$$</p>
-      <p>$$\left(\sigma+\frac{1}{R_1C_2}\right)^2+\omega^2=\frac{1}{\left(R_1C_2\right)^2}\left(1-\frac{C_2}{C_1}\right)$$</p>
-    </div>
-    <figure class="figure" data-answer-step="s평면 극점 궤적">
-      <svg id="fig-p4-locus-b" viewBox="0 0 490 210" role="img" aria-label="s평면에서 R2가 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R1C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 실축에서 만나고, 중심이 마이너스 1 나누기 R1C2인 원을 위아래로 돌아 다시 실축에서 만난 뒤 하나는 원점, 하나는 마이너스 1 나누기 R1C1로 가요.">
-        <path class="fig-ink" d="M20 105H470 M440 200V10"/>
-        <path class="fig-accent" d="M20 105H200 M280 105H200 M360 105H440 M360 105H320" fill="none"/>
-        <path class="fig-accent" d="M200 105A80 80 0 0 1 360 105 M200 105A80 80 0 0 0 360 105" fill="none"/>
-        <path class="fig-accent" d="M104 99L110 105L104 111 M246 99L240 105L246 111 M274 19L280 25L274 31 M274 179L280 185L274 191 M394 99L400 105L394 111 M346 99L340 105L346 111" fill="none"/>
-        <path class="fig-accent" d="M274 99L286 111 M286 99L274 111"/>
-        <circle class="fig-accent" cx="320" cy="105" r="4" fill="none"/>
-        <circle class="fig-accent" cx="440" cy="105" r="4" fill="none"/>
-        <text class="fig-text fig-math" x="280" y="132" text-anchor="middle">−1/R<tspan baseline-shift="sub" font-size="78%">1</tspan>C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="320" y="88" text-anchor="middle">−1/R<tspan baseline-shift="sub" font-size="78%">1</tspan>C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
-        <text class="fig-text fig-math" x="448" y="124">0</text>
-        <text class="fig-text fig-math" x="474" y="110">σ</text>
-        <text class="fig-text fig-math" x="448" y="22">jω</text>
-      </svg>
-      <figcaption>$C_1\gt C_2$의 개형($C_1=\frac43C_2$로 그림). ×는 $R_2=0$의 출발점, ○는 $R_2\to\infty$의 도착점이에요.</figcaption>
-    </figure>
-    <div data-answer-final="">
-      <p>$C_1\gt C_2$: $-1/(R_1C_2)$와 $-\infty$에서 출발한 두 극점이 실축에서 만나 중심 $-1/(R_1C_2)$·반지름 $\frac{1}{R_1C_2}\sqrt{1-C_2/C_1}$인 원을 돈 뒤 $0$과 $-1/(R_1C_1)$로 가요.</p>
-      <p>$$\text{만나는 점: } s=-\frac{1}{R_1C_2}\left(1\pm\sqrt{1-\frac{C_2}{C_1}}\right)$$</p>
-      <p>$C_1\le C_2$: 실축에서만 움직여 $-1/(R_1C_2)\to0$, $-\infty\to-1/(R_1C_1)$이에요.</p>
-    </div>
-  </div>
-  <div data-subpart="c">
-    <h4>(c) $C_1$을 0에서 $\infty$까지</h4>
-    <div data-answer-step="C1 양 끝의 극점">
-      <p>$C_1$은 $D(s)$의 $s^2$ 계수에만 있어요.</p>
-      <p>$$C_1\to0:\ s=-\frac{1}{\left(R_1+R_2\right)C_2},\ -\infty$$</p>
-      <p>$C_1\to\infty$이면 합과 곱이 모두 0으로 가서 원점의 중근이 돼요.</p>
-      <p>$$C_1\to\infty:\ s_1=s_2\to0$$</p>
-    </div>
-    <div data-answer-step="원점을 지나는 원">
-      <p>$C_1$이 경계를 넘으면 복소 극점이에요.</p>
-      <p>$$C_1\gt \frac{\left(R_1+R_2\right)^2C_2}{4R_1R_2}$$</p>
-      <p>합·곱 두 식에서 $1/C_1=R_1R_2C_2(\sigma^2+\omega^2)$로 $C_1$을 지워요.</p>
-      <p>$$\sigma=-\frac{R_1+R_2}{2R_1R_2C_1}=-\frac{\left(R_1+R_2\right)C_2}{2}\left(\sigma^2+\omega^2\right)$$</p>
-      <p>$$\left(\sigma+\frac{1}{\left(R_1+R_2\right)C_2}\right)^2+\omega^2=\frac{1}{\left(R_1+R_2\right)^2C_2^2}$$</p>
-    </div>
-    <figure class="figure" data-answer-step="s평면 극점 궤적">
-      <svg id="fig-p4-locus-c" viewBox="0 0 490 220" role="img" aria-label="s평면에서 C1이 커질 때 극점 궤적이에요. 한 극점은 마이너스 1 나누기 R1+R2 곱 C2에서 왼쪽으로, 다른 극점은 마이너스 무한대에서 오른쪽으로 와서 그 두 배 지점에서 만나고, 원점을 지나는 원을 위아래로 따라 원점에 중근으로 다가가요.">
-        <path class="fig-ink" d="M20 105H470 M440 210V5"/>
-        <path class="fig-accent" d="M20 105H260 M350 105H260" fill="none"/>
-        <path class="fig-accent" d="M260 105A90 90 0 0 1 440 105 M260 105A90 90 0 0 0 440 105" fill="none"/>
-        <path class="fig-accent" d="M134 99L140 105L134 111 M311 99L305 105L311 111 M344 9L350 15L344 21 M344 189L350 195L344 201" fill="none"/>
-        <path class="fig-accent" d="M344 99L356 111 M356 99L344 111"/>
-        <circle class="fig-accent" cx="440" cy="105" r="4" fill="none"/>
-        <text class="fig-text fig-math" x="350" y="134" text-anchor="middle">−1/(R<tspan baseline-shift="sub" font-size="78%">1</tspan>+R<tspan baseline-shift="sub" font-size="78%">2</tspan>)C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="250" y="134" text-anchor="end">−2/(R<tspan baseline-shift="sub" font-size="78%">1</tspan>+R<tspan baseline-shift="sub" font-size="78%">2</tspan>)C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-        <text class="fig-text fig-math" x="450" y="128">0</text>
-        <text class="fig-text fig-math" x="474" y="98">σ</text>
-        <text class="fig-text fig-math" x="450" y="18">jω</text>
-      </svg>
-      <figcaption>×는 $C_1=0$의 출발점, ○는 $C_1\to\infty$에서 두 극점이 모이는 원점이에요.</figcaption>
-    </figure>
-    <div data-answer-final="">
-      <p>$-1/[(R_1+R_2)C_2]$에서 왼쪽으로, $-\infty$에서 오른쪽으로 온 두 극점이 $s=-2/[(R_1+R_2)C_2]$에서 만나고($Q=\frac12$), 중심 $-1/[(R_1+R_2)C_2]$·반지름 $1/[(R_1+R_2)C_2]$인 원(원점을 지남)을 따라 켤레로 돌아 원점으로 다가가요.</p>
-      <p>$C_1$이 유한하면 $\sigma\lt 0$이라 $Q$가 커져도 극점은 왼쪽 반평면에 있어요.</p>
-    </div>
-  </div>
-  <div data-subpart="d">
-    <h4>(d) $C_2$를 0에서 $\infty$까지</h4>
-    <div data-answer-step="고정된 극점 합">
-      <p>$C_2$는 $s_1+s_2$에 없어요. 그래서 복소 구간의 실수부가 고정돼요.</p>
-      <p>$$\sigma_0=\frac{s_1+s_2}{2}=-\frac{R_1+R_2}{2R_1R_2C_1}$$</p>
-      <p>$C_2\to0$이면 곱 $s_1s_2$가 무한대라 극점이 $\sigma_0\pm j\infty$에서 출발해요.</p>
-      <p>$C_2\to\infty$이면 $D/C_2\to R_1R_2C_1s^2+(R_1+R_2)s$예요.</p>
-      <p>$$C_2\to\infty:\ s=0,\ 2\sigma_0=-\frac{R_1+R_2}{R_1R_2C_1}$$</p>
-      <p>복소 극점은 $C_2$가 경계보다 작을 때이고, 경계에서 $\sigma_0$의 중근이에요.</p>
-      <p>$$C_2\lt \frac{4R_1R_2C_1}{\left(R_1+R_2\right)^2}$$</p>
-    </div>
-    <figure class="figure" data-answer-step="s평면 극점 궤적">
-      <svg id="fig-p4-locus-d" viewBox="0 0 490 210" role="img" aria-label="s평면에서 C2가 커질 때 극점 궤적이에요. 두 극점이 실수부 시그마0인 세로선을 따라 위아래 무한대에서 실축으로 내려와 시그마0에서 만나고, 실축을 따라 하나는 원점, 하나는 2시그마0으로 가요.">
-        <path class="fig-ink" d="M20 105H470 M440 200V10"/>
-        <path class="fig-accent" d="M340 12V198 M340 105H440 M340 105H240" fill="none"/>
-        <path class="fig-accent" d="M334 44L340 50L346 44 M334 166L340 160L346 166 M389 99L395 105L389 111 M291 99L285 105L291 111" fill="none"/>
-        <circle class="fig-accent" cx="240" cy="105" r="4" fill="none"/>
-        <circle class="fig-accent" cx="440" cy="105" r="4" fill="none"/>
-        <text class="fig-text fig-math" x="348" y="128">σ<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-        <text class="fig-text fig-math" x="240" y="128" text-anchor="middle">2σ<tspan baseline-shift="sub" font-size="78%">0</tspan></text>
-        <text class="fig-text fig-math" x="448" y="124">0</text>
-        <text class="fig-text fig-math" x="474" y="98">σ</text>
-        <text class="fig-text fig-math" x="448" y="22">jω</text>
-      </svg>
-      <figcaption>$C_2\to0$에서 $\sigma_0\pm j\infty$로 출발하고, ○는 $C_2\to\infty$의 도착점이에요.</figcaption>
-    </figure>
-    <div data-answer-final="">
-      <p>두 극점이 $\sigma_0\pm j\infty$에서 세로선 $\mathrm{Re}\{s\}=\sigma_0$를 따라 실축으로 내려와 $C_2=4R_1R_2C_1/(R_1+R_2)^2$에서 $\sigma_0$의 중근이 되고, 그 뒤 실축을 따라 하나는 $0$, 하나는 $2\sigma_0$로 가요.</p>
-      <p>$$\sigma_0=-\frac{R_1+R_2}{2R_1R_2C_1}$$</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{\left(1+\dfrac{R_6}{R_3}\right)s^2}{s^2+\dfrac{R_6}{R_3R_1R_2C_1C_2}}$$</p>
+      <p>식 (15.95)의 표준형과 계수를 맞추면 $b=0$이라 $s^1$ 항이 없어 $\omega_n/Q=0$이에요.</p>
+      <p>$$\boxed{\alpha=a=1+\frac{R_6}{R_3}}$$</p>
+      <p>$$\boxed{\omega_n=\sqrt{\frac{c}{R_1R_2C_1C_2}}=\sqrt{\frac{R_6}{R_3R_1R_2C_1C_2}}}$$</p>
+      <p>$$\boxed{\frac{\omega_n}{Q}=0\ \Rightarrow\ Q\to\infty}$$</p>
+      <p><strong>의미:</strong> 감쇠($s$ 항)는 $X$를 + 입력으로 되돌리던 $R_5$ 경로에서만 생겼고, 그 경로가 끊겨 극점이 허수축 위 $s=\pm j\omega_n$에 놓여요.</p>
+      <p>성립 조건: 이상 연산증폭기(가상 단락, 입력 전류 $0$) 및 $R_5$ 개방.</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden>
-  <p class="sum-lead">버퍼로 $V_{out}=V_X$, X·Y 노드 KCL로 분모를 구한 뒤 극점의 합(실수부)과 곱($|s|^2$)이 어떤 소자에 묶였는지로 궤적을 읽어요.</p>
-  <p>$$D(s)=R_1R_2C_1C_2s^2+\left(R_1+R_2\right)C_2s+1$$</p>
-  <p>$$s_1+s_2=-\frac{R_1+R_2}{R_1R_2C_1}$$</p>
-  <p>$$s_1s_2=\frac{1}{R_1R_2C_1C_2}$$</p>
-  <div class="summary-group">
-    <p><strong>(a)(b) 저항:</strong> $C_1\gt C_2$일 때만 원 궤적(중심 $-1/(R_{\text{고정}}C_2)$)을 거쳐 $0$과 $-1/(R_{\text{고정}}C_1)$로 가요.</p>
-    <p>$C_1\le C_2$면 두 극점이 실축에서만 움직여요.</p>
-    <p><strong>(c) $C_1$:</strong> 원점을 지나는 원을 따라 원점의 중근으로 가요.</p>
-    <p><strong>(d) $C_2$:</strong> 실수부 $\sigma_0$ 고정 세로선에서 내려와 $0$과 $2\sigma_0$로 갈라져요.</p>
-  </div>
+  <p class="sum-lead">이상 연산증폭기에서 $R_5$를 빼면 $V_{out}=aV_{in}-cV_Y$($b=0$)가 되고, $V_Y=1$ 대입 뒤 $R_1R_2C_1C_2$로 나누면 감쇠 $s$ 항이 0인 고역 통과가 돼요.</p>
+  <p>$$\frac{V_{out}}{V_{in}}=\frac{\left(1+R_6/R_3\right)s^2}{s^2+\dfrac{R_6}{R_3R_1R_2C_1C_2}}$$</p>
+  <p>$$\alpha=1+\frac{R_6}{R_3}$$</p>
+  <p>$$\omega_n=\sqrt{\frac{R_6}{R_3R_1R_2C_1C_2}}$$</p>
+  <p>$b=0$이므로 $Q\to\infty$(허수축 극점)예요.</p>
 </div>

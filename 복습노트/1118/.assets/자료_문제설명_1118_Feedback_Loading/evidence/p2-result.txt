@@ -1,2 +1,27 @@
-vo/iin -> -RF ohm
-vs/iin -> 0 ohm
+P2 (E12.18) Independent SymPy Verification
+============================================================
+(a) Negative Feedback Proof:
+    Forward open-loop transimpedance R0 (approx, large R_F) = -R_D1*R_D2*g_m2 < 0
+    Forward open-loop transimpedance R0 (loaded)            = -R_D1*R_D2*R_F**2*g_m1*g_m2/((R_D2 + R_F)*(R_F*g_m1 + 1)) < 0
+    Feedback factor K (i_F = K*v_out = -i_RF)               = -1/R_F < 0
+    Loop gain K*R0 (approx) = R_D1*R_D2*g_m2/R_F > 0
+    Loop gain K*R0 (loaded) = R_D1*R_D2*R_F*g_m1*g_m2/((R_D2 + R_F)*(R_F*g_m1 + 1)) > 0
+    Signal trace: i_in(+) -> v_in(+) -> V_GS1(-) -> I_D1(-) -> v_X(+) -> I_D2(+) -> v_out(-)
+    => i_RF = (v_out - v_in)/R_F decreases (current shunted away from M1 source), opposing i_in(+).
+
+(b) Open-loop Gain (Transimpedance R0):
+    R0 (large R_F) = -R_D1*R_D2*g_m2
+    R0 (exact loading) = -R_D1*R_D2*R_F**2*g_m1*g_m2/((R_D2 + R_F)*(R_F*g_m1 + 1))
+
+(c) Closed-loop Gain (V_out / I_in):
+    Acl (approx, Eq. 12.72) = -R_D1*R_D2*R_F*g_m2/(R_D1*R_D2*g_m2 + R_F)
+    Acl (loaded, Y21=0)     = -R_D1*R_D2*R_F**2*g_m1*g_m2/(R_D1*R_D2*R_F*g_m1*g_m2 + R_D2*R_F*g_m1 + R_D2 + R_F**2*g_m1 + R_F)
+    Av_exact (full KCL)     = -R_D2*(R_D1*R_F*g_m1*g_m2 - 1)/(R_D1*R_D2*g_m1*g_m2 + R_D2*g_m1 + R_F*g_m1 + 1)
+    Limit of (Av_exact / Acl_approx) as R_F -> oo (with K*R0 = T fixed) = 1
+
+Numerical Sanity Check (gm1=gm2=2 mS, RD1=RD2=5 kOhm, RF=50 kOhm):
+    R0 (approx)   = -50000.00 Ohm
+    K*R0 (approx) = 1.0000 (> 0)
+    Acl_approx    = -25000.00 Ohm
+    Acl_loaded    = -23685.46 Ohm
+    Av_exact      = -23672.99 Ohm

@@ -1,8 +1,35 @@
-(a) CG transistor/drain load is the forward path, output-node voltage is sensed in parallel, R1/R2 supplies the divider fraction k, and source–gate difference e=vin−vg is the error. (b) A0=gm RD, Av=A0/D. (c) Rin0=1/gm, Rout0=RD, Rin=D/gm, Rout=RD/D. D=1+kA0, k=R2/(R1+R2).
-K = R2/(R1 + R2)
-Aopen = RD*gm
-Rin_open = 1/gm
-Rout_open = RD
-Aclosed = RD*gm/(R2*RD*gm/(R1 + R2) + 1)
-Rin_closed = (R2*RD*gm/(R1 + R2) + 1)/gm
-Rout_closed = RD/(R2*RD*gm/(R1 + R2) + 1)
+=== P1 (E12.26): Divider-Feedback Common-Gate Stage ===
+Circuit: NMOS M1 (CG, lambda=0), load RD, voltage divider R1-R2 from Vout to GND, tap to M1 gate.
+Note: Condition 'R1+R2 not sufficiently small' is textbook typo for 'not sufficiently large' (loading considered).
+
+[1] Open-loop parameters (6-step replica termination):
+  Av_open   = RD*gm1*(R1 + R2)/(R1 + R2 + RD)
+  Rin_open  = 1/gm1
+  Rout_open = RD*(R1 + R2)/(R1 + R2 + RD)
+  K         = R2/(R1 + R2)
+  Loop gain (K * Av_open) = R2*RD*gm1/(R1 + R2 + RD)
+
+[2] Closed-loop parameters (6-step):
+  Av_closed   = RD*gm1*(R1 + R2)/(R1 + R2*RD*gm1 + R2 + RD)
+  Rin_closed  = (R1 + R2*RD*gm1 + R2 + RD)/(gm1*(R1 + R2 + RD))
+  Rout_closed = RD*(R1 + R2)/(R1 + R2*RD*gm1 + R2 + RD)
+
+[3] Direct Exact KCL cross-check:
+  Av_closed_exact   = RD*gm1*(R1 + R2)/(R1 + R2*RD*gm1 + R2 + RD)
+  Rin_closed_exact  = (R1 + R2*RD*gm1 + R2 + RD)/(gm1*(R1 + R2 + RD))
+  Rout_closed_exact = RD*(R1 + R2)/(R1 + R2*RD*gm1 + R2 + RD)
+  diff(Av)   = 0
+  diff(Rin)  = 0
+  diff(Rout) = 0
+
+[4] Asymptotic check (R1, R2 -> oo keeping K=R2/(R1+R2) fixed):
+  Av_closed(no load)   = RD*gm1*(R1 + R2)/(R1 + R2*RD*gm1 + R2)
+  Rin_closed(no load)  = (R1 + R2*RD*gm1 + R2)/(gm1*(R1 + R2))
+  Rout_closed(no load) = RD*(R1 + R2)/(R1 + R2*RD*gm1 + R2)
+
+[5] Numerical sanity check (gm1=2mS, RD=5k, R1=3k, R2=1k):
+  Av_open     = 4.444444 V/V
+  K           = 0.250000 V/V
+  Av_closed   = 2.105263 V/V
+  Rin_closed  = 1055.555556 Ohm
+  Rout_closed = 1052.631579 Ohm

@@ -1,6 +1,77 @@
-a omega_g,x,o: 1/(RG*(Cgd1*(gm1/(gm2 + gm3) + 1) + Cgs1)) (gm2 + gm3)/(Cdb1 + Cgd1*(1 + (gm2 + gm3)/gm1) + Cgs2 + Cgs3 + Csb2 + Csb3) gm4/(Cdb2 + Cdb4 + Cgd2 + Cgs4)
-b exact (Cgd1*s - gm1)/(Cdb1*Cgd1*Rs*s**2 + Cdb1*Cgs1*Rs*s**2 + Cdb1*s + Cdb5*Cgd1*Rs*s**2 + Cdb5*Cgs1*Rs*s**2 + Cdb5*s + Cgd1*Cgd5*Rs*s**2 + Cgd1*Cgs1*Rs*s**2 + Cgd1*Cgs3*Rs*s**2 + Cgd1*Csb3*Rs*s**2 + Cgd1*Rs*gm1*s + Cgd1*Rs*gm3*s + Cgd1*Rs*go1*s + Cgd1*Rs*go3*s + Cgd1*Rs*go5*s + Cgd1*s + Cgd5*Cgs1*Rs*s**2 + Cgd5*s + Cgs1*Cgs3*Rs*s**2 + Cgs1*Csb3*Rs*s**2 + Cgs1*Rs*gm3*s + Cgs1*Rs*go1*s + Cgs1*Rs*go3*s + Cgs1*Rs*go5*s + Cgs3*s + Csb3*s + gm3 + go1 + go3 + go5)
-Miller omega_g and omega_o 1/(Rs*(Cgd1*(gm1/(gm3 + go1 + go3 + go5) + 1) + Cgs1)) (gm3 + go1 + go3 + go5)/(Cdb1 + Cdb5 + Cgd1*(1 + (gm3 + go1 + go3 + go5)/gm1) + Cgd5 + Cgs3 + Csb3)
+========================================================================
+PART (1): Circuit (a) - Cascode with NMOS M3 branch (lambda = 0)
+========================================================================
+Topology read from fig-Q1.png (a):
+  M1: NMOS, G = G (via R_G from V_in), S = GND, D = X
+  M2: NMOS, G = V_b1 (AC GND), S = X, D = V_out
+  M3: NMOS, G = V_b2 (AC GND), D = V_DD (AC GND), S = X
+  M4: PMOS (diode-connected), S = V_DD (AC GND), G = D = V_out
+Assumptions: lambda = 0 (r_o = inf), body effect neglected (gamma = 0)
 
-With grounded bulk and neglecting gmb, the sources of M2 and M3 both terminate at x: Gx=gm2+gm3, a=gm1/Gx. Approximate ωg=1/{RG[Cgs1+(1+a)Cgd1]}, ωx=Gx/[Cdb1+Cgs2+Csb2+Cgs3+Csb3+(1+1/a)Cgd1], and ωo=gm4/(Cgd2+Cdb2+Cgs4+Cdb4). Diode-connected M4 has zero Cgd4 voltage.
-For matched differential halves, same-side subtraction at input and output, and no gmb, define G=gm3+go3+go5+go1, a=gm1/G, Co=Cdb1+Cgs3+Csb3+Cgd5+Cdb5. ωg≈1/{Rs[Cgs1+(1+a)Cgd1]}, ωo≈G/[Co+(1+1/a)Cgd1]. H_Miller≈−a/[(1+s/ωg)(1+s/ωo)]. Exact H=(sCgd1−gm1)/{[1+sRs(Cgs1+Cgd1)][G+s(Co+Cgd1)]+sRs Cgd1(gm1−sCgd1)}, with RHP zero at gm1/Cgd1. Reverse output definition changes numerator sign. Grounded-bulk gmb3 adds to G if retained. Junction capacitances depend on body model.
+R_X = 1/(g_m2 + g_m3),  R_out = 1/g_m4
+A_v,GX(0) = V_X/V_G(0) = -g_m1/(g_m2 + g_m3)
+A_v0(0) = V_out/V_in(0) = -g_m1*g_m2/(g_m4*(g_m2 + g_m3))
+
+Miller-split C_GD1:
+  C_M,G = C_GD1*(g_m1 + g_m2 + g_m3)/(g_m2 + g_m3)
+  C_M,X = C_GD1*(g_m1 + g_m2 + g_m3)/g_m1
+
+Miller Poles (gamma = 0):
+  w_p,in  (node G)   = (g_m2 + g_m3)/(R_G*(C_GD1*(g_m1 + g_m2 + g_m3) + C_GS1*(g_m2 + g_m3)))
+  w_p,X   (node X)   = g_m1*(g_m2 + g_m3)/(C_GD1*(g_m1 + g_m2 + g_m3) + g_m1*(C_DB1 + C_GS2 + C_GS3 + C_SB2 + C_SB3))
+  w_p,out (node out) = g_m4/(C_DB2 + C_DB4 + C_GD2 + C_GS4)
+
+Exact KCL cross-checks:
+  Exact V_out/V_X(s) matches (g_m2/g_m4)/(1 + s/w_p,out): PASS (diff = 0)
+  Exact V_X/V_in(s) = (C_GD1*s - g_m1)/(C_DB1*C_GD1*R_G*s**2 + C_DB1*C_GS1*R_G*s**2 + C_DB1*s + C_GD1*C_GS1*R_G*s**2 + C_GD1*C_GS2*R_G*s**2 + C_GD1*C_GS3*R_G*s**2 + C_GD1*C_SB2*R_G*s**2 + C_GD1*C_SB3*R_G*s**2 + C_GD1*R_G*g_m1*s + C_GD1*R_G*g_m2*s + C_GD1*R_G*g_m3*s + C_GD1*s + C_GS1*C_GS2*R_G*s**2 + C_GS1*C_GS3*R_G*s**2 + C_GS1*C_SB2*R_G*s**2 + C_GS1*C_SB3*R_G*s**2 + C_GS1*R_G*g_m2*s + C_GS1*R_G*g_m3*s + C_GS2*s + C_GS3*s + C_SB2*s + C_SB3*s + g_m2 + g_m3)
+  b1_miller - b1_exact = C_GD1/g_m1 (expected C_GD1/g_m1)
+  b2_exact = R_G*(C_DB1*C_GD1 + C_DB1*C_GS1 + C_GD1*C_GS1 + C_GD1*C_GS2 + C_GD1*C_GS3 + C_GD1*C_SB2 + C_GD1*C_SB3 + C_GS1*C_GS2 + C_GS1*C_GS3 + C_GS1*C_SB2 + C_GS1*C_SB3)/(g_m2 + g_m3)
+
+Numerical check (sample values):
+  Miller: w_p,in = 1.500000e+09 rad/s, w_p,X = 2.068966e+10 rad/s, w_p,out = 1.875000e+10 rad/s
+  Exact (G,X) poles: w1 = 1.488552e+09 rad/s, w2 = 2.617379e+10 rad/s, w_p,out = 1.875000e+10 rad/s
+
+========================================================================
+PART (2): Circuit (b) - Differential Amplifier (lambda != 0)
+========================================================================
+Topology read from fig-Q1.png (b):
+  M_SS: NMOS tail, G = V_b2 (AC GND), S = GND, D = tail
+  M1, M2: NMOS diff pair, G = G1/G2 (via R_S from V_in1/V_in2), S = tail, D = out1/out2
+  M3, M4: NMOS active load, G = V_DD (AC GND), D = V_DD (AC GND), S = out1/out2
+  M5, M6: PMOS current-source load, G = V_b1 (AC GND), S = V_DD (AC GND), D = out1/out2
+Assumptions: lambda != 0 (r_o1, r_o3, r_o5 finite), symmetric halves, body effect neglected (gamma = 0)
+
+Full 5-node differential proof:
+  All 5 KCL equations satisfied identically with V_tail == 0, V_G2 == -V_G1, V_out2 == -V_out1: PASS
+  (V_out1 - V_out2)/V_in == V_out1/V_in1 (half-circuit): PASS
+
+Half-circuit output resistance:
+  R_out = r_o1 || r_o3 || r_o5 || (1/g_m3) = 1/(g_m3 + 1/r_o5 + 1/r_o3 + 1/r_o1)
+  A_v0 = V_out/V_in(0) = -g_m1*r_o1*r_o3*r_o5/(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)
+
+Miller-split C_GD1:
+  C_M,in  = C_GD1*(g_m1*r_o1*r_o3*r_o5 + g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)/(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)
+  C_M,out = C_GD1 + C_GD1*g_m3/g_m1 + C_GD1/(g_m1*r_o5) + C_GD1/(g_m1*r_o3) + C_GD1/(g_m1*r_o1)
+
+Miller Poles (gamma = 0):
+  w_p,in  = (g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)/(R_S*(C_GD1*(g_m1*r_o1*r_o3*r_o5 + g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5) + C_GS1*(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)))
+  w_p,out = g_m1*(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)/(C_GD1*g_m3*r_o1*r_o3*r_o5 + C_GD1*r_o1*r_o3 + C_GD1*r_o1*r_o5 + C_GD1*r_o3*r_o5 + g_m1*r_o1*r_o3*r_o5*(C_DB1 + C_DB5 + C_GD1 + C_GD5 + C_GS3 + C_SB3))
+
+Transfer Function (Miller theorem):
+  H_Miller(s) = A_v0 / ((1 + s/w_p,in)*(1 + s/w_p,out))
+              = -g_m1**2*r_o1*r_o3*r_o5*(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)/((g_m1*(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5) + s*(C_GD1*g_m3*r_o1*r_o3*r_o5 + C_GD1*r_o1*r_o3 + C_GD1*r_o1*r_o5 + C_GD1*r_o3*r_o5 + g_m1*r_o1*r_o3*r_o5*(C_DB1 + C_DB5 + C_GD1 + C_GD5 + C_GS3 + C_SB3)))*(R_S*s*(C_GD1*(g_m1*r_o1*r_o3*r_o5 + g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5) + C_GS1*(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)) + g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5))
+
+Exact Transfer Function (direct KCL, including RHP zero):
+  H_exact(s) = (-g_m1*r_o1*r_o3*r_o5/(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5) * (1 - s*C_GD1/g_m1)) / (1 + b1*s + b2*s^2)
+  where b1 = (C_DB1*r_o1*r_o3*r_o5 + C_DB5*r_o1*r_o3*r_o5 + C_GD1*R_S*g_m1*r_o1*r_o3*r_o5 + C_GD1*R_S*g_m3*r_o1*r_o3*r_o5 + C_GD1*R_S*r_o1*r_o3 + C_GD1*R_S*r_o1*r_o5 + C_GD1*R_S*r_o3*r_o5 + C_GD1*r_o1*r_o3*r_o5 + C_GD5*r_o1*r_o3*r_o5 + C_GS1*R_S*g_m3*r_o1*r_o3*r_o5 + C_GS1*R_S*r_o1*r_o3 + C_GS1*R_S*r_o1*r_o5 + C_GS1*R_S*r_o3*r_o5 + C_GS3*r_o1*r_o3*r_o5 + C_SB3*r_o1*r_o3*r_o5)/(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)
+        b2 = R_S*r_o1*r_o3*r_o5*(C_DB1*C_GD1 + C_DB1*C_GS1 + C_DB5*C_GD1 + C_DB5*C_GS1 + C_GD1*C_GD5 + C_GD1*C_GS1 + C_GD1*C_GS3 + C_GD1*C_SB3 + C_GD5*C_GS1 + C_GS1*C_GS3 + C_GS1*C_SB3)/(g_m3*r_o1*r_o3*r_o5 + r_o1*r_o3 + r_o1*r_o5 + r_o3*r_o5)
+  RHP zero s_z = g_m1/C_GD1
+  b1_miller - b1_exact = C_GD1/g_m1 (expected C_GD1/g_m1)
+
+Numerical check (sample values):
+  R_out = 1063.8298 ohm,  A_v0 = -2.127660 V/V
+  Miller: w_p,in = 1.230366e+09 rad/s,  w_p,out = 9.720786e+09 rad/s
+  Exact:  w_p1   = 1.187404e+09 rad/s,  w_p2    = 1.460595e+10 rad/s,  w_z = 2.000000e+11 rad/s
+  KCL residual at s=1j*1e9: res_G = 7.576e-21, res_out = 1.173e-19
+
+ALL SYMBOLIC AND NUMERICAL CHECKS PASSED.

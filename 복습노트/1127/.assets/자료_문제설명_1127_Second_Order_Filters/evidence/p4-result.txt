@@ -1,5 +1,12 @@
-Discriminant = -omega_n**2*(2*Q - 1)*(2*Q + 1)/Q**2
-For positive Q and omega_n, the only zero of the discriminant is Q = 1/2
-Denominator at coincidence = (omega_n + s)**2
-Both pole locations are s = -omega_n; the common positive pole frequency is omega_n rad/s.
-This describes the denominator poles, which persist as transfer poles absent numerator cancellation.
+=== P4 (P15.10 / Biquad Eq. 15.23 Coincident Poles) ===
+H(s)                 = (alpha*s**2 + beta*s + gamma)/(omega_n**2 + s**2 + omega_n*s/Q)
+Poles s_p1, s_p2     = [omega_n*(-sqrt(1 - 4*Q**2) - 1)/(2*Q), omega_n*(sqrt(1 - 4*Q**2) - 1)/(2*Q)]
+Discriminant         = -omega_n**2*(2*Q - 1)*(2*Q + 1)/Q**2
+Q solutions (all)    = [-1/2, 1/2]
+Q solution (Q > 0)   = 1/2 (= 0.5)
+D(s) at Q = 1/2      = (omega_n + s)**2
+Coincident poles     = s_p1 = s_p2 = -omega_n
+Pole frequency       = |s_p| = omega_n
+  Check Q=1/4: poles=[-omega_n*(sqrt(3) + 2), omega_n*(-2 + sqrt(3))], |s_p|=[omega_n*(sqrt(3) + 2), omega_n*(2 - sqrt(3))]
+  Check Q=1/2: poles=[-omega_n, -omega_n], |s_p|=[omega_n, omega_n]
+  Check Q=2: poles=[-omega_n*(1 + sqrt(15)*I)/4, omega_n*(-1 + sqrt(15)*I)/4], |s_p|=[omega_n, omega_n]

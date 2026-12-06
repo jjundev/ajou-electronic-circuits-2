@@ -133,7 +133,7 @@
     .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
     .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
     .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .widget svg:not(.katex svg) { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
     .readout { font-size: var(--fs-small); margin-top: var(--s2); }
     .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
     .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
@@ -517,6 +517,8 @@
     .math-row.math-pan::-webkit-scrollbar { display:none; }
     .math-pan-hint { display:block; margin:var(--s1) 0 var(--s3); color:var(--ink-2); font:var(--fs-small)/1.5 var(--font); }
     table { display:block; max-width:100%; overflow-x:auto; }
+    .table-wrap > table { display:table; width:100%; overflow-x:visible; }
+    .table-wrap > table caption { caption-side:top; text-align:left; color:var(--ink-2); font-weight:600; padding:0 0 var(--s2); }
     img, svg { max-width:100%; height:auto; }
     /* 회로는 참조하는 해설 구간 안에서만 고정 */
     .layer .circuit svg { max-width: 420px; }
@@ -588,7 +590,7 @@
         </div>
         <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. CG와 소스 팔로워로 레이저 전류를 조절하는 C-V 귀환</a></li><li><a href="#p2">P2. 차동쌍과 PMOS 출력단으로 레이저를 구동하는 C-V 귀환</a></li><li><a href="#p3">P3. 귀환 저항과 감지 저항이 유한한 C-C 레이저 구동 회로</a></li><li><a href="#p4">P4. C-C 레이저 구동 회로를 레이저에서 본 노턴 등가</a></li><li><a href="#p5">P5. 같은 회로의 출력을 전압으로 볼 때의 V-C 귀환</a></li></ul></nav>
+        <nav class="toc" aria-label="목차"><ul class="toc-list"><li><a href="#p1">P1. CG와 소스 팔로워로 레이저 전류를 조절하는 C-V 귀환 (2021-1 기말 4)</a></li><li><a href="#p2">P2. 차동쌍과 PMOS 출력단으로 레이저를 구동하는 C-V 귀환 (2023-1 기말 3)</a></li><li><a href="#p3">P3. 귀환 저항과 감지 저항이 유한한 C-C 레이저 구동 회로</a></li><li><a href="#p4">P4. 같은 회로의 출력을 전압으로 볼 때의 V-C 귀환</a></li></ul></nav>
       </div>
     </aside>
     <aside class="panel panel-prob" id="panel-prob" aria-labelledby="panel-prob-title">
@@ -620,310 +622,736 @@
       <h1>전자회로2 복습 1125 문제설명</h1>
       <p>회로와 첫 식을 짚고 핵심 계산으로 답을 구해요.</p>
     </div>
-<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. CG와 소스 팔로워로 레이저 전류를 조절하는 C-V 귀환</h3><p class="panel-meta">2021-1_기말-Q4 · 기출 4 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$R_M$은 작지 않다고 가정</li><li>laser diode의 임피던스는 $R_L$</li><li>$\lambda = 0$으로 가정</li><li>소자 값($R_D$, $R_M$, $R_L$, $V_{DD}$, 트랜지스터 크기)은 주어지지 않음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) Loop gain과 closed-loop gain을 각각 구함</li><li>(2) Closed-loop input impedance와 closed-loop output impedance를 각각 구함</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/13483faa977884a6-fig-Q4.png" alt="그림 2021-1_기말-Q4"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>다음 회로에서 $R_M$은 작지 않다고 가정하며, laser diode의 임피던스는 $R_L$이다. $\lambda = 0$으로 가정한다.</p><p>(1) Loop gain과 closed-loop gain을 각각 구하시오.</p><p>(2) Closed-loop input impedance와 closed-loop output impedance를 각각 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 460 246" role="img" aria-label="개루프 회로. V_DD에서 R_D를 거쳐 노드 X, X는 M1 드레인과 M2 게이트에 연결. M1 소스는 왼쪽 입력 V_in, M1 게이트는 귀환망 복제 R_M을 거쳐 접지(전류 0). M2 드레인은 V_DD, M2 소스에서 I_out이 레이저 R_L을 지나 노드 V_F, V_F에서 R_M을 거쳐 접지."><path class="fig-ink" d="M115 14 H405"/><text class="fig-text fig-math" x="413" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M140 14 V22 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V68"/><text class="fig-text fig-math" x="123" y="45" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text><path class="fig-ink" d="M140 68 V80"/><circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="74" r="3.5"/><text class="fig-text fig-math" x="126" y="79" text-anchor="end" data-node-color="red" data-node="X">X</text><path class="fig-ink" d="M156 90 V118 M162 93 V115 M162 104 H188 M156 95 H140 V80 M156 113 H140 V132"/><path class="fig-ink" d="M152 109.5 L144 113 L152 116.5"/><text class="fig-text fig-math" x="126" y="109" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M188 104 H214"/><path class="fig-ink" d="M214 104 V116 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V168"/><path class="fig-ink" d="M214 168 v7 M204 175 H224 M208 180 H220 M212 185 H216"/><text class="fig-text fig-math" x="230" y="140">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><path class="fig-ink" d="M140 132 V154 H50"/><circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="50" cy="154" r="3.5"/><text class="fig-text fig-math" x="50" y="176" text-anchor="middle" data-node-color="blue" data-node="Vin">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M140 74 H305"/><path class="fig-ink" d="M332 60 V88 M326 63 V85 M326 74 H305 M332 65 H348 V14 M332 83 H348 V100"/><path class="fig-ink" d="M336 79.5 L344 83 L336 86.5"/><text class="fig-text fig-math" x="360" y="79">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><path class="fig-ink" d="M348 100 V124"/><path class="fig-ink" d="M348 102 V117 M343 112 L348 117 L353 112"/><text class="fig-text fig-math" x="362" y="114">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text><rect class="fig-ink" x="308" y="124" width="80" height="44"/><text class="fig-text fig-math" x="348" y="140" text-anchor="middle">레이저</text><text class="fig-text fig-math" x="348" y="157" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text><path class="fig-ink" d="M348 168 V182"/><circle class="fig-dot" data-node="VF" data-node-color="blue" cx="348" cy="182" r="3.5"/><text class="fig-text fig-math" x="332" y="186" text-anchor="end" data-node-color="blue" data-node="VF">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text><path class="fig-ink" d="M348 182 V186 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V226"/><path class="fig-ink" d="M348 226 v6 M338 232 H358 M342 236 H354 M346 240 H350"/><text class="fig-text fig-math" x="364" y="208">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><text class="fig-loc" x="92" y="134" font-size="17">㉠</text><text class="fig-loc" x="392" y="186" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">반송 쪽 게이트는 교류 접지이고 감지 저항은 레이저와 직렬인 개루프</figcaption>
-</figure>
-<div data-subpart="1">
-<h4>(1) 루프 이득과 폐루프 이득</h4>
-<div data-answer-step="CG와 소스 팔로워의 연쇄 이득">
-<p>몸체 효과는 생략해요. <span class="loc">㉠</span> $M_1$ 게이트는 교류 접지라 소스 입력 CG의 이득은 $V_X/V_{in}=g_{m1}R_D$예요. <span class="loc">㉡</span> $M_2$는 소스 팔로워이고 소스에 레이저와 $R_M$이 직렬로 달려 있어요. 두 단의 이득을 노드 $X$에서 나눠요.</p>
-$$A_{\mathrm{open}}=\frac{I_{out}}{V_{in}}=\frac{V_X}{V_{in}}\frac{I_{out}}{V_X}\ [\mathrm{A/V}]$$
-<p>게이트 입력을 0으로 두면 소스 Y에서 위로 $1/g_{m2}$, 아래로 레이저와 감지 저항의 직렬 부하가 보여요. 따라서 $R_Y=(1/g_{m2})\parallel(R_L+R_M)$예요.</p>
-$$\frac{V_S}{V_X}=+g_{m2}R_Y$$
-<p>부하 양단의 전압 $V_S$를 $R_L+R_M$으로 나누면 레이저 전류가 나와요.</p>
-$$\frac{I_{out}}{V_X}=\frac{g_{m2}R_Y}{R_L+R_M}=\frac{1}{1/g_{m2}+R_L+R_M}$$
-$$A_{\mathrm{open}}=\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M}$$
-<p>$V_F=I_{out}R_M$이 입력 $V_{in}-V_F$로 돌아오므로 $K=R_M$인 음귀환이에요.</p>
+<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. CG와 소스 팔로워로 레이저 전류를 조절하는 C-V 귀환 (2021-1 기말 4)</h3><p class="panel-meta">2021-1_기말-Q4 · 기출 4 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$R_M$은 작지 않다고 가정</li><li>laser diode의 임피던스는 $R_L$</li><li>$\lambda = 0$으로 가정</li><li>소자 값($R_D$, $R_M$, $R_L$, $V_{DD}$, 트랜지스터 크기)은 주어지지 않음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) Loop gain과 closed-loop gain을 각각 구함</li><li>(2) Closed-loop input impedance와 closed-loop output impedance를 각각 구함</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/13483faa977884a6-fig-Q4.png" alt="그림 2021-1_기말-Q4"></figure></div><details class="original" data-original-problem="p1"><summary>원문 보기</summary><p>다음 회로에서 $R_M$은 작지 않다고 가정하며, laser diode의 임피던스는 $R_L$이다. $\lambda = 0$으로 가정한다.</p><p>(1) Loop gain과 closed-loop gain을 각각 구하시오.</p><p>(2) Closed-loop input impedance와 closed-loop output impedance를 각각 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="개루프 회로" data-answer-subpart="1">
+    <svg id="p1-fig-p1-open" viewBox="0 0 468 308" role="img" aria-label="개루프 회로. V_DD에서 R_D를 거쳐 노드 X, X는 M1 드레인과 M2 게이트에 연결. M1 소스는 왼쪽 입력 V_in, M1 게이트는 귀환망 복제 R_M을 거쳐 접지되며 오른쪽이 개방 단자. M2 드레인은 V_DD, M2 소스 V_S에서 I_out이 레이저 R_L을 지나 노드 V_F로 흐르고, V_F에서 R_M을 거쳐 접지되며 오른쪽이 개방 단자.">
+      <path class="fig-ink" d="M115 16 H410"/>
+      <text class="fig-text fig-math" x="428" y="21">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <path class="fig-ink" d="M140 16 V24 M140 64 V95"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 24 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="122" y="49" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="78" r="3.5"/>
+      <text class="fig-text fig-math" x="122" y="83" text-anchor="end" data-node="X" data-node-color="red">X</text>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M156 90 V120 M162 93 V117 M162 105 H188 M156 95 H140 M156 115 H140"/>
+        <path class="fig-ink" d="M152 111.5 L144 115 L152 118.5"/>
+      </g>
+      <text class="fig-text fig-math" x="122" y="110" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M188 105 H254 M216 105 V122 M216 162 V176"/>
+      <circle class="fig-dot" data-node="G1" data-node-color="blue" cx="216" cy="105" r="3.5"/>
+      <g data-symbol="terminal"><circle class="fig-ink" cx="258" cy="105" r="4"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M216 122 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="234" y="147">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M206 176 H226 M210 181 H222 M214 186 H218"/></g>
+      <path class="fig-ink" d="M140 115 V164 H48"/>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="48" cy="164" r="3.5"/>
+      <text class="fig-text fig-math" x="48" y="186" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <path class="fig-ink" d="M140 78 H306"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M336 63 V93 M330 66 V90 M330 78 H306 M336 68 H352 M336 88 H352"/>
+        <path class="fig-ink" d="M340 84.5 L348 88 L340 91.5"/>
+      </g>
+      <text class="fig-text fig-math" x="368" y="83">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <path class="fig-ink" d="M352 68 V16 M352 88 V148"/>
+      <circle class="fig-dot" data-node="VS" data-node-color="blue" cx="352" cy="108" r="3.5"/>
+      <text class="fig-text fig-math" x="330" y="113" text-anchor="end" data-node="VS" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <g data-symbol="arrow"><path class="fig-accent" d="M352 115 V131 M347 125 L352 131 L357 125"/></g>
+      <text class="fig-text fig-math" x="368" y="127">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <rect class="fig-ink" x="308" y="148" width="88" height="72"/>
+      <text class="fig-text fig-math" x="352" y="171" text-anchor="middle">레이저</text>
+      <text class="fig-text fig-math" x="352" y="198" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <path class="fig-ink" d="M352 220 V250 M352 240 H386 M352 281 V288"/>
+      <circle class="fig-dot" data-node="VF" data-node-color="red" cx="352" cy="240" r="3.5"/>
+      <text class="fig-text fig-math" x="334" y="245" text-anchor="end" data-node="VF" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="terminal"><circle class="fig-ink" cx="390" cy="240" r="4"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M352 250 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="370" y="272">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M342 288 H362 M346 293 H358 M350 298 H354"/></g>
+      <text class="fig-loc" x="186" y="148" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="420" y="184" font-size="17" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">반송 쪽 게이트는 교류 접지이고 감지 저항은 레이저와 직렬인 개루프</figcaption>
+  </figure>
+  <div data-subpart="1">
+    <h4>(1) 루프 이득과 폐루프 이득</h4>
+    <div data-answer-step="CG와 소스 팔로워의 연쇄 이득">
+      <p>$\lambda=0$이고 몸체 효과($g_{mb}$)는 무시하며 $R_M$은 작지 않으므로 개루프에 그대로 남겨요. <span class="loc">㉠</span> 입력 복제 $R_M$과 출력 복제 $R_M$을 모두 개방하면 $M_1$ 게이트 전류가 0이므로 복제 $R_M$에 전압 강하가 없어 $M_1$ 게이트는 교류 접지예요. 따라서 공통 게이트(CG) 단의 전압 이득은 다음과 같아요.</p>
+      $$\frac{V_X}{V_{in}}=g_{m1}R_D$$
+      <p><span class="loc">㉡</span> 둘째 단 $M_2$는 소스 팔로워이고, 소스 $V_S$에서 접지까지 레이저 $R_L$과 출력 쪽 복제 $R_M$이 직렬로 연결돼요. 총 소스 부하 저항 $R_{\mathrm{source}}=R_L+R_M$을 소스 팔로워 공식에 대입하면 $V_S$의 전압 이득이 나와요.</p>
+      $$R_{\mathrm{source}}=R_L+R_M$$
+      $$\frac{V_S}{V_X}=\frac{R_{\mathrm{source}}}{1/g_{m2}+R_{\mathrm{source}}}=\frac{R_L+R_M}{1/g_{m2}+R_L+R_M}$$
+      <p>부하 가지 $R_L+R_M$ 양단에 전압 $V_S$가 걸리므로 출력 전류 $I_{out}$은 다음과 같아요.</p>
+      $$I_{out}=\frac{V_S}{R_L+R_M}$$
+      <p>양변을 $V_X$로 나누고 $V_S/V_X$를 대입하면 $R_L+R_M$이 약분돼요.</p>
+      $$\begin{aligned}\frac{I_{out}}{V_X}&amp;=\frac{V_S/V_X}{R_L+R_M}\\&amp;=\frac{1}{1/g_{m2}+R_L+R_M}\end{aligned}$$
+      <p>두 단을 노드 $X$에서 연쇄로 곱하면 개루프 트랜스컨덕턴스 이득 $A_{\mathrm{open}}$을 얻어요.</p>
+      $$\begin{aligned}A_{\mathrm{open}}&amp;=\frac{I_{out}}{V_{in}}=\frac{V_X}{V_{in}}\frac{I_{out}}{V_X}\\&amp;=\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M}\ [\mathrm{A/V}]\end{aligned}$$
+    </div>
+    <div data-answer-step="귀환 계수와 음귀환 판단">
+      <p>$M_1$ 게이트 전류가 0이므로 $I_{out}$ 전체가 $R_M$을 지나 반송 전압 $V_F=I_{out}R_M$을 만들고, $v_{GS1}=V_F-V_{in}$으로 입력에서 빼므로 음의 귀환이에요. 반송 포트를 개방한 귀환 계수 $K$는 다음과 같아요.</p>
+      $$K=\frac{V_F}{I_{out}}=R_M\ [\Omega]$$
+    </div>
+    <div data-answer-final="">
+      <p>$\lambda=0$, 몸체 효과 무시 조건에서 루프 이득 $T$와 폐루프 이득 $A_{\mathrm{closed}}$는 다음과 같아요.</p>
+      $$T=KA_{\mathrm{open}}=\frac{g_{m1}R_DR_M}{1/g_{m2}+R_L+R_M}$$
+      $$\begin{aligned}&amp;A_{\mathrm{closed}}=\left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{closed}}\\&amp;=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\ [\mathrm{A/V}]\end{aligned}$$
+      $$A_{\mathrm{closed}}=\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M(1+g_{m1}R_D)}$$
+    </div>
+  </div>
+  <figure class="figure circuit" data-answer-step="출력 포트 개루프 측정 회로" data-answer-subpart="2">
+    <svg id="p1-svg2-fig-p1-rout" viewBox="0 0 468 258" role="img" aria-label="입력 V_in을 접지하고 레이저를 뗀 개루프 출력 임피던스 측정 회로. M1 소스는 접지, X는 교류 접지되어 M2 게이트도 교류 접지. 오른쪽 끝에 M2 소스 V_S(+) 시험 단자와 R_M 위 V_F(-) 단자가 놓이고, V_S 끝점 왼쪽에 왼쪽 방향 시험전류 i_t 화살표가 있다.">
+      <path class="fig-ink" d="M115 16 H410"/>
+      <text class="fig-text fig-math" x="428" y="21">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <path class="fig-ink" d="M140 16 V24 M140 64 V95"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 24 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="122" y="49" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="78" r="3.5"/>
+      <text class="fig-text fig-math" x="122" y="83" text-anchor="end" data-node="X" data-node-color="red">X (0)</text>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M156 90 V120 M162 93 V117 M162 105 H188 M156 95 H140 M156 115 H140"/>
+        <path class="fig-ink" d="M152 111.5 L144 115 L152 118.5"/>
+      </g>
+      <text class="fig-text fig-math" x="122" y="110" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M188 105 H254 M216 105 V122 M216 162 V176"/>
+      <circle class="fig-dot" data-node="G1" data-node-color="blue" cx="216" cy="105" r="3.5"/>
+      <g data-symbol="terminal"><circle class="fig-ink" cx="258" cy="105" r="4"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M216 122 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="234" y="147">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M206 176 H226 M210 181 H222 M214 186 H218"/></g>
+      <path class="fig-ink" d="M140 115 V150"/>
+      <g data-symbol="ground"><path class="fig-ink" d="M130 150 H150 M134 155 H146 M138 160 H142"/></g>
+      <text class="fig-text fig-math" x="118" y="144" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">in</tspan> = 0</text>
+      <path class="fig-ink" d="M140 78 H306"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M336 63 V93 M330 66 V90 M330 78 H306 M336 68 H352 M336 88 H352"/>
+        <path class="fig-ink" d="M340 84.5 L348 88 L340 91.5"/>
+      </g>
+      <text class="fig-text fig-math" x="368" y="83">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <path class="fig-ink" d="M352 68 V16 M352 88 V106 H422"/>
+      <circle class="fig-dot" data-node="VS" data-node-color="blue" cx="352" cy="106" r="3.5"/>
+      <text class="fig-text fig-math" x="334" y="111" text-anchor="end" data-node="VS" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <circle class="fig-dot" data-node="VS" data-node-color="blue" cx="422" cy="106" r="3.5"/>
+      <text class="fig-text fig-math" x="422" y="88" text-anchor="middle" data-node="VS" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
+      <g data-symbol="arrow"><path class="fig-accent" d="M404 106 H378 M384 101 L378 106 L384 111"/></g>
+      <text class="fig-text fig-math" x="391" y="131" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+      <path class="fig-ink" d="M422 192 H352 V202 M352 233 V244"/>
+      <circle class="fig-dot" data-node="VF" data-node-color="red" cx="352" cy="192" r="3.5"/>
+      <text class="fig-text fig-math" x="334" y="192" text-anchor="end" data-node="VF" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <circle class="fig-dot" data-node="VF" data-node-color="red" cx="422" cy="192" r="3.5"/>
+      <text class="fig-text fig-math" x="422" y="214" text-anchor="middle" data-node="VF" data-node-color="red">−</text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M352 202 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="370" y="226">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M342 244 H362 M346 249 H358 M350 254 H354"/></g>
+      <text class="fig-loc" x="394" y="60" font-size="17" text-anchor="middle">㉢</text>
+      <text class="fig-loc" x="320" y="226" font-size="17" text-anchor="middle">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">입력을 0으로 두고 레이저를 뗀 개루프 출력 두 단자</figcaption>
+  </figure>
+  <div data-subpart="2">
+    <h4>(2) 폐루프 입력·출력 임피던스</h4>
+    <div data-answer-step="두 포트의 개루프 임피던스와 측정 조건">
+      <p>입력은 게이트가 교류 접지인 공통 게이트 $M_1$의 소스를 보므로($\lambda=0$, 몸체 효과 무시) 개루프 입력 임피던스는 다음과 같아요.</p>
+      $$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}$$
+      <p>출력 임피던스는 $V_{in}=0$으로 두고 레이저 $R_L$을 뗀 두 단자($V_S$와 $V_F$) 사이에서 재요. 이때 $V_X=0$이므로 $M_2$ 게이트도 교류 접지예요. <span class="loc">㉢</span> 위 단자 $V_S$에서 교류 접지까지 $1/g_{m2}$가 보이고, <span class="loc">㉣</span> 아래 단자 $V_F$에서 교류 접지까지 $R_M$이 보여요. 두 접지는 같은 교류 접지이므로 레이저 두 단자 사이에서는 두 저항이 직렬로 합쳐져요.</p>
+      $$R_{\mathrm{out,open}}=\frac{1}{g_{m2}}+R_M$$
+    </div>
+    <div data-answer-final="">
+      <p>직렬 전압 반송과 직렬 전류 감지이므로 두 포트 임피던스 모두 레이저를 연결한 $KA_{\mathrm{open}}$으로 $1+KA_{\mathrm{open}}$배 커지고, 출력은 $R_{\mathrm{out,open}}+R_L$에서 $R_L$을 빼서 구해요($\lambda=0$, 몸체 효과 무시).</p>
+      $$\begin{aligned}R_{\mathrm{in,closed}}&amp;=R_{\mathrm{in,open}}(1+KA_{\mathrm{open}})\\&amp;=\frac{1+KA_{\mathrm{open}}}{g_{m1}}\end{aligned}$$
+      $$R_{\mathrm{in,closed}}=\frac{1}{g_{m1}}\left(1+\frac{g_{m1}R_DR_M}{1/g_{m2}+R_L+R_M}\right)$$
+      $$\begin{aligned}R_{\mathrm{out,closed}}&amp;=(R_{\mathrm{out,open}}+R_L)\\&amp;\quad\cdot(1+KA_{\mathrm{open}})-R_L\\&amp;=\frac{1}{g_{m2}}+R_M(1+g_{m1}R_D)\end{aligned}$$
+    </div>
+  </div>
 </div>
-<div data-answer-final="">
-$$KA_{\mathrm{open}}=\frac{g_{m1}R_DR_M}{1/g_{m2}+R_L+R_M}$$
-$$A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$
-$$A_{\mathrm{closed}}=\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M+g_{m1}R_DR_M}$$
+<div class="sum" hidden="">
+  <p class="sum-lead">$\lambda=0$과 몸체 효과 무시 조건에서 양쪽 복제를 개방한 C–V 귀환의 이득과 임피던스를 구해요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">루프 이득</span>$$T=KA_{\mathrm{open}}=\frac{g_{m1}R_DR_M}{1/g_{m2}+R_L+R_M}$$</li>
+    <li><span class="eq-name">폐루프 이득 [A/V]</span>$$A_{\mathrm{closed}}=\frac{g_{m1}R_D}{1/g_{m2}+R_L+R_M(1+g_{m1}R_D)}$$</li>
+    <li><span class="eq-name">폐루프 입력·출력 임피던스</span>$$R_{\mathrm{in,closed}}=\frac{1+KA_{\mathrm{open}}}{g_{m1}}$$$$R_{\mathrm{out,closed}}=\frac{1}{g_{m2}}+R_M(1+g_{m1}R_D)$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 기호</p>
+  <p>모든 트랜지스터는 $\lambda=0$이고 몸체 효과($g_{mb}$)를 무시하며 감지 저항 $R_M$은 작지 않아요.</p>
+  <p>$g_{m1}, g_{m2}$는 $M_1, M_2$의 트랜스컨덕턴스, $R_D$는 드레인 저항, $R_L$은 레이저 저항, $V_F=I_{out}R_M$은 반송 전압이에요.</p>
+  <p>입력과 출력 복제를 모두 개방하므로 $R_M$은 $M_1$ 게이트에 영향이 없고 $R_L$과 직렬로만 더해져요.</p>
+  <p>출력 임피던스는 $R_{\mathrm{out,open}}=1/g_{m2}+R_M$에 $R_L$을 더해 $1+KA_{\mathrm{open}}$배를 곱한 뒤 $R_L$을 빼서 구해요.</p>
 </div>
+</article><article class="topic" id="p2"><h3>P2. 차동쌍과 PMOS 출력단으로 레이저를 구동하는 C-V 귀환 (2023-1 기말 3)</h3><p class="panel-meta">2023-1_기말-Q3 · 기출 3 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$R_M$은 작지 않다고 가정</li><li>laser diode의 임피던스는 $R_L$</li><li>$\lambda &gt; 0$으로 가정</li><li>소자 값($R_M$, $R_L$, $I_{SS}$, $V_{DD}$, 트랜지스터 크기)은 주어지지 않음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) Open-loop gain과 open-loop 입력 임피던스, open-loop 출력 임피던스를 각각 구함</li><li>(2) Loop gain, closed-loop gain, closed-loop 출력 임피던스를 각각 구함</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/bfd5b190ccf70f42-fig-Q3.png" alt="그림 2023-1_기말-Q3"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>다음 회로에서 $R_M$은 작지 않다고 가정하며, laser diode의 임피던스는 $R_L$이다. 또한, $\lambda &gt; 0$으로 가정한다.</p><p>(1) Open-loop gain과 open-loop 입력 및 출력 임피던스를 각각 구하시오.</p><p>(2) Loop gain, closed-loop gain, closed-loop 출력 임피던스를 각각 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="개루프 회로" data-answer-subpart="1">
+    <svg id="p2-fig-p2-open" viewBox="0 0 475 308" role="img" aria-label="개루프 회로. V_DD 레일에 PMOS M5, M6 전류 거울 부하와 PMOS M1 소스가 연결된다. NMOS 차동쌍 M3, M4의 소스 공통 노드는 테일 전류원 I_SS를 거쳐 접지된다. M3 게이트는 입력 V_in, M4 게이트는 귀환망 복제 R_M을 거쳐 접지되며 오른쪽이 개방 단자다. M5와 M3의 드레인이 만나는 노드 X가 M1 게이트로 이어지고, M1 드레인 V_D에서 I_out이 레이저 R_L을 지나 노드 V_F로 흐르며 V_F에서 R_M을 거쳐 접지되고 오른쪽이 개방 단자다.">
+      <path class="fig-ink" d="M40 16 H430"/>
+      <text class="fig-text fig-math" x="448" y="21">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <g data-symbol="pmos">
+        <path class="fig-ink" d="M125 38 V68 M131 41 V65 M131 53 H163 M125 43 H115 M125 63 H115"/>
+        <path class="fig-ink" d="M117 39.5 L123 43 L117 46.5"/>
+      </g>
+      <text class="fig-text fig-math" x="98" y="56" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <g data-symbol="pmos">
+        <path class="fig-ink" d="M201 38 V68 M195 41 V65 M195 53 H163 M201 43 H211 M201 63 H211"/>
+        <path class="fig-ink" d="M209 39.5 L203 43 L209 46.5"/>
+      </g>
+      <text class="fig-text fig-math" x="226" y="56">M<tspan baseline-shift="sub" font-size="78%">6</tspan></text>
+      <path class="fig-ink" d="M115 43 V16 M211 43 V16 M163 53 V84 H211 M115 63 V136 M211 63 V136"/>
+      <circle class="fig-dot" data-node="M6G" data-node-color="red" cx="163" cy="53" r="3"/>
+      <circle class="fig-dot" data-node="M6G" data-node-color="red" cx="211" cy="84" r="3"/>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="115" cy="104" r="3.5"/>
+      <text class="fig-text fig-math" x="98" y="109" text-anchor="end" data-node="X" data-node-color="red">X</text>
+      <path class="fig-ink" d="M115 104 H346 V82 H364"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M105 131 V161 M99 134 V158 M99 146 H44 M105 136 H115 M105 156 H115"/>
+        <path class="fig-ink" d="M108 152.5 L114 156 L108 159.5"/>
+      </g>
+      <text class="fig-text fig-math" x="128" y="150">M<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+      <circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="44" cy="146" r="3.5"/>
+      <text class="fig-text fig-math" x="44" y="128" text-anchor="middle" data-node="Vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M221 131 V161 M227 134 V158 M227 146 H296 M221 136 H211 M221 156 H211"/>
+        <path class="fig-ink" d="M218 152.5 L212 156 L218 159.5"/>
+      </g>
+      <text class="fig-text fig-math" x="196" y="150" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+      <path class="fig-ink" d="M264 146 V164 M264 200 V214"/>
+      <circle class="fig-dot" data-node="G4" data-node-color="blue" cx="264" cy="146" r="3.5"/>
+      <g data-symbol="terminal"><circle class="fig-ink" cx="300" cy="146" r="4"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M264 164 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="282" y="187">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M254 214 H274 M258 219 H270 M262 224 H266"/></g>
+      <path class="fig-ink" d="M115 156 V190 H211 V156 M163 190 V207 M163 233 V244"/>
+      <circle class="fig-dot" data-node="Tail" data-node-color="blue" cx="163" cy="190" r="3.5"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="163" cy="220" r="13"/>
+        <path class="fig-ink" d="M163 212 V228 M158 223 L163 228 L168 223"/>
+      </g>
+      <text class="fig-text fig-math" x="184" y="225">I<tspan baseline-shift="sub" font-size="78%">SS</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M153 244 H173 M157 249 H169 M161 254 H165"/></g>
+      <g data-symbol="pmos">
+        <path class="fig-ink" d="M370 67 V97 M364 70 V94 M370 72 H386 M370 92 H386"/>
+        <path class="fig-ink" d="M384 68.5 L378 72 L384 75.5"/>
+      </g>
+      <text class="fig-text fig-math" x="404" y="84">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <path class="fig-ink" d="M386 72 V16 M386 92 V152"/>
+      <circle class="fig-dot" data-node="VD" data-node-color="blue" cx="386" cy="114" r="3.5"/>
+      <text class="fig-text fig-math" x="404" y="118" data-node="VD" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <g data-symbol="arrow"><path class="fig-accent" d="M386 121 V137 M381 131 L386 137 L391 131"/></g>
+      <text class="fig-text fig-math" x="368" y="133" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <rect class="fig-ink" x="342" y="152" width="88" height="68"/>
+      <text class="fig-text fig-math" x="386" y="174" text-anchor="middle">레이저</text>
+      <text class="fig-text fig-math" x="386" y="198" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <path class="fig-ink" d="M386 220 V250 M386 240 H420 M386 281 V288"/>
+      <circle class="fig-dot" data-node="VF" data-node-color="red" cx="386" cy="240" r="3.5"/>
+      <text class="fig-text fig-math" x="368" y="245" text-anchor="end" data-node="VF" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="terminal"><circle class="fig-ink" cx="424" cy="240" r="4"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M386 250 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="404" y="272">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M376 288 H396 M380 293 H392 M384 298 H388"/></g>
+      <text class="fig-loc" x="72" y="176" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="452" y="188" font-size="17" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">반송 쪽 $M_4$ 게이트는 개방 복제 $R_M$으로 교류 접지, 감지 저항 $R_M$은 레이저와 직렬인 개루프 ($V_{DD}$는 교류 접지, 이상적 $I_{SS}$는 소신호 개방)</figcaption>
+  </figure>
+  <div data-subpart="1">
+    <h4>(1) 개루프 이득과 입력·출력 임피던스</h4>
+    <div data-answer-step="차동단과 공통 소스의 연쇄 이득">
+      <p>$R_M$이 $I_{out}$을 전압 $V_F=I_{out}R_M$으로 감지해 $M_4$ 게이트로 되돌리는 전류–전압(C–V) 귀환이에요. $M_4$ 게이트에서 루프를 끊고 양쪽 복제 $R_M$을 개방하면, $M_4$ 게이트에는 전류가 흐르지 않아 교류 접지(0)가 되고 출력 경로에는 $R_M$이 레이저 $R_L$과 직렬로 남아요.</p>
+      <p><span class="loc">㉠</span> 대칭 차동쌍($g_{m3}=g_{m4}$), 1:1 전류 거울 부하($g_{m5}=g_{m6}$), 이상적 테일 전류원 $I_{SS}$, $g_mr_o\gg1$, 몸체 효과 무시, $\lambda&gt;0$ 조건에서 $M_4$ 게이트가 교류 접지일 때 차동단 단일 출력 이득은 다음과 같아요.</p>
+      $$\frac{V_X}{V_{in}}\approx -g_{m3}(r_{O3}\parallel r_{O5})$$
+      <p><span class="loc">㉡</span> 둘째 단 PMOS $M_1$ 공통 소스 단에서 드레인 $V_D$부터 교류 접지까지 $r_{O1}$과 직렬 가지 $R_L+R_M$이 병렬이므로 드레인 전압 이득은 아래와 같아요.</p>
+      $$\frac{V_D}{V_X}=-g_{m1}\bigl[r_{O1}\parallel(R_L+R_M)\bigr]$$
+      <p>직렬 가지 $R_L+R_M$ 양단에 전압 $V_D$가 걸리므로 출력 전류 $I_{out}$은 다음과 같아요.</p>
+      $$I_{out}=\frac{V_D}{R_L+R_M}$$
+      <p>양변을 $V_X$로 나누고 $V_D/V_X$를 대입해 병렬저항을 풀면 둘째 단 전달비를 얻어요.</p>
+      $$\begin{aligned}\frac{I_{out}}{V_X}&amp;=\frac{V_D/V_X}{R_L+R_M}\\&amp;=-g_{m1}\frac{r_{O1}\parallel(R_L+R_M)}{R_L+R_M}\\&amp;=-\frac{g_{m1}r_{O1}}{r_{O1}+R_L+R_M}\end{aligned}$$
+      <p>두 단을 노드 $X$에서 연쇄로 곱하면 개루프 트랜스컨덕턴스 이득 $A_{\mathrm{open}}$이 나와요.</p>
+      $$\begin{aligned}A_{\mathrm{open}}&amp;=\frac{I_{out}}{V_{in}}=\frac{V_X}{V_{in}}\frac{I_{out}}{V_X}\\&amp;\approx g_{m1}g_{m3}(r_{O3}\parallel r_{O5})\\&amp;\cdot\frac{r_{O1}\parallel(R_L+R_M)}{R_L+R_M}\ [\mathrm{A/V}]\end{aligned}$$
+    </div>
+    <div data-answer-step="개루프 입력·출력 임피던스">
+      <p>입력은 $M_3$ 게이트에 연결돼 소신호 입력 전류가 흐르지 않으므로 개루프 입력 임피던스는 무한대예요.</p>
+      $$R_{\mathrm{in,open}}\to\infty$$
+      <figure class="figure">
+        <svg id="p2-svg2-fig-p2-rout" viewBox="0 0 420 240" role="img" aria-label="입력 V_in을 0으로 두고 레이저를 뗀 개루프 출력 임피던스 측정 회로. V_X가 0이 되어 M1 게이트와 소스가 모두 교류 접지이며, 드레인 V_D에서 r_O1이 교류 접지로 내려간다. 오른쪽 맨 끝에 위 단자 V_t(+)와 아래 단자 (-)가 있고, 왼쪽을 향한 시험전류 i_t가 위 단자 점 왼쪽에 놓이며, 아래 단자는 R_M을 거쳐 교류 접지로 이어진다.">
+          <path class="fig-ink" d="M126 18 H220"/>
+          <text class="fig-text fig-math" x="236" y="23">V<tspan baseline-shift="sub" font-size="78%">DD</tspan> (0)</text>
+          <g data-symbol="pmos">
+            <path class="fig-ink" d="M150 56 V86 M144 59 V83 M144 71 H106 M150 61 H166 M150 81 H166"/>
+            <path class="fig-ink" d="M164 57.5 L158 61 L164 64.5"/>
+          </g>
+          <text class="fig-text fig-math" x="180" y="74">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <path class="fig-ink" d="M166 61 V18 M106 71 V86"/>
+          <g data-symbol="ground"><path class="fig-ink" d="M96 86 H116 M100 91 H112 M104 96 H108"/></g>
+          <text class="fig-text fig-math" x="86" y="76" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">X</tspan> = 0</text>
+          <path class="fig-ink" d="M166 81 V98 H344 M254 98 V108 M254 139 V152"/>
+          <circle class="fig-dot" data-node="VD" data-node-color="blue" cx="254" cy="98" r="3.5"/>
+          <text class="fig-text fig-math" x="254" y="78" text-anchor="middle" data-node="VD" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+          <g data-symbol="resistor"><path class="fig-ink" d="M254 108 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+          <text class="fig-text fig-math" x="236" y="131" text-anchor="end">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+          <g data-symbol="ground"><path class="fig-ink" d="M244 152 H264 M248 157 H260 M252 162 H256"/></g>
+          <circle class="fig-dot" data-node="VD" data-node-color="blue" cx="344" cy="98" r="3.5"/>
+          <text class="fig-text fig-math" x="344" y="78" text-anchor="middle" data-node="VD" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
+          <g data-symbol="arrow"><path class="fig-accent" d="M326 98 H300 M306 93 L300 98 L306 103"/></g>
+          <text class="fig-text fig-math" x="313" y="123" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+          <path class="fig-ink" d="M344 174 H254 V184 M254 215 V224"/>
+          <circle class="fig-dot" data-node="VF" data-node-color="red" cx="254" cy="174" r="3.5"/>
+          <text class="fig-text fig-math" x="236" y="179" text-anchor="end" data-node="VF" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <circle class="fig-dot" data-node="VF" data-node-color="red" cx="344" cy="174" r="3.5"/>
+          <text class="fig-text fig-math" x="344" y="196" text-anchor="middle" data-node="VF" data-node-color="red">−</text>
+          <g data-symbol="resistor"><path class="fig-ink" d="M254 184 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+          <text class="fig-text fig-math" x="272" y="207">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+          <g data-symbol="ground"><path class="fig-ink" d="M244 224 H264 M248 229 H260 M252 234 H256"/></g>
+        </svg>
+        <figcaption class="circuit-state">입력을 0으로 두고 레이저를 뗀 개루프 출력 두 단자</figcaption>
+      </figure>
+      <p>레이저를 떼고 $V_{in}=0$으로 두면 대칭 차동쌍에서 $V_X=0$이 돼 $M_1$ 게이트와 소스($V_{DD}$)가 모두 교류 접지예요. 위 단자 $V_D$에서 교류 접지까지 $r_{O1}$이 보이고 아래 단자 $V_F$에서 교류 접지까지 $R_M$이 보이며, 두 접지가 같은 교류 접지이므로 레이저 두 단자 사이에서는 직렬로 합쳐져요.</p>
+      $$R_{\mathrm{out,open}}=r_{O1}+R_M$$
+    </div>
+    <div data-answer-final="">
+      <p>대칭 차동쌍($g_{m3}=g_{m4}$), 1:1 전류 거울, 이상적 $I_{SS}$, $g_mr_o\gg1$, 몸체 효과 무시, $\lambda&gt;0$ 조건에서 개루프 이득과 입출력 임피던스는 다음과 같아요.</p>
+      $$\frac{r_{O1}\parallel(R_L+R_M)}{R_L+R_M}=\frac{r_{O1}}{r_{O1}+R_L+R_M}$$
+      $$\begin{aligned}A_{\mathrm{open}}&amp;\approx g_{m1}g_{m3}(r_{O3}\parallel r_{O5})\\&amp;\cdot\frac{r_{O1}\parallel(R_L+R_M)}{R_L+R_M}\end{aligned}$$
+      $$A_{\mathrm{open}}\approx\frac{g_{m1}g_{m3}(r_{O3}\parallel r_{O5})r_{O1}}{r_{O1}+R_L+R_M}\ [\mathrm{A/V}]$$
+      $$R_{\mathrm{in,open}}\to\infty$$
+      $$R_{\mathrm{out,open}}=r_{O1}+R_M$$
+    </div>
+  </div>
+  <div data-subpart="2">
+    <h4>(2) 루프 이득과 폐루프 이득·출력 임피던스</h4>
+    <div data-answer-step="귀환 계수와 폐루프 출력저항 계산">
+      <p>출력 전류가 늘면 $V_F=I_{out}R_M$이 올라 비반전 입력 쪽 $M_4$ 게이트를 통해 $V_X$가 오르고, PMOS $M_1$의 $V_{SG1}$과 $I_{out}$이 줄어드므로 음의 귀환이에요. 반송 포트를 개방한 귀환 계수 $K$는 다음과 같아요.</p>
+      $$K=\frac{V_F}{I_{out}}=R_M\ [\Omega]$$
+      <p>직렬 전류 감지이므로 레이저 $R_L$이 연결된 상태의 $A_{\mathrm{open}}$과 총 직렬 저항 $(R_{\mathrm{out,open}}+R_L)$에 귀환 배율 $(1+KA_{\mathrm{open}})$을 곱한 뒤 $R_L$을 빼요(이는 $R_L=0$ 단락 조건의 루프 이득 $\left.KA_{\mathrm{open}}\right|_{R_L=0}$을 $r_{O1}+R_M$에 곱한 것과 같아요).</p>
+      $$\begin{aligned}R_{\mathrm{out,closed}}&amp;=(R_{\mathrm{out,open}}+R_L)\\&amp;\quad\cdot(1+KA_{\mathrm{open}})-R_L\\&amp;=(r_{O1}+R_M)\\&amp;\quad\cdot\bigl(1+\left.KA_{\mathrm{open}}\right|_{R_L=0}\bigr)\end{aligned}$$
+      <p>여기서 $r_{O1}+R_L+R_M$이 분모와 약분되어 $R_L$이 상쇄돼요.</p>
+      $$KA_{\mathrm{open}}\approx\frac{g_{m1}g_{m3}(r_{O3}\parallel r_{O5})r_{O1}R_M}{r_{O1}+R_L+R_M}$$
+      $$\begin{aligned}&amp;R_{\mathrm{out,closed}}\approx(r_{O1}+R_M+R_L)\\&amp;\cdot(1+KA_{\mathrm{open}})-R_L\\&amp;\approx r_{O1}+R_M+R_L\\&amp;+(r_{O1}+R_L+R_M)KA_{\mathrm{open}}-R_L\\&amp;\approx r_{O1}+R_M\\&amp;+g_{m1}g_{m3}(r_{O3}\parallel r_{O5})\\&amp;\cdot r_{O1}R_M\end{aligned}$$
+    </div>
+    <div data-answer-final="">
+      <p>위와 같은 소신호 조건($g_mr_o\gg1$, 대칭 차동쌍, 이상적 $I_{SS}$, 몸체 효과 무시, $\lambda&gt;0$)에서 루프 이득 $T$와 폐루프 이득·출력 임피던스는 다음과 같아요.</p>
+      $$\begin{aligned}T&amp;=KA_{\mathrm{open}}=R_MA_{\mathrm{open}}\\&amp;\approx\frac{g_{m1}g_{m3}(r_{O3}\parallel r_{O5})r_{O1}R_M}{r_{O1}+R_L+R_M}\end{aligned}$$
+      $$\begin{aligned}A_{\mathrm{closed}}&amp;=\left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\\&amp;=\frac{A_{\mathrm{open}}}{1+R_MA_{\mathrm{open}}}\ [\mathrm{A/V}]\end{aligned}$$
+      $$\begin{aligned}&amp;R_{\mathrm{out,closed}}\approx r_{O1}+R_M\\&amp;+g_{m1}g_{m3}(r_{O3}\parallel r_{O5})\\&amp;\cdot r_{O1}R_M\end{aligned}$$
+    </div>
+  </div>
 </div>
-<figure class="figure circuit">
-<svg viewBox="0 0 380 104" role="img" aria-label="레이저를 뺀 개루프에서 위 단자와 아래 단자가 각각 저항을 거쳐 같은 교류 접지에 연결된 등가회로">
-<path class="fig-ink" d="M62 48H82l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7H181V76 M181 48H218l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7H323 M169 76H193 M173 81H189 M177 86H185"/>
-<circle class="fig-dot" cx="62" cy="48" r="3.5" data-node-color="red"/><circle class="fig-dot" cx="323" cy="48" r="3.5" data-node-color="blue"/><circle class="fig-dot" cx="181" cy="48" r="3"/>
-<text class="fig-text" x="51" y="29" text-anchor="middle" data-node-color="red">위 단자</text><text class="fig-text" x="328" y="29" text-anchor="middle" data-node-color="blue">아래 단자</text>
-<text class="fig-text fig-math" x="102" y="76" text-anchor="middle">1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan></text><text class="fig-text fig-math" x="239" y="76" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><text class="fig-loc" x="144" y="34" font-size="17">㉢</text></svg>
-<figcaption class="circuit-state">입력을 0으로 두고 레이저를 뺀 개루프 출력 두 단자</figcaption>
-</figure>
-<div data-subpart="2">
-<h4>(2) 폐루프 입력·출력 임피던스</h4>
-<div data-answer-step="두 포트의 측정 조건">
-<p>입력은 게이트를 접지한 CG 소스를 보므로 $R_{in,open}=1/g_{m1}$이고, 직렬 전압 비교에는 레이저를 단 상태의 $KA_{\mathrm{open}}$을 써요.</p>
-<p><span class="loc">㉢</span> 레이저를 떼고 $V_{in}=0$으로 두면 개루프의 $X$는 교류 접지예요. 위 단자의 $1/g_{m2}$와 아래 단자의 $R_M$이 접지를 거쳐 직렬로 보여요.</p>
-$$R_{out,open}=\frac{1}{g_{m2}}+R_M$$
-<p>레이저를 단 상태의 $A_{\mathrm{open}}$과 같은 조건으로 $R_{out,open}+R_L$에 귀환 배율을 곱해요. 여기서 $R_L$을 빼면 레이저 두 단자에서 본 구동 회로의 저항이 나와요.</p>
+<div class="sum" hidden="">
+  <p class="sum-lead">차동쌍과 PMOS 출력단 모두 반전해 개루프 이득 $A_{\mathrm{open}}$이 양수이고, $R_M$을 통한 C–V 음귀환으로 폐루프 특성을 구해요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">개루프 이득 [A/V]</span>$$A_{\mathrm{open}}\approx\frac{g_{m1}g_{m3}(r_{O3}\parallel r_{O5})r_{O1}}{r_{O1}+R_L+R_M}$$</li>
+    <li><span class="eq-name">개루프 임피던스</span>$$R_{\mathrm{in,open}}\to\infty$$$$R_{\mathrm{out,open}}=r_{O1}+R_M$$</li>
+    <li><span class="eq-name">루프 이득과 폐루프 이득</span>$$T=R_MA_{\mathrm{open}}$$$$A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+R_MA_{\mathrm{open}}}$$</li>
+    <li><span class="eq-name">폐루프 출력 임피던스</span>$$\begin{aligned}&amp;R_{\mathrm{out,closed}}\approx r_{O1}+R_M\\&amp;+g_{m1}g_{m3}(r_{O3}\parallel r_{O5})\\&amp;\cdot r_{O1}R_M\end{aligned}$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 기호</p>
+  <p>대칭 차동쌍($g_{m3}=g_{m4}$), 1:1 전류 거울 부하($g_{m5}=g_{m6}$), 이상적 테일 전류원 $I_{SS}$, $g_mr_o\gg1$, 몸체 효과 무시, $\lambda&gt;0$에서 성립해요.</p>
+  <p>$g_{m1}, g_{m3}$는 $M_1, M_3$의 트랜스컨덕턴스이고 $r_{O1}, r_{O3}, r_{O5}$는 각 소자의 출력 저항이에요.</p>
+  <p>$R_L$은 레이저 다이오드 저항, $R_M$은 $I_{out}$을 전압 $V_F=I_{out}R_M$으로 감지해 $M_4$ 게이트로 되돌리는 비무시 저항이에요.</p>
+  <p>직렬 전류 감지이므로 $R_{\mathrm{out,closed}}$는 $(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})-R_L$로 계산해 $R_L$에 무관한 값을 얻어요.</p>
 </div>
-<div data-answer-final="">
-$$R_{in,closed}=R_{in,open}(1+KA_{\mathrm{open}})=\frac{1+KA_{\mathrm{open}}}{g_{m1}}$$
-$$R_{out,closed}=(R_{out,open}+R_L)(1+KA_{\mathrm{open}})-R_L$$
-$$R_{out,closed}=\frac{1}{g_{m2}}+R_M+g_{m1}R_DR_M$$
-</div>
-</div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">레이저를 연결한 $KA_{\mathrm{open}}$을 써요.</p><p>출력저항은 $(R_{out,open}+R_L)$에 귀환 배율을 곱하고 $R_L$을 빼요.</p></div>
-</article><article class="topic" id="p2"><h3>P2. 차동쌍과 PMOS 출력단으로 레이저를 구동하는 C-V 귀환</h3><p class="panel-meta">2023-1_기말-Q3 · 기출 3 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$R_M$은 작지 않다고 가정</li><li>laser diode의 임피던스는 $R_L$</li><li>$\lambda &gt; 0$으로 가정</li><li>소자 값($R_M$, $R_L$, $I_{SS}$, $V_{DD}$, 트랜지스터 크기)은 주어지지 않음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) Open-loop gain과 open-loop 입력 임피던스, open-loop 출력 임피던스를 각각 구함</li><li>(2) Loop gain, closed-loop gain, closed-loop 출력 임피던스를 각각 구함</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/bfd5b190ccf70f42-fig-Q3.png" alt="그림 2023-1_기말-Q3"></figure></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>다음 회로에서 $R_M$은 작지 않다고 가정하며, laser diode의 임피던스는 $R_L$이다. 또한, $\lambda &gt; 0$으로 가정한다.</p><p>(1) Open-loop gain과 open-loop 입력 및 출력 임피던스를 각각 구하시오.</p><p>(2) Loop gain, closed-loop gain, closed-loop 출력 임피던스를 각각 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-<figure class="figure circuit">
-<svg viewBox="0 0 460 250" role="img" aria-label="개루프 회로. 왼쪽 V_in이 M3에서 M6까지 묶은 차동 블록의 반전 입력, M4 게이트인 비반전 입력은 귀환망 복제 R_M을 거쳐 접지(전류 0). 블록 출력 X가 PMOS M1 게이트에 연결. M1 소스는 V_DD, 드레인 V_D에서 I_out이 레이저 R_L을 지나 노드 V_F, V_F에서 R_M을 거쳐 접지."><path class="fig-ink" d="M230 14 H405"/><text class="fig-text fig-math" x="413" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><polygon class="fig-ink" points="100,44 100,124 196,84"/><text class="fig-text fig-math" x="110" y="72">−</text><text class="fig-text fig-math" x="110" y="106">+</text><text class="fig-text fig-math" x="136" y="144" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">3</tspan>–M<tspan baseline-shift="sub" font-size="78%">6</tspan></text><path class="fig-ink" d="M40 66 H100"/><circle class="fig-dot" data-node="Vin" data-node-color="blue" cx="40" cy="66" r="3.5"/><text class="fig-text fig-math" x="40" y="50" text-anchor="middle" data-node-color="blue" data-node="Vin">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M100 102 H66 V128"/><path class="fig-ink" d="M66 128 V133 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V178"/><path class="fig-ink" d="M66 178 v7 M56 185 H76 M60 190 H72 M64 195 H68"/><text class="fig-text fig-math" x="82" y="156">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><path class="fig-ink" d="M196 84 H305"/><circle class="fig-dot" data-node="X" data-node-color="red" cx="242" cy="84" r="3.5"/><text class="fig-text fig-math" x="242" y="70" text-anchor="middle" data-node-color="red" data-node="X">X</text><path class="fig-ink" d="M332 70 V98 M326 73 V95 M326 84 H305 M332 75 H348 V14 M332 93 H348 V106"/><path class="fig-ink" d="M344 71.5 L336 75 L344 78.5"/><text class="fig-text fig-math" x="360" y="89">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><path class="fig-ink" d="M348 106 V128"/><circle class="fig-dot" data-node="VD" data-node-color="red" cx="348" cy="106" r="3.5"/><text class="fig-text fig-math" x="332" y="111" text-anchor="end" data-node="VD" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">D</tspan></text><path class="fig-ink" d="M348 109 V123 M343 118 L348 123 L353 118"/><text class="fig-text fig-math" x="362" y="120">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text><rect class="fig-ink" x="308" y="128" width="80" height="44"/><text class="fig-text fig-math" x="348" y="144" text-anchor="middle">레이저</text><text class="fig-text fig-math" x="348" y="161" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text><path class="fig-ink" d="M348 172 V186"/><circle class="fig-dot" data-node="VF" data-node-color="blue" cx="348" cy="186" r="3.5"/><text class="fig-text fig-math" x="332" y="190" text-anchor="end" data-node-color="blue" data-node="VF">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text><path class="fig-ink" d="M348 186 V190 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V230"/><path class="fig-ink" d="M348 230 v6 M338 236 H358 M342 240 H354 M346 244 H350"/><text class="fig-text fig-math" x="364" y="212">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><text class="fig-loc" x="170" y="116" font-size="17">㉠</text><text class="fig-loc" x="392" y="190" font-size="17">㉡</text></svg>
-<figcaption class="circuit-state">반송 쪽 게이트는 교류 접지이고 감지 저항은 레이저와 직렬인 개루프</figcaption>
-</figure>
-
-<div data-subpart="1">
-<h4>(1) 개루프 이득과 입력·출력 임피던스</h4>
-<div data-answer-step="차동쌍과 공통 소스의 전압 이득에서 출력 전류 계산">
-<p><span class="loc">㉠</span> $M_4$ 게이트를 교류 접지하면 $M_3$ 입력은 반전해요. 중간 노드 $X$에서 두 단을 나눠요.</p>
-$$A_{\mathrm{open}}=\frac{I_{out}}{V_{in}}=\frac{V_X}{V_{in}}\frac{I_{out}}{V_X}\ [\mathrm{A/V}]$$
-<p>대칭 차동쌍, 1:1 전류 거울, 이상적인 테일 전류원, $g_mr_o\gg1$ 조건에서 차동단 이득은 아래와 같아요.</p>
-$$\frac{V_X}{V_{in}}\approx-g_{m3}(r_{o3}\parallel r_{o5})$$
-<p><span class="loc">㉡</span> 레이저를 연결한 상태에서 $M_1$ 드레인부터 교류 접지까지 $r_{o1}$과 레이저 가지 $R_L+R_M$이 병렬이에요. 드레인 전압을 $V_D$로 두면 공통 소스 단의 전압 이득은 아래와 같아요.</p>
-$$\frac{V_D}{V_X}=-g_{m1}\bigl[r_{o1}\parallel(R_L+R_M)\bigr]$$
-<p>1번과 같이 출력 전압을 부하 가지의 전류로 바꿔요. $I_{out}$은 직렬인 레이저와 $R_M$을 모두 지나고, 두 저항에 걸린 전압을 합하면 $V_D$예요. 따라서 $I_{out}=V_D/(R_L+R_M)$이에요. 양변을 $V_X$로 나누고 공통 소스 단의 이득을 넣어요.</p>
-$$\frac{I_{out}}{V_X}=\frac{V_D}{V_X}\frac{1}{R_L+R_M}=-g_{m1}\frac{r_{o1}\parallel(R_L+R_M)}{R_L+R_M}$$
-</div>
-<div data-answer-final="">
-$$A_{\mathrm{open}}\approx\frac{V_X}{V_{in}}\left[-g_{m1}\frac{r_{o1}\parallel(R_L+R_M)}{R_L+R_M}\right]$$
-<p>입력은 $M_3$ 게이트에 연결돼요. 게이트에 소신호 입력 전류가 흐르지 않으므로 입력 임피던스는 무한대예요.</p>
-$$R_{in,open}=\infty$$
-<figure class="figure">
-<svg viewBox="0 0 380 104" role="img" aria-label="레이저를 뺀 개루프에서 위 단자와 아래 단자가 각각 저항을 거쳐 같은 교류 접지에 연결된 등가회로">
-<path class="fig-ink" d="M62 48H82l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7H181V76 M181 48H218l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7H323 M169 76H193 M173 81H189 M177 86H185"/>
-<circle class="fig-dot" cx="62" cy="48" r="3.5" data-node-color="red"/><circle class="fig-dot" cx="323" cy="48" r="3.5" data-node-color="blue"/><circle class="fig-dot" cx="181" cy="48" r="3"/>
-<text class="fig-text" x="51" y="29" text-anchor="middle" data-node-color="red">위 단자</text><text class="fig-text" x="328" y="29" text-anchor="middle" data-node-color="blue">아래 단자</text>
-<text class="fig-text fig-math" x="102" y="76" text-anchor="middle">r<tspan baseline-shift="sub" font-size="78%">o1</tspan></text><text class="fig-text fig-math" x="239" y="76" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text></svg>
-<figcaption class="circuit-state">입력을 0으로 두고 레이저를 뺀 개루프 출력 두 단자</figcaption>
-</figure>
-<p>레이저를 떼고 $V_{in}=0$으로 두면 $X$가 교류 접지가 돼요. 레이저가 있던 두 단자 사이에서 위쪽의 $r_{o1}$과 아래쪽의 $R_M$이 교류 접지를 거쳐 직렬로 보여요.</p>
-$$R_{out,open}=r_{o1}+R_M$$
-</div>
-</div>
-<div data-subpart="2">
-<h4>(2) 루프 이득과 폐루프 이득·출력 임피던스</h4>
-<div data-answer-step="감지 전압과 출력 측정 조건">
-<p>출력 전류가 늘면 $V_F=I_{out}R_M$이 올라 $M_4$를 통해 $X$를 올리고 PMOS 전류를 줄여요. 따라서 $K=R_M$인 음귀환이에요.</p>
-<p>레이저를 단 상태의 $A_{\mathrm{open}}$과 같은 조건으로 $R_{out,open}+R_L$에 귀환 배율을 곱해요. 여기서 $R_L$을 빼면 레이저 두 단자에서 본 구동 회로의 저항이 나와요.</p>
-</div>
-<div data-answer-final="">
-$$KA_{\mathrm{open}}=R_M A_{\mathrm{open}}$$
-$$A_{\mathrm{closed}}=\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$
-$$R_{out,closed}\approx(R_{out,open}+R_L)(1+KA_{\mathrm{open}})-R_L$$
-</div>
-</div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">차동쌍과 PMOS가 각각 반전하므로 개루프 트랜스컨덕턴스 $I_{out}/V_{in}$의 부호는 양수예요.</p></div>
 </article><article class="topic" id="p3"><h3>P3. 귀환 저항과 감지 저항이 유한한 C-C 레이저 구동 회로</h3><p class="panel-meta">E12.32 · 예제 12.32 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>$R_F$가 크지 않음, $R_M$이 작지 않음</li><li>레이저 다이오드는 저항 $R_L$로 모델링</li><li>$M_2$의 출력 저항 유한: $r_{O2} &lt; \infty$</li><li>소자 값은 주어지지 않음 (답은 소신호 파라미터 기호로)</li><li>본문의 해석 순서: 순방향 증폭기와 귀환 회로망을 확인하고, 종지 법칙(Fig 12.53)에 따라 루프를 끊어 개루프 변수를 구한 뒤, Fig 12.54의 법칙으로 귀환율을 구하고 폐루프 변수를 계산</li><li>전류-전류 귀환의 종지 법칙 (본문 Fig 12.53(c)): 감지 복제의 출력 포트는 단락, 반송 복제의 입력 포트는 개방</li><li>전류-전류 귀환의 귀환율 (본문 Fig 12.54(c)): 귀환 회로망 입력에 전류 $I_1$을 흘리고 단락된 출력 포트의 전류 $I_2$를 재어 $K = I_2/I_1$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>회로 해석: 개루프 전류 이득 $A_{I,open} = I_{out}/I_{in}$, 개루프 입력·출력 임피던스, 귀환율 $K$, 폐루프 이득과 폐루프 입력·출력 임피던스</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/1be4114edb619bd3-fig12-61-a.png" alt="그림 E12.32"></figure></div><details class="original" data-original-problem="p3"><summary>원문 보기</summary><p>$R_F$가 크지 않고, $R_M$이 작지 않으며, 레이저 다이오드가 저항 $R_L$에 의해 모델링될 때 그림 12.61(a)의 회로를 해석하라. 역시 $r_{O2} &lt; \infty$라고 가정하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="① 개루프 회로"><svg id="p3-fig-p3-open" viewBox="0 0 465 256" role="img" aria-label="C-C 개루프 회로. V_DD에서 R_D를 거쳐 노드 X, M1 드레인 X, 게이트 V_b, 소스 입력 노드 N. 왼쪽 I_in이 접지에서 N으로 흐르고, N에는 귀환망 복제 R_F와 R_M이 직렬로 접지까지. X는 PMOS M2 게이트, M2 소스 V_DD, 드레인 D에서 I_out이 레이저 R_L을 지나 노드 P, P에서 R_M과 R_F가 각각 접지로 병렬."><path class="fig-ink" d="M115 14 H405"/><text class="fig-text fig-math" x="413" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M140 14 V20 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V62"/><text class="fig-text fig-math" x="123" y="42" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text><path class="fig-ink" d="M140 62 V86"/><circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="68" r="3.5"/><text class="fig-text fig-math" x="126" y="73" text-anchor="end" data-node-color="red" data-node="X">X</text><path class="fig-ink" d="M156 82 V108 M162 84 V106 M162 95 H186 M156 86 H140 M156 104 H140 V128"/><path class="fig-ink" d="M152 100.5 L144 104 L152 107.5"/><text class="fig-text fig-math" x="126" y="99" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="194" y="100">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><circle class="fig-dot" data-node="N" data-node-color="blue" cx="140" cy="128" r="3.5"/><text class="fig-text fig-math" x="152" y="126" data-node-color="blue" data-node="N">N</text><path class="fig-ink" d="M140 128 H60 V148"/><circle class="fig-ink" cx="60" cy="161" r="13"/><path class="fig-ink" d="M60 168 V154 M55 159 L60 154 L65 159"/><path class="fig-ink" d="M60 174 V188"/><path class="fig-ink" d="M60 188 v6 M50 194 H70 M54 198 H66 M58 202 H62"/><text class="fig-text fig-math" x="40" y="166" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M140 128 V136 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V178"/><text class="fig-text fig-math" x="156" y="158">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><path class="fig-ink" d="M140 178 V186 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V236"/><path class="fig-ink" d="M140 236 v6 M130 242 H150 M134 246 H146 M138 250 H142"/><text class="fig-text fig-math" x="156" y="210">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><path class="fig-ink" d="M140 68 H305"/><path class="fig-ink" d="M332 54 V82 M326 57 V79 M326 68 H305 M332 59 H348 V14 M332 77 H348 V98"/><path class="fig-ink" d="M344 55.5 L336 59 L344 62.5"/><text class="fig-text fig-math" x="360" y="73">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><path class="fig-ink" d="M348 98 V122"/><path class="fig-ink" d="M348 102 V117 M343 112 L348 117 L353 112"/><text class="fig-text fig-math" x="362" y="114">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text><circle class="fig-dot" cx="348" cy="98" r="3.5" data-node="D" data-node-color="red"/><text class="fig-text fig-math" x="332" y="103" text-anchor="end" data-node="D" data-node-color="red">D</text><rect class="fig-ink" x="308" y="122" width="80" height="44"/><text class="fig-text fig-math" x="348" y="138" text-anchor="middle">레이저</text><text class="fig-text fig-math" x="348" y="155" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text><path class="fig-ink" d="M348 166 V180"/><circle class="fig-dot" data-node="P" data-node-color="blue" cx="348" cy="180" r="3.5"/><text class="fig-text fig-math" x="332" y="182" text-anchor="end" data-node-color="blue" data-node="P">P</text><path class="fig-ink" d="M348 180 V188 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V236"/><path class="fig-ink" d="M348 236 v6 M338 242 H358 M342 246 H354 M346 250 H350"/><text class="fig-text fig-math" x="332" y="214" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><path class="fig-ink" d="M348 180 H414"/><path class="fig-ink" d="M414 180 V188 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V236"/><path class="fig-ink" d="M414 236 v6 M404 242 H424 M408 246 H420 M412 250 H416"/><text class="fig-text fig-math" x="430" y="214">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-loc" x="95" y="166" font-size="17">㉠</text><text class="fig-loc" x="392" y="170" font-size="17">㉡</text></svg><figcaption class="circuit-state">C–C 개루프 회로예요. 입력에는 직렬 복제 $R_F+R_M$, 출력에는 병렬 복제 $R_F\parallel R_M$이 달려요.</figcaption></figure>
-  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="② 귀환망"><svg id="p3-svg2-fig-p3-fb" viewBox="0 0 340 190" role="img" aria-label="귀환율 측정용 귀환망. 반송 포트 N을 접지에 단락하고, N에서 R_F를 거쳐 노드 P로 연결, P에서 R_M이 접지로 가며, 시험 전류 I_out을 접지에서 P로 주입한다."><path class="fig-ink" d="M68 52 H96 l5-7 8 14 8-14 8 14 8-14 8 14 5-7 H250 M68 52 V166 m-10 0 h20 m-16 5 h12 m-8 5 h4 M176 52 V86 l7 4 -14 7 14 7 -14 7 14 7 -7 4 V166 m-10 0 h20 m-16 5 h12 m-8 5 h4 M250 52 V96 M250 124 V166 m-10 0 h20 m-16 5 h12 m-8 5 h4"/><circle class="fig-ink" cx="250" cy="110" r="14"/><path class="fig-accent" d="M250 119 V101 m-5 5 5-5 5 5 M78 118 V86 m-5 5 5-5 5 5"/><circle class="fig-dot" cx="68" cy="52" r="3.5" data-node="n-k" data-node-color="blue"/><circle class="fig-dot" cx="176" cy="52" r="3.5" data-node="p-k" data-node-color="red"/><text class="fig-text fig-math" x="60" y="34" data-node="n-k" data-node-color="blue">N</text><text class="fig-text fig-math" x="176" y="34" text-anchor="middle" data-node="p-k" data-node-color="red">P</text><text class="fig-text fig-math" x="122" y="33" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="156" y="114" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><text class="fig-text fig-math" x="92" y="108">I<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="274" y="115">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-loc" x="250" y="34" font-size="17" text-anchor="middle">㉢</text></svg><figcaption class="circuit-state">반송 포트 $N$을 단락하고 $P$에 시험 전류 $I_{out}$을 주입한 귀환망이에요.</figcaption></figure>
+  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="① 개루프 회로" data-answer-step="C-C 개루프 회로" data-answer-subpart="main">
+    <svg id="p3-fig-p3-open" viewBox="0 0 475 300" role="img" aria-label="C-C 개루프 회로. V_DD에서 R_D를 거쳐 노드 X, M1 드레인 X, 게이트는 교류 접지 바이어스 V_b (0), 소스는 입력 노드 N. 왼쪽 I_in이 접지에서 N으로 흐르고 N에는 입력 복제 R_F와 R_M이 직렬로 접지까지 이어진다. X는 PMOS M2 게이트, M2 소스 V_DD, 드레인 D에서 r_O2가 접지로 가고 I_out이 레이저 R_L을 지나 노드 P로 흐르며 P에서 R_M과 R_F가 각각 접지로 병렬 연결된다.">
+      <path class="fig-ink" d="M115 16 H415"/>
+      <text class="fig-text fig-math" x="432" y="21">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <path class="fig-ink" d="M140 16 V24 M140 64 V93"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 24 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="122" y="49" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="74" r="3.5"/>
+      <text class="fig-text fig-math" x="122" y="79" text-anchor="end" data-node="X" data-node-color="red">X</text>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M156 88 V116 M162 91 V113 M162 102 H194 M156 93 H140 M156 111 H140"/>
+        <path class="fig-ink" d="M152 107.5 L144 111 L152 114.5"/>
+      </g>
+      <text class="fig-text fig-math" x="122" y="106" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="202" y="107">V<tspan baseline-shift="sub" font-size="78%">b</tspan> (0)</text>
+      <path class="fig-ink" d="M140 111 V156 M140 196 V208 M140 248 V260"/>
+      <circle class="fig-dot" data-node="N" data-node-color="blue" cx="140" cy="146" r="3.5"/>
+      <text class="fig-text fig-math" x="156" y="140" data-node="N" data-node-color="blue">N</text>
+      <path class="fig-ink" d="M140 146 H58 V169 M58 195 V212"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="58" cy="182" r="13"/>
+        <path class="fig-ink" d="M58 189 V175 M53 180 L58 175 L63 180"/>
+      </g>
+      <text class="fig-text fig-math" x="36" y="187" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M48 212 H68 M52 217 H64 M56 222 H60"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 156 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="158" y="181">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 208 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="158" y="233">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M130 260 H150 M134 265 H146 M138 270 H142"/></g>
+      <path class="fig-ink" d="M140 74 H304"/>
+      <g data-symbol="pmos">
+        <path class="fig-ink" d="M332 60 V88 M326 63 V85 M326 74 H304 M332 65 H348 M332 83 H348"/>
+        <path class="fig-ink" d="M344 61.5 L336 65 L344 68.5"/>
+      </g>
+      <text class="fig-text fig-math" x="364" y="78">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <path class="fig-ink" d="M348 65 V16 M348 83 V148"/>
+      <circle class="fig-dot" data-node="D" data-node-color="blue" cx="348" cy="102" r="3.5"/>
+      <text class="fig-text fig-math" x="330" y="106" text-anchor="end" data-node="D" data-node-color="blue">D</text>
+      <path class="fig-ink" d="M348 102 H368 M406 102 H422 V118"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M368 102 l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g>
+      <text class="fig-text fig-math" x="387" y="128" text-anchor="middle">r<tspan baseline-shift="sub" font-size="78%">O2</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M412 118 H432 M416 123 H428 M420 128 H424"/></g>
+      <g data-symbol="arrow"><path class="fig-accent" d="M348 115 V131 M343 125 L348 131 L353 125"/></g>
+      <text class="fig-text fig-math" x="330" y="129" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <rect class="fig-ink" x="304" y="148" width="88" height="68"/>
+      <text class="fig-text fig-math" x="348" y="170" text-anchor="middle">레이저</text>
+      <text class="fig-text fig-math" x="348" y="193" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <path class="fig-ink" d="M348 216 V244 M348 275 V282 M348 236 H416 V244 M416 275 V282"/>
+      <circle class="fig-dot" data-node="P" data-node-color="red" cx="348" cy="236" r="3.5"/>
+      <text class="fig-text fig-math" x="330" y="240" text-anchor="end" data-node="P" data-node-color="red">P</text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M348 244 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="330" y="265" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M338 282 H358 M342 287 H354 M346 292 H350"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M416 244 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="434" y="265">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M406 282 H426 M410 287 H422 M414 292 H418"/></g>
+      <text class="fig-loc" x="100" y="180" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="280" y="184" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="444" y="98" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">C–C 개루프 회로예요. 입력에는 직렬 복제 $R_F+R_M$, 출력에는 $r_{O2}$와 병렬 복제 $R_F\parallel R_M$이 달려요.</figcaption>
+  </figure>
+  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="② 귀환망" data-answer-step="귀환율 측정 귀환망" data-answer-subpart="main">
+    <svg id="p3-svg2-fig-p3-fb" viewBox="0 0 360 164" role="img" aria-label="귀환율 측정용 귀환망. 반송 포트 N을 접지에 단락하고 N에서 R_F를 거쳐 노드 P로 연결, P에서 R_M이 접지로 가며, 시험 전류 I_out을 접지에서 P로 주입한다. 양의 I_F는 N에서 P로 향한다.">
+      <path class="fig-ink" d="M54 110 V80 H116 M156 80 H284 V102 M284 130 V146 M196 80 V100 M196 131 V146"/>
+      <g data-symbol="ground"><path class="fig-ink" d="M44 110 H64 M48 115 H60 M52 120 H56"/></g>
+      <text class="fig-text fig-math" x="42" y="74" text-anchor="end">N</text>
+      <g data-symbol="arrow"><path class="fig-accent" d="M68 80 H98 M92 75 L98 80 L92 85"/></g>
+      <text class="fig-text fig-math" x="83" y="62" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M116 80 l3 -6 7 12 7 -12 7 12 7 -12 6 12 3 -6"/></g>
+      <text class="fig-text fig-math" x="136" y="104" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <circle class="fig-dot" data-node="P" data-node-color="red" cx="196" cy="80" r="3.5"/>
+      <text class="fig-text fig-math" x="196" y="62" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M196 100 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/></g>
+      <text class="fig-text fig-math" x="214" y="122">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M186 146 H206 M190 151 H202 M194 156 H198"/></g>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="284" cy="116" r="14"/>
+        <path class="fig-accent" d="M284 124 V108 M279 113 L284 108 L289 113"/>
+      </g>
+      <text class="fig-text fig-math" x="306" y="121">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M274 146 H294 M278 151 H290 M282 156 H286"/></g>
+      <text class="fig-loc" x="242" y="62" font-size="17" text-anchor="middle">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">반송 포트 $N$을 단락하고 $P$에 시험 전류 $I_{out}$을 주입한 귀환망이에요.</figcaption>
+  </figure>
   <div data-subpart="main">
-<h4>루프를 끊는 위치</h4>
-<figure class="figure"><svg id="p3-svg3-fig-p3-loop-ports" viewBox="0 0 460 280" role="img" aria-label="원 회로의 귀환망. 입력 노드 N은 위로 M1 소스에 연결되고 왼쪽 I_in이 접지에서 N으로 흐른다. N에서 R_F가 오른쪽 노드 P로 가고, P 위에는 레이저 R_L을 거쳐 M2 드레인에서 I_out이 내려온다. P에서 R_M이 접지로 간다. R_F와 R_M을 점선 상자로 묶었고, N 쪽 왼쪽 경계가 반송 포트, 레이저 쪽 위 경계가 감지 포트다.">
-  <path class="fig-ink" d="M130 130V60 M130 130H50V170 M50 198V250 M130 130H210l5-7 8 14 8-14 8 14 8-14 8 14 5-7H330 M330 130V90 M330 36V6 M330 130V150l8 4-16 8 16 8-16 8 16 8-16 8 8 4V250"/>
-  <path class="fig-ink" d="M50 250v8 M40 258H60 M44 263H56 M48 268H52 M330 250v8 M320 258H340 M324 263H336 M328 268H332"/>
-  <circle class="fig-ink" cx="50" cy="184" r="14"/>
-  <path class="fig-ink" d="M50 192V176 M45 181 50 176 55 181"/>
-  <rect class="fig-ink" x="290" y="36" width="80" height="54"/>
-  <path class="fig-accent" d="M330 12V30 M325 25 330 30 335 25"/>
-  <rect class="fig-accent" x="192" y="108" width="176" height="112" stroke-dasharray="6 4"/>
-  <circle class="fig-dot" cx="130" cy="130" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="330" cy="130" r="3.5" data-node="P" data-node-color="red"/>
-  <text class="fig-text fig-math" x="118" y="122" text-anchor="end" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="318" y="150" text-anchor="end" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="130" y="48" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">1</tspan> 소스</text>
-  <text class="fig-text fig-math" x="318" y="16" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan> 드레인</text>
-  <text class="fig-text fig-math" x="342" y="26">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-  <text class="fig-text fig-math" x="330" y="60" text-anchor="middle">레이저</text>
-  <text class="fig-text fig-math" x="330" y="78" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
-  <text class="fig-text fig-math" x="72" y="189">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-  <text class="fig-text fig-math" x="235" y="154" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-text fig-math" x="348" y="180">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-  <text class="fig-text" x="200" y="212">귀환망</text>
-  <text class="fig-text" x="136" y="112">반송 포트</text>
-  <text class="fig-text" x="376" y="124">감지 포트</text>
-</svg><figcaption>점선 안의 $R_F$와 $R_M$이 귀환망이에요. 반송 포트($N$–접지)는 $I_{in}$과 병렬, 감지 포트($P$–접지)는 레이저와 직렬이에요.</figcaption></figure>
-<p>$R_M$은 $I_{out}$을 감지하고 $R_F$는 감지한 신호를 $N$으로 되돌리므로 두 저항 모두 귀환망이에요. 둘은 접지를 공통 단자로 쓰는 두 포트 블록이고, 어느 저항도 증폭기 쪽에 나눠 넣지 않아요.</p>
-<p>이 블록을 입력 쪽과 출력 쪽에 하나씩 복제해요. 복제본에서 쓰지 않는 포트는 원 회로에서 직렬이면 개방하고 병렬이면 단락해요. 레이저와 직렬인 감지 포트는 입력 복제에서 열고, $I_{in}$과 병렬인 반송 포트는 출력 복제에서 단락해요.</p>
-<figure class="figure"><svg id="p3-svg4-fig-p3-loop-copies" viewBox="0 0 520 200" role="img" aria-label="귀환망의 두 복제. 왼쪽 입력 복제는 N에서 R_F를 거쳐 P로 가고 P에서 R_M이 접지로 간다. P에서 레이저 쪽으로 올라가는 감지 포트 도선은 끝이 열려 있다. 오른쪽 출력 복제는 P에서 R_F를 거쳐 왼쪽 N으로 가고 N은 도선으로 접지에 단락돼 있으며, P에서 R_M이 접지로 간다.">
-  <path class="fig-ink" d="M60 70H95l5-7 8 14 8-14 8 14 8-14 8 14 5-7H190 M190 70V36 M190 70V90l8 4-16 8 16 8-16 8 16 8-16 8 8 4V170"/>
-  <circle class="fig-ink" cx="190" cy="32" r="4"/>
-  <path class="fig-ink" d="M320 70V170 M320 70H355l5-7 8 14 8-14 8 14 8-14 8 14 5-7H470 M470 70V90l8 4-16 8 16 8-16 8 16 8-16 8 8 4V170"/>
-  <path class="fig-ink" d="M190 170v8 M180 178H200 M184 183H196 M188 188H192 M320 170v8 M310 178H330 M314 183H326 M318 188H322 M470 170v8 M460 178H480 M464 183H476 M468 188H472"/>
-  <circle class="fig-dot" cx="60" cy="70" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="190" cy="70" r="3.5" data-node="P" data-node-color="red"/>
-  <circle class="fig-dot" cx="320" cy="70" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="470" cy="70" r="3.5" data-node="P" data-node-color="red"/>
-  <text class="fig-text fig-math" x="60" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="202" y="64" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="320" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="482" y="64" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="120" y="49" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-text fig-math" x="172" y="124" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-  <text class="fig-text fig-math" x="380" y="49" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-text fig-math" x="452" y="124" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-</svg><figcaption>왼쪽 입력 복제는 감지 포트를 열어 $N$에서 $R_F+R_M$이 보여요. 오른쪽 출력 복제는 반송 포트 $N$을 단락해 $P$에서 $R_F\parallel R_M$이 보여요.</figcaption></figure>
-<ul>
-<li>출력 쪽에 원래의 $R_M$을 $R_F\parallel R_M$과 따로 더하지 않아요.</li>
-<li>입력 복제에서 $P$를 접지에 붙이면 $R_F$만 남아요. 감지 포트는 직렬이라 열어야 해요.</li>
-<li>출력 복제에서 $N$을 열어 두면 $R_F$에 전류가 흐르지 않아 $R_M$만 남아요. 반송 포트는 병렬이라 단락해야 해요.</li>
-</ul>
-<h4>레이저를 연결한 개루프 이득</h4>
-<p data-answer-step="귀환망 로딩"><span class="loc">㉠</span> 입력 $N$에서 전류를 병렬로 합치고 출력에서 레이저 전류를 직렬로 감지하는 C-C 귀환이에요. 입력 쪽 복제의 감지 포트를 열면 $N$에서 접지까지 $R_F+R_M$이 남아요. $r_{O1}\to\infty$로 두고 몸체 효과를 무시하면 $M_1$ 소스 쪽 저항은 $1/g_{m1}$이에요.</p>
-<div data-answer-step="목표 전류 이득과 두 항">
-<p>$g_{m1}R_Dg_{m2}r_{O2}\gg R_M/(R_F+R_M)$에서 $R_F$의 직접 순방향 전달을 생략해요. 노턴 입력의 테브난 전압은 $V_{\mathrm{Th}}=I_{in}(R_F+R_M)$이고 직렬 저항은 $R_F+R_M$이에요. 첫 인자 $R_F+R_M$은 $V_{\mathrm{Th}}/I_{in}$이에요. 테브난 전압에서 $X$까지의 이득에는 $R_F+R_M$과 $1/g_{m1}$의 분압이 들어가요.</p>
-$$A_{\mathrm{open}}=\frac{I_{out}}{I_{in}}=(R_F+R_M)\frac{V_X}{V_{\mathrm{Th}}}\frac{I_{out}}{V_X}\ [\mathrm{A/A}]$$
-$$\frac{V_X}{V_{\mathrm{Th}}}=\frac{R_D}{R_F+R_M+1/g_{m1}}$$
-<p><span class="loc">㉡</span> 반송 포트를 단락한 출력 복제에서 $P$와 교류 접지 사이에 $R_F\parallel R_M$이 남아요. $M_2$의 드레인부터 교류 접지까지 레이저 가지의 저항은 $R_L+(R_F\parallel R_M)$이에요. 이 가지와 $r_{O2}$가 병렬이므로 공통 소스 단의 전압 이득은 다음과 같아요.</p>
-$$\frac{V_D}{V_X}=-g_{m2}\bigl[r_{O2}\parallel\bigl(R_L+(R_F\parallel R_M)\bigr)\bigr]$$
-<p>레이저 가지 전체에 드레인 전압 $V_D$가 걸려요. 옴의 법칙으로 $I_{out}=V_D/[R_L+(R_F\parallel R_M)]$이에요. 양변을 $V_X$로 나누면 아래 항을 얻어요.</p>
-$$\frac{I_{out}}{V_X}=\frac{V_D}{V_X}\frac{1}{R_L+(R_F\parallel R_M)}$$
-<p>두 단을 곱하고 테브난 변환의 첫 인자 $R_F+R_M$을 포함해요.</p>
-$$A_{\mathrm{open}}=(R_F+R_M)\frac{V_X}{V_{\mathrm{Th}}}(-g_{m2})\frac{r_{O2}\parallel\bigl(R_L+(R_F\parallel R_M)\bigr)}{R_L+(R_F\parallel R_M)}$$
-</div>
-<h4>개루프 입력·출력 임피던스</h4>
-<div data-answer-step="개루프 입력·출력 임피던스">
-<p>입력에서는 $M_1$ 소스 쪽 저항과 반송 복제의 $R_F+R_M$이 병렬이에요.</p>
-$$R_{in,open}=(1/g_{m1})\parallel(R_F+R_M)$$
-<p>출력은 레이저를 떼고 입력 전류원을 개방해요. 이때 $V_X=0$이에요. 두 레이저 단자 사이에서는 드레인 쪽의 $r_{O2}$와 감지 쪽의 $R_F\parallel R_M$이 교류 접지를 거쳐 직렬로 보여요.</p>
-$$R_{out,open}=r_{O2}+(R_F\parallel R_M)$$
-</div>
-<div data-answer-step="직렬 감지와 귀환율">
-<p><span class="loc">㉢</span> 귀환망만 떼어 $N$을 단락하면 $I_{out}$의 일부가 $P$에서 $R_F$를 거쳐 $N$으로 흘러요. $I_F$의 기준 방향은 $N$에서 $P$이므로 귀환율은 음수예요.</p>
-$$K=\frac{I_F}{I_{out}}=-\frac{R_M}{R_M+R_F}$$
-$$KA_{\mathrm{open}}=\left(-\frac{R_M}{R_M+R_F}\right) A_{\mathrm{open}}&gt;0$$
-</div>
-<h4>폐루프 이득과 임피던스</h4>
-<div data-answer-final="">
-$$A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$
-<p>입력은 병렬 합산이므로 입력 저항이 줄어요.</p>
-$$R_{in,closed}\approx\frac{R_{in,open}}{1+KA_{\mathrm{open}}}$$
-<p>출력은 직렬 감지이므로 저항이 커져요. 레이저를 단 상태의 $A_{\mathrm{open}}$과 같은 조건으로 $R_{out,open}+R_L$에 귀환 배율을 곱해요. 여기서 $R_L$을 빼면 레이저 두 단자에서 본 구동 회로의 저항이 나와요.</p>
-$$R_{out,closed}\approx (R_{out,open}+R_L)(1+KA_{\mathrm{open}})-R_L$$
-</div>
+    <h4>루프를 끊는 위치</h4>
+    <figure class="figure">
+      <svg id="p3-svg3-fig-p3-loop-ports" viewBox="0 0 486 270" role="img" aria-label="원 회로의 귀환망. 입력 노드 N은 위로 M1 소스에 연결되고 왼쪽 I_in이 접지에서 N으로 흐른다. N에서 R_F가 오른쪽 노드 P로 가고, P 위에는 레이저 R_L을 거쳐 M2 드레인에서 I_out이 내려온다. P에서 R_M이 접지로 간다. R_F와 R_M을 점선 상자로 묶었고, N 쪽 왼쪽 경계가 반송 포트, 레이저 쪽 위 경계가 감지 포트다.">
+        <path class="fig-ink" d="M120 148 V76 M120 148 H50 V182 M50 210 V248 M120 148 H218 M258 148 H336 M336 148 V120 M336 52 V10 M336 148 V170 M336 206 V248"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M218 148 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <g data-symbol="resistor"><path class="fig-ink" d="M336 170 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M40 248 H60 M44 253 H56 M48 258 H52"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M326 248 H346 M330 253 H342 M334 258 H338"/></g>
+        <g data-symbol="current-source">
+          <circle class="fig-ink" cx="50" cy="196" r="14"/>
+          <path class="fig-ink" d="M50 204 V188 M45 193 L50 188 L55 193"/>
+        </g>
+        <rect class="fig-ink" x="292" y="52" width="88" height="68"/>
+        <g data-symbol="arrow"><path class="fig-accent" d="M336 18 V36 M331 31 L336 36 L341 31"/></g>
+        <rect class="fig-accent" x="198" y="128" width="194" height="110" stroke-dasharray="6 4"/>
+        <circle class="fig-dot" data-node="N" data-node-color="blue" cx="120" cy="148" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="336" cy="148" r="3.5"/>
+        <text class="fig-text fig-math" x="108" y="136" text-anchor="end" data-node="N" data-node-color="blue">N</text>
+        <text class="fig-text fig-math" x="316" y="172" text-anchor="end" data-node="P" data-node-color="red">P</text>
+        <text class="fig-text fig-math" x="120" y="56" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">1</tspan> 소스</text>
+        <text class="fig-text fig-math" x="322" y="26" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan> 드레인</text>
+        <text class="fig-text fig-math" x="352" y="31">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="336" y="74" text-anchor="middle">레이저</text>
+        <text class="fig-text fig-math" x="336" y="98" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+        <text class="fig-text fig-math" x="72" y="201">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="238" y="172" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-text fig-math" x="354" y="194">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+        <text class="fig-text" x="210" y="224">귀환망</text>
+        <text class="fig-text" x="156" y="174" text-anchor="middle">반송 포트</text>
+        <text class="fig-text" x="408" y="152">감지 포트</text>
+      </svg>
+      <figcaption>점선 안의 $R_F$와 $R_M$이 귀환망이에요. 반송 포트($N$–접지)는 $I_{in}$과 병렬, 감지 포트($P$–접지)는 레이저와 직렬이에요.</figcaption>
+    </figure>
+    <p>$R_M$은 $I_{out}$을 감지하고 $R_F$는 감지한 신호를 $N$으로 되돌리므로 두 저항 모두 귀환망이에요. 둘은 접지를 공통 단자로 쓰는 두 포트 블록이고, 어느 저항도 증폭기 쪽에 나눠 넣지 않아요.</p>
+    <p>이 블록을 입력 쪽과 출력 쪽에 하나씩 복제해요. 복제본에서 쓰지 않는 포트는 원 회로에서 직렬이면 개방하고 병렬이면 단락해요. 레이저와 직렬인 감지 포트는 입력 복제에서 열고, $I_{in}$과 병렬인 반송 포트는 출력 복제에서 단락해요.</p>
+    <figure class="figure">
+      <svg id="p3-svg4-fig-p3-loop-copies" viewBox="0 0 520 188" role="img" aria-label="귀환망의 두 복제. 왼쪽 입력 복제는 N에서 R_F를 거쳐 P로 가고 P에서 R_M이 접지로 간다. P에서 레이저 쪽으로 올라가는 감지 포트 도선은 끝이 열려 있다. 오른쪽 출력 복제는 P에서 R_F를 거쳐 왼쪽 N으로 가고 N은 도선으로 접지에 단락돼 있으며, P에서 R_M이 접지로 간다.">
+        <path class="fig-ink" d="M60 70 H100 M140 70 H190 V38 M190 70 V90 M190 126 V170"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M100 70 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <g data-symbol="resistor"><path class="fig-ink" d="M190 90 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+        <g data-symbol="terminal"><circle class="fig-ink" cx="190" cy="34" r="4"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M180 170 H200 M184 175 H196 M188 180 H192"/></g>
+        <path class="fig-ink" d="M320 170 V70 H360 M400 70 H470 V42 M470 70 V90 M470 126 V170"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M360 70 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <g data-symbol="resistor"><path class="fig-ink" d="M470 90 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M310 170 H330 M314 175 H326 M318 180 H322"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M460 170 H480 M464 175 H476 M468 180 H472"/></g>
+        <circle class="fig-dot" data-node="N" data-node-color="blue" cx="60" cy="70" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="190" cy="70" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="470" cy="70" r="3.5"/>
+        <text class="fig-text fig-math" x="60" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
+        <text class="fig-text fig-math" x="206" y="64" data-node="P" data-node-color="red">P</text>
+        <text class="fig-text fig-math" x="320" y="52" text-anchor="middle">N</text>
+        <text class="fig-text fig-math" x="486" y="64" data-node="P" data-node-color="red">P</text>
+        <text class="fig-text fig-math" x="120" y="48" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-text fig-math" x="172" y="120" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+        <text class="fig-text fig-math" x="380" y="48" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-text fig-math" x="452" y="120" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      </svg>
+      <figcaption>왼쪽 입력 복제는 감지 포트를 열어 $N$에서 $R_F+R_M$이 보여요. 오른쪽 출력 복제는 반송 포트 $N$을 단락해 $P$에서 $R_F\parallel R_M$이 보여요.</figcaption>
+    </figure>
+    <ul>
+      <li>출력 쪽에 원래의 $R_M$을 $R_F\parallel R_M$과 따로 더하지 않아요.</li>
+      <li>입력 복제에서 $P$를 접지에 붙이면 $R_F$만 남아요. 감지 포트는 직렬이라 열어야 해요.</li>
+      <li>출력 복제에서 $N$을 열어 두면 $R_F$에 전류가 흐르지 않아 $R_M$만 남아요. 반송 포트는 병렬이라 단락해야 해요.</li>
+    </ul>
+    <h4>레이저를 연결한 개루프 이득</h4>
+    <p data-answer-step="귀환망 로딩"><span class="loc">㉠</span> 입력 $N$에서 전류를 병렬로 합치고 출력에서 레이저 전류를 직렬로 감지하는 C–C 귀환이에요. 입력 쪽 복제의 감지 포트를 열면 $N$에서 접지까지 $R_F+R_M$이 남아요. $r_{O1}\to\infty$로 두고 몸체 효과를 무시하면 게이트가 교류 접지 $V_b$인 $M_1$ 소스 쪽 저항은 $1/g_{m1}$이에요.</p>
+    <div data-answer-step="목표 전류 이득과 두 항">
+      <p>$g_{m1}R_Dg_{m2}r_{O2}\gg R_M/(R_F+R_M)$ 조건에서 $R_F$를 통한 직접 순방향 전달을 생략해요. $N$의 노턴 입력 $I_{in}\parallel(R_F+R_M)$을 테브난 전압 $V_{\mathrm{Th}}=I_{in}(R_F+R_M)$과 직렬 저항 $R_F+R_M$으로 바꿔요. 첫 인자는 $V_{\mathrm{Th}}/I_{in}=R_F+R_M$이고, 테브난 전압에서 $X$까지의 이득에는 $R_F+R_M$과 $1/g_{m1}$의 분압이 들어가요. 여기서 $A_{\mathrm{open}}$은 교과서 기호 $A_{I,\mathrm{open}}$과 같아요.</p>
+      $$\begin{aligned}A_{\mathrm{open}}&amp;=\frac{I_{out}}{I_{in}}=\left(\frac{V_{\mathrm{Th}}}{I_{in}}\right)\frac{V_X}{V_{\mathrm{Th}}}\frac{I_{out}}{V_X}\\&amp;=(R_F+R_M)\frac{V_X}{V_{\mathrm{Th}}}\frac{I_{out}}{V_X}\ [\mathrm{A/A}]\end{aligned}$$
+      $$\frac{V_X}{V_{\mathrm{Th}}}=\frac{R_D}{R_F+R_M+1/g_{m1}}$$
+      <p><span class="loc">㉡</span> 반송 포트를 단락한 출력 복제에서 $P$와 교류 접지 사이에 $R_F\parallel R_M$이 남아요. $M_2$의 드레인 $D$부터 교류 접지까지 레이저 가지의 저항은 $R_L+(R_F\parallel R_M)$이고 이 가지와 $r_{O2}$가 병렬이므로 공통 소스 단의 전압 이득은 다음과 같아요.</p>
+      $$\frac{V_D}{V_X}=-g_{m2}\bigl[r_{O2}\parallel\bigl(R_L+(R_F\parallel R_M)\bigr)\bigr]$$
+      <p>레이저 가지 $R_L+(R_F\parallel R_M)$ 양단에 드레인 전압 $V_D$가 걸리므로 옴의 법칙으로 출력 전류는 다음과 같아요.</p>
+      $$I_{out}=\frac{V_D}{R_L+(R_F\parallel R_M)}$$
+      <p>양변을 $V_X$로 나누고 $V_D/V_X$를 대입하면 둘째 단 전달비를 얻어요.</p>
+      $$\begin{aligned}&amp;\frac{I_{out}}{V_X}=\frac{V_D/V_X}{R_L+(R_F\parallel R_M)}\\&amp;=\frac{-g_{m2}[r_{O2}\parallel(R_L+R_F\parallel R_M)]}{R_L+(R_F\parallel R_M)}\\&amp;=\frac{-g_{m2}r_{O2}}{r_{O2}+R_L+(R_F\parallel R_M)}\end{aligned}$$
+      <p>두 단을 곱하고 테브난 변환의 첫 인자 $R_F+R_M$을 합치면 개루프 전류 이득이 나와요.</p>
+      $$\begin{aligned}&amp;A_{\mathrm{open}}=\frac{(R_F+R_M)R_D}{R_F+R_M+1/g_{m1}}\\&amp;\cdot\frac{-g_{m2}r_{O2}}{r_{O2}+R_L+(R_F\parallel R_M)}\ [\mathrm{A/A}]\end{aligned}$$
+    </div>
+    <h4>개루프 입력·출력 임피던스</h4>
+    <div data-answer-step="개루프 입력·출력 임피던스">
+      <p>입력에서는 $M_1$ 소스 쪽 저항 $1/g_{m1}$($r_{O1}\to\infty$, 몸체 효과 무시)과 반송 복제의 $R_F+R_M$이 병렬이에요.</p>
+      $$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}\parallel(R_F+R_M)$$
+      <p><span class="loc">㉢</span> 출력 임피던스는 레이저 $R_L$을 떼고 입력 전류원 $I_{in}$을 개방해 구해요. $I_{in}=0$이면 $V_X=0$이므로 $M_2$ 제어 전류원은 0이고, 레이저 두 단자($D$와 $P$) 사이에서는 드레인 쪽의 $r_{O2}$와 감지 쪽의 $R_F\parallel R_M$이 같은 교류 접지를 거쳐 직렬로 보여요.</p>
+      $$R_{\mathrm{out,open}}=r_{O2}+(R_F\parallel R_M)$$
+    </div>
+    <div data-answer-step="직렬 감지와 귀환율">
+      <p><span class="loc">㉣</span> 귀환망만 떼어 반송 포트 $N$을 접지에 단락하고 $P$에 시험전류 $I_{out}$을 주입하면, $I_{out}$의 일부가 $R_F$를 지나 $P$에서 $N$으로 흘러요. 원 회로에서 $I_F$의 양의 방향은 $N$에서 $P$로 향하므로 귀환율 $K$는 음수예요.</p>
+      $$K=\frac{I_F}{I_{out}}=-\frac{R_M}{R_M+R_F}\ [\mathrm{A/A}]$$
+      <p>$K&lt;0$이고 $A_{\mathrm{open}}&lt;0$이므로 루프 이득 $KA_{\mathrm{open}}$은 양수인 음귀환이에요.</p>
+      $$KA_{\mathrm{open}}=\left(-\frac{R_M}{R_M+R_F}\right)A_{\mathrm{open}}&gt;0$$
+    </div>
+    <h4>폐루프 이득과 임피던스</h4>
+    <div data-answer-final="">
+      <p>$r_{O1}\to\infty$, 몸체 효과 무시, $r_{O2}&lt;\infty$, 순방향 전달 무시($g_{m1}R_Dg_{m2}r_{O2}\gg R_M/(R_F+R_M)$) 조건에서 폐루프 이득($A_{\mathrm{closed}}=A_{I,\mathrm{closed}}$)과 임피던스는 다음과 같아요.</p>
+      $$\begin{aligned}A_{\mathrm{closed}}&amp;=\left.\frac{I_{out}}{I_{in}}\right|_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\\&amp;\approx\frac{A_{\mathrm{open}}}{1-\frac{R_M}{R_M+R_F}A_{\mathrm{open}}}\ [\mathrm{A/A}]\end{aligned}$$
+      <p>입력은 병렬 합산이므로 개루프 입력 저항이 $1+KA_{\mathrm{open}}$배 작아져요.</p>
+      $$\begin{aligned}R_{\mathrm{in,closed}}&amp;\approx\frac{R_{\mathrm{in,open}}}{1+KA_{\mathrm{open}}}\\&amp;\approx\frac{\frac{1}{g_{m1}}\parallel(R_F+R_M)}{1-\frac{R_M}{R_M+R_F}A_{\mathrm{open}}}\end{aligned}$$
+      <p>출력은 레이저 전류의 직렬 감지이므로 레이저 $R_L$을 연결한 $A_{\mathrm{open}}$을 써서 $(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})$을 구한 뒤 $R_L$을 빼요(이는 $R_L=0$ 단락 조건의 $\left.KA_{\mathrm{open}}\right|_{R_L=0}$를 $R_{\mathrm{out,open}}$에 적용한 것과 같아요).</p>
+      $$\begin{aligned}R_{\mathrm{out,closed}}&amp;\approx(R_{\mathrm{out,open}}+R_L)\\&amp;\quad\cdot(1+KA_{\mathrm{open}})-R_L\\&amp;\approx r_{O2}+(R_F\parallel R_M)\\&amp;\quad+\frac{R_MR_Dg_{m2}r_{O2}}{R_F+R_M+1/g_{m1}}\end{aligned}$$
+    </div>
   </div>
 </div>
-<div class="sum" hidden=""><p class="sum-lead">$R_F$와 $R_M$은 통째로 귀환망이에요.</p><p>직렬인 감지 포트는 열고 병렬인 반송 포트는 단락해 복제해요.</p><p>레이저를 연결한 $KA_{\mathrm{open}}$을 써요.</p><p>출력저항은 $(R_{out,open}+R_L)$에 귀환 배율을 곱하고 $R_L$을 빼요.</p></div>
-</article><article class="topic" id="p4"><h3>P4. C-C 레이저 구동 회로를 레이저에서 본 노턴 등가</h3><p class="panel-meta">X12.32 · 연습문제 12.32 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>예제 12.32의 회로: Fig 12.61(a), $R_F$가 크지 않음, $R_M$이 작지 않음, 레이저 다이오드는 저항 $R_L$, $r_{O2} &lt; \infty$</li><li>레이저를 구동하는 전체 회로(레이저를 뺀 나머지, 귀환 포함)를 레이저 단자에서 본 노턴 등가 회로로 나타냄 (노턴 전류원 $I_N$과 병렬 저항 $R_N$을 $I_{in}$과 회로 파라미터로)</li><li>소자 값은 주어지지 않음 (답은 소신호 파라미터 기호로)</li><li>예제 12.32의 결과: $A_{I,open} = \dfrac{(R_F + R_M) R_D}{R_F + R_M + 1/g_{m1}}\cdot\dfrac{-g_{m2} r_{O2}}{r_{O2} + R_L + R_M \parallel R_F}$ (식 12.166), $A_{I,closed} = \dfrac{A_{I,open}}{1 - \frac{R_M}{R_M + R_F} A_{I,open}}$ (식 12.171), $R_{out,closed} = (r_{O2} + R_F \parallel R_M)\left(1 - \dfrac{R_M}{R_M + R_F} A_{I,open}\right)$ (식 12.173)</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>레이저를 구동하는 전체 회로의 노턴 등가 회로 (노턴 전류와 노턴 저항)</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/1be4114edb619bd3-fig12-61-a.png" alt="그림 X12.32"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>레이저를 구동하는 전체 회로의 노턴 등가 회로를 만들어라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit"><svg id="p4-fig-p4-solve" viewBox="0 0 400 230" role="img" aria-label="노턴 등가 회로. 위쪽 단자 D와 아래쪽 단자 P 사이에 위로 흐르는 전류원 I_N과 저항 R_N이 병렬. 오른쪽에 레이저 R_L이 D와 P 사이에 연결되고 I_out이 D에서 레이저로 흐름."><path class="fig-ink" d="M80 50 L330 50"/><path class="fig-ink" d="M80 180 L330 180"/><path class="fig-ink" d="M80 50 L80 101"/><circle class="fig-ink" cx="80" cy="115" r="14"/><path class="fig-ink" d="M80 123 V107 M75 112 L80 107 L85 112"/><path class="fig-ink" d="M80 129 L80 180"/><text class="fig-text fig-math" x="56.2" y="120" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">N</tspan></text><path class="fig-ink" d="M170 50 V91.0 l8 4 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 4 V180"/><text class="fig-text fig-math" x="188.4" y="120">R<tspan baseline-shift="sub" font-size="78%">N</tspan></text><circle class="fig-dot" data-node="D" data-node-color="blue" cx="240" cy="50" r="3.5"/><text class="fig-text fig-math" x="240" y="36.8" text-anchor="middle" data-node-color="blue" data-node="D">D</text><circle class="fig-dot" data-node="P" data-node-color="red" cx="240" cy="180" r="3.5"/><text class="fig-text fig-math" x="240" y="204" text-anchor="middle" data-node-color="red" data-node="P">P</text><path class="fig-ink" d="M262 50 H290 M284 45 L290 50 L284 55"/><text class="fig-text fig-math" x="276" y="28.2" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text><path class="fig-ink" d="M330 50 L330 86"/><rect class="fig-ink" x="290" y="86" width="80" height="60"/><path class="fig-ink" d="M330 146 L330 180"/><text class="fig-text fig-math" x="330" y="108" text-anchor="middle">레이저</text><text class="fig-text fig-math" x="330" y="127" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text><text class="fig-loc" x="358" y="75" font-size="17">㉠</text><text class="fig-loc" x="211" y="83" font-size="17">㉡</text></svg><figcaption class="circuit-state">레이저를 다시 연결한 노턴 등가. 내부 전류원의 기준 방향은 $P$에서 $D$, 외부 부하 전류의 기준 방향은 $D$에서 $P$예요.</figcaption></figure>
-  <div data-subpart="main">
-<h4>레이저 단락 전류</h4>
-<p data-answer-step="단락 조건"><span class="loc">㉠</span> 레이저 $R_L$ 자리를 도선으로 바꾸고 $I_{in}$은 그대로 흘려요. 이 도선에서 $D$에서 $P$로 흐르는 전류가 $I_N$이에요. 예제 12.32의 폐루프 전류 전달비를 $R_L=0$에서 평가해요.</p>
-<p data-answer-step="전류 전달비 재사용">3번에서 구한 $A_{\mathrm{open}}=I_{out}/I_{in}$과 $K=-R_M/(R_M+R_F)$를 써요. 폐루프 전류 전달비 전체에 $R_L=0$을 대입해요.</p>
-<div data-answer-final="">
-$$I_N=I_{out}\big|_{R_L=0}\approx\left.\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\right|_{R_L=0}I_{in}$$
-<p>등가회로의 전류원 기준은 $P\to D$예요. $I_{in}&gt;0$이면 3번의 $A_{\mathrm{open}}$이 음수이므로 $I_N$도 음수예요.</p>
-<h4>두 단자에서 본 저항</h4>
-<p><span class="loc">㉡</span> 이제 레이저를 떼고 독립 전류원 $I_{in}$을 개방해요. 시험전류 $I_t$가 $D$로 들어가 $P$로 나오면 $R_N=(V_D-V_P)/I_t$예요. 이 값은 3번에서 구한 레이저 두 단자의 폐루프 출력저항이에요.</p>
-<p>$R_F$를 통한 순방향 전달을 무시한 2포트 근사에서 노턴 저항은 다음과 같아요.</p>
-$$R_N=R_{out,closed}\approx (R_{out,open}+R_L)(1+KA_{\mathrm{open}})-R_L$$
-$$R_N\approx r_{O2}+(R_F\parallel R_M)+\frac{R_M R_D g_{m2}r_{O2}}{R_F+R_M+1/g_{m1}}$$
+<div class="sum" hidden="">
+  <p class="sum-lead">유한한 $R_F$, $R_M$, $r_{O2}$를 모두 유지한 채 복제를 개방·단락해 C–C 귀환의 개루프·폐루프 특성을 구해요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">개루프 이득 [A/A]</span>$$\begin{aligned}A_{\mathrm{open}}&amp;=\frac{(R_F+R_M)R_D}{R_F+R_M+1/g_{m1}}\\&amp;\cdot\frac{-g_{m2}r_{O2}}{r_{O2}+R_L+(R_F\parallel R_M)}\end{aligned}$$</li>
+    <li><span class="eq-name">개루프 임피던스와 귀환율</span>$$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}\parallel(R_F+R_M)$$$$R_{\mathrm{out,open}}=r_{O2}+(R_F\parallel R_M)$$$$K=-\frac{R_M}{R_M+R_F}$$</li>
+    <li><span class="eq-name">폐루프 이득과 입출력 임피던스</span>$$A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$$$R_{\mathrm{in,closed}}\approx\frac{R_{\mathrm{in,open}}}{1+KA_{\mathrm{open}}}$$$$R_{\mathrm{out,closed}}\approx(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})-R_L$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 기호</p>
+  <p>$r_{O1}\to\infty$, 몸체 효과 무시, $r_{O2}&lt;\infty$, 순방향 전달 무시($g_{m1}R_Dg_{m2}r_{O2}\gg R_M/(R_F+R_M)$) 조건에서 성립해요.</p>
+  <p>$g_{m1}, g_{m2}$는 $M_1, M_2$의 트랜스컨덕턴스, $R_D$는 드레인 저항, $R_L$은 레이저 저항, $V_b$는 $M_1$ 게이트 교류 접지 바이어스예요.</p>
+  <p>입력 복제는 감지 포트를 개방해 $R_F+R_M$이 남고 출력 복제는 반송 포트 $N$을 단락해 $R_F\parallel R_M$이 남아요.</p>
+  <p>$I_F$의 양의 방향을 $N\to P$로 잡아 $K&lt;0$이지만 $A_{\mathrm{open}}&lt;0$이라 루프 이득 $KA_{\mathrm{open}}&gt;0$인 음귀환이에요.</p>
+  <p>폐루프 출력 임피던스는 $(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})-R_L$에서 $R_L$이 상쇄돼 $R_{\mathrm{out,open}}(1+\left.KA_{\mathrm{open}}\right|_{R_L=0})$과 같아요.</p>
 </div>
-  </div>
-</div>
-<div class="sum" hidden=""><p class="sum-lead">단락 전류를 잴 때는 입력을 유지하고, 노턴 저항을 잴 때는 입력 전류원을 개방해요.</p></div>
-</article><article class="topic" id="p5"><h3>P5. 같은 회로의 출력을 전압으로 볼 때의 V-C 귀환</h3><p class="panel-meta">E12.33 · 예제 12.33 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>관심 있는 출력은 전압 $V_{out}$ (그림 12.61(a)에서는 레이저 전류 $I_{out}$)</li><li>그림 12.61(a)와의 차이: 레이저(상자)가 없고 $M_2$ 드레인이 바로 $R_M$, $R_F$가 만나는 노드</li><li>참고 회로 (본문 Fig 12.61(a), 예제 12.32): $V_{DD}$–$R_D$–$X$, $M_1$: D = $X$, G = $V_b$, S = 입력 노드, 입력 노드에 $I_{in}$(접지 → 노드), PMOS $M_2$: G = $X$, S = $V_{DD}$, D → 레이저 상자 → 노드 $P$, $P$–$R_M$–접지, 입력 노드–$R_F$–$P$</li><li>예제 12.32의 결과 (그림 12.61(a), 전류-전류 귀환): $R_{in,open} = \dfrac{1}{g_{m1}} \parallel (R_F + R_M)$, $R_{out,open} = r_{O2} + R_F \parallel R_M$, $K = -\dfrac{R_M}{R_M + R_F}$, $R_{out,closed} = (r_{O2} + R_F \parallel R_M)\left(1 - \dfrac{R_M}{R_M + R_F} A_{I,open}\right)$</li><li>소자 값은 주어지지 않음 (답은 소신호 파라미터 기호로)</li><li>전압-전류 귀환의 종지 법칙 (본문 Fig 12.53(b)): 감지 복제의 출력 포트와 반송 복제의 입력 포트를 모두 단락</li><li>전압-전류 귀환의 귀환율 (본문 Fig 12.54(b)): 귀환 회로망 입력에 전압 $V_1$을 걸고 단락된 출력 포트의 전류 $I_2$를 재어 $K = I_2/V_1$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>증폭기 해석: 개루프 이득 $R_O = V_{out}/I_{in}$, 개루프 입력·출력 임피던스, 귀환율 $K$, 폐루프 변수</li><li>그림 12.61(a)의 회로(예제 12.32)와 이 회로의 차이</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/665fd9502b423385-fig12-62-a.png" alt="그림 E12.33"></figure></div><details class="original" data-original-problem="p5"><summary>원문 보기</summary><p>그림 12.62(a)는 그림 12.61(a)와 비슷한 회로를 묘사하지만 여기서 관심 있는 출력은 $V_{out}$이다. 증폭기를 해석하고 두 회로 사이의 차이를 공부하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
-  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="① 개루프 회로"><svg id="p5-fig-p5-open" viewBox="0 0 492 238" role="img" aria-label="V-C 개루프 회로. V_DD에서 R_D를 거쳐 노드 X, M1 드레인 X, 게이트 V_b, 소스 입력 노드 N. 왼쪽 I_in이 접지에서 N으로 흐르고, N에는 입력 복제 R_F 하나만 접지로 간다. X는 PMOS M2 게이트, M2 소스 V_DD, 드레인이 바로 출력 노드 P이고 P에서 R_M과 출력 복제 R_F가 각각 접지로 병렬이며 오른쪽 끝이 V_out 단자다."><path class="fig-ink" d="M115 14 H405"/><text class="fig-text fig-math" x="413" y="19">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text><path class="fig-ink" d="M140 14 V21 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V64"/><text class="fig-text fig-math" x="123" y="44" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text><path class="fig-ink" d="M140 64 V92"/><circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="72" r="3.5"/><text class="fig-text fig-math" x="126" y="77" text-anchor="end" data-node-color="red" data-node="X">X</text><path class="fig-ink" d="M156 88 V116 M162 90 V114 M162 102 H186 M156 92 H140 M156 112 H140 V148"/><path class="fig-ink" d="M152 108.5 L144 112 L152 115.5"/><text class="fig-text fig-math" x="126" y="107" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="194" y="107">V<tspan baseline-shift="sub" font-size="78%">b</tspan></text><circle class="fig-dot" data-node="N" data-node-color="blue" cx="140" cy="148" r="3.5"/><text class="fig-text fig-math" x="152" y="145" data-node-color="blue" data-node="N">N</text><path class="fig-ink" d="M140 148 H60 V168"/><circle class="fig-ink" cx="60" cy="182" r="14"/><path class="fig-ink" d="M60 190 V174 M55 179 L60 174 L65 179"/><path class="fig-ink" d="M60 196 V218"/><path class="fig-ink" d="M60 218 v6 M50 224 H70 M54 228 H66 M58 232 H62"/><text class="fig-text fig-math" x="38" y="187" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text><path class="fig-ink" d="M140 148 V162 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V218"/><path class="fig-ink" d="M140 218 v6 M130 224 H150 M134 228 H146 M138 232 H142"/><text class="fig-text fig-math" x="158" y="186">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><path class="fig-ink" d="M140 72 H305"/><path class="fig-ink" d="M332 57 V87 M326 60 V84 M326 72 H305 M332 62 H348 V14 M332 82 H348 V148"/><path class="fig-ink" d="M344 58.5 L336 62 L344 65.5"/><text class="fig-text fig-math" x="360" y="77">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text><circle class="fig-dot" data-node="P" data-node-color="blue" cx="348" cy="148" r="3.5"/><text class="fig-text fig-math" x="332" y="145" text-anchor="end" data-node-color="blue" data-node="P">P</text><path class="fig-ink" d="M348 148 V162 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V218"/><path class="fig-ink" d="M348 218 v6 M338 224 H358 M342 228 H354 M346 232 H350"/><text class="fig-text fig-math" x="330" y="186" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text><path class="fig-ink" d="M348 148 H466"/><path class="fig-ink" d="M412 148 V162 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3 V218"/><path class="fig-ink" d="M412 218 v6 M402 224 H422 M406 228 H418 M410 232 H414"/><text class="fig-text fig-math" x="430" y="186">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><circle class="fig-dot" data-node="P" data-node-color="blue" cx="412" cy="148" r="3.5"/><circle class="fig-dot" data-node="P" data-node-color="blue" cx="466" cy="148" r="3.5"/><text class="fig-text fig-math" x="466" y="132" text-anchor="middle" data-node-color="blue" data-node="P">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-loc" x="95" y="186" font-size="17">㉠</text><text class="fig-loc" x="376" y="136" font-size="17">㉡</text></svg><figcaption class="circuit-state">원 회로에 두 복제를 단 V–C 개루프 회로예요. 입력에는 $R_F$, 출력에는 $R_M\parallel R_F$가 달려요.</figcaption></figure>
-  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="② 귀환망"><svg id="p5-svg2-fig-p5-fb" viewBox="0 0 320 175" role="img" aria-label="귀환율 측정용 귀환망. 반송 포트 N을 접지하고 N에서 R_F를 거쳐 노드 P로 연결하며, P에 시험 전압 V_out을 건다. 양의 I_F는 N에서 P로 향한다."><path class="fig-ink" d="M72 62 H102 l5-7 8 14 8-14 8 14 8-14 8 14 5-7 H216 M72 62 V146 m-10 0 h20 m-16 5 h12 m-8 5 h4 M216 62 V96 M216 124 V146 m-10 0 h20 m-16 5 h12 m-8 5 h4"/><circle class="fig-ink" cx="216" cy="110" r="14"/><text class="fig-text" x="216" y="107" text-anchor="middle" font-size="13">+</text><text class="fig-text" x="216" y="121" text-anchor="middle" font-size="13">−</text><path class="fig-accent" d="M114 40 H164 m-5-5 5 5 -5 5"/><circle class="fig-dot" cx="72" cy="62" r="3.5" data-node="n-k" data-node-color="blue"/><circle class="fig-dot" cx="216" cy="62" r="3.5" data-node="p-k" data-node-color="red"/><text class="fig-text fig-math" x="64" y="46" data-node="n-k" data-node-color="blue">N</text><text class="fig-text fig-math" x="212" y="46" data-node="p-k" data-node-color="red">P</text><text class="fig-text fig-math" x="139" y="92" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="139" y="28" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">F</tspan></text><text class="fig-text fig-math" x="238" y="115">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-loc" x="248" y="46" font-size="17">㉢</text></svg><figcaption class="circuit-state">반송 포트 $N$을 접지하고 $P$에 시험 전압 $V_{out}$을 건 귀환망이에요.</figcaption></figure>
+</article><article class="topic" id="p4"><h3>P4. 같은 회로의 출력을 전압으로 볼 때의 V-C 귀환</h3><p class="panel-meta">E12.33 · 예제 12.33 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1125_Analog_Filters-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>관심 있는 출력은 전압 $V_{out}$ (그림 12.61(a)에서는 레이저 전류 $I_{out}$)</li><li>그림 12.61(a)와의 차이: 레이저(상자)가 없고 $M_2$ 드레인이 바로 $R_M$, $R_F$가 만나는 노드</li><li>참고 회로 (본문 Fig 12.61(a), 예제 12.32): $V_{DD}$–$R_D$–$X$, $M_1$: D = $X$, G = $V_b$, S = 입력 노드, 입력 노드에 $I_{in}$(접지 → 노드), PMOS $M_2$: G = $X$, S = $V_{DD}$, D → 레이저 상자 → 노드 $P$, $P$–$R_M$–접지, 입력 노드–$R_F$–$P$</li><li>예제 12.32의 결과 (그림 12.61(a), 전류-전류 귀환): $R_{in,open} = \dfrac{1}{g_{m1}} \parallel (R_F + R_M)$, $R_{out,open} = r_{O2} + R_F \parallel R_M$, $K = -\dfrac{R_M}{R_M + R_F}$, $R_{out,closed} = (r_{O2} + R_F \parallel R_M)\left(1 - \dfrac{R_M}{R_M + R_F} A_{I,open}\right)$</li><li>소자 값은 주어지지 않음 (답은 소신호 파라미터 기호로)</li><li>전압-전류 귀환의 종지 법칙 (본문 Fig 12.53(b)): 감지 복제의 출력 포트와 반송 복제의 입력 포트를 모두 단락</li><li>전압-전류 귀환의 귀환율 (본문 Fig 12.54(b)): 귀환 회로망 입력에 전압 $V_1$을 걸고 단락된 출력 포트의 전류 $I_2$를 재어 $K = I_2/V_1$</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>증폭기 해석: 개루프 이득 $R_O = V_{out}/I_{in}$, 개루프 입력·출력 임피던스, 귀환율 $K$, 폐루프 변수</li><li>그림 12.61(a)의 회로(예제 12.32)와 이 회로의 차이</li></ul></div><figure><img src=".assets/figures_문제설명_1125_Analog_Filters/665fd9502b423385-fig12-62-a.png" alt="그림 E12.33"></figure></div><details class="original" data-original-problem="p4"><summary>원문 보기</summary><p>그림 12.62(a)는 그림 12.61(a)와 비슷한 회로를 묘사하지만 여기서 관심 있는 출력은 $V_{out}$이다. 증폭기를 해석하고 두 회로 사이의 차이를 공부하라.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="① 개루프 회로" data-answer-step="V-C 개루프 회로" data-answer-subpart="main">
+    <svg id="p4-fig-p4-open" viewBox="0 0 492 248" role="img" aria-label="V-C 개루프 회로. V_DD에서 R_D를 거쳐 노드 X, M1 드레인 X, 게이트는 교류 접지 바이어스 V_b (0), 소스는 입력 노드 N. 왼쪽 I_in이 접지에서 N으로 흐르고 N에는 입력 복제 R_F 하나만 접지로 간다. X는 PMOS M2 게이트, M2 소스 V_DD, 드레인이 바로 4갈래 접속점 P로 내려오고 P에서 왼쪽으로 출력 복제 R_F가 접지로, 아래로 R_M이 접지로, 오른쪽으로 V_out 단자가 이어진다.">
+      <path class="fig-ink" d="M115 16 H415"/>
+      <text class="fig-text fig-math" x="432" y="21">V<tspan baseline-shift="sub" font-size="78%">DD</tspan></text>
+      <path class="fig-ink" d="M140 16 V24 M140 64 V93"/>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 24 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="122" y="49" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <circle class="fig-dot" data-node="X" data-node-color="red" cx="140" cy="74" r="3.5"/>
+      <text class="fig-text fig-math" x="122" y="79" text-anchor="end" data-node="X" data-node-color="red">X</text>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M156 88 V116 M162 91 V113 M162 102 H194 M156 93 H140 M156 111 H140"/>
+        <path class="fig-ink" d="M152 107.5 L144 111 L152 114.5"/>
+      </g>
+      <text class="fig-text fig-math" x="122" y="106" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text class="fig-text fig-math" x="202" y="107">V<tspan baseline-shift="sub" font-size="78%">b</tspan> (0)</text>
+      <path class="fig-ink" d="M140 111 V162 M140 202 V216"/>
+      <circle class="fig-dot" data-node="N" data-node-color="blue" cx="140" cy="146" r="3.5"/>
+      <text class="fig-text fig-math" x="154" y="141" data-node="N" data-node-color="blue">N</text>
+      <path class="fig-ink" d="M140 146 H58 V168 M58 194 V216"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="58" cy="181" r="13"/>
+        <path class="fig-ink" d="M58 188 V174 M53 179 L58 174 L63 179"/>
+      </g>
+      <text class="fig-text fig-math" x="36" y="186" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M48 216 H68 M52 221 H64 M56 226 H60"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M140 162 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="158" y="187">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M130 216 H150 M134 221 H146 M138 226 H142"/></g>
+      <path class="fig-ink" d="M140 74 H322"/>
+      <g data-symbol="pmos">
+        <path class="fig-ink" d="M350 60 V88 M344 63 V85 M344 74 H322 M350 65 H366 M350 83 H366"/>
+        <path class="fig-ink" d="M362 61.5 L354 65 L362 68.5"/>
+      </g>
+      <text class="fig-text fig-math" x="382" y="78">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <path class="fig-ink" d="M366 65 V16 M366 83 V164 M366 204 V216 M366 146 H342 M302 146 H276 V216 M366 146 H450"/>
+      <circle class="fig-dot" data-node="P" data-node-color="blue" cx="366" cy="146" r="3.5"/>
+      <text class="fig-text fig-math" x="380" y="134" data-node="P" data-node-color="blue">P</text>
+      <g data-symbol="resistor"><path class="fig-ink" d="M302 146 l3 -6 7 12 7 -12 7 12 7 -12 6 12 3 -6"/></g>
+      <text class="fig-text fig-math" x="322" y="171" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M266 216 H286 M270 221 H282 M274 226 H278"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M366 164 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+      <text class="fig-text fig-math" x="384" y="189">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground"><path class="fig-ink" d="M356 216 H376 M360 221 H372 M364 226 H368"/></g>
+      <circle class="fig-dot" data-node="P" data-node-color="blue" cx="450" cy="146" r="3.5"/>
+      <text class="fig-text fig-math" x="450" y="128" text-anchor="middle" data-node="P" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-loc" x="100" y="186" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="418" y="174" font-size="17" text-anchor="middle">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">원 회로에 두 복제를 단 V–C 개루프 회로예요. 입력에는 $R_F$, 출력에는 $R_M\parallel R_F$가 달려요.</figcaption>
+  </figure>
+  <figure class="figure circuit" data-circuit-group="feedback" data-circuit-state="② 귀환망" data-answer-step="귀환율 측정 귀환망" data-answer-subpart="main">
+    <svg id="p4-svg2-fig-p4-fb" viewBox="0 0 340 168" role="img" aria-label="귀환율 측정용 귀환망. 반송 포트 N을 접지하고 N에서 R_F를 거쳐 노드 P로 연결하며, P에 시험 전압 V_out을 건다. 양의 I_F는 N에서 P로 향한다.">
+      <path class="fig-ink" d="M68 148 V66 H124 M164 66 H226 V98 M226 126 V148"/>
+      <g data-symbol="ground"><path class="fig-ink" d="M58 148 H78 M62 153 H74 M66 158 H70"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M216 148 H236 M220 153 H232 M224 158 H228"/></g>
+      <g data-symbol="resistor"><path class="fig-ink" d="M124 66 l3 -6 7 12 7 -12 7 12 7 -12 6 12 3 -6"/></g>
+      <text class="fig-text fig-math" x="144" y="92" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="arrow"><path class="fig-accent" d="M122 42 H166 M160 37 L166 42 L160 47"/></g>
+      <text class="fig-text fig-math" x="144" y="26" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="voltage-source">
+        <circle class="fig-ink" cx="226" cy="112" r="14"/>
+        <path class="fig-ink" d="M222 106 H230 M226 102 V110 M222 118 H230"/>
+      </g>
+      <text class="fig-text fig-math" x="250" y="117">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="54" y="60" text-anchor="end">N</text>
+      <circle class="fig-dot" data-node="P" data-node-color="red" cx="226" cy="66" r="3.5"/>
+      <text class="fig-text fig-math" x="226" y="48" text-anchor="middle" data-node="P" data-node-color="red">P</text>
+      <text class="fig-loc" x="274" y="66" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">반송 포트 $N$을 접지하고 $P$에 시험 전압 $V_{out}$을 건 귀환망이에요.</figcaption>
+  </figure>
   <div data-subpart="main">
-<h4>루프를 끊는 위치</h4>
-<figure class="figure"><svg id="p5-svg3-fig-p5-loop-ports" viewBox="0 0 460 280" role="img" aria-label="원 회로의 귀환망. 입력 노드 N은 위로 M1 소스에 연결되고 왼쪽 I_in이 접지에서 N으로 흐른다. N에서 R_F가 오른쪽 노드 P로 가고, P는 위로 M2 드레인에 바로 연결되며 오른쪽 끝이 V_out 단자다. P에서 R_M이 접지로 간다. R_F와 R_M을 점선 상자로 묶었고, N 쪽 왼쪽 경계가 반송 포트, P 쪽 오른쪽 경계가 감지 포트다.">
-  <path class="fig-ink" d="M130 130V60 M130 130H50V170 M50 198V250 M130 130H210l5-7 8 14 8-14 8 14 8-14 8 14 5-7H330 M330 130V36 M330 130H426 M330 130V150l8 4-16 8 16 8-16 8 16 8-16 8 8 4V250"/>
-  <path class="fig-ink" d="M50 250v8 M40 258H60 M44 263H56 M48 268H52 M330 250v8 M320 258H340 M324 263H336 M328 268H332"/>
-  <circle class="fig-ink" cx="50" cy="184" r="14"/>
-  <path class="fig-ink" d="M50 192V176 M45 181 50 176 55 181"/>
-  <rect class="fig-accent" x="192" y="108" width="176" height="112" stroke-dasharray="6 4"/>
-  <circle class="fig-dot" cx="130" cy="130" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="330" cy="130" r="3.5" data-node="P" data-node-color="red"/>
-  <circle class="fig-dot" cx="426" cy="130" r="3.5" data-node="P" data-node-color="red"/>
-  <text class="fig-text fig-math" x="118" y="122" text-anchor="end" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="318" y="150" text-anchor="end" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="426" y="116" text-anchor="middle" data-node="P" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
-  <text class="fig-text fig-math" x="130" y="48" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">1</tspan> 소스</text>
-  <text class="fig-text fig-math" x="330" y="22" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">2</tspan> 드레인</text>
-  <text class="fig-text fig-math" x="72" y="189">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
-  <text class="fig-text fig-math" x="235" y="154" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-text fig-math" x="348" y="180">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-  <text class="fig-text" x="200" y="212">복제 블록</text>
-  <text class="fig-text" x="136" y="112">반송 포트</text>
-  <text class="fig-text" x="376" y="160">감지 포트</text>
-</svg><figcaption>점선 안의 $R_F$와 $R_M$을 한 블록으로 묶어 복제해요. 반송 포트($N$–접지)는 $I_{in}$과 병렬, 감지 포트($P$–접지)는 출력 $V_{out}$과 병렬이에요.</figcaption></figure>
-<p>$R_F$는 출력 전압을 감지해 $N$으로 전류를 되돌리는 귀환망이에요. 교과서는 $R_M$을 순방향 증폭기에 넣어요. $R_M$ 없이는 $M_2$가 출력 전압을 만들 수 없기 때문이에요. 그래도 $R_M$까지 한 블록으로 묶어 복제하면 결과가 같아요. 입력 복제에서는 $R_M$의 양단이 모두 접지가 되어 사라지고, 출력 복제에서는 원래 $R_M$ 자리에 그대로 남기 때문이에요. 이렇게 묶으면 원 회로의 $R_F$와 $R_M$을 지우고 아래 두 복제로 바꾸면 돼요.</p>
-<p>두 포트가 모두 원 회로에서 병렬이라, 복제본에서 쓰지 않는 포트는 둘 다 단락해요. 입력 복제는 감지 포트 $P$를, 출력 복제는 반송 포트 $N$을 접지에 붙여요.</p>
-<figure class="figure"><svg id="p5-svg4-fig-p5-loop-copies" viewBox="0 0 520 200" role="img" aria-label="귀환망의 두 복제. 왼쪽 입력 복제는 N에서 R_F를 거쳐 P로 가고 P는 오른쪽 도선으로 접지에 단락돼 있다. P에서 접지로 가는 R_M은 양단이 모두 접지라 붉은 점선과 가위표로 지워져 있다. 오른쪽 출력 복제는 P에서 R_F를 거쳐 왼쪽 N으로 가고 N은 도선으로 접지에 단락돼 있으며, P에서 R_M이 접지로 간다.">
-  <path class="fig-ink" d="M60 70H95l5-7 8 14 8-14 8 14 8-14 8 14 5-7H230V170"/>
-  <path class="fig-danger" d="M190 70V90l8 4-16 8 16 8-16 8 16 8-16 8 8 4V170" stroke-dasharray="4 3"/>
-  <path class="fig-danger" d="M180 108l20 16M200 108l-20 16"/>
-  <path class="fig-ink" d="M320 70V170 M320 70H355l5-7 8 14 8-14 8 14 8-14 8 14 5-7H470 M470 70V90l8 4-16 8 16 8-16 8 16 8-16 8 8 4V170"/>
-  <path class="fig-ink" d="M190 170v8 M180 178H200 M184 183H196 M188 188H192 M230 170v8 M220 178H240 M224 183H236 M228 188H232 M320 170v8 M310 178H330 M314 183H326 M318 188H322 M470 170v8 M460 178H480 M464 183H476 M468 188H472"/>
-  <circle class="fig-dot" cx="60" cy="70" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="190" cy="70" r="3.5" data-node="P" data-node-color="red"/>
-  <circle class="fig-dot" cx="320" cy="70" r="3.5" data-node="N" data-node-color="blue"/>
-  <circle class="fig-dot" cx="470" cy="70" r="3.5" data-node="P" data-node-color="red"/>
-  <text class="fig-text fig-math" x="60" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="190" y="52" text-anchor="middle" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="320" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
-  <text class="fig-text fig-math" x="482" y="64" data-node="P" data-node-color="red">P</text>
-  <text class="fig-text fig-math" x="120" y="49" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-muted fig-math" x="164" y="124" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-  <text class="fig-muted" x="110" y="150" text-anchor="middle">양단 접지</text>
-  <text class="fig-text fig-math" x="380" y="49" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
-  <text class="fig-text fig-math" x="452" y="124" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-</svg><figcaption>왼쪽 입력 복제는 $P$를 단락해 $R_M$의 양단이 모두 접지가 되므로 지우고, $N$에 $R_F$만 남아요. 오른쪽 출력 복제는 $N$을 단락해 $P$에서 $R_F\parallel R_M$이 보여요.</figcaption></figure>
-<ul>
-<li>원래의 $R_M$을 출력 복제의 $R_F\parallel R_M$과 따로 더하지 않아요.</li>
-<li>입력 쪽 첫 인자에 출력 복제의 $R_F\parallel R_M$을 쓰지 않아요. 입력 복제에서 $N$에 걸린 저항은 $R_F$뿐이에요.</li>
-<li>P3(E12.32)는 감지 포트가 레이저와 직렬이라 입력 복제에서 열어 $R_F+R_M$이 남아요. 여기는 병렬이라 단락해 $R_F$만 남아요.</li>
-</ul>
-<h4>개루프 저항과 이득</h4>
+    <h4>루프를 끊는 위치</h4>
+    <figure class="figure">
+      <svg id="p4-svg3-fig-p4-loop-ports" viewBox="0 0 492 248" role="img" aria-label="원 회로의 귀환망. 입력 노드 N은 위로 M1 소스에 연결되고 왼쪽 I_in이 접지에서 N으로 흐른다. N에서 R_F가 오른쪽 노드 P로 가고, P는 위로 M2 드레인에 바로 연결되며 오른쪽 끝이 V_out 단자, 아래로 R_M이 접지로 간다. R_F와 R_M을 점선 상자로 묶었고, N 쪽 왼쪽 경계가 반송 포트, P 쪽 오른쪽 경계가 감지 포트다.">
+        <path class="fig-ink" d="M120 118 V52 M120 118 H50 V156 M50 184 V228 M120 118 H218 M258 118 H336 M336 118 V52 M336 118 H452 M336 118 V140 M336 176 V228"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M218 118 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <g data-symbol="resistor"><path class="fig-ink" d="M336 140 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M40 228 H60 M44 233 H56 M48 238 H52"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M326 228 H346 M330 233 H342 M334 238 H338"/></g>
+        <g data-symbol="current-source">
+          <circle class="fig-ink" cx="50" cy="170" r="14"/>
+          <path class="fig-ink" d="M50 178 V162 M45 167 L50 162 L55 167"/>
+        </g>
+        <rect class="fig-accent" x="198" y="96" width="192" height="118" stroke-dasharray="6 4"/>
+        <circle class="fig-dot" data-node="N" data-node-color="blue" cx="120" cy="118" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="336" cy="118" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="452" cy="118" r="3.5"/>
+        <text class="fig-text fig-math" x="108" y="106" text-anchor="end" data-node="N" data-node-color="blue">N</text>
+        <text class="fig-text fig-math" x="316" y="142" text-anchor="end" data-node="P" data-node-color="red">P</text>
+        <text class="fig-text fig-math" x="452" y="96" text-anchor="middle" data-node="P" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+        <text class="fig-text fig-math" x="120" y="34" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">1</tspan> 소스</text>
+        <text class="fig-text fig-math" x="336" y="34" text-anchor="middle">M<tspan baseline-shift="sub" font-size="78%">2</tspan> 드레인</text>
+        <text class="fig-text fig-math" x="72" y="175">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+        <text class="fig-text fig-math" x="238" y="142" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-text fig-math" x="354" y="164">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+        <text class="fig-text" x="210" y="200">복제 블록</text>
+        <text class="fig-text" x="156" y="144" text-anchor="middle">반송 포트</text>
+        <text class="fig-text" x="404" y="144">감지 포트</text>
+      </svg>
+      <figcaption>점선 안의 $R_F$와 $R_M$을 한 블록으로 묶어 복제해요. 반송 포트($N$–접지)는 $I_{in}$과 병렬, 감지 포트($P$–접지)는 출력 $V_{out}$과 병렬이에요.</figcaption>
+    </figure>
+    <p>$R_F$는 출력 전압을 감지해 $N$으로 전류를 되돌리는 귀환망이에요. 교과서는 $R_M$을 순방향 증폭기에 넣어요. $R_M$ 없이는 $M_2$가 출력 전압을 만들 수 없기 때문이에요. 그래도 $R_M$까지 한 블록으로 묶어 복제하면 결과가 같아요. 입력 복제에서는 $R_M$의 양단이 모두 접지가 되어 사라지고, 출력 복제에서는 원래 $R_M$ 자리에 그대로 남기 때문이에요. 이렇게 묶으면 원 회로의 $R_F$와 $R_M$을 지우고 아래 두 복제로 바꾸면 돼요.</p>
+    <p>두 포트가 모두 원 회로에서 병렬이라, 복제본에서 쓰지 않는 포트는 둘 다 단락해요. 입력 복제는 감지 포트 $P$를, 출력 복제는 반송 포트 $N$을 접지에 붙여요.</p>
+    <figure class="figure">
+      <svg id="p4-svg4-fig-p4-loop-copies" viewBox="0 0 520 188" role="img" aria-label="귀환망의 두 복제. 왼쪽 입력 복제는 N에서 R_F를 거쳐 P로 가고 P는 오른쪽 도선으로 접지에 단락돼 있다. P에서 접지로 가는 R_M은 양단이 모두 접지라 붉은 점선과 가위표로 지워져 있다. 오른쪽 출력 복제는 P에서 R_F를 거쳐 왼쪽 N으로 가고 N은 도선으로 접지에 단락돼 있으며, P에서 R_M이 접지로 간다.">
+        <path class="fig-ink" d="M60 70 H100 M140 70 H232 V170"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M100 70 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <path class="fig-danger" d="M190 70 V90 l8 4 -16 8 16 8 -16 8 16 8 -16 8 8 4 V170" stroke-dasharray="4 3"/>
+        <path class="fig-danger" d="M180 108 l20 16 M200 108 l-20 16"/>
+        <g data-symbol="ground"><path class="fig-ink" d="M180 170 H200 M184 175 H196 M188 180 H192"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M222 170 H242 M226 175 H238 M230 180 H234"/></g>
+        <path class="fig-ink" d="M320 170 V70 H360 M400 70 H470 V42 M470 70 V90 M470 126 V170"/>
+        <g data-symbol="resistor"><path class="fig-ink" d="M360 70 l4 -6 6 12 6 -12 6 12 6 -12 6 12 4 -6"/></g>
+        <g data-symbol="resistor"><path class="fig-ink" d="M470 90 l7 3 -14 6 14 6 -14 6 14 6 -14 6 7 3"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M310 170 H330 M314 175 H326 M318 180 H322"/></g>
+        <g data-symbol="ground"><path class="fig-ink" d="M460 170 H480 M464 175 H476 M468 180 H472"/></g>
+        <circle class="fig-dot" data-node="N" data-node-color="blue" cx="60" cy="70" r="3.5"/>
+        <circle class="fig-dot" data-node="P" data-node-color="red" cx="470" cy="70" r="3.5"/>
+        <text class="fig-text fig-math" x="60" y="52" text-anchor="middle" data-node="N" data-node-color="blue">N</text>
+        <text class="fig-text fig-math" x="190" y="52" text-anchor="middle">P</text>
+        <text class="fig-text fig-math" x="320" y="52" text-anchor="middle">N</text>
+        <text class="fig-text fig-math" x="486" y="64" data-node="P" data-node-color="red">P</text>
+        <text class="fig-text fig-math" x="120" y="48" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-muted fig-math" x="164" y="120" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+        <text class="fig-muted" x="110" y="150" text-anchor="middle">양단 접지</text>
+        <text class="fig-text fig-math" x="380" y="48" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+        <text class="fig-text fig-math" x="452" y="120" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      </svg>
+      <figcaption>왼쪽 입력 복제는 $P$를 단락해 $R_M$의 양단이 모두 접지가 되므로 지우고, $N$에 $R_F$만 남아요. 오른쪽 출력 복제는 $N$을 단락해 $P$에서 $R_F\parallel R_M$이 보여요.</figcaption>
+    </figure>
+    <ul>
+      <li>원래의 $R_M$을 출력 복제의 $R_F\parallel R_M$과 따로 더하지 않아요.</li>
+      <li>입력 쪽 첫 인자에 출력 복제의 $R_F\parallel R_M$을 쓰지 않아요. 입력 복제에서 $N$에 걸린 저항은 $R_F$뿐이에요.</li>
+      <li>P3(E12.32)는 감지 포트가 레이저와 직렬이라 입력 복제에서 열어 $R_F+R_M$이 남아요. 여기는 병렬이라 단락해 $R_F$만 남아요.</li>
+    </ul>
+    <h4>개루프 저항과 이득</h4>
     <div data-answer-step="병렬 감지·반송과 개루프 저항">
-      <p><span class="loc">㉠</span> 입력 $N$에서는 $M_1$ 소스 쪽 저항과 입력 복제의 $R_F$가 병렬이에요. $r_{O1}\to\infty$로 두고 몸체 효과를 무시하면 $M_1$ 소스 쪽 저항은 $1/g_{m1}$이에요. <span class="loc">㉡</span> 출력 $P$에서는 $r_{O2}$와 출력 복제의 $R_M$, $R_F$가 병렬이에요.</p>
-      $$R_{in,open}=\frac{1}{g_{m1}}\parallel R_F$$
-      $$R_{out,open}=r_{O2}\parallel R_M\parallel R_F$$
+      <p><span class="loc">㉠</span> 입력 $N$에서는 게이트가 교류 접지 $V_b$인 $M_1$ 소스 쪽 저항($r_{O1}\to\infty$, 몸체 효과 무시로 $1/g_{m1}$)과 입력 복제의 $R_F$가 병렬이에요. <span class="loc">㉡</span> 출력 $P$에서는 입력을 개방($I_{in}=0$, $V_X=0$)하면 $M_2$의 $g_{m2}V_X=0$이고 $r_{O2}$와 출력 복제의 $R_M$, $R_F$가 모두 교류 접지에 병렬로 붙어요(교과서의 $r_{O2}\to\infty$ 모델에서는 $R_M\parallel R_F$만 남아요).</p>
+      $$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}\parallel R_F$$
+      $$R_{\mathrm{out,open}}=r_{O2}\parallel R_M\parallel R_F$$
     </div>
     <div data-answer-step="목표 전달저항과 두 단의 이득">
-      <p>$g_{m1}R_Dg_{m2}R_F\gg1$에서 $R_F$의 직접 순방향 전달을 생략해요. $N$의 노턴 입력을 테브난 전압 $V_{\mathrm{Th}}=I_{in}R_F$와 직렬 $R_F$로 바꿔요. 이 $R_F$는 입력 복제에서 $N$에 걸린 저항이고, 첫 인자 $R_F$는 $V_{\mathrm{Th}}/I_{in}$이에요. 테브난 전압에서 $X$까지의 이득에는 $R_F$와 $1/g_{m1}$의 분압이 들어가요.</p>
-      $$A_{\mathrm{open}}=\frac{V_{out}}{I_{in}}=R_F\frac{V_X}{V_{\mathrm{Th}}}\frac{V_{out}}{V_X}\ [\mathrm{V/A}]$$
+      <p>$g_{m1}R_Dg_{m2}R_F\gg1$ 조건에서 $R_F$를 통한 직접 순방향 전달을 생략해요. $N$의 노턴 입력 $I_{in}\parallel R_F$를 테브난 전압 $V_{\mathrm{Th}}=I_{in}R_F$와 직렬 $R_F$로 바꿔요. 첫 인자는 $V_{\mathrm{Th}}/I_{in}=R_F$이고, 테브난 전압에서 $X$까지의 이득에는 $R_F$와 $1/g_{m1}$의 분압이 들어가요. 여기서 $A_{\mathrm{open}}$은 교과서 기호 $R_O$와 같아요.</p>
+      $$A_{\mathrm{open}}=\frac{V_{out}}{I_{in}}=\left(\frac{V_{\mathrm{Th}}}{I_{in}}\right)\frac{V_X}{V_{\mathrm{Th}}}\frac{V_{out}}{V_X}=R_F\frac{V_X}{V_{\mathrm{Th}}}\frac{V_{out}}{V_X}\ [\mathrm{V/A}]$$
       $$\frac{V_X}{V_{\mathrm{Th}}}=\frac{R_D}{R_F+1/g_{m1}}$$
-      <p>검산: 앞의 두 인자를 곱하면 $R_{in,open}$에 공통 게이트 이득 $g_{m1}R_D$를 곱한 값과 같아요.</p>
+      <p>검산: 앞의 두 인자를 곱하면 $R_{\mathrm{in,open}}$에 공통 게이트 이득 $g_{m1}R_D$를 곱한 값과 같아요.</p>
       $$R_F\frac{R_D}{R_F+1/g_{m1}}=\Bigl(\frac{1}{g_{m1}}\parallel R_F\Bigr)g_{m1}R_D$$
-      <p>$M_2$는 공통 소스 단이고, 드레인 $P$에서 보이는 저항은 앞서 구한 $R_{out,open}$이에요.</p>
-      $$\frac{V_{out}}{V_X}=-g_{m2}R_{out,open}$$
-      $$A_{\mathrm{open}}=\frac{R_FR_D}{R_F+1/g_{m1}}\bigl(-g_{m2}R_{out,open}\bigr)$$
+      <p>$M_2$는 공통 소스 단이고 드레인 $P$에서 보이는 총 부하 저항이 앞서 구한 $R_{\mathrm{out,open}}$이므로 전압 이득은 다음과 같아요.</p>
+      $$\frac{V_{out}}{V_X}=-g_{m2}R_{\mathrm{out,open}}=-g_{m2}(r_{O2}\parallel R_M\parallel R_F)$$
+      <p>두 단을 곱해 개루프 전달 저항을 구해요($r_{O2}\to\infty$일 때는 교과서 식 $R_O=\frac{R_FR_D}{R_F+1/g_{m1}}[-g_{m2}(R_F\parallel R_M)]$와 같아요).</p>
+      $$A_{\mathrm{open}}=\frac{R_FR_D}{R_F+1/g_{m1}}\bigl(-g_{m2}R_{\mathrm{out,open}}\bigr)\ [\mathrm{V/A}]$$
     </div>
     <div data-answer-step="귀환율 시험과 루프 이득">
-      <p><span class="loc">㉢</span> 귀환망만 떼어 $N$을 접지하고 $P$에 $V_{out}$을 걸어요. 양의 $I_F$는 $N$에서 $P$로 향해요.</p>
+      <p><span class="loc">㉢</span> 귀환망만 떼어 반송 포트 $N$을 접지하고 출력 $P$에 시험 전압 $V_{out}$을 걸어요. 원 회로에서 $I_F$의 양의 방향은 $N$에서 $P$로 향하므로 옴의 법칙은 다음과 같아요.</p>
       $$V_{out}=-R_FI_F$$
-      $$K=\frac{I_F}{V_{out}}=-\frac1{R_F}$$
-      $$KA_{\mathrm{open}}=\frac{g_{m2}R_DR_{out,open}}{R_F+1/g_{m1}}$$
+      $$K=\frac{I_F}{V_{out}}=-\frac{1}{R_F}\ [\mathrm{A/V}]$$
+      <p>$K&lt;0$이고 $A_{\mathrm{open}}&lt;0$이므로 루프 이득 $KA_{\mathrm{open}}$은 양수인 음귀환이에요(교과서 기호로는 $-R_O/R_F$).</p>
+      $$KA_{\mathrm{open}}=\left(-\frac{1}{R_F}\right)A_{\mathrm{open}}=\frac{g_{m2}R_DR_{\mathrm{out,open}}}{R_F+1/g_{m1}}&gt;0$$
     </div>
-<h4>폐루프 이득과 임피던스</h4>
+    <h4>폐루프 이득과 임피던스</h4>
     <div data-answer-final="">
-      <p>병렬 입력·병렬 감지라 폐루프 이득과 두 포트 저항이 모두 $1+KA_{\mathrm{open}}$로 나뉘어요.</p>
-      $$A_{\mathrm{closed}}=\frac{V_{out}}{I_{in}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$
-      $$R_{in,closed}\approx\frac{R_{in,open}}{1+KA_{\mathrm{open}}}$$
-      $$R_{out,closed}\approx\frac{R_{out,open}}{1+KA_{\mathrm{open}}}$$
-      <p>교과서의 $r_{O2}\to\infty$ 모델에서는 출력 병렬 부하에 $R_M\parallel R_F$만 남아요. 두 회로의 차이는 아래와 같아요.</p>
+      <p>$r_{O1}\to\infty$, 몸체 효과 무시, $g_{m1}R_Dg_{m2}R_F\gg1$ 조건에서 병렬 입력·병렬 감지이므로 폐루프 이득과 두 포트 저항이 모두 $1+KA_{\mathrm{open}}=1-A_{\mathrm{open}}/R_F$로 나뉘어요($r_{O2}\to\infty$면 $R_{\mathrm{out,open}}=R_M\parallel R_F$, $A_{\mathrm{open}}=R_O$).</p>
+      $$\begin{aligned}A_{\mathrm{closed}}&amp;=\left.\frac{V_{out}}{I_{in}}\right|_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}\\&amp;\approx\frac{A_{\mathrm{open}}}{1-A_{\mathrm{open}}/R_F}\ [\mathrm{V/A}]\end{aligned}$$
+      $$\begin{aligned}R_{\mathrm{in,closed}}&amp;\approx\frac{R_{\mathrm{in,open}}}{1+KA_{\mathrm{open}}}\\&amp;\approx\frac{(1/g_{m1})\parallel R_F}{1-A_{\mathrm{open}}/R_F}\end{aligned}$$
+      $$\begin{aligned}R_{\mathrm{out,closed}}&amp;\approx\frac{R_{\mathrm{out,open}}}{1+KA_{\mathrm{open}}}\\&amp;\approx\frac{r_{O2}\parallel R_M\parallel R_F}{1-A_{\mathrm{open}}/R_F}\end{aligned}$$
+      <p>회로 토폴로지가 같더라도 P3(E12.32)는 레이저 자리 두 단자에서 전류를 직렬 감지하므로 폐루프 출력 임피던스가 커지는 반면, P4(E12.33)는 노드 $P$–접지 사이에서 전압을 병렬 감지하므로 출력 임피던스가 $1+KA_{\mathrm{open}}$배만큼 작아져요(원문의 "매우 어렵게"는 출력 임피던스를 측정하는 포트와 방식이 다름을 뜻해요).</p>
       <table>
-        <thead><tr><th></th><th>P3 (E12.32, C–C)</th><th>P5 (E12.33, V–C)</th></tr></thead>
+        <caption>예제 12.32(C-C)와 예제 12.33(V-C)의 귀환 구조 비교</caption>
+        <thead><tr><th>비교 항목</th><th>P3 (E12.32, C–C)</th><th>P4 (E12.33, V–C)</th></tr></thead>
         <tbody>
-          <tr><td>감지</td><td>$R_M$이 레이저와 직렬로 전류 감지</td><td>$R_F$가 $P$에서 병렬로 전압 감지</td></tr>
-          <tr><td>입력 복제의 감지 포트</td><td>개방</td><td>단락</td></tr>
+          <tr><td>감지와 귀환망 역할</td><td>$R_M$이 레이저와 직렬로 전류 감지</td><td>$R_F$가 $P$에서 병렬로 전압 감지 ($R_M$은 순방향 부하)</td></tr>
+          <tr><td>입력 복제의 감지 포트</td><td>개방 ($R_F+R_M$ 남음)</td><td>단락 ($R_F$만 남음)</td></tr>
           <tr><td>첫 인자 $V_{\mathrm{Th}}/I_{in}$</td><td>$R_F+R_M$</td><td>$R_F$</td></tr>
-          <tr><td>출력 복제</td><td>$R_F\parallel R_M$, 레이저와 직렬</td><td>$R_F\parallel R_M$, $r_{O2}$와 병렬</td></tr>
-          <tr><td>$K$</td><td>$-R_M/(R_M+R_F)$</td><td>$-1/R_F$</td></tr>
-          <tr><td>폐루프 출력저항</td><td>커짐</td><td>작아짐</td></tr>
+          <tr><td>출력 복제와 위치</td><td>$R_F\parallel R_M$, 레이저와 직렬</td><td>$R_F\parallel R_M$, $r_{O2}$와 병렬</td></tr>
+          <tr><td>귀환율 $K$</td><td>$-R_M/(R_M+R_F)\ [\mathrm{A/A}]$</td><td>$-1/R_F\ [\mathrm{A/V}]$</td></tr>
+          <tr><td>폐루프 출력 임피던스</td><td>커짐 (직렬 전류 감지)</td><td>작아짐 (병렬 전압 감지)</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </div>
 <div class="sum" hidden="">
-  <p class="sum-lead">출력 전압을 병렬로 감지하면 두 복제의 반대 포트를 단락해요.</p>
-  <p>입력 복제에서는 $R_M$의 양단이 접지라 $R_F$만 남고, 첫 인자도 $R_F$예요.</p>
-  <p>출력의 병렬 부하 $r_{O2}\parallel R_M\parallel R_F$에서 PMOS 이득을 읽어요.</p>
-  <p>폐루프 이득과 두 포트 저항은 $1+KA_{\mathrm{open}}$로 나눠요.</p>
+  <p class="sum-lead">출력 전압 $V_{out}$을 병렬로 감지하는 V–C 귀환은 두 복제의 반대 포트를 모두 단락하고 폐루프 출력 임피던스가 작아져요.</p>
+  <p class="panel-label">핵심 식</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">개루프 임피던스</span>$$R_{\mathrm{in,open}}=\frac{1}{g_{m1}}\parallel R_F$$$$R_{\mathrm{out,open}}=r_{O2}\parallel R_M\parallel R_F$$</li>
+    <li><span class="eq-name">개루프 이득 [V/A]과 귀환율 [A/V]</span>$$A_{\mathrm{open}}=\frac{R_FR_D}{R_F+1/g_{m1}}\bigl(-g_{m2}R_{\mathrm{out,open}}\bigr)$$$$K=-\frac{1}{R_F}$$</li>
+    <li><span class="eq-name">폐루프 특성</span>$$A_{\mathrm{closed}}\approx\frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}$$$$R_{\mathrm{in,closed}}\approx\frac{R_{\mathrm{in,open}}}{1+KA_{\mathrm{open}}}$$$$R_{\mathrm{out,closed}}\approx\frac{R_{\mathrm{out,open}}}{1+KA_{\mathrm{open}}}$$</li>
+  </ul>
+  <p class="panel-label">성립 조건과 비교</p>
+  <p>$r_{O1}\to\infty$, 몸체 효과 무시, 순방향 전달 무시($g_{m1}R_Dg_{m2}R_F\gg1$) 조건에서 성립하며 교과서 기본식은 $r_{O2}\to\infty$로 $R_{\mathrm{out,open}}=R_M\parallel R_F$만 남겨요.</p>
+  <p>$g_{m1}, g_{m2}$는 $M_1, M_2$의 트랜스컨덕턴스이고 $R_D$는 드레인 저항, $R_M$은 $M_2$ 출력 전압을 만드는 부하 저항, $V_b$는 $M_1$ 게이트 교류 접지 바이어스예요.</p>
+  <p>입력 복제에서 감지 포트 $P$를 단락해 $R_M$의 양단이 접지되므로 입력 쪽 첫 인자는 $R_F$만 남아요.</p>
+  <p>$I_F$ 양의 방향을 $N\to P$로 잡아 $K=-1/R_F&lt;0$이고 $A_{\mathrm{open}}&lt;0$이므로 $KA_{\mathrm{open}}&gt;0$인 음귀환이에요.</p>
+  <p>P3(E12.32)는 전류를 직렬 감지해 폐루프 출력 임피던스가 커지지만 P4(E12.33)는 전압을 병렬 감지해 출력 임피던스가 $1+KA_{\mathrm{open}}$배로 작아져요.</p>
 </div>
 </article></section>
   </main>

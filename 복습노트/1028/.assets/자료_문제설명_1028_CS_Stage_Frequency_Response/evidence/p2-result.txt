@@ -1,10 +1,34 @@
-{
-  "p2:main": {
-    "method": "exact",
-    "conclusion": "동일 이동도, 장채널 포화 모형에서 f_T ∝ V_OV/L²를 사용한다. 1 μm=1000 nm.",
-    "values": {
-      "ratio": "10000/169",
-      "factor": "59.171598"
-    }
-  }
-}
+=== P2 (E11.15): CE 단의 밀러 극점과 대역폭을 제한하는 노드 독립 검산 ===
+회로: Fig 11.31(a) CE 단 (V_in -- R_S -- Base(Q1), Emitter=GND, Collector=V_out -- R_L -- V_CC, r_o=inf)
+
+--- Case Razavi 표준 V_T = 26 mV (V_T = 26.0 mV) ---
+  g_m = 38.4615 mS, r_pi = 2600.0 ohm, R_Thev = R_S||r_pi = 185.7143 ohm
+  A_v = -g_m*R_L = -76.9231
+  C_in = 1658.4615 fF
+  C_out (exact Miller 1-1/A_v) = 50.2600 fF  |  (approx C_CS+C_mu) = 50.0000 fF
+  (a) 입력 극점: omega_p,in = 3.246753e+09 rad/s (3.2468 Grad/s), f_p,in = 516.737 MHz (0.5167 GHz)
+      출력 극점 (exact Miller): omega_p,out = 9.948269e+09 rad/s (9.9483 Grad/s), f_p,out = 1.5833 GHz
+      출력 극점 (approx 1-1/Av~1): omega_p,out = 1.000000e+10 rad/s (10.0000 Grad/s), f_p,out = 1.5915 GHz
+      검산 residual (|R*C*wp - 1| max) = 1.110e-16
+      [참고: 비근사 정확 극점] omega_p1 = 2.482396e+09 rad/s (395.09 MHz), omega_p2 = 1.936715e+11 rad/s (30.824 GHz)
+      병목 노드: 입력 노드 (omega_p,in << omega_p,out)
+  (b) tau_in(R_L) - tau_out(R_L) [exact Miller] = 92.8571 fF * R_L + 21.7657 ps
+      기울기 비교: d(tau_in)/dR_L = R_Thev*g_m*C_mu = 142.8571 fF > d(tau_out)/dR_L = C_CS+C_mu = 50.0000 fF
+      절편 비교 (R_L->0): tau_in(0) = 22.2857 ps > tau_out(0) = 0.5200 ps
+      결론: 모든 R_L > 0에 대해 tau_in > tau_out (즉 omega_p,in < omega_p,out)이므로 출력 극점이 대역폭을 제한하도록 R_L을 선택하는 것은 불가능함.
+
+--- Case 참고 V_T = 25 mV (V_T = 25.0 mV) ---
+  g_m = 40.0000 mS, r_pi = 2500.0 ohm, R_Thev = R_S||r_pi = 185.1852 ohm
+  A_v = -g_m*R_L = -80.0000
+  C_in = 1720.0000 fF
+  C_out (exact Miller 1-1/A_v) = 50.2500 fF  |  (approx C_CS+C_mu) = 50.0000 fF
+  (a) 입력 극점: omega_p,in = 3.139535e+09 rad/s (3.1395 Grad/s), f_p,in = 499.672 MHz (0.4997 GHz)
+      출력 극점 (exact Miller): omega_p,out = 9.950249e+09 rad/s (9.9502 Grad/s), f_p,out = 1.5836 GHz
+      출력 극점 (approx 1-1/Av~1): omega_p,out = 1.000000e+10 rad/s (10.0000 Grad/s), f_p,out = 1.5915 GHz
+      검산 residual (|R*C*wp - 1| max) = 2.220e-16
+      [참고: 비근사 정확 극점] omega_p1 = 2.418364e+09 rad/s (384.89 MHz), omega_p2 = 1.993674e+11 rad/s (31.730 GHz)
+      병목 노드: 입력 노드 (omega_p,in << omega_p,out)
+  (b) tau_in(R_L) - tau_out(R_L) [exact Miller] = 98.1481 fF * R_L + 21.7222 ps
+      기울기 비교: d(tau_in)/dR_L = R_Thev*g_m*C_mu = 148.1481 fF > d(tau_out)/dR_L = C_CS+C_mu = 50.0000 fF
+      절편 비교 (R_L->0): tau_in(0) = 22.2222 ps > tau_out(0) = 0.5000 ps
+      결론: 모든 R_L > 0에 대해 tau_in > tau_out (즉 omega_p,in < omega_p,out)이므로 출력 극점이 대역폭을 제한하도록 R_L을 선택하는 것은 불가능함.

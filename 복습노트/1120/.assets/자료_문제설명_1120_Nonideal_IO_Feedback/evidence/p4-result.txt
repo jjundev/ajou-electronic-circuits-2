@@ -1,5 +1,27 @@
-Exact finite-beta hybrid-pi: B=1/R1+1/R2+1/rπ, C=1/RC+1/R1, h=1/R1, Δ=BC+h(gm−h). Av=[B gm−(gm−h)/rπ]/Δ, vb/ve=(C/rπ+h gm)/Δ, Rin=1/[(gm+1/rπ)(1−vb/ve)], Rout=B/Δ. rπ=β/gm. Includes passive emitter-base-collector feedthrough.
-Av = RC*(R1*gm*rp + R2*gm*rp + R2)/(R1*R2 + R1*rp + R2*RC*gm*rp + R2*RC + R2*rp + RC*rp)
-Rin = (R1*R2 + R1*rp + R2*RC*gm*rp + R2*RC + R2*rp + RC*rp)/((gm*rp + 1)*(R1 + R2 + RC))
-Rout = RC*(R1*R2 + R1*rp + R2*rp)/(R1*R2 + R1*rp + R2*RC*gm*rp + R2*RC + R2*rp + RC*rp)
-rpi = beta/gm
+=== P4 (E12.28): Two-Stage CS Amplifier with Source Feedback ===
+Circuit: M1 (CS with source feedback, RD1), M2 (CS, RD2), divider R1-R2 from Vout to GND, tap to M1 source (lambda=0).
+
+[1] 6-step Open-loop & Feedback Factor:
+  RS_return = R1||R2 = R1*R2/(R1 + R2)
+  RL_sense  = RD2||(R1+R2) = RD2*(R1 + R2)/(R1 + R2 + RD2)
+  Av_open   = RD1*RD2*gm1*gm2*(R1 + R2)**2/((R1 + R2 + RD2)*(R1*R2*gm1 + R1 + R2))
+  Rin_open  = oo
+  Rout_open = RD2*(R1 + R2)/(R1 + R2 + RD2)
+  K         = R2/(R1 + R2)
+  Loop gain T = R2*RD1*RD2*gm1*gm2*(R1 + R2)/((R1 + R2 + RD2)*(R1*R2*gm1 + R1 + R2))
+
+[2] 6-step Closed-loop parameters:
+  Av_closed   = RD1*RD2*gm1*gm2*(R1 + R2)**2/(R1**2*R2*gm1 + R1**2 + R1*R2**2*gm1 + R1*R2*RD1*RD2*gm1*gm2 + R1*R2*RD2*gm1 + 2*R1*R2 + R1*RD2 + R2**2*RD1*RD2*gm1*gm2 + R2**2 + R2*RD2)
+  Rin_closed  = oo
+  Rout_closed = RD2*(R1 + R2)*(R1*R2*gm1 + R1 + R2)/(R1**2*R2*gm1 + R1**2 + R1*R2**2*gm1 + R1*R2*RD1*RD2*gm1*gm2 + R1*R2*RD2*gm1 + 2*R1*R2 + R1*RD2 + R2**2*RD1*RD2*gm1*gm2 + R2**2 + R2*RD2)
+
+[3] Exact KCL/KVL comparison (feedforward through R1):
+  Av_closed_exact   = RD2*gm1*(R1*RD1*gm2 + R2*RD1*gm2 + R2)/(R1*R2*gm1 + R1 + R2*RD1*RD2*gm1*gm2 + R2*RD2*gm1 + R2 + RD2)
+  Rout_closed_exact = RD2*(R1*R2*gm1 + R1 + R2)/(R1*R2*gm1 + R1 + R2*RD1*RD2*gm1*gm2 + R2*RD2*gm1 + R2 + RD2)
+  Identity verified: Exact KCL replaces (gm2*RD1) in 6-step with (gm2*RD1 + K).
+  When gm2*RD1 >> K (with K < 1), Exact KCL reduces to the 6-step solution.
+
+[4] Numerical sanity check (gm1=2mS, gm2=4mS, RD1=RD2=5k, R1=3k, R2=1k):
+  Av_open     = 35.555556 V/V
+  Av_closed:   6step=3.595506, exact=3.600000, rel_diff=1.248439e-03
+  Rout_closed: 6step=224.719101, exact=222.222222, rel_diff=1.123596e-02
