@@ -45,6 +45,25 @@ class TestReferences(unittest.TestCase):
         self.assertIn("scripts/problem_index.py", text)
         self.assertIn("--used", text)
 
+    def test_exam_first_v3_selection_docs_close_loopholes(self):
+        selection = (SKILL / "references" / "problem-selection.md").read_text(encoding="utf-8")
+        review = (SKILL / "references" / "review-prompt.md").read_text(encoding="utf-8")
+        manifest_guide = (SKILL / "references" / "manifest-guide.md").read_text(encoding="utf-8")
+        exec_guide = (SKILL / "references" / "execution-guide.md").read_text(encoding="utf-8")
+        content_rules = (SKILL / "references" / "content-rules.md").read_text(encoding="utf-8")
+        for doc_name, doc in (("problem-selection.md", selection), ("review-prompt.md", review),
+                              ("manifest-guide.md", manifest_guide), ("execution-guide.md", exec_guide),
+                              ("content-rules.md", content_rules)):
+            with self.subTest(doc=doc_name):
+                self.assertIn("exam-first-v3", doc)
+        for token in ("exam_fit", "archetype", "exam_anchors", "difficulty_note", "exclude_code",
+                      "circuit_analysis", "parameter_design", "concept_essay", "duplicate_of_exam", "non_exam_style"):
+            with self.subTest(token=token):
+                self.assertIn(token, selection)
+        self.assertNotIn("기출 전의 기초 연습, 다른 사고 과정", selection)
+        for token in ("exam_anchors", "exam_fit", "non_exam_style"):
+            self.assertIn(token, review)
+
 
 SKILL_MD = SKILL / "SKILL.md"
 EXECUTION_GUIDE = SKILL / "references/execution-guide.md"

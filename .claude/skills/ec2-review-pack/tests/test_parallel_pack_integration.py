@@ -76,7 +76,7 @@ class Trial:
             (self.public/'personal.txt').write_text('Personal file')
         self.fixture = prepare_mini_run(root/'fixture', self.repo)
         self.manifest = read(self.fixture/'manifest.json')
-        self.manifest.update(range='0909', selection_policy='exam-first-v2', problems=[], links=[],
+        self.manifest.update(range='0909', selection_policy='exam-first-v3', problems=[], links=[],
                              link_sections=['s2'])
         self.manifest['sessions'][0].update(date='0909', stt='STT/0909 전회2.md')
         if problem:
@@ -170,10 +170,11 @@ class Trial:
                 write(path, self.manifest)
             elif path.name in ('selection.json', 'selection-review.json'):
                 catalog = read(brief['candidates'])
-                review = dict(policy='exam-first-v2', catalog_sha256=catalog['catalog_sha256'],
+                review = dict(policy='exam-first-v3', catalog_sha256=catalog['catalog_sha256'],
                               candidates=[], coverage=[])
                 if self.problem:
-                    review['candidates'] = [dict(id=pid, disposition='selected', scope='in_scope', reason='합성 테스트')
+                    review['candidates'] = [dict(id=pid, disposition='selected', scope='in_scope', reason='합성 테스트',
+                        exam_fit=dict(archetype='circuit_analysis', exam_anchors=[], difficulty_note='합성 테스트 2단계'))
                                             for pid in self.ids]
                     review['coverage'] = [dict(goal='이득', problem_ids=self.ids)]
                 write(path, review if path.name == 'selection-review.json' else record_selection(self.manifest, catalog, review))

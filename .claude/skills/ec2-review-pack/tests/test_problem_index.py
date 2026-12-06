@@ -78,6 +78,20 @@ class TestRealRepo(unittest.TestCase):
         self.assertEqual(len(textbook), 110)
         self.assertNotIn("2023-1_기말-Q1", ids)  # textbook_chapters [10, 11]
 
+    def test_chapter_15_filter_includes_legacy_ch14_active_filter_exams(self):
+        rows, errors = problem_index.index(REPO, chapters={15})
+        self.assertEqual(errors, [])
+        ids = set(by_id(rows))
+        for exam_id in ("2021-1_기말-Q5", "2021-1_기말-Q6", "2023-1_기말-Q4", "2023-1_기말-Q5"):
+            self.assertIn(exam_id, ids)
+
+    def test_candidate_data_exposes_all_catalog_exam_ids_even_when_chapter_has_zero_exams(self):
+        data, errors = problem_index.candidate_data(REPO, chapters={13})
+        self.assertEqual(errors, [])
+        self.assertEqual([p["id"] for p in data["problems"] if p["kind"] == "기출"], [])
+        self.assertGreaterEqual(len(data.get("catalog_exam_ids", [])), 61)
+        self.assertIn("2023-1_기말-Q4", data["catalog_exam_ids"])
+
     def test_used_marker(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "0909" / ".assets").mkdir(parents=True)
@@ -224,6 +238,38 @@ class TestJSON(unittest.TestCase):
         data['problems'][0]['used'] = True
         with self.assertRaises(ValueError):
             problem_index.record_selection(manifest, data, review)
+
+    def test_v3_records_exam_fit_and_preserves_v2_compatibility(self):
+        data = dict(
+            catalog_sha256='abc',
+            catalog_exam_ids=['2023-1_중간-Q3'],
+            problems=[
+                dict(id='2023-1_중간-Q3', kind='기출', used=False, depends_on=[], subparts=[{'label': '1'}], reference_solution='solution'),
+                dict(id='P10.53', kind='장말문제', used=False, depends_on=[], subparts=[{'label': 'a'}], reference_solution='none'),
+            ],
+        )
+        fit_q = dict(archetype='circuit_analysis', exam_anchors=['2023-1_중간-Q3'], difficulty_note='기출 원본')
+        fit_p = dict(archetype='circuit_analysis', exam_anchors=['2023-1_중간-Q3'], difficulty_note='동일 반회로 2단계 호흡')
+        manifest = dict(
+            range='1007',
+            selection_policy='exam-first-v3',
+            problems=[
+                dict(id='2023-1_중간-Q3', kind='기출', why='기출 우선', priority='core', learning_goals=['이득'], estimated_minutes=15),
+                dict(id='P10.53', kind='장말문제', why='미출제 변형 보완', priority='extra', learning_goals=['이득'], estimated_minutes=15),
+            ],
+        )
+        review = dict(
+            policy='exam-first-v3',
+            catalog_sha256='abc',
+            candidates=[
+                dict(id='2023-1_중간-Q3', disposition='selected', scope='in_scope', reason='기출', exam_fit=fit_q),
+                dict(id='P10.53', disposition='selected', scope='in_scope', reason='보완', exam_fit=fit_p),
+            ],
+            coverage=[dict(goal='이득', problem_ids=['2023-1_중간-Q3', 'P10.53'])],
+        )
+        record = problem_index.record_selection(manifest, data, review)
+        self.assertEqual(record['policy'], 'exam-first-v3')
+        self.assertEqual(record['problems'][1]['exam_fit'], fit_p)
 
     def test_previously_used_dependency_is_never_exempt(self):
         data = dict(catalog_sha256='abc', problems=[

@@ -122,7 +122,8 @@ def index(repo: Path | str, used_dir: Path | str | None = None,
             p = problem.load_problem(path)
             meta, pid = p.meta, nfc(p.id)
             exam = meta.get("kind") == "기출"
-            if exam and chapters and not set(meta.get("textbook_chapters") or []) & chapters:
+            exam_chapters = (chapters | {14}) if (chapters and 15 in chapters) else chapters
+            if exam and exam_chapters and not set(meta.get("textbook_chapters") or []) & exam_chapters:
                 continue
             rows.append([pid, str(meta["kind"]), secnum(meta), str(meta.get("section", "-")),
                          "-" if exam else str(meta.get("difficulty", "-")),
@@ -180,18 +181,20 @@ def candidate_data(repo: Path, used_dir=None, chapters=None, exclude_range=None,
                         adoption_unit='whole')
         items.append({**item, 'used': used == 'USED', 'used_in_ranges': sorted(history.get(pid, []))})
     return dict(schema_version=2, adoption_unit='whole', catalog_sha256=catalog['catalog_sha256'],
+                catalog_exam_ids=[p['id'] for p in catalog['problems']],
                 catalog_root=None, problems=items), errors
 
 
 def record_selection(manifest: dict, candidates: dict, review: dict | None = None) -> dict:
     """확정 manifest의 순서와 근거를 저장한다. 수업 범위의 의미 판단은 AI 몫이다."""
-    from review_selection import POLICY, MAX_PROBLEMS, validate_review
+    from review_selection import SUPPORTED_POLICIES, MAX_PROBLEMS, validate_review
     policy = manifest.get('selection_policy')
-    if policy is not None and policy != POLICY:
+    if policy is not None and policy not in SUPPORTED_POLICIES:
         raise ValueError(f'알 수 없는 선발 정책: {policy}')
-    modern = policy == POLICY
+    modern = policy in SUPPORTED_POLICIES
     if modern:
         validate_review(manifest, candidates, review)
+    decisions = {q['id']: q for q in (review or {}).get('candidates', [])} if modern and review else {}
     table = {p['id']: p for p in candidates['problems']}
     selected = manifest['problems']
     ids = [q['id'] for q in selected]
@@ -224,13 +227,15 @@ def record_selection(manifest: dict, candidates: dict, review: dict | None = Non
             output[-1].update(priority=q['priority'], learning_goals=q['learning_goals'],
                 estimated_minutes=q['estimated_minutes'], subpart_count=max(1, len(item.get('subparts', []))),
                 reference_solution=item.get('reference_solution', 'none'))
+            if policy == 'exam-first-v3':
+                output[-1]['exam_fit'] = decisions[pid]['exam_fit']
     result = dict(schema_version=2 if modern else 1, range=manifest['range'], adoption_unit='whole',
                 catalog_sha256=candidates['catalog_sha256'],
                 scope_check='AI must verify every subpart and figure against the taught scope',
                 problems=output)
     if modern:
         from exam_catalog import digest
-        result.update(policy=POLICY, review=review, workload=dict(
+        result.update(policy=policy, review=review, workload=dict(
             estimated_minutes=sum(q['estimated_minutes'] for q in output),
             core_estimated_minutes=sum(q['estimated_minutes'] for q in output if q['priority'] == 'core'),
             subpart_count=sum(q['subpart_count'] for q in output), estimates_only=True))
@@ -249,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--selection-manifest', type=Path, help='확정 manifest의 전체 문항 채택 기록')
     ap.add_argument('--selection-out', type=Path, help='RUN/selection.json')
     ap.add_argument('--candidates-input', type=Path, help='선별 때 읽은 RUN/candidates.json (변경 감지)')
-    ap.add_argument('--selection-review', type=Path, help='exam-first-v2의 후보 판정/학습 목표 검토 JSON')
+    ap.add_argument('--selection-review', type=Path, help='exam-first-v2·v3의 후보 판정/학습 목표 검토 JSON')
     args = ap.parse_args(argv)
     if args.selection_review and not args.selection_manifest:
         ap.error('--selection-review는 --selection-manifest와 함께 써요')
@@ -273,7 +278,8 @@ def main(argv: list[str] | None = None) -> int:
             data['catalog_root'] = str(args.catalog_out.absolute())
             if args.selection_manifest:
                 manifest = json.loads(args.selection_manifest.read_text(encoding='utf-8'))
-                if manifest.get('selection_policy') == 'exam-first-v2' and (
+                from review_selection import is_modern_policy
+                if is_modern_policy(manifest.get('selection_policy')) and (
                         not args.used or args.exclude_range != manifest['range']):
                     raise CatalogError('새 선발에는 --used 및 manifest range와 같은 --exclude-range가 필요합니다')
                 previous = json.loads(args.candidates_input.read_text(encoding='utf-8'))

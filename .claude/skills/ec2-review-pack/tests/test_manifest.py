@@ -135,11 +135,14 @@ class TestManifest(unittest.TestCase):
         m['problems'] = [dict(id=f'P9.{i:02d}', kind='장말문제', anchor='s1-mean', date='0101', why='x')
                          for i in range(1, 21)]
         self.assertEqual(manifest.validate(m), [])
-        m['selection_policy'] = 'exam-first-v2'
-        self.assertTrue(any('priority' in e for e in manifest.validate(m)))
-        for q in m['problems']:
-            q.update(priority='core', learning_goals=['출력저항'], estimated_minutes=10)
-        self.assertEqual(manifest.validate(m), [])
+        for policy in ('exam-first-v2', 'exam-first-v3'):
+            m['selection_policy'] = policy
+            for q in m['problems']:
+                q.pop('priority', None)
+            self.assertTrue(any('priority' in e for e in manifest.validate(m)))
+            for q in m['problems']:
+                q.update(priority='core', learning_goals=['출력저항'], estimated_minutes=10)
+            self.assertEqual(manifest.validate(m), [])
 
     def test_pdf_links_required_when_problems(self):
         m = mini()

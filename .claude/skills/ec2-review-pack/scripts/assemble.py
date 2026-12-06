@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import manifest as manifest_mod  # noqa: E402
 from pack_paths import PackPaths
 from display_titles import load_display_titles
-from review_selection import POLICY, load_selection  # noqa: E402
+from review_selection import is_modern_policy, load_selection  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 SLOT_RE = re.compile(r"\{\{([A-Z_]+)\}\}")
@@ -89,12 +89,14 @@ def problems_txt(m: dict) -> str:
 def _selection(m, selection_path):
     selection_text = None
     selected = None
-    if m.get('selection_policy') == POLICY and m['problems']:
+    if is_modern_policy(m.get('selection_policy')) and m['problems']:
         try:
             load_selection(selection_path, [q['id'] for q in m['problems']])
             selection_text = selection_path.read_text(encoding='utf-8')
             # Prevent a valid but stale selection record from being attached to a new manifest.
             selected = json.loads(selection_text)
+            if selected.get('policy') != m.get('selection_policy'):
+                raise ValueError('선발 기록의 정책 버전이 manifest와 다릅니다')
             for q, recorded in zip(m['problems'], selected['problems']):
                 if any(q.get(k) != recorded.get(k) for k in ('id', 'kind', 'why', 'priority', 'learning_goals', 'estimated_minutes')):
                     raise ValueError(f'선발 기록이 manifest와 다릅니다: {q["id"]}')

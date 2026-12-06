@@ -36,6 +36,19 @@ def test_warning_stdout_is_not_parsed_as_path(tmp_path, monkeypatch):
     assert result['outputs']
 
 
+def test_assemble_note_tracks_selection_files_for_v3_policy(tmp_path, monkeypatch):
+    repo, run = ready(tmp_path, monkeypatch)
+    m = json.loads((run / 'manifest.json').read_text(encoding='utf-8'))
+    q = dict(id='P10.02', kind='장말문제', anchor='s1-mean', date='0909', why='기출형',
+             priority='core', learning_goals=['이득'], estimated_minutes=10)
+    m.update(selection_policy='exam-first-v3', problems=[q],
+             links=[dict(topic='s2-links', href=f'복습문제_0909_Synthetic-{k}.pdf') for k in ('문제', '답안')])
+    (run / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
+    state = f.load_state(run)
+    writes = a._write_set(state, 'assemble-note', {})
+    assert {'.assets/problems.txt', '.assets/selection.json', '.pack/selection-review.json'} <= set(writes['files'])
+
+
 def test_large_logs_remain_in_files(tmp_path, monkeypatch):
     _, run = ready(tmp_path, monkeypatch)
     child(monkeypatch, 'x' * 300000)

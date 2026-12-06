@@ -477,8 +477,9 @@ def check_selection(state, root):
     expected = problem_index.record_selection(m, candidates, review)
     if expected != f._read(root / 'selection.json'):
         raise f.FlowError('selection record does not match accepted candidates and manifest')
-    if m.get('selection_policy') != 'exam-first-v2':
-        raise f.FlowError('parallel selection requires exam-first-v2 review')
+    expected_policy = 'exam-first-v3' if state.get('selection_contract') else 'exam-first-v2'
+    if m.get('selection_policy') != expected_policy:
+        raise f.FlowError(f'parallel selection requires {expected_policy} review')
     # Bind external question/figure sources as well as the candidate JSON snapshot.
     verified = {}
     selected = {q['id'] for q in m['problems']}

@@ -408,6 +408,7 @@ def init_run(repo: Path, run: Path, range_: str, *,
             from layout_probe import LAYOUT_POLICY_V2
             state['layout_contract'] = 1  # structural-precheck measures label spacing under layout_policy
             state['layout_policy'] = json.loads(json.dumps(LAYOUT_POLICY_V2))
+            state['selection_contract'] = 1  # parallel selection requires exam-first-v3 with structured exam_fit
             from pack_publication import publication_inventory, publication_lock
             with publication_lock(repo / '복습노트' / range_):
                 state['public_baseline'] = publication_inventory(repo / '복습노트' / range_, range_)

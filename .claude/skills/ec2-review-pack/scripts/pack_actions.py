@@ -248,7 +248,8 @@ def _postconditions(state, action, folder):
         outputs=[p['note']]
         if p['m']['problems']:
             outputs += [p['pack']/'.assets/problems.txt']
-            if p['m'].get('selection_policy')=='exam-first-v2':
+            from review_selection import is_modern_policy
+            if is_modern_policy(p['m'].get('selection_policy')):
                 outputs += [p['pack']/'.assets/selection.json',p['pack']/'.pack/selection-review.json']
     elif action=='build-problems': outputs=[p['problems']]
     elif action in READ_ONLY:
@@ -331,7 +332,8 @@ def _write_set(state, action, before):
     files=[]; removed=[]
     if action=='assemble-note':
         files=[p['note'],pack/'.assets/problems.txt']
-        if m.get('selection_policy')=='exam-first-v2' and m['problems']:
+        from review_selection import is_modern_policy
+        if is_modern_policy(m.get('selection_policy')) and m['problems']:
             files += [pack/'.assets/selection.json',pack/'.pack/selection-review.json']
     elif action=='build-problems': files=[p['problems']]
     elif action=='publish-answer': files=[p['answer']]

@@ -89,8 +89,8 @@
 - 필수 `learning_style`은 준비 단계 `RUN/learning-style.json`의 객체 전체(path·sha256·rule_ids)를 그대로 넣는다. 작성자·리뷰어 브리프에 PROFILE 절대 경로와 snapshot을 채운다.
 - 범위 설계자가 요약들의 슬라이드 대조표와 용어·식 목록으로 `RUN/manifest.json`을 쓴다. 문제 선발자의 순차 인계 후 같은 설계자가 최종 계약과 섹션 브리프를 확정한다. 규칙은 `references/manifest-guide.md`에 있다.
 - 첫 섹션은 항상 `why`(토픽 `why-circuit`, "들어가며: 왜 이런 회로를 쓸까")다. 요약의 `## 동기 발언`으로 `required_terms`를 고른다(`references/manifest-guide.md`).
-- 문제 선별의 공통 명세는 `references/problem-selection.md`다. 새 manifest는 `selection_policy: exam-first-v2`로 **기출 우선 최대 20문항**, 핵심/추가 연습·학습 목표·추정 시간을 기록한다. 교과서는 기출의 빈틈을 보완하고 종류별 고정 비율/최소 개수를 강제하지 않는다. 다른 회차에서 사용한 문항은 선행 문제도 항상 제외한다. 풀이 없는 문제도 원문에서 직접 풀어 검토하며 무해설을 불이익으로 삼지 않는다. 기출 상세 JSON의 원문·전체 소문항·실제 그림을 읽고 미분류·draft·stale은 MD로 재확인한다. 전체 문항만 채택하며 범위 밖 소문항이 있으면 미학습 개념과 함께 보류해 이후 회차에서 재검토한다.
-- 문제가 1개 이상이면 manifest 검증 후 `RUN/selection-review.json`(미사용 기출 전체/선택 문항의 판정·보류·coverage·전체 시험 범위 점검)을 작성하고 `references/problem-selection.md` 4의 명령으로 `RUN/selection.json`을 만든다. 원본/후보/사용 이력 변경이면 다시 검토한다. 목록이나 핵심/추가·시간·목표가 바뀔 때마다 기록을 갱신한다. 조립 시 `.assets/selection.json`과 `.pack/selection-review.json`을 보존한다. PDF 빌드 전 ID·순서가 manifest와 같아야 한다. 후보는 있으나 최종 0개이면 제외·보류 이유를 보고하고 문제 없는 팩 절차를 따른다.
+- 문제 선별의 공통 명세는 `references/problem-selection.md`다. 새 manifest는 `selection_policy: exam-first-v3`로 **미사용 기출 최우선 · 기출 기준 비출제 유형 전면 배제 · 기출과 유사한 느낌·난이도의 교과서 문항만 최대 20문항 선발**하며, 핵심/추가 연습·학습 목표·추정 시간을 기록한다. 기초 워밍업이나 비출제 형식(궤적/파형 작도, 블록도 변환, 순수 대수 증명, 다수 회로 단순 판별, 1단계 대입 `X`, 개방형 자유 설계)은 `extra`로도 넣지 않으며 출제형 후보가 없으면 억지로 채우지 않고 0문항을 허용한다. 다른 회차에서 사용한 문항은 선행 문제도 항상 제외한다. 풀이 없는 문제도 원문에서 직접 풀어 검토하며 무해설을 불이익으로 삼지 않는다. 기출 상세 JSON의 원문·전체 소문항·실제 그림을 읽고 미분류·draft·stale은 MD로 재확인한다. 전체 문항만 채택하며 범위 밖 소문항이 있으면 미학습 개념과 함께 보류해 이후 회차에서 재검토한다.
+- 문제가 1개 이상이면 manifest 검증 후 `RUN/selection-review.json`(선택 문항 전체의 `exam_fit`, 범위 내 탈락 후보의 `exclude_code`, 미사용 기출 전체의 판정·보류, `coverage`, 전체 시험 범위 점검)을 작성하고 `references/problem-selection.md` 4의 명령으로 `RUN/selection.json`을 만든다. 원본/후보/사용 이력 변경이면 다시 검토한다. 목록이나 핵심/추가·시간·목표·`exam_fit`이 바뀔 때마다 기록을 갱신한다. 조립 시 `.assets/selection.json`과 `.pack/selection-review.json`을 보존한다. PDF 빌드 전 ID·순서가 manifest와 같아야 한다. 후보는 있으나 출제형 최종 선발이 0개이면 제외·보류 이유를 보고하고 문제 없는 팩 절차를 따른다.
 - 검증: `<python> "$SKILL/scripts/manifest.py" "$RUN/manifest.json" "$REPO"` 결과가 `OK`여야 한다.
 
 ### 3. 작성
@@ -179,7 +179,7 @@
 - 문제설명: <published | withheld | skipped-no-problems | reused-verified> — <문항/소문항 수, HTML·MD 또는 stage, 검토·disputed·백업 경로>
 - 범위: 배운 슬라이드 … / 교과서 절 … / 예고만: …
 - 문제 N개: P9.05(장말, 9.1.2) — <why>, … (문제가 0개면 "없음 — <이유>")
-- 선발: 기출/교과서·핵심/추가 개수, 전체 소문항 묶음 수, 핵심/전체 예상 분(추정), 기출 미채택·보류 이유와 미학습 개념, 전체 시험 범위의 누락/유형 반복, selection.json·selection-review.json 경로
+- 선발: 기출/교과서·핵심/추가 개수, 교과서 선발 문항의 기출 앵커 요약, 전체 소문항 묶음 수, 핵심/전체 예상 분(추정), 기출·비출제 후보 제외/보류 이유와 미학습 개념, 전체 시험 범위의 누락/유형 반복, selection.json·selection-review.json 경로
 - 스킬이 정한 사항: slug, 섹션 구성, 위젯, 문제 구성, 뺀 내용과 이유
 - 미해결: … (없으면 "없음")
 - 커밋 제안: git add 복습노트/<range> && git commit -m "docs(notes): add review pack <range>"

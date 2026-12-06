@@ -300,7 +300,7 @@ def exercise_zero_problem_cli(tmp_path, monkeypatch, scope_change, *, quiz_repai
     vendor = Path('.claude/skills/ec2-problem-explain/assets/vendor')
     shutil.copytree(REPO/vendor, repo/vendor, dirs_exist_ok=True)
     m = json.loads((fixture/'manifest.json').read_text())
-    m.update(range='0909', problems=[], links=[], link_sections=['s2'], selection_policy='exam-first-v2')
+    m.update(range='0909', problems=[], links=[], link_sections=['s2'], selection_policy='exam-first-v3')
     m['sessions'][0].update(date='0909', stt='STT/0909 전회2.md')
     pdf = repo/'강의노트/2026F_Lec1_Synthetic.pdf'
     pdf.parent.mkdir()
@@ -314,7 +314,7 @@ def exercise_zero_problem_cli(tmp_path, monkeypatch, scope_change, *, quiz_repai
                 target.write_text(json.dumps(m))
             elif target.name in ('selection.json', 'selection-review.json'):
                 rows = json.loads(Path(brief['candidates']).read_text())
-                review = dict(policy='exam-first-v2', catalog_sha256=rows['catalog_sha256'], candidates=[], coverage=[])
+                review = dict(policy='exam-first-v3', catalog_sha256=rows['catalog_sha256'], candidates=[], coverage=[])
                 target.write_text(json.dumps(review if target.name == 'selection-review.json' else record_selection(m, rows, review)))
             elif target.name == 'learning-style-audit-note.json':
                 audit = flow._read(fixture/'learning-style-audit.json')
@@ -749,8 +749,8 @@ def test_early_index_seals_real_questions_for_independent_attempts(tmp_path):
     state['selected_ids'] = ['P10.02']
     q = dict(id='P10.02', kind='장말문제', why='practice', priority='core',
              estimated_minutes=10, learning_goals=['gain'], subpart_count=1)
-    data = {'manifest.json': dict(problems=[q], range='0909', slug='Test', selection_policy='exam-first-v2'),
-            'selection.json': dict(schema_version=2, policy='exam-first-v2', problems=[q],
+    data = {'manifest.json': dict(problems=[q], range='0909', slug='Test', selection_policy='exam-first-v3'),
+            'selection.json': dict(schema_version=2, policy='exam-first-v3', problems=[q],
                 workload=dict(estimated_minutes=10), review=dict(candidates=[], coverage=[])),
             'display-titles.json': {'P10.02':'Practice'}}
     selection['artifacts'] = {}
@@ -850,8 +850,8 @@ def test_problem_contract_seals_each_question_separately(tmp_path):
     state['selected_ids'] = ['P10.01', 'P10.02']
     qs = [dict(id=pid, kind='장말문제', why='practice', priority='core', estimated_minutes=10,
                learning_goals=['gain'], subpart_count=1) for pid in state['selected_ids']]
-    data = {'manifest.json': dict(problems=qs, range='0909', slug='Test', selection_policy='exam-first-v2'),
-            'selection.json': dict(schema_version=2, policy='exam-first-v2', problems=qs,
+    data = {'manifest.json': dict(problems=qs, range='0909', slug='Test', selection_policy='exam-first-v3'),
+            'selection.json': dict(schema_version=2, policy='exam-first-v3', problems=qs,
                 workload=dict(estimated_minutes=20), review=dict(candidates=[], coverage=[])),
             'display-titles.json': {'P10.01': 'First', 'P10.02': 'Practice'}}
     selection['artifacts'] = {}
@@ -977,4 +977,42 @@ def test_stopped_identity_cannot_replace_scheduler_attempt(tmp_path, monkeypatch
     repaired = runner.run_action(run, 'candidate-index', reconcile=True)
     assert repaired['attempt'] == result['attempt'] and repaired['status'] == 'done'
     assert json.loads((marker.parent/'result.json').read_text())['attempt'] == repaired['attempt']
+
+
+def test_new_parallel_run_requires_exam_first_v3_and_allows_legacy_state_v2(tmp_path):
+    import pack_parallel as runner
+    from problem_index import record_selection
+    repo, run, state = parallel(tmp_path)
+    assert state.get('selection_contract') == 1
+    (repo / 'from_the_past/md').mkdir(parents=True)
+    runner.run_action(run, 'candidate-index')
+    state = flow.load_state(run)
+    scope_manifest = run / 'fixture-scope.json'
+    scope_manifest.write_text(json.dumps({'range': '0909', 'slug': 'Test'}))
+    state['tasks']['scope-draft'] = dict(id='scope-draft', status='done', artifacts={'manifest.json': str(scope_manifest)})
+    candidates = flow._read(Path(state['actions']['candidate-index']['artifacts']['candidates.json']))
+
+    root = run / 'selection-attempt'
+    root.mkdir()
+    m_v2 = {'range': '0909', 'slug': 'Test', 'selection_policy': 'exam-first-v2', 'problems': []}
+    r_v2 = {'policy': 'exam-first-v2', 'catalog_sha256': candidates['catalog_sha256'], 'candidates': [], 'coverage': []}
+    (root / 'manifest.json').write_text(json.dumps(m_v2))
+    (root / 'selection-review.json').write_text(json.dumps(r_v2))
+    (root / 'selection.json').write_text(json.dumps(record_selection(m_v2, candidates, r_v2)))
+    with pytest.raises(flow.FlowError, match='exam-first-v3'):
+        runner.check_selection(state, root)
+
+    # Pre-upgrade RUN without selection_contract still accepts exam-first-v2.
+    old_state = dict(state)
+    old_state.pop('selection_contract', None)
+    runner.check_selection(old_state, root)
+
+    # New RUN accepts exam-first-v3.
+    m_v3 = {'range': '0909', 'slug': 'Test', 'selection_policy': 'exam-first-v3', 'problems': []}
+    r_v3 = {'policy': 'exam-first-v3', 'catalog_sha256': candidates['catalog_sha256'], 'candidates': [], 'coverage': []}
+    (root / 'manifest.json').write_text(json.dumps(m_v3))
+    (root / 'selection-review.json').write_text(json.dumps(r_v3))
+    (root / 'selection.json').write_text(json.dumps(record_selection(m_v3, candidates, r_v3)))
+    runner.check_selection(state, root)
+
 

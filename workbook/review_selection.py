@@ -6,15 +6,29 @@ import hashlib
 import json
 from pathlib import Path
 
-POLICY = 'exam-first-v2'
+POLICY = 'exam-first-v3'
+SUPPORTED_POLICIES = ('exam-first-v2', 'exam-first-v3')
+EXAM_ARCHETYPES = ('circuit_analysis', 'parameter_design', 'concept_essay')
+EXCLUDE_CODES = (
+    'duplicate_of_exam',
+    'non_exam_style',
+    'difficulty_mismatch',
+    'low_exam_probability',
+    'ambiguous_source',
+    'redundant_variant',
+)
 MAX_PROBLEMS = 20
+
+
+def is_modern_policy(policy) -> bool:
+    return policy in SUPPORTED_POLICIES
 
 
 def metadata_errors(manifest):
     policy = manifest.get('selection_policy')
     if policy is None:
         return []  # Historical packs remain readable.
-    if policy != POLICY:
+    if policy not in SUPPORTED_POLICIES:
         return [f'selection_policy: 알 수 없는 정책: {policy}']
     errors = []
     for i, q in enumerate(manifest['problems']):
@@ -32,13 +46,33 @@ def metadata_errors(manifest):
     return errors
 
 
+def _validate_exam_fit(pid, row, catalog_exam_ids):
+    fit = row.get('exam_fit')
+    if not isinstance(fit, dict):
+        raise ValueError(f'exam-first-v3 선발 문항에는 exam_fit 객체가 필요합니다: {pid}')
+    archetype = fit.get('archetype')
+    if archetype not in EXAM_ARCHETYPES:
+        raise ValueError(f'exam_fit.archetype 오류({EXAM_ARCHETYPES}): {pid}')
+    anchors = fit.get('exam_anchors')
+    if (not isinstance(anchors, list) or len(anchors) != len(set(anchors))
+            or any(not isinstance(a, str) or not a.strip() for a in anchors)):
+        raise ValueError(f'exam_fit.exam_anchors 중복 없는 문자열 목록 필요: {pid}')
+    if catalog_exam_ids and (not anchors or not set(anchors) <= catalog_exam_ids):
+        raise ValueError(f'exam_fit.exam_anchors는 실제 기출 카탈로그 ID여야 합니다: {pid}')
+    note = fit.get('difficulty_note')
+    if not isinstance(note, str) or not note.strip():
+        raise ValueError(f'exam_fit.difficulty_note 필요: {pid}')
+    return archetype
+
+
 def validate_review(manifest, candidates, review):
     """Require explicit dispositions for selected items and all unused exam candidates."""
     errors = metadata_errors(manifest)
     if errors:
         raise ValueError('; '.join(errors))
-    if not isinstance(review, dict) or review.get('policy') != POLICY:
-        raise ValueError('exam-first-v2에는 selection-review.json이 필요합니다')
+    policy = manifest.get('selection_policy')
+    if not isinstance(review, dict) or policy not in SUPPORTED_POLICIES or review.get('policy') != policy:
+        raise ValueError(f'{policy or POLICY}에는 일치하는 selection-review.json이 필요합니다')
     if review.get('catalog_sha256') != candidates['catalog_sha256']:
         raise ValueError('선발 검토의 카탈로그 해시가 다릅니다')
     table = {q['id']: q for q in candidates['problems']}
@@ -50,6 +84,11 @@ def validate_review(manifest, candidates, review):
     required = set(selected) | {q['id'] for q in table.values() if q['kind'] == '기출' and not q['used']}
     if len(decisions) != len(rows) or not required <= decisions.keys() or not decisions.keys() <= table.keys():
         raise ValueError('선발 검토: 선택 문항/미사용 기출 전부를 검토하고 중복/후보 외 ID를 제거하세요')
+    raw_exam_ids = candidates.get('catalog_exam_ids')
+    catalog_exam_ids = (set(raw_exam_ids) if raw_exam_ids is not None
+                        else {q['id'] for q in table.values() if q.get('kind') == '기출'})
+    exam_essays = 0
+    textbook_essays = 0
     for pid, row in decisions.items():
         disposition, scope = row.get('disposition'), row.get('scope')
         if disposition not in ('selected', 'excluded', 'deferred') or scope not in ('in_scope', 'out_of_scope', 'unclear'):
@@ -62,6 +101,22 @@ def validate_review(manifest, candidates, review):
             missing = row.get('missing_concepts')
             if scope != 'out_of_scope' or not isinstance(missing, list) or not missing or any(not isinstance(g, str) or not g.strip() for g in missing):
                 raise ValueError(f'보류 문항의 미학습 개념 필요: {pid}')
+        if policy == 'exam-first-v3':
+            if disposition == 'selected':
+                archetype = _validate_exam_fit(pid, row, catalog_exam_ids)
+                if archetype == 'concept_essay':
+                    if table[pid].get('kind') == '기출':
+                        exam_essays += 1
+                    else:
+                        textbook_essays += 1
+            elif disposition == 'excluded' and scope == 'in_scope':
+                if row.get('exclude_code') not in EXCLUDE_CODES:
+                    raise ValueError(f'범위 내 제외 후보에는 유효한 exclude_code가 필요합니다: {pid}')
+    if policy == 'exam-first-v3':
+        if textbook_essays > 1:
+            raise ValueError('교과서 서술형(concept_essay)은 팩당 최대 1문항만 허용됩니다')
+        if textbook_essays >= 1 and exam_essays >= 1:
+            raise ValueError('서술형 기출이 선발된 경우 교과서 서술형(concept_essay)을 추가 선발하지 않습니다')
     coverage = review.get('coverage')
     if not isinstance(coverage, list) or (selected and not coverage):
         raise ValueError('학습 목표 coverage 목록 필요')
@@ -85,12 +140,12 @@ def validate_review(manifest, candidates, review):
 
 def load_selection(path, ids):
     value = json.loads(Path(path).read_text(encoding='utf-8'))
-    if value.get('schema_version') != 2 or value.get('policy') != POLICY:
-        raise ValueError('선발 기록 schema_version=2 / exam-first-v2 필요')
+    if value.get('schema_version') != 2 or value.get('policy') not in SUPPORTED_POLICIES:
+        raise ValueError('선발 기록 schema_version=2 / exam-first-v2·v3 필요')
     rows = value.get('problems', [])
     if len(ids) != len(set(ids)) or [q['id'] for q in rows] != list(ids) or len(ids) > MAX_PROBLEMS:
         raise ValueError('선발 기록의 ID/순서가 문제 목록과 다릅니다')
-    errors = metadata_errors(dict(selection_policy=POLICY, problems=rows))
+    errors = metadata_errors(dict(selection_policy=value['policy'], problems=rows))
     if errors:
         raise ValueError('; '.join(errors))
     for q in rows:
