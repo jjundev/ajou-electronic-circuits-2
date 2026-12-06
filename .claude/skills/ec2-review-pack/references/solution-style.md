@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:97c5db355e006cc342797cafeaffbc9c2df0a9312c645c5bdbc02d191b41df70 -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:4679bd4b7cd5aa0fddb33b4a23a043efc144da1f98a7cccd593c15852f5987c0 -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -65,21 +65,26 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
   - ✅ $\frac{I_{copy}}{I_{REF}}=\frac{1+\lambda V_{DS,copy}}{1+\lambda V_{DS,REF}}$ → $\varepsilon=\frac{I_{copy}}{I_{REF}}-1$
 - **검수:** 전류비와 루프 전압을 함께 세웠고 $\varepsilon$의 부호·분모가 맞는가?
 
-#### calc-01-unit-node-kcl: 기준 노드 1 정규화 역방향 KCL
+#### calc-01-unit-node-kcl: 기준 노드 1 정규화 역방향 KCL과 합산단 계수 치환
 - **조건:** 2차 이상 능동 필터(Sallen-Key, Tow-Thomas, KHN 등)처럼 다중 노드·귀환 연립으로 전달함수 $V_{out}/V_{in}$을 구하는 선형 회로 문항. 단순 1단 분압·반전이나 퇴화 회로는 기존 짧은 식을 유지한다.
 - **규칙:** 선형 회로의 비율을 구하므로 출력 쪽 기준 노드($V_X=1$ 또는 $V_Y=1$)를 $1$로 정규화해 $V_{in}$을 분모 다항식으로 직접 뽑아낸다.
   - 비반전 증폭기 이득 $K=1+R_3/R_4$ 같은 단별 상수는 중간에 전개하지 않고 마지막 줄에서만 대입한다.
+  - KHN처럼 합산단에 복잡한 저항 분수 계수가 여럿 붙으면 $V_{out}=aV_{in}+bV_X-cV_Y$처럼 계수를 $a,b,c$로 치환해 $aV_{in}=V_{out}-bV_X+cV_Y$로 모은 뒤 $V_Y=1$ 역방향 결과를 대입한다.
+  - 목표 전달함수는 $\dfrac{V_{\text{target}}}{V_{in}}=\dfrac{aV_{\text{target}}}{aV_{in}}$로 세워 분자·분모를 최고차항 계수($R_1R_2C_1C_2$)로 한 번에 나눠 표준 2차형($s^2+\frac{b}{R_1C_1}s+\frac{c}{R_1R_2C_1C_2}$)을 만들고, 마지막 줄에서만 $a,b,c$를 원래 저항식으로 되돌린다.
+  - 설계 문항에서는 표준형에서 $\omega_n^2\to c$(예: $R_6$)를 먼저 정한 뒤 $b=\frac{1+c}{1+R_5/R_4}$ 형태로 남은 저항($R_5$)을 연쇄 역산한다.
   - 오른쪽(출력 쪽) 노드 KCL·적분기 식부터 왼쪽(입력 쪽) 노드 KCL로 거꾸로 올라가며, 앞 단계에서 구한 전류와 노드 전압을 그대로 대입해 분수 중첩($1/(sRC)$ 등)을 없앤다.
   - 노드 $Y$ KCL은 들어오는 전류와 나가는 전류 방향을 일관되게 쓰되, $I_1=I_2+I_3$처럼 유출 방향($V_Y-V_{out}$)으로 묶어 이항 시 부호 실수를 줄인다.
 - **패턴:**
-  - ❌ $V_X$를 매 항에 달고 $V_X/V_Y=1/(1+sR_2C_2)$ 분수식을 Y 노드 KCL에 그대로 대입하거나 $K=1+R_3/R_4$를 중간에 전개
-  - ✅ $V_X=1$, $V_{out}=K$로 두고 X KCL($\frac{V_Y-1}{R_2}=sC_2\Rightarrow V_Y=1+sR_2C_2$) → Y KCL($\frac{V_{in}-V_Y}{R_1}=sC_2+sC_1(V_Y-K)$)로 $V_{in}$ 정리 뒤 $H(s)=K/V_{in}$
-- **검수:** 기준 노드 $=1$ 정규화와 $K$ 정의를 명시하고, 역방향 KCL 대입에 분수 중첩이 없으며, $s=0$(DC) 극한 검산과 일치하는가?
+  - ❌ $V_X$를 매 항에 달고 $1/(sRC)$ 분수식을 대입하거나, 합산단의 $\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}$ 같은 저항 분수를 매 줄 통째로 전개
+  - ✅ Sallen-Key: $V_X=1$, $V_{out}=K$로 두고 X KCL($V_Y=1+sR_2C_2$) → Y KCL로 $V_{in}$ 정리 뒤 $H(s)=K/V_{in}$
+  - ✅ KHN 합산단: $V_{out}=aV_{in}+bV_X-cV_Y$로 묶고 $V_Y=1$($V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$) 대입 → $aV_{in}=s^2R_1R_2C_1C_2+bsR_2C_2+c$ → $H_{BP}=\frac{aV_X}{aV_{in}}$를 $R_1R_2C_1C_2$로 나눈 뒤 마지막에만 $a,b,c$ 복원
+- **검수:** 기준 노드 $=1$ 정규화와 단별 상수($K$ 또는 $a,b,c$) 정의를 명시하고, 역방향 대입에 분수 중첩이나 저항 분수 중복 전개가 없으며, $s=0$(DC) 또는 $s\to\infty$ 극한 검산과 일치하는가?
 
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-22-clean-circuit-solving.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-22-0918-0923-handwritten.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-06-unit-node-kcl.md)
+- [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-06-khn-coeff-substitution.md)
 
 ### CALC-02: 분수와 반올림
 

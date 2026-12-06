@@ -1156,45 +1156,57 @@
     <div data-answer-step="두 입력 노드의 분압">
       <p>원문에 연산증폭기 가정이 없어 이상적 연산증폭기(입력 전류 0, $V_+=V_-$)로 풀어요.</p>
       <p><span class="loc">㉠</span> 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(중첩)돼요.</p>
-      <p>$$V_+=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>
+      <p>$$V_+=\frac{R_5}{R_4+R_5}V_{in}+\frac{R_4}{R_4+R_5}V_X=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}$$</p>
       <p><span class="loc">㉡</span> 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.</p>
-      <p>$$V_-=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>
-      <p>$V_+=V_-$를 $V_{out}$에 대해 풀면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합이에요.</p>
-      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+      <p>$$V_-=\frac{R_6}{R_3+R_6}V_Y+\frac{R_3}{R_3+R_6}V_{out}=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}$$</p>
+      <p>가상 단락 $V_-=V_+$를 세워 양변에 $(R_3+R_6)$을 곱한 뒤 $V_{out}$ 항만 남겨요.</p>
+      <p>$$\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}=V_+ \quad\Rightarrow\quad R_3V_{out}=(R_3+R_6)V_+-R_6V_Y$$</p>
+      <p>양변을 $R_3$로 나누면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합으로 정리돼요.</p>
+      <p>$$V_{out}=\frac{R_3+R_6}{R_3}V_+-\frac{R_6}{R_3}V_Y=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
+      <p>여기에 ㉠의 $V_+$ 식을 대입하면 합산단의 $V_{out}$ 식이 완성돼요.</p>
+      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y$$</p>
+      <p>복잡한 저항비 계수를 매 줄 끌고 가지 않도록 세 상수 $a$, $b$, $c$로 묶어둬요.</p>
+      <p>$$V_{out}=aV_{in}+bV_X-cV_Y$$</p>
+      <p>$$a=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}$$</p>
+      <p>$$b=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}$$</p>
+      <p>$$c=\frac{R_6}{R_3}$$</p>
     </div>
-    <div data-answer-step="두 적분기 역방향 치환 (V_Y=1)">
+    <div data-answer-step="두 적분기 역방향 치환 (V_Y=1)과 계수 치환 정리">
       <p>선형 회로이므로 맨 뒤 저역 통과 출력 노드를 $V_Y=1$로 두면 분수 $1/(sRC)$ 없이 거꾸로 올라갈 수 있어요.</p>
-      <p><span class="loc">㉣</span> $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력이라 $V_X=-sR_2C_2V_Y$예요.</p>
+      <p><span class="loc">㉣</span> $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력($V_Y=-\frac{1}{sR_2C_2}V_X$)이라 거꾸로 풀면 $V_X=-sR_2C_2V_Y$예요.</p>
       <p>$$V_X=-sR_2C_2$$</p>
-      <p><span class="loc">㉢</span> $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력이라 $V_{out}=-sR_1C_1V_X$예요.</p>
-      <p>$$V_{out}=s^2R_1R_2C_1C_2$$</p>
-      <p>$V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 그대로 대입해 $V_{in}$을 정리해요.</p>
-      <p>$$s^2R_1R_2C_1C_2+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\,sR_2C_2+\frac{R_6}{R_3}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}$$</p>
-      <p>양변을 $R_1R_2C_1C_2$로 나눈 뒤 $H_{BP}(s)=V_X/V_{in}=-sR_2C_2/V_{in}$을 구하면 $s^2$ 계수가 1인 표준형이 돼요.</p>
+      <p><span class="loc">㉢</span> $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력($V_X=-\frac{1}{sR_1C_1}V_{out}$)이라 $V_{out}=-sR_1C_1V_X$예요.</p>
+      <p>$$V_{out}=-sR_1C_1(-sR_2C_2)=s^2R_1R_2C_1C_2$$</p>
+      <p>합산단 식을 $aV_{in}$에 대해 넘긴 뒤 $V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.</p>
+      <p>$$aV_{in}=V_{out}-bV_X+cV_Y=s^2R_1R_2C_1C_2+b\,sR_2C_2+c$$</p>
+      <p>목표 전달함수를 $\dfrac{V_X}{V_{in}}=\dfrac{aV_X}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 $R_2C_2$가 약분되며 표준 2차형이 바로 완성돼요.</p>
+      <p>$$H_{BP}(s)=\frac{V_X}{V_{in}}=\frac{aV_X}{aV_{in}}=\frac{-a\,sR_2C_2}{s^2R_1R_2C_1C_2+b\,sR_2C_2+c}=\frac{-\dfrac{a}{R_1C_1}\,s}{s^2+\dfrac{b}{R_1C_1}\,s+\dfrac{c}{R_1R_2C_1C_2}}$$</p>
+      <p>분자의 $a/b=R_5/R_4$이므로 $a=b\,(R_5/R_4)$이고, 마지막에 $a$, $b$, $c$ 자리에 원래 저항비를 되돌리면 표준형이 완성돼요.</p>
     </div>
     <div data-answer-final="">
-      <p>$$V_{out}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\frac{R_6}{R_3}V_Y$$</p>
-      <p>$$H_{BP}(s)=\frac{V_X}{V_{in}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}$$</p>
-      <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
-      <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
+      <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y$$</p>
+      <p>$$H_{BP}(s)=\frac{V_X}{V_{in}}=\frac{-\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_5}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s}{s^2+\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_4}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s+\dfrac{R_6}{R_3}\cdot\dfrac{1}{R_1R_2C_1C_2}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}$$</p>
+      <p>$$\omega_n^2=\frac{c}{R_1R_2C_1C_2}=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
+      <p>$$\frac{\omega_n}{Q}=\frac{b}{R_1C_1}=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
     </div>
   </div>
   <div data-subpart="2">
     <h4>(2) $\omega_n=200\ \mathrm{M\,rad/s}$, $Q=4$인 $R_5$, $R_6$</h4>
     <div data-answer-step="적분기 시정수">
       <p>$$R_1C_1=R_2C_2=1\ \mathrm{k\Omega}\cdot10\ \mathrm{pF}=10\ \mathrm{ns}$$</p>
+      <p>$$\frac{1}{R_1C_1}=\frac{1}{R_2C_2}=100\ \mathrm{M\,rad/s}$$</p>
     </div>
-    <div data-answer-step="ωn으로 R6 결정">
-      <p>$\omega_n^2$에는 $R_5$가 없어 $\omega_n$이 $R_6$만 정해요. $R_1C_1=R_2C_2$라 근호가 풀려요.</p>
-      <p>$$\omega_n=\sqrt{\frac{R_6}{R_3}}\cdot\frac{1}{R_1C_1}$$</p>
-      <p>$$\sqrt{\frac{R_6}{R_3}}=\omega_nR_1C_1=200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}=2$$</p>
-      <p>$$R_6=4R_3=4\ \mathrm{k\Omega}$$</p>
+    <div data-answer-step="ωn으로 c와 R6 결정">
+      <p>$\omega_n^2=\dfrac{c}{R_1R_2C_1C_2}$에는 $R_5$가 없어 $\omega_n$이 $c=R_6/R_3$만 정해요.</p>
+      <p>$$c=\left(\omega_nR_1C_1\right)^2=\left(200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}\right)^2=2^2=4$$</p>
+      <p>$$c=\frac{R_6}{R_3}=4 \quad\Rightarrow\quad R_6=4R_3=4\ \mathrm{k\Omega}$$</p>
     </div>
-    <div data-answer-step="Q로 R5 결정">
-      <p>$R_6$을 정한 뒤 $\omega_n/Q$ 식의 남은 미지수는 $R_5$뿐이에요. $(R_3+R_6)/R_3=5$를 넣어요.</p>
-      <p>$$\frac{R_4}{R_4+R_5}=\frac{\omega_nR_1C_1}{5Q}=\frac{2}{5\cdot4}=\frac{1}{10}$$</p>
-      <p>$$R_5=9R_4=9\ \mathrm{k\Omega}$$</p>
-      <p>검산: $Q=\omega_nR_1C_1\cdot\frac{R_3}{R_3+R_6}\cdot\frac{R_4+R_5}{R_4}=2\cdot\frac{1}{5}\cdot10=4$로 목표와 같아요.</p>
+    <div data-answer-step="Q로 b와 R5 연쇄 역산">
+      <p>$\dfrac{\omega_n}{Q}=\dfrac{b}{R_1C_1}$에서 $b$를 먼저 구한 뒤, $b=\dfrac{1+c}{1+R_5/R_4}$에 $c=4$를 넣어 $R_5$를 역산해요.</p>
+      <p>$$b=\frac{\omega_nR_1C_1}{Q}=\frac{2}{4}=0.5$$</p>
+      <p>$$b=\frac{1+c}{1+R_5/R_4}=\frac{5}{1+R_5/R_4}=0.5 \quad\Rightarrow\quad 1+\frac{R_5}{R_4}=10$$</p>
+      <p>$$\frac{R_5}{R_4}=9 \quad\Rightarrow\quad R_5=9R_4=9\ \mathrm{k\Omega}$$</p>
+      <p>검산: $Q=\dfrac{\omega_nR_1C_1}{b}=\dfrac{2}{0.5}=4$로 목표와 같아요.</p>
     </div>
     <div data-answer-final="">
       <p>$$R_6=4\ \mathrm{k\Omega}$$</p>
@@ -1203,11 +1215,11 @@
   </div>
 </div>
 <div class="sum" hidden="">
-  <p class="sum-lead">합산단의 두 입력 노드를 분압으로 쓰고, $V_Y=1$로 두어 적분기 $V_X$·$V_{out}$을 역방향 대입하면 분수 없이 KHN 전달 함수가 나와요.</p>
-  <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y$$</p>
-  <p>$$\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}$$</p>
-  <p>$$\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}$$</p>
-  <p>설계 순서: $\omega_n$에 $R_5$가 없으니 $\omega_n$으로 $R_6$을 먼저, 그다음 $Q$로 $R_5$를 정해요.</p>
+  <p class="sum-lead">합산단 저항비를 $a$, $b$, $c$로 치환해 $V_{out}=aV_{in}+bV_X-cV_Y$로 묶고, $V_Y=1$ 역방향 대입 후 $\frac{aV_X}{aV_{in}}$을 $R_1R_2C_1C_2$로 한 번에 나눠요.</p>
+  <p>$$aV_{in}=s^2R_1R_2C_1C_2+b\,sR_2C_2+c$$</p>
+  <p>$$\omega_n^2=\frac{c}{R_1R_2C_1C_2}$$</p>
+  <p>$$\frac{\omega_n}{Q}=\frac{b}{R_1C_1}$$</p>
+  <p>설계 순서: $\omega_n$으로 $c=R_6/R_3$를 먼저 구하고, $b=\frac{1+c}{1+R_5/R_4}$로 $R_5$를 연쇄 역산해요.</p>
 </div>
 </article><article class="topic" id="p7"><h3>P7. R5를 뺀 KHN의 전달 함수</h3><p class="panel-meta">P15.29 · 장말문제 15.29</p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>Fig 15.36(b)에서 $R_5$를 빠뜨려 해당 귀환 가지가 개방된다.</li><li>식 (15.95)의 표준형은 $V_{out}/V_{in}=\alpha s^2/[s^2+(\omega_n/Q)s+\omega_n^2]$이며 $\alpha$는 분자 계수이다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>변경된 $V_{out}/V_{in}$을 유도하고 $\alpha,Q,\omega_n$을 구한다.</li></ul></div><figure><img src=".assets/figures_문제설명_1204_Biquad_Filters/98486b02070206cc-fig15-36-b.png" alt="그림 P15.29"></figure></div></div><div class="layer formal circuit-explanation" data-explanation="solve">
   <figure class="figure circuit" data-answer-step="R5를 뺀 KHN 회로" data-answer-subpart="main">
@@ -1270,35 +1282,40 @@
       <p><span class="loc">㉠</span> $R_5$가 빠지면 A1의 + 입력 노드 P에는 $R_4$만 남아요. 이상 연산 증폭기 입력 전류가 0이라 $R_4$에 전압 강하가 없고, 대역 통과 출력 X를 P로 되돌리던 경로도 사라져요.</p>
       <p>$$V_P=V_{in}$$</p>
     </div>
-    <div data-answer-step="− 입력의 중첩과 가상 단락">
+    <div data-answer-step="− 입력의 중첩과 계수 치환">
       <p><span class="loc">㉡</span> − 입력 노드 N은 $R_6$로 $V_{out}$, $R_3$로 $V_Y$에 이어져 두 전압의 중첩(superposition)이에요. 가상 단락(virtual short)으로 $V_N=V_P=V_{in}$이에요.</p>
       <p>$$V_N=\frac{R_3V_{out}+R_6V_Y}{R_3+R_6}=V_{in}$$</p>
       <p>$$V_{out}=\left(1+\frac{R_6}{R_3}\right)V_{in}-\frac{R_6}{R_3}V_Y$$</p>
+      <p>P6과 같은 틀로 계수를 $a$, $c$로 묶어둬요($R_5$ 귀환이 빠져 $b=0$인 경우예요).</p>
+      <p>$$V_{out}=aV_{in}-cV_Y$$</p>
+      <p>$$a=1+\frac{R_6}{R_3}$$</p>
+      <p>$$c=\frac{R_6}{R_3}$$</p>
     </div>
     <div data-answer-step="두 반전 적분기 (V_Y=1)">
       <p><span class="loc">㉢</span> 선형 회로이므로 $V_Y=1$로 두고 $R_2C_2$, $R_1C_1$ 반전 적분기(inverting integrator)를 거꾸로 올라가면 분수 없이 표현돼요.</p>
       <p>$$V_X=-sR_2C_2$$</p>
       <p>$$V_{out}=-sR_1C_1V_X=s^2R_1R_2C_1C_2$$</p>
     </div>
-    <div data-answer-step="대입과 정리">
-      <p>$V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 넣어 $V_{in}$을 구해요.</p>
-      <p>$$s^2R_1R_2C_1C_2+\frac{R_6}{R_3}=\left(1+\frac{R_6}{R_3}\right)V_{in}$$</p>
-      <p>목표 전달함수는 $\dfrac{V_{out}}{V_{in}}=\dfrac{s^2R_1R_2C_1C_2}{V_{in}}$이에요. $R_4$는 전류가 흐르지 않아 답에서 사라져요. 원래 KHN의 $R_5/(R_4+R_5)$ 분압이 1이 되고, $s$ 항의 $R_4/(R_4+R_5)$ 인자는 0이 된 것과 같아요.</p>
+    <div data-answer-step="대입과 표준형 정리">
+      <p>$aV_{in}=V_{out}+cV_Y$에 $V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.</p>
+      <p>$$aV_{in}=s^2R_1R_2C_1C_2+c$$</p>
+      <p>목표 전달함수를 $\dfrac{V_{out}}{V_{in}}=\dfrac{aV_{out}}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 표준형이 바로 나와요. $R_4$는 전류가 흐르지 않아 답에서 사라져요.</p>
+      <p>$$\frac{V_{out}}{V_{in}}=\frac{aV_{out}}{aV_{in}}=\frac{a\,s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+c}=\frac{a\,s^2}{s^2+\dfrac{c}{R_1R_2C_1C_2}}$$</p>
     </div>
     <div data-answer-final="">
       <p>$$\frac{V_{out}}{V_{in}}=\frac{\left(1+\dfrac{R_6}{R_3}\right)s^2}{s^2+\dfrac{R_6}{R_3}\cdot\dfrac{1}{R_1R_2C_1C_2}}$$</p>
-      <p>식 (15.95)의 표준형과 계수를 맞추면 $s^1$ 항이 없으므로 $\omega_n/Q=0$이에요.</p>
-      <p>$$\boxed{\alpha=1+\frac{R_6}{R_3}}$$</p>
-      <p>$$\boxed{\omega_n=\sqrt{\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}}}$$</p>
+      <p>식 (15.95)의 표준형과 계수를 맞추면 $b=0$이라 $s^1$ 항이 없어 $\omega_n/Q=0$이에요.</p>
+      <p>$$\boxed{\alpha=a=1+\frac{R_6}{R_3}}$$</p>
+      <p>$$\boxed{\omega_n=\sqrt{\frac{c}{R_1R_2C_1C_2}}=\sqrt{\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}}}$$</p>
       <p>$$\boxed{\frac{\omega_n}{Q}=0\ \Rightarrow\ Q\to\infty}$$</p>
       <p><strong>의미:</strong> 감쇠($s$ 항)는 X를 + 입력으로 되돌리던 $R_5$ 경로에서만 생겼어요. 그 경로가 끊겨 극점이 허축 위 $s=\pm j\omega_n$에 놓이고, 회로는 $\omega_n$에서 감쇠 없이 진동할 수 있는 경계 상태예요.</p>
     </div>
   </div>
 </div>
 <div class="sum" hidden="">
-  <p class="sum-lead">$R_5$를 빼면 + 입력이 $V_{in}$에 고정되고 대역 통과 출력 X의 귀환이 끊겨 $s$ 항(감쇠)이 0이 돼요.</p>
-  <p>$$\frac{V_{out}}{V_{in}}=\frac{(1+R_6/R_3)s^2}{s^2+\frac{R_6}{R_3R_1R_2C_1C_2}}$$</p>
-  <p>$\alpha=1+R_6/R_3$, $\omega_n^2=\dfrac{R_6}{R_3R_1R_2C_1C_2}$, $Q\to\infty$(허축 극점)</p>
+  <p class="sum-lead">$R_5$를 빼면 $V_{out}=aV_{in}-cV_Y$($b=0$)가 되고, $V_Y=1$ 대입 후 $\frac{aV_{out}}{aV_{in}}$을 $R_1R_2C_1C_2$로 나누면 감쇠 $s$ 항이 0인 고역 통과가 돼요.</p>
+  <p>$$\frac{V_{out}}{V_{in}}=\frac{a\,s^2}{s^2+\frac{c}{R_1R_2C_1C_2}}=\frac{(1+R_6/R_3)s^2}{s^2+\frac{R_6}{R_3R_1R_2C_1C_2}}$$</p>
+  <p>$\alpha=a=1+R_6/R_3$, $\omega_n^2=\dfrac{c}{R_1R_2C_1C_2}=\dfrac{R_6}{R_3R_1R_2C_1C_2}$, $Q\to\infty$(허축 극점)</p>
 </div>
 </article><article class="topic" id="p8"><h3>P8. Tow-Thomas 저역 통과 전달 함수</h3><p class="panel-meta">2023-1_기말-Q5 · 기출 5</p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>그림의 회로를 이용해 filter를 설계</li><li>이상적인 op amp로 가정</li><li>소자 값은 주어지지 않음</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>Low-pass filter의 전달함수 $V_Y/V_{in}(s)$를 $R_1$, $R_2$, $R_3$, $R_4$, $C_1$, $C_2$로 나타낸 식</li></ul></div><figure><img src=".assets/figures_문제설명_1204_Biquad_Filters/952e40a9ae1e448f-fig-Q5.png" alt="그림 2023-1_기말-Q5"></figure></div><details class="original" data-original-problem="p8"><summary>원문 보기</summary><p>다음 회로를 이용한 filter를 설계한다. 단, 이상적인 op amp를 가정한다. Low-pass filter의 전달함수($V_Y/V_{in}(s)$)를 $R_1$, $R_2$, $R_3$, $R_4$, $C_1$, $C_2$에 관한 식으로 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
   <figure class="figure circuit" data-answer-step="Tow-Thomas 회로" data-answer-subpart="main">

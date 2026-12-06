@@ -658,57 +658,93 @@ $V_{out}=(s/\omega_n)^2V_X$
 ㉠ 비반전 입력으로 전류가 흐르지 않아 $V_{in}$과 $V_X$가 $R_4$·$R_5$로 분압(중첩)돼요.
 
 $$
-V_+=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}
+V_+=\frac{R_5}{R_4+R_5}V_{in}+\frac{R_4}{R_4+R_5}V_X=\frac{R_5V_{in}+R_4V_X}{R_4+R_5}
 $$
 
 ㉡ 반전 입력도 같은 이유로 $V_Y$와 $V_{out}$이 $R_3$·$R_6$로 분압돼요.
 
 $$
-V_-=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}
+V_-=\frac{R_6}{R_3+R_6}V_Y+\frac{R_3}{R_3+R_6}V_{out}=\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}
 $$
 
-$V_+=V_-$를 $V_{out}$에 대해 풀면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합이에요.
+가상 단락 $V_-=V_+$를 세워 양변에 $(R_3+R_6)$을 곱한 뒤 $V_{out}$ 항만 남겨요.
 
 $$
-V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y
+\frac{R_6V_Y+R_3V_{out}}{R_3+R_6}=V_+ \quad\Rightarrow\quad R_3V_{out}=(R_3+R_6)V_+-R_6V_Y
+$$
+
+양변을 $R_3$로 나누면 비반전 이득 $1+R_6/R_3$와 반전 이득 $-R_6/R_3$의 합으로 정리돼요.
+
+$$
+V_{out}=\frac{R_3+R_6}{R_3}V_+-\frac{R_6}{R_3}V_Y=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y
+$$
+
+여기에 ㉠의 $V_+$ 식을 대입하면 합산단의 $V_{out}$ 식이 완성돼요.
+
+$$
+V_{out}=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y
+$$
+
+복잡한 저항비 계수를 매 줄 끌고 가지 않도록 세 상수 $a$, $b$, $c$로 묶어둬요.
+
+$$
+V_{out}=aV_{in}+bV_X-cV_Y
+$$
+
+$$
+a=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}
+$$
+
+$$
+b=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}
+$$
+
+$$
+c=\frac{R_6}{R_3}
 $$
 
 선형 회로이므로 맨 뒤 저역 통과 출력 노드를 $V_Y=1$로 두면 분수 $1/(sRC)$ 없이 거꾸로 올라갈 수 있어요.
 
-㉣ $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력이라 $V_X=-sR_2C_2V_Y$예요.
+㉣ $V_Y$는 $V_X$를 $R_2$·$C_2$ 반전 적분기로 적분한 출력($V_Y=-\frac{1}{sR_2C_2}V_X$)이라 거꾸로 풀면 $V_X=-sR_2C_2V_Y$예요.
 
 $$
 V_X=-sR_2C_2
 $$
 
-㉢ $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력이라 $V_{out}=-sR_1C_1V_X$예요.
+㉢ $V_X$는 $V_{out}$을 $R_1$·$C_1$ 반전 적분기로 적분한 대역 통과 출력($V_X=-\frac{1}{sR_1C_1}V_{out}$)이라 $V_{out}=-sR_1C_1V_X$예요.
 
 $$
-V_{out}=s^2R_1R_2C_1C_2
+V_{out}=-sR_1C_1(-sR_2C_2)=s^2R_1R_2C_1C_2
 $$
 
-$V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 그대로 대입해 $V_{in}$을 정리해요.
+합산단 식을 $aV_{in}$에 대해 넘긴 뒤 $V_Y=1$, $V_X=-sR_2C_2$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.
 
 $$
-s^2R_1R_2C_1C_2+\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\,sR_2C_2+\frac{R_6}{R_3}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5}{R_4+R_5}V_{in}
+aV_{in}=V_{out}-bV_X+cV_Y=s^2R_1R_2C_1C_2+b\,sR_2C_2+c
 $$
 
-양변을 $R_1R_2C_1C_2$로 나눈 뒤 $H_{BP}(s)=V_X/V_{in}=-sR_2C_2/V_{in}$을 구하면 $s^2$ 계수가 1인 표준형이 돼요.
+목표 전달함수를 $\dfrac{V_X}{V_{in}}=\dfrac{aV_X}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 $R_2C_2$가 약분되며 표준 2차형이 바로 완성돼요.
 
 $$
-V_{out}=\frac{R_3+R_6}{R_3}\cdot\frac{R_5V_{in}+R_4V_X}{R_4+R_5}-\frac{R_6}{R_3}V_Y
+H_{BP}(s)=\frac{V_X}{V_{in}}=\frac{aV_X}{aV_{in}}=\frac{-a\,sR_2C_2}{s^2R_1R_2C_1C_2+b\,sR_2C_2+c}=\frac{-\dfrac{a}{R_1C_1}\,s}{s^2+\dfrac{b}{R_1C_1}\,s+\dfrac{c}{R_1R_2C_1C_2}}
 $$
 
-$$
-H_{BP}(s)=\frac{V_X}{V_{in}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}
-$$
+분자의 $a/b=R_5/R_4$이므로 $a=b\,(R_5/R_4)$이고, 마지막에 $a$, $b$, $c$ 자리에 원래 저항비를 되돌리면 표준형이 완성돼요.
 
 $$
-\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}
+V_{out}=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}V_{in}+\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}V_X-\frac{R_6}{R_3}V_Y
 $$
 
 $$
-\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}
+H_{BP}(s)=\frac{V_X}{V_{in}}=\frac{-\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_5}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s}{s^2+\left(1+\dfrac{R_6}{R_3}\right)\dfrac{R_4}{R_4+R_5}\cdot\dfrac{1}{R_1C_1}\,s+\dfrac{R_6}{R_3}\cdot\dfrac{1}{R_1R_2C_1C_2}}=-\frac{R_5}{R_4}\cdot\frac{(\omega_n/Q)\,s}{s^2+(\omega_n/Q)\,s+\omega_n^2}
+$$
+
+$$
+\omega_n^2=\frac{c}{R_1R_2C_1C_2}=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}
+$$
+
+$$
+\frac{\omega_n}{Q}=\frac{b}{R_1C_1}=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}
 $$
 
 #### (2) $\omega_n=200\ \mathrm{M\,rad/s}$, $Q=4$인 $R_5$, $R_6$
@@ -717,31 +753,35 @@ $$
 R_1C_1=R_2C_2=1\ \mathrm{k\Omega}\cdot10\ \mathrm{pF}=10\ \mathrm{ns}
 $$
 
-$\omega_n^2$에는 $R_5$가 없어 $\omega_n$이 $R_6$만 정해요. $R_1C_1=R_2C_2$라 근호가 풀려요.
-
 $$
-\omega_n=\sqrt{\frac{R_6}{R_3}}\cdot\frac{1}{R_1C_1}
+\frac{1}{R_1C_1}=\frac{1}{R_2C_2}=100\ \mathrm{M\,rad/s}
 $$
 
-$$
-\sqrt{\frac{R_6}{R_3}}=\omega_nR_1C_1=200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}=2
-$$
+$\omega_n^2=\dfrac{c}{R_1R_2C_1C_2}$에는 $R_5$가 없어 $\omega_n$이 $c=R_6/R_3$만 정해요.
 
 $$
-R_6=4R_3=4\ \mathrm{k\Omega}
-$$
-
-$R_6$을 정한 뒤 $\omega_n/Q$ 식의 남은 미지수는 $R_5$뿐이에요. $(R_3+R_6)/R_3=5$를 넣어요.
-
-$$
-\frac{R_4}{R_4+R_5}=\frac{\omega_nR_1C_1}{5Q}=\frac{2}{5\cdot4}=\frac{1}{10}
+c=\left(\omega_nR_1C_1\right)^2=\left(200\ \mathrm{M\,rad/s}\cdot10\ \mathrm{ns}\right)^2=2^2=4
 $$
 
 $$
-R_5=9R_4=9\ \mathrm{k\Omega}
+c=\frac{R_6}{R_3}=4 \quad\Rightarrow\quad R_6=4R_3=4\ \mathrm{k\Omega}
 $$
 
-검산: $Q=\omega_nR_1C_1\cdot\frac{R_3}{R_3+R_6}\cdot\frac{R_4+R_5}{R_4}=2\cdot\frac{1}{5}\cdot10=4$로 목표와 같아요.
+$\dfrac{\omega_n}{Q}=\dfrac{b}{R_1C_1}$에서 $b$를 먼저 구한 뒤, $b=\dfrac{1+c}{1+R_5/R_4}$에 $c=4$를 넣어 $R_5$를 역산해요.
+
+$$
+b=\frac{\omega_nR_1C_1}{Q}=\frac{2}{4}=0.5
+$$
+
+$$
+b=\frac{1+c}{1+R_5/R_4}=\frac{5}{1+R_5/R_4}=0.5 \quad\Rightarrow\quad 1+\frac{R_5}{R_4}=10
+$$
+
+$$
+\frac{R_5}{R_4}=9 \quad\Rightarrow\quad R_5=9R_4=9\ \mathrm{k\Omega}
+$$
+
+검산: $Q=\dfrac{\omega_nR_1C_1}{b}=\dfrac{2}{0.5}=4$로 목표와 같아요.
 
 $$
 R_6=4\ \mathrm{k\Omega}
@@ -753,21 +793,21 @@ $$
 
 **페이지 요약**
 
-합산단의 두 입력 노드를 분압으로 쓰고, $V_Y=1$로 두어 적분기 $V_X$·$V_{out}$을 역방향 대입하면 분수 없이 KHN 전달 함수가 나와요.
+합산단 저항비를 $a$, $b$, $c$로 치환해 $V_{out}=aV_{in}+bV_X-cV_Y$로 묶고, $V_Y=1$ 역방향 대입 후 $\frac{aV_X}{aV_{in}}$을 $R_1R_2C_1C_2$로 한 번에 나눠요.
 
 $$
-V_{out}=\left(1+\frac{R_6}{R_3}\right)V_+-\frac{R_6}{R_3}V_Y
-$$
-
-$$
-\omega_n^2=\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}
+aV_{in}=s^2R_1R_2C_1C_2+b\,sR_2C_2+c
 $$
 
 $$
-\frac{\omega_n}{Q}=\frac{R_3+R_6}{R_3}\cdot\frac{R_4}{R_4+R_5}\cdot\frac{1}{R_1C_1}
+\omega_n^2=\frac{c}{R_1R_2C_1C_2}
 $$
 
-설계 순서: $\omega_n$에 $R_5$가 없으니 $\omega_n$으로 $R_6$을 먼저, 그다음 $Q$로 $R_5$를 정해요.
+$$
+\frac{\omega_n}{Q}=\frac{b}{R_1C_1}
+$$
+
+설계 순서: $\omega_n$으로 $c=R_6/R_3$를 먼저 구하고, $b=\frac{1+c}{1+R_5/R_4}$로 $R_5$를 연쇄 역산해요.
 
 ---
 
@@ -810,6 +850,20 @@ $$
 V_{out}=\left(1+\frac{R_6}{R_3}\right)V_{in}-\frac{R_6}{R_3}V_Y
 $$
 
+P6과 같은 틀로 계수를 $a$, $c$로 묶어둬요($R_5$ 귀환이 빠져 $b=0$인 경우예요).
+
+$$
+V_{out}=aV_{in}-cV_Y
+$$
+
+$$
+a=1+\frac{R_6}{R_3}
+$$
+
+$$
+c=\frac{R_6}{R_3}
+$$
+
 ㉢ 선형 회로이므로 $V_Y=1$로 두고 $R_2C_2$, $R_1C_1$ 반전 적분기(inverting integrator)를 거꾸로 올라가면 분수 없이 표현돼요.
 
 $$
@@ -820,26 +874,30 @@ $$
 V_{out}=-sR_1C_1V_X=s^2R_1R_2C_1C_2
 $$
 
-$V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 합산단 $V_{out}$ 식에 넣어 $V_{in}$을 구해요.
+$aV_{in}=V_{out}+cV_Y$에 $V_Y=1$, $V_{out}=s^2R_1R_2C_1C_2$를 그대로 넣어요.
 
 $$
-s^2R_1R_2C_1C_2+\frac{R_6}{R_3}=\left(1+\frac{R_6}{R_3}\right)V_{in}
+aV_{in}=s^2R_1R_2C_1C_2+c
 $$
 
-목표 전달함수는 $\dfrac{V_{out}}{V_{in}}=\dfrac{s^2R_1R_2C_1C_2}{V_{in}}$이에요. $R_4$는 전류가 흐르지 않아 답에서 사라져요. 원래 KHN의 $R_5/(R_4+R_5)$ 분압이 1이 되고, $s$ 항의 $R_4/(R_4+R_5)$ 인자는 0이 된 것과 같아요.
+목표 전달함수를 $\dfrac{V_{out}}{V_{in}}=\dfrac{aV_{out}}{aV_{in}}$로 세우고 분자·분모를 $R_1R_2C_1C_2$로 한 번에 나누면 표준형이 바로 나와요. $R_4$는 전류가 흐르지 않아 답에서 사라져요.
+
+$$
+\frac{V_{out}}{V_{in}}=\frac{aV_{out}}{aV_{in}}=\frac{a\,s^2R_1R_2C_1C_2}{s^2R_1R_2C_1C_2+c}=\frac{a\,s^2}{s^2+\dfrac{c}{R_1R_2C_1C_2}}
+$$
 
 $$
 \frac{V_{out}}{V_{in}}=\frac{\left(1+\dfrac{R_6}{R_3}\right)s^2}{s^2+\dfrac{R_6}{R_3}\cdot\dfrac{1}{R_1R_2C_1C_2}}
 $$
 
-식 (15.95)의 표준형과 계수를 맞추면 $s^1$ 항이 없으므로 $\omega_n/Q=0$이에요.
+식 (15.95)의 표준형과 계수를 맞추면 $b=0$이라 $s^1$ 항이 없어 $\omega_n/Q=0$이에요.
 
 $$
-\boxed{\alpha=1+\frac{R_6}{R_3}}
+\boxed{\alpha=a=1+\frac{R_6}{R_3}}
 $$
 
 $$
-\boxed{\omega_n=\sqrt{\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}}}
+\boxed{\omega_n=\sqrt{\frac{c}{R_1R_2C_1C_2}}=\sqrt{\frac{R_6}{R_3}\cdot\frac{1}{R_1R_2C_1C_2}}}
 $$
 
 $$
@@ -850,13 +908,13 @@ $$
 
 **페이지 요약**
 
-$R_5$를 빼면 + 입력이 $V_{in}$에 고정되고 대역 통과 출력 X의 귀환이 끊겨 $s$ 항(감쇠)이 0이 돼요.
+$R_5$를 빼면 $V_{out}=aV_{in}-cV_Y$($b=0$)가 되고, $V_Y=1$ 대입 후 $\frac{aV_{out}}{aV_{in}}$을 $R_1R_2C_1C_2$로 나누면 감쇠 $s$ 항이 0인 고역 통과가 돼요.
 
 $$
-\frac{V_{out}}{V_{in}}=\frac{(1+R_6/R_3)s^2}{s^2+\frac{R_6}{R_3R_1R_2C_1C_2}}
+\frac{V_{out}}{V_{in}}=\frac{a\,s^2}{s^2+\frac{c}{R_1R_2C_1C_2}}=\frac{(1+R_6/R_3)s^2}{s^2+\frac{R_6}{R_3R_1R_2C_1C_2}}
 $$
 
-$\alpha=1+R_6/R_3$, $\omega_n^2=\dfrac{R_6}{R_3R_1R_2C_1C_2}$, $Q\to\infty$(허축 극점)
+$\alpha=a=1+R_6/R_3$, $\omega_n^2=\dfrac{c}{R_1R_2C_1C_2}=\dfrac{R_6}{R_3R_1R_2C_1C_2}$, $Q\to\infty$(허축 극점)
 
 ---
 
