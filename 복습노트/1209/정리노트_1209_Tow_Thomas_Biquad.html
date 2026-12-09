@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>전자회로2 정리노트 1209</title>
+  <meta name="description" content="권익진 교수님 전자회로2 · 1209 수업 (Lec7, Razavi 15장)">
+  <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('od-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+  <style>
+    /* ---------- 토큰 ---------- */
+    :root {
+      color-scheme: light;
+      --scroll: #c9d0db; --scroll-hover: #9aa3b2;
+      --bg: #ffffff; --surface: #f7f8fa; --ink: #111111; --ink-2: #6b7280; --line: #d9dee7;
+      --accent: #1677ff; --accent-ink: #1b64da; --btn-bg: #1b64da; --on-btn: #ffffff;
+      --warn: #b54708; --prof: #6941c6; --supp: #067647; --danger: #d92d20;
+      --font: 'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --fs-title: clamp(28px, 6vw, 36px); --fs-h3: clamp(26px, 5.4vw, 32px); --fs-layer: 19px; --fs-lead: 22px; --fs-body: 17px; --fs-sub: 15px; --fs-small: 14px; --fs-label: 13px; --fs-fig: 12px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+      --radius: 8px; --measure: 680px; --tap: 48px; --btn-min: 160px;
+      --dur: 220ms; --dur-exit: 150ms; --ease-out: cubic-bezier(.2, .8, .2, 1);
+      /* 예전 조각이 참조할 수 있는 이름 */
+      --surface-2: var(--surface); --accent-soft: var(--surface); --warn-soft: var(--surface);
+      --prof-soft: var(--surface); --supp-soft: var(--surface); --eli5: var(--accent-ink); --eli5-soft: var(--surface);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --scroll: #3f414b; --scroll-hover: #5b5e6a;
+        --bg: #17171c; --surface: #212128; --ink: #f2f4f6; --ink-2: #a3abb8; --line: #34353d;
+        --accent: #3182f6; --accent-ink: #6ea4ff; --btn-bg: #1b64da; --on-btn: #ffffff;
+        --warn: #f5a15c; --prof: #b69cff; --supp: #5fd39a; --danger: #ff6b61;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --scroll: #3f414b; --scroll-hover: #5b5e6a;
+      --bg: #17171c; --surface: #212128; --ink: #f2f4f6; --ink-2: #a3abb8; --line: #34353d;
+      --accent: #3182f6; --accent-ink: #6ea4ff; --btn-bg: #1b64da; --on-btn: #ffffff;
+      --warn: #f5a15c; --prof: #b69cff; --supp: #5fd39a; --danger: #ff6b61;
+    }
+
+    /* ---------- 기본 ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--fs-body); line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--accent-ink); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [hidden] { display: none !important; }
+
+    /* ---------- 상단 바 ---------- */
+    .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: var(--measure); margin: 0 auto; padding: var(--s2) var(--s4); display: flex; align-items: center; gap: var(--s3); min-height: 56px; }
+    .brand { flex: 1 1 auto; min-width: 0; font-size: var(--fs-body); font-weight: 700; white-space: nowrap; }
+    .text-btn { flex: none; min-height: 44px; min-width: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--radius);
+      background: transparent; color: var(--ink); font: 600 var(--fs-small)/1 var(--font); cursor: pointer; }
+    .bar { height: 2px; background: var(--line); overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+
+    /* ---------- 본문 ---------- */
+    main { flex: 1 0 auto; width: 100%; max-width: var(--measure); margin: 0 auto; padding: var(--s6) var(--s5) var(--s7); }
+    .hero h1 { font-size: var(--fs-title); line-height: 1.3; margin: 0 0 var(--s3); letter-spacing: -0.02em; }
+    .hero p { color: var(--ink-2); margin: 0; }
+    section { margin-top: var(--s7); }
+    section > h2 { font-size: 22px; line-height: 1.4; margin: 0 0 var(--s4); }
+    .topic { padding: var(--s6) 0; border-top: 1px solid var(--line); }
+    .topic h3 { margin: 0 0 var(--s2); font-size: var(--fs-h3); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+    .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+    .tag { font-size: var(--fs-label); line-height: 1.5; padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+
+    /* 레이어: 배경 없이 라벨과 구분선으로 나눈다 */
+    .layer { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
+    .layer.eli5 { margin-top: 0; padding-top: 0; border-top: 0; }
+    .layer > :first-child { margin-top: 0; }
+    .layer > :last-child { margin-bottom: 0; }
+    .layer-title { display: block; font-size: var(--fs-layer); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); margin-bottom: var(--s3); }
+    .layer.eli5 .layer-title { color: var(--accent-ink); }
+    .layer.eli5 .lead { font-size: var(--fs-lead); font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; margin: 0 0 var(--s4); }
+    /* 정확히 말하면: 본문 크기 그대로, 굵은 첫머리만 진하게 */
+    .layer.formal b { font-weight: 700; color: var(--ink); }
+    /* 교수님 말씀 · 주의: 보조 정보는 한 단계 작게 */
+    .layer.prof, .layer.warn { font-size: var(--fs-sub); line-height: 1.7; }
+    .layer.prof blockquote { font-size: var(--fs-sub); }
+    .layer.prof .layer-title { color: var(--prof); }
+    .layer.warn { background: var(--surface); border-top: 0; border-radius: var(--radius); padding: var(--s4); }
+    .layer.warn .layer-title { color: var(--warn); font-size: var(--fs-body); }
+    .layer.supp .badge.supp { margin-bottom: var(--s2); }
+    .badge { display: inline-block; font-size: var(--fs-label); font-weight: 600; line-height: 1.5; padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--ink-2); }
+    .badge.supp { color: var(--supp); }
+    blockquote { margin: var(--s3) 0; padding: 0 0 0 var(--s3); border-left: 2px solid var(--line); color: var(--ink-2); }
+    ol.steps { padding-left: 1.4em; }
+    ol.steps li { margin: var(--s2) 0; }
+
+    /* 정확히 말하면의 길잡이: 소제목 · 구간 결론 · 식|이유 두 열 · 끝의 확인 질문 */
+    .layer.formal h4.sub { margin: var(--s6) 0 var(--s3); padding-left: var(--s3); border-left: 3px solid var(--accent); font-size: var(--fs-body); font-weight: 800; line-height: 1.4; }
+    .layer.formal .layer-title + h4.sub { margin-top: var(--s4); }
+    .drow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15em); column-gap: var(--s4); align-items: center; }
+    .drow .why { margin: 0; font-size: var(--fs-sub); color: var(--ink-2); }
+    @media (max-width: 560px) { .drow { grid-template-columns: 1fr; } .drow .why { order: -1; } }
+    .quiz { background: var(--surface); border-radius: var(--radius); padding: var(--s4); }
+    .quiz.after { margin-top: var(--s5); }
+    .quiz .q { margin: 0; font-weight: 700; line-height: 1.6; }
+    .quiz summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); font-weight: 600; font-size: var(--fs-sub); cursor: pointer; }
+    .quiz details p { margin: 0; }
+
+    /* 그림 · 수식 · 표 */
+    .figure { margin: var(--s4) 0; text-align: center; }
+    .figure svg { width: 100%; height: auto; max-width: 560px; color: var(--ink); }
+    .figure figcaption { font-size: var(--fs-small); color: var(--ink-2); margin-top: var(--s1); }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--s1) 0; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+    th, td { border-bottom: 1px solid var(--line); padding: var(--s2); text-align: left; vertical-align: top; }
+    th { color: var(--ink-2); font-weight: 600; }
+    td:first-child, th:first-child { min-width: 6em; }
+
+    /* 위젯 */
+    .widget { background: var(--surface); border-radius: var(--radius); padding: var(--s4); margin: var(--s5) 0; }
+    .widget h4 { margin: 0 0 var(--s1); font-size: var(--fs-layer); line-height: 1.4; }
+    .widget-help { font-size: var(--fs-small); color: var(--ink-2); margin: 0 0 var(--s3); }
+    .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
+    .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
+    .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .widget svg:not(.katex svg) { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .readout { font-size: var(--fs-small); margin-top: var(--s2); }
+    .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
+    .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
+    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }
+    .sw.test { background: var(--warn); height: 10px; width: 10px; border-radius: 50%; } .sw.like { background: var(--accent); } .sw.prior { background: var(--prof); } .sw.post { background: var(--supp); }
+    .axis { stroke: var(--line); stroke-width: 1.5; }
+    .tick { fill: var(--ink-2); font-size: 11px; }
+    .plot-truth { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .plot-fit { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+    .pt-train { fill: var(--accent); }
+    .pt-test { fill: var(--warn); }
+    .plot-like { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .plot-prior { fill: none; stroke: var(--prof); stroke-width: 2; stroke-dasharray: 6 4; }
+    .plot-post { fill: none; stroke: var(--supp); stroke-width: 3; }
+    .mark-ml { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .mark-map { stroke: var(--supp); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .fig-ink { stroke: currentColor; fill: none; stroke-width: 2; }
+    .fig-accent { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+    .fig-danger { stroke: var(--danger); fill: none; stroke-width: 2.5; }
+    .fig-dot { fill: var(--accent); }
+    .fig-text { fill: currentColor; font-size: 13px; font-family: inherit; }
+    svg text, svg text[class], svg text tspan, .fig-math, .fig-math tspan { font-family: Pretendard, sans-serif; font-weight: 600; font-style: normal; }
+    svg tspan[baseline-shift="sub"], svg tspan[baseline-shift="super"] { font-size: 78%; }
+    svg :is(.fig-dot, .fig-text)[data-node-color="blue"] { fill: var(--accent, #2563eb); }
+    svg :is(.fig-dot, .fig-text)[data-node-color="red"] { fill: var(--danger, #dc2626); }
+    .fig-muted { fill: var(--ink-2); font-size: var(--fs-fig); font-family: inherit; }
+
+    footer { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--s5) var(--s6); color: var(--ink-2); font-size: var(--fs-small); }
+
+    /* ---------- 하단 이동 바 ---------- */
+    .pager { position: sticky; bottom: 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+    .pager-inner { max-width: var(--measure); margin: 0 auto; padding: var(--s3) var(--s4); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); }
+    .pager-count { font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; min-width: 4em; }
+    .btn { min-height: var(--tap); min-width: var(--btn-min); padding: 0 var(--s6); border-radius: var(--radius); border: 0; font: 700 var(--fs-body)/1 var(--font); cursor: pointer; white-space: nowrap;
+      transition: background-color 150ms ease-out, opacity 150ms ease-out; }
+    .btn-ghost { justify-self: start; background: var(--surface); color: var(--ink); }
+    .btn-primary { justify-self: end; background: var(--btn-bg); color: var(--on-btn); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    @media (hover: hover) {
+      .text-btn:hover, .btn-ghost:not(:disabled):hover { background: var(--line); }
+      .btn-primary:not(:disabled):hover { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, .14); }
+    }
+
+    /* ---------- 목차 시트 ---------- */
+    .sheet { width: min(100%, var(--measure)); max-width: 100%; max-height: 80dvh; margin: auto auto 0; padding: 0; border: 0;
+      border-radius: 16px 16px 0 0; background: var(--bg); color: var(--ink); }
+    .sheet::backdrop { background: rgba(0, 0, 0, .4); }
+    .sheet-inner { padding: var(--s4) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom)); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
+    .sheet-head h2 { margin: 0; font-size: var(--fs-lead); }
+    .toc { display: flex; flex-direction: column; }
+    .toc > a, .toc-group > a { display: block; padding: var(--s3) 0 var(--s1); font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .toc-list { list-style: none; margin: 0 0 var(--s2); padding: 0; }
+    .toc-list a { display: flex; align-items: center; gap: var(--s3); min-height: var(--tap); padding: var(--s2) var(--s3); margin: 0 calc(-1 * var(--s3));
+      border-radius: var(--radius); color: var(--ink); text-decoration: none; line-height: 1.4; }
+    .toc-list a[aria-current="true"] { background: var(--surface); font-weight: 700; color: var(--accent-ink); }
+    .toc-list .toc-title { flex: 1 1 0; min-width: 0; }
+    @media (hover: hover) { .toc-list a:hover { background: var(--surface); } }
+
+    /* ---------- 한 화면에 하나씩 (JS가 켤 때만) ---------- */
+    html:not(.js) .pager, html:not(.js) #toc-open { display: none; }
+    html:not(.js) .sheet { display: block; position: static; width: 100%; max-height: none; margin: 0 auto; border-radius: 0; border-bottom: 1px solid var(--line); }
+    html:not(.js) .sheet-close { display: none; }
+    .js main > .hero:not(.is-current), .js main > section:not(.is-on), .js .screen:not(.is-current) { display: none; }
+    .js main > section { margin-top: 0; }
+    .js main > section > h2 { font-size: var(--fs-small); font-weight: 600; color: var(--accent-ink); margin: 0 0 var(--s2); }
+    .js .topic { padding: 0; border-top: 0; }
+    .js .hero { padding-top: 12vh; }
+    .js footer { display: none; }
+    .js body.at-end footer { display: block; }
+    .screen.enter-next { animation: enter-next var(--dur) var(--ease-out); }
+    .screen.enter-prev { animation: enter-prev var(--dur) var(--ease-out); }
+    @keyframes enter-next { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes enter-prev { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .screen.enter-next, .screen.enter-prev { animation: none; }
+      .bar > span, .btn { transition: none; }
+    }
+    @media (max-width: 480px) {
+      main { padding: var(--s5) var(--s4) var(--s6); }
+      footer { padding: 0 var(--s4) var(--s5); }
+      .btn { min-width: 120px; padding: 0 var(--s5); }
+    }
+    @media print {
+      .topbar, .pager, .sheet { display: none !important; }
+      .js main > .hero, .js main > section, .js .screen, .js footer { display: block !important; }
+    }
+
+    /* ---------- 좌우 패널 (drawer) ---------- */
+    :root { --panel-l: clamp(240px, 18vw, 320px); --panel-r-min: 320px; --panel-r-max: 720px; --scrollbar: 16px; --drawer-l: 304px; --drawer-r: 360px; --fs-panel: 16px; --scrim: rgba(0, 0, 0, .4); }
+    html { height: 100%; } body { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+    .topbar-inner { max-width: none; padding: var(--s2) var(--s3); gap: var(--s2); }
+    .panel-toggle { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 var(--s2); }
+    .panel-toggle svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .panel-toggle .strip { fill: transparent; stroke: none; transition: fill 150ms ease-out; }
+    .panel-toggle[aria-expanded="true"] { color: var(--accent-ink); }
+    .panel-toggle[aria-expanded="true"] .strip { fill: currentColor; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+    .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .i-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+    }
+
+    .layout { display: grid; grid-template-columns: auto minmax(320px, 1fr) auto; min-height: 0; }
+    .content { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: var(--s4); }
+    .panel { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--bg); color: var(--ink); font-size: var(--fs-panel); line-height: 1.6; }
+    .panel-left { grid-column: 1; border-right: 1px solid var(--line); }
+    .content { grid-column: 2; }
+    .panel-right { grid-column: 3; border-left: 1px solid var(--line); }
+    .panel-inner { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s4) var(--s4) var(--s6); }
+    .content::-webkit-scrollbar, .panel-inner::-webkit-scrollbar { width: 8px; }
+    .content::-webkit-scrollbar-track, .panel-inner::-webkit-scrollbar-track { background: transparent; }
+    .content::-webkit-scrollbar-thumb, .panel-inner::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; border: 2px solid var(--bg); }
+    .content::-webkit-scrollbar-thumb:hover, .panel-inner::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+    @supports (scrollbar-color: auto) { .content, .panel-inner { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; } }
+    .panel-resize { display: none; }
+    .panel-head { display: flex; align-items: center; gap: var(--s2); min-height: 44px; margin-bottom: var(--s2); }
+    .panel-head h2 { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--fs-lead); line-height: 1.4; }
+    .panel-sub { margin: 0 0 var(--s4); font-size: var(--fs-layer); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+    .panel-empty { margin: 0; color: var(--ink-2); }
+    .panel-label { display: block; margin: var(--s5) 0 var(--s2); font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); }
+
+    /* 진행 상태 */
+    .panel-meta { margin: 0 0 var(--s2); font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .panel-meta b { color: var(--ink); }
+    .progress { height: 4px; margin-bottom: var(--s3); border-radius: 2px; background: var(--line); overflow: hidden; }
+    .progress > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+    .panel .toc-list a { margin: 0 calc(-1 * var(--s2)); padding: var(--s2); font-size: var(--fs-panel); }
+    .toc-mark { flex: none; display: block; width: 20px; height: 20px; color: var(--ink-2); }
+    .toc-mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .toc-mark.is-done { color: var(--accent-ink); }
+
+    /* 복습문제: 원문 · 힌트 · 풀이 */
+    .aid details:last-of-type { border-bottom: 1px solid var(--line); }
+    .aid details.original > summary { font-size: var(--fs-panel); }
+    .solved-btn { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: var(--tap); margin-top: var(--s5); padding: 0 var(--s4);
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 700 var(--fs-panel)/1.2 var(--font); cursor: pointer; }
+    .solved-btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .solved-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
+
+    /* 정리노트: 페이지 요약 */
+    /* readability-20261022:start */
+    /* Shared summary layout: explicit blocks, no runtime sentence split. */
+    .sum { display: flow-root; }
+    .sum :where(p, ul, ol, dl), .sum > :where(*) { margin: 0; }
+    .sum > :nth-child(n+2) { margin-top: var(--s5); }
+    .sum > :where(p:not(.panel-label, .sum-lead)) + p:not(.panel-label) { margin-top: var(--s2); }
+    .sum > .sum-lead + * { margin-top: var(--s5); }
+    .sum > .panel-label + *, .sum > h4 + * { margin-top: var(--s3); }
+    .sum .summary-group { display: flex; flex-direction: column; gap: var(--s2); }
+    .sum h4 { margin: 0 0 var(--s1); font-size: inherit; line-height: 1.5; }
+    .sum .summary-group > p { margin: 0; }
+    .sum .terms dt { margin-top: var(--s3); }
+    .sum .terms dt:first-child { margin-top: 0; }
+    .sum .terms dd { margin: var(--s2) 0 0; }
+    /* readability-20261022:end */
+    .sum-lead { margin: 0; font-size: var(--fs-body); font-weight: 700; line-height: 1.6; }
+    .eq-list { list-style: none; margin: 0; padding: 0; }
+    .eq-list li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+    .eq-list li:first-child { padding-top: 0; }
+    .eq-name { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); }
+    .eq-list .katex-display { margin: var(--s1) 0 0; text-align: left; }
+    .eq-list .katex-display > .katex { text-align: left; }
+    .terms { margin: 0; }
+    .terms dt { font-size: var(--fs-panel); font-weight: 700; margin-top: var(--s4); }
+    .terms dt:first-child { margin-top: 0; }
+    .terms dd { margin: var(--s1) 0 0; font-size: var(--fs-sub); line-height: 1.6; color: var(--ink-2); }
+    .flow { margin: 0; padding-left: 1.4em; font-size: var(--fs-sub); }
+    .flow li { margin: var(--s2) 0; }
+
+    /* 회로는 참조하는 해설 구간 안에서만 고정 */
+    .layer .circuit svg { max-width: 420px; }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit svg { display: block; max-height: min(30dvh, 210px); margin: 0 auto; }
+      .js .layer .circuit figcaption { line-height: 1.4; }
+      /* 회로가 둘인 토픽: 높이를 맞춰 뒤 회로가 앞 회로를 빈틈없이 덮게 한다 */
+      .js .layer:has(> .circuit ~ .circuit) > .circuit svg { height: min(30dvh, 210px); }
+      .js .layer:has(> .circuit ~ .circuit) > .circuit figcaption { min-height: 3.1em; }
+    }
+    /* 넓고 높은 화면에서는 글자가 읽히게 조금 더 크게 */
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit svg { max-width: 560px; max-height: min(27dvh, 300px); }
+      .js .layer:has(> .circuit ~ .circuit) > .circuit svg { height: min(27dvh, 300px); }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit figcaption:not(.circuit-state), .circuit-state .circuit-key { display: none; }
+      .js .layer .circuit:has(.circuit-state) svg { max-height: min(25dvh, 180px); }
+    }
+    /* 같은 자리 회로 전환 위젯 (data-circuit-group) */
+    .circuit-tabs-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s2); }
+    .circuit-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .circuit-tab { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink-2); font: 600 var(--fs-label)/1.3 var(--font); cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .circuit-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-btn); }
+    @media (hover: hover) {
+      .circuit-tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink-2); }
+    }
+    @media screen and (min-height: 500px) {
+      .js .layer .circuit-switcher { position: sticky; top: 0; z-index: 3; margin: 0 0 var(--s4); padding: var(--s2) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .js .layer .circuit-switcher > .circuit { position: static; margin: 0; padding: 0; border-bottom: 0; }
+      .js .layer .circuit-switcher > .circuit svg { display: block; max-width: 560px; max-height: min(32dvh, 260px); height: auto; margin: 0 auto; }
+    }
+    @media screen and (min-width: 900px) and (min-height: 600px) {
+      .js .layer .circuit-switcher > .circuit svg { max-width: 560px; max-height: min(34dvh, 280px); height: auto; }
+    }
+    @media screen and (max-width: 560px) {
+      .js .layer .circuit-switcher > .circuit svg { max-height: min(28dvh, 210px); }
+      .circuit-tab { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+    }
+    @media print {
+      .circuit-tabs-wrap { display: none; }
+      .circuit-switcher > .circuit { display: block !important; margin: var(--s4) 0; }
+    }
+    svg .fig-loc { fill: var(--prof); }
+    .layer .loc, .circuit .loc { font-weight: 700; color: var(--prof); }
+
+    @media (hover: hover) { .solved-btn:hover { background: var(--surface); } }
+
+    /* 넓은 화면: 본문 옆에 붙는 패널 */
+    @media (min-width: 1024px) {
+      .layout { --l: var(--panel-l-user, var(--panel-l)); }
+      .layout[data-left="closed"] { --l: 0px; }
+      .panel-left { width: var(--l); }
+      /* 기본값: 왼쪽 패널과 본문 폭을 뺀 나머지를 오른쪽 패널이 차지 → 본문 옆 빈 여백이 생기지 않는다 */
+      .panel-right { width: var(--panel-r-user, clamp(var(--panel-r-min), calc(100vw - var(--l) - var(--measure) - var(--scrollbar)), var(--panel-r-max))); }
+      .panel-resize { display: block; position: absolute; top: 0; bottom: 0; z-index: 2; width: 12px; padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none; }
+      .panel-left .panel-resize { right: 0; }
+      .panel-right .panel-resize { left: 0; }
+      .panel-resize::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0; transition: opacity 150ms ease-out; }
+      .panel-left .panel-resize::after { right: 0; }
+      .panel-right .panel-resize::after { left: 0; }
+      .panel-resize:focus-visible { outline: none; }
+      .panel-resize:focus-visible::after, .is-resizing .panel-resize:active::after { opacity: 1; }
+      @media (hover: hover) { .panel-resize:hover::after { opacity: 1; } }
+      body.is-resizing { cursor: col-resize; user-select: none; }
+      .layout[data-left="closed"] .panel-left, .layout[data-right="closed"] .panel-right { display: none; }
+      .panel.is-shown { animation: panel-fade var(--dur) var(--ease-out); }
+      .scrim, .panel-close { display: none; }
+    }
+    @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 좁은 화면: 가장자리에서 밀려 나오는 drawer */
+    @media (max-width: 1023.98px) {
+      .panel { position: fixed; top: 0; bottom: 0; z-index: 40; visibility: hidden;
+        transition: transform var(--dur-exit) ease-in, visibility 0s linear var(--dur-exit); }
+      .panel-left { left: 0; width: min(var(--drawer-l), 88vw); transform: translateX(-100%); }
+      .panel-right { right: 0; width: min(var(--drawer-r), 88vw); transform: translateX(100%); }
+      .panel.is-open { visibility: visible; transform: none; transition: transform var(--dur) var(--ease-out); }
+      .panel-inner { padding-top: calc(var(--s3) + env(safe-area-inset-top)); padding-bottom: calc(var(--s6) + env(safe-area-inset-bottom)); }
+      .scrim { position: fixed; inset: 0; z-index: 35; background: var(--scrim); opacity: 0; visibility: hidden;
+        transition: opacity var(--dur-exit) ease-in, visibility 0s linear var(--dur-exit); }
+      .scrim.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease-out); }
+      html:not(.js) .panel-left { display: none; }
+    }
+    @media (max-width: 480px) { .panel-toggle { padding: 0 var(--s1); } }
+    html:not(.js) .panel-toggle, html:not(.js) .panel-right, html:not(.js) .scrim { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .panel, .panel.is-open, .scrim, .scrim.is-on, .progress > span, .panel-toggle .strip { transition: none; }
+      .panel.is-shown { animation: none; }
+      .panel-resize::after { transition: none; }
+    }
+    @media print {
+      body { display: block; height: auto; overflow: visible; }
+      .layout { display: block; }
+      .content { overflow: visible; }
+      .panel, .scrim { display: none !important; }
+    }
+  </style>
+</head>
+<body data-screens="article.topic" data-panels="note" data-range="1209" data-guide="1" data-circuits="1">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="text-btn panel-toggle" id="toggle-left" type="button" aria-controls="panel-left" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="3" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg><span>목차</span></button>
+      <strong class="brand">정리노트</strong>
+      <button class="text-btn theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="text-btn panel-toggle" id="toggle-right" type="button" aria-controls="panel-right" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="15" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>요약</span></button>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="pager-bar"></span></div>
+  </header>
+  <div class="layout" data-left="open" data-right="closed">
+    <aside class="panel panel-left" id="panel-left" aria-labelledby="panel-left-title">
+      <div class="panel-resize" data-side="left" role="separator" aria-orientation="vertical" aria-controls="panel-left" aria-label="왼쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 자동 너비" tabindex="0"></div>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 id="panel-left-title">목차</h2>
+          <button class="text-btn panel-close" type="button" data-panel-close>닫기</button>
+        </div>
+        <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <nav class="toc" aria-label="목차"><a href="#why">왜 쓸까</a><a href="#s0">1 출력 선택</a><a href="#s1">2 사양 설계</a><a href="#s2">3 차동 구현</a><a href="#s3">4 요약·예고</a></nav>
+      </div>
+    </aside>
+    <div class="content">
+  <main>
+    <div class="hero">
+      <h1>Tow–Thomas 바이쿼드 설계 — 5살도 이해하는 정리노트</h1>
+      <p>권익진 교수님 전자회로2 · 1209 수업 (Lec7, Razavi 15장)</p>
+    </div>
+    <section id="why"><h2>들어가며: 왜 이런 회로를 쓸까</h2>
+<article class="topic" id="why-circuit"><h3>왜 이런 회로를 쓸까</h3>
+<div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s31–35</span></div>
+<div class="layer eli5"><span class="layer-title">쉽게 말하면</span>
+<p class="lead">10 MHz 신호를 골라내는 필터를 생각해 봐요. 10 MHz 근처를 얼마나 넓게 받아들일지, 골라낸 신호를 몇 배로 키울지도 정해야 해요.</p>
+<figure class="figure"><svg id="fig-why" role="img" aria-label="큰 인덕터의 집적 면적 문제에서 출발해 능동 RC를 선택하고 Tow–Thomas로 세 사양을 맞추는 흐름" viewBox="0 0 350 200">
+<g class="fig-accent" fill="none"><rect x="9" y="5" width="332" height="46" rx="8"/><rect x="9" y="77" width="332" height="46" rx="8"/><rect x="9" y="149" width="332" height="46" rx="8"/><path d="M175 53v20m-5 -6 5 6 5 -6 M175 125v20m-5 -6 5 6 5 -6"/></g>
+<g class="fig-text" text-anchor="middle" font-size="15"><text x="175" y="34">큰 인덕터는 칩 면적을 많이 차지해요</text><text x="175" y="106">저항·커패시터·연산증폭기로 구현해요</text><text x="175" y="178">Tow–Thomas로 중심 → 폭 → 이득을 맞춰요</text></g></svg>
+<figcaption>큰 코일을 칩에 넣는 부담은 줄고, 연산증폭기를 구동할 전력이 필요해져요.</figcaption></figure></div>
+<div class="layer formal"><span class="layer-title">정확히 말하면</span>
+<h4 class="sub">풀고 싶은 문제</h4><p><b>대역 통과 필터에서는 중심 주파수, 통과 대역폭, 중심에서의 이득을 정해야 해요.</b> 중심을 고정하고 폭을 좁히면 가까운 주파수의 신호를 더 잘 걸러낼 수 있어요. <a href="#s1-bandwidth">중심과 대역폭의 관계</a>를 그래프에서 살펴봐요.</p>
+<h4 class="sub">단순한 해법과 그 한계</h4><p>인덕터와 커패시터의 공진을 쓰면 주파수를 고를 수 있어요. <b>칩 위에 큰 인덕터를 감으려면 넓은 면적이 필요해요.</b> 인덕터를 빼고 저항·커패시터·연산증폭기로 만든 능동 RC 필터에서는 <a href="#s0-outputs">필요한 출력의 종류</a>에 따라 구조를 골라요.</p>
+<h4 class="sub">핵심 아이디어</h4><p>Tow–Thomas 바이쿼드는 적분기 두 단과 되먹임으로 2차 응답을 만들어요. 대역 통과 출력에서는 먼저 $R_2,R_4,C_1,C_2$로 중심을 맞추고, $C_1$을 유지한 채 $R_3$로 폭을 정해요. 마지막으로 입력 저항 $R_1$을 고르면 돼요. <b>입력 저항만 바꾸면 중심과 폭을 유지하면서 이득을 바꿀 수 있어요.</b> <a href="#s1-gain">중심에서의 이득</a>에서 그 이유를 확인해요.</p>
+<h4 class="sub">대가와 쓰이는 곳</h4><p>연산증폭기마다 바이어스 전류가 필요하므로 전력 예산이 작으면 증폭기 하나를 쓰는 Sallen–Key가 유리해요. <b>대역 통과와 저역 통과가 필요한 칩에서는 차동 Tow–Thomas의 반대 위상 출력을 되먹여 별도 반전기 한 단을 줄일 수 있어요.</b> <a href="#s2-differential">차동 출력의 되먹임 경로</a>를 따라가 봐요.</p></div>
+<div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>첫 번째 센터 프리퀀시, 두 번째 밴드위스, 세 번째 패스밴드 게인.</blockquote><p>교수님은 중심과 폭을 정한 다음, 입력 저항으로 마지막 이득 조건을 맞추는 순서를 강조하셨어요.</p></div>
+<div class="quiz after"><p class="q">중심과 폭은 원하는 값인데 통과한 신호가 너무 작아요. 어떤 저항을 바꾸면 될까요?</p><details><summary>답 보기</summary><p>$R_3$를 유지하고 입력 저항 $R_1$을 줄여요. 중심에서의 이득 크기 $R_3/R_1$이 커져요.</p></details></div>
+<div class="sum" hidden><p class="sum-lead">Tow–Thomas에서는 중심과 폭을 정한 뒤 입력 저항으로 대역 통과 이득을 맞춰요.</p><p>능동 RC 필터는 큰 인덕터의 면적을 아끼지만 연산증폭기를 구동할 전력이 필요해요.</p><p>차동 출력을 쓰면 되먹임에 필요한 반전기 한 단을 줄여요.</p></div></article>
+    </section>
+    <section id="s0"><h2>1. 어느 출력에서 어떤 응답이 나올까</h2>
+<article class="topic" id="s0-outputs"><h3>출력 단자로 구분하는 세 가지 필터</h3><div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s23, s30–31</span></div><div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">KHN에서는 같은 입력을 넣어도 전압을 읽는 단자에 따라 통과하는 주파수가 달라져요.</p><p>가산기에서 높은 주파수를 골랐다면 그다음 단자는 가운데 대역을 골라요.</p><figure class="figure"><svg id="fig-s2-khn-three" viewBox="0 0 360 140" role="img" aria-label="작은 그래프 세 개가 나란히 있어요. 가로축은 주파수이고 가운데 눈금이 오메가 n이에요. 왼쪽 V out 고역 곡선은 낮은 주파수에서 낮다가 오메가 n을 지나 평평해지고, 가운데 X 대역 곡선은 오메가 n에서만 솟고 양쪽으로 내려가요. 오른쪽 Y 저역 곡선은 낮은 주파수에서 평평하다가 오메가 n을 지나 내려가요. 그래프 사이에는 적분이라고 적힌 화살표가 있어요. 곡선은 선으로만 그렸어요."><g data-symbol="axis"><path class="fig-ink" d="M10 40V110H98"/></g><g data-symbol="curve"><path class="fig-accent" d="M10.0 110.0L11.1 110.0L12.2 110.0L13.3 110.0L14.4 110.0L15.5 110.0L16.6 110.0L17.7 110.0L18.8 110.0L19.9 110.0L21.0 110.0L22.1 110.0L23.2 110.0L24.3 110.0L25.4 110.0L26.5 110.0L27.6 110.0L28.7 109.4L29.8 106.8L30.9 104.2L32.0 101.6L33.1 98.9L34.2 96.3L35.3 93.6L36.4 90.9L37.5 88.2L38.6 85.4L39.7 82.6L40.8 79.8L41.9 76.9L43.0 74.0L44.1 70.9L45.2 67.9L46.3 64.7L47.4 61.5L48.5 58.2L49.6 55.0L50.7 51.8L51.8 48.9L52.9 46.5L54.0 44.8L55.1 44.0L56.2 43.9L57.3 44.2L58.4 44.9L59.5 45.6L60.6 46.3L61.7 47.0L62.8 47.6L63.9 48.2L65.0 48.7L66.1 49.1L67.2 49.5L68.3 49.8L69.4 50.0L70.5 50.3L71.6 50.5L72.7 50.6L73.8 50.8L74.9 50.9L76.0 51.0L77.1 51.1L78.2 51.2L79.3 51.2L80.4 51.3L81.5 51.4L82.6 51.4L83.7 51.4L84.8 51.5L85.9 51.5L87.0 51.5L88.1 51.5L89.2 51.6L90.3 51.6L91.4 51.6L92.5 51.6L93.6 51.6L94.7 51.6L95.8 51.6L96.9 51.6L98.0 51.6"/></g><text class="fig-text fig-math" x="54.0" y="26" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan> 고역</text><text class="fig-muted" x="54.0" y="128" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="78%">n</tspan></text><path class="fig-muted" d="M54.0 110V114" style="stroke:currentColor"/><g data-symbol="axis"><path class="fig-ink" d="M135 40V110H223"/></g><g data-symbol="curve"><path class="fig-accent" d="M135.0 109.0L136.1 107.8L137.2 106.5L138.3 105.2L139.4 104.0L140.5 102.7L141.6 101.4L142.7 100.1L143.8 98.8L144.9 97.6L146.0 96.3L147.1 95.0L148.2 93.7L149.3 92.4L150.4 91.1L151.5 89.8L152.6 88.5L153.7 87.2L154.8 85.8L155.9 84.5L157.0 83.1L158.1 81.8L159.2 80.4L160.3 79.0L161.4 77.5L162.5 76.1L163.6 74.6L164.7 73.0L165.8 71.5L166.9 69.8L168.0 68.2L169.1 66.4L170.2 64.6L171.3 62.7L172.4 60.8L173.5 58.8L174.6 56.8L175.7 54.9L176.8 53.2L177.9 52.1L179.0 51.7L180.1 52.1L181.2 53.2L182.3 54.9L183.4 56.8L184.5 58.8L185.6 60.8L186.7 62.7L187.8 64.6L188.9 66.4L190.0 68.2L191.1 69.8L192.2 71.5L193.3 73.0L194.4 74.6L195.5 76.1L196.6 77.5L197.7 79.0L198.8 80.4L199.9 81.8L201.0 83.1L202.1 84.5L203.2 85.8L204.3 87.2L205.4 88.5L206.5 89.8L207.6 91.1L208.7 92.4L209.8 93.7L210.9 95.0L212.0 96.3L213.1 97.6L214.2 98.8L215.3 100.1L216.4 101.4L217.5 102.7L218.6 104.0L219.7 105.2L220.8 106.5L221.9 107.8L223.0 109.0"/></g><text class="fig-text fig-math" x="179.0" y="26" text-anchor="middle">X 대역</text><text class="fig-muted" x="179.0" y="128" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="78%">n</tspan></text><path class="fig-muted" d="M179.0 110V114" style="stroke:currentColor"/><g data-symbol="axis"><path class="fig-ink" d="M260 40V110H348"/></g><g data-symbol="curve"><path class="fig-accent" d="M260.0 51.6L261.1 51.6L262.2 51.6L263.3 51.6L264.4 51.6L265.5 51.6L266.6 51.6L267.7 51.6L268.8 51.6L269.9 51.5L271.0 51.5L272.1 51.5L273.2 51.5L274.3 51.4L275.4 51.4L276.5 51.4L277.6 51.3L278.7 51.2L279.8 51.2L280.9 51.1L282.0 51.0L283.1 50.9L284.2 50.8L285.3 50.6L286.4 50.5L287.5 50.3L288.6 50.0L289.7 49.8L290.8 49.5L291.9 49.1L293.0 48.7L294.1 48.2L295.2 47.6L296.3 47.0L297.4 46.3L298.5 45.6L299.6 44.9L300.7 44.2L301.8 43.9L302.9 44.0L304.0 44.8L305.1 46.5L306.2 48.9L307.3 51.8L308.4 55.0L309.5 58.2L310.6 61.5L311.7 64.7L312.8 67.9L313.9 70.9L315.0 74.0L316.1 76.9L317.2 79.8L318.3 82.6L319.4 85.4L320.5 88.2L321.6 90.9L322.7 93.6L323.8 96.3L324.9 98.9L326.0 101.6L327.1 104.2L328.2 106.8L329.3 109.4L330.4 110.0L331.5 110.0L332.6 110.0L333.7 110.0L334.8 110.0L335.9 110.0L337.0 110.0L338.1 110.0L339.2 110.0L340.3 110.0L341.4 110.0L342.5 110.0L343.6 110.0L344.7 110.0L345.8 110.0L346.9 110.0L348.0 110.0"/></g><text class="fig-text fig-math" x="304.0" y="26" text-anchor="middle">Y 저역</text><text class="fig-muted" x="304.0" y="128" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="78%">n</tspan></text><path class="fig-muted" d="M304.0 110V114" style="stroke:currentColor"/><g data-symbol="arrow"><path class="fig-ink" d="M104 75H126M120 70L127 75L120 80"/></g><text class="fig-text" x="115" y="62" text-anchor="middle">적분</text><g data-symbol="arrow"><path class="fig-ink" d="M229 75H251M245 70L252 75L245 80"/></g><text class="fig-text" x="240" y="62" text-anchor="middle">적분</text></svg><figcaption>같은 $\omega_n$ 근처에서 세 곡선이 함께 꺾이거나 솟아요.</figcaption></figure></div><div class="layer formal"><span class="layer-title">정확히 말하면</span><figure class="figure circuit"><svg id="fig-circuit-s0-outputs" viewBox="0 -8 500 258" role="img" aria-label="KHN 바이쿼드 전체 회로예요. 왼쪽 입력 V in이 저항 R 4를 지나 첫 op amp의 플러스 단자로 들어가고, 이 노드에서 아래 도선의 저항 R 5가 노드 X로 이어져요. 첫 op amp 출력 V out은 저항 R 6을 거쳐 마이너스 단자로 되돌아가고, 저항 R 1을 지나 둘째 op amp로 가요. 둘째 op amp는 커패시터 C 1을 귀환에 둔 반전 적분기이고 출력이 X예요. X는 저항 R 2를 지나 셋째 op amp로 가고, 셋째 op amp는 커패시터 C 2를 귀환에 둔 반전 적분기로 출력이 Y예요. Y는 맨 위 도선의 저항 R 3을 지나 첫 op amp의 마이너스 단자로 돌아가요. 둘째와 셋째 op amp의 플러스 단자는 접지예요. 저항은 지그재그 선, 커패시터는 두 줄의 평행선, op amp는 굵은 테두리 삼각형, 노드 점은 색칠된 점이에요. 위치 표시 1은 V out 곁, 2는 X 곁, 3은 Y 곁에 있어요."><path class="fig-ink" d="M100 32H265M301 32H470V170M100 32V110H115M100 76H125M161 76H190V130M165 130H200M236 130H265M250 130V97H287M293 97H330V222M265 170H255V182M315 150H340M376 150H405M390 150V115H427M433 115H470M405 190H395V200M455 170H470M20 150H40M76 150H115M92 150V222H190M226 222H330"/><g data-symbol="resistor"><path class="fig-ink" d="M265 32l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor"><path class="fig-ink" d="M125 76l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor"><path class="fig-ink" d="M200 130l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor"><path class="fig-ink" d="M340 150l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor"><path class="fig-ink" d="M40 150l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor"><path class="fig-ink" d="M190 222l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor"><path class="fig-ink" d="M287 87V107M293 87V107"/></g><g data-symbol="capacitor"><path class="fig-ink" d="M427 105V125M433 105V125"/></g><g data-symbol="amp"><path class="fig-ink" style="stroke-width:3" d="M115 95L165 130L115 165Z"/><path class="fig-ink" d="M120 110h8M120 150h8M124 146v8"/></g><g data-symbol="amp"><path class="fig-ink" style="stroke-width:3" d="M265 115L315 150L265 185Z"/><path class="fig-ink" d="M270 130h8M270 170h8M274 166v8"/></g><g data-symbol="amp"><path class="fig-ink" style="stroke-width:3" d="M405 135L455 170L405 205Z"/><path class="fig-ink" d="M410 150h8M410 190h8M414 186v8"/></g><g data-symbol="ground"><path class="fig-ink" d="M245 182H265M249 187H261M252 192H258"/></g><g data-symbol="ground"><path class="fig-ink" d="M385 200H405M389 205H401M392 210H398"/></g><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="20" cy="150" r="3.5"/><circle class="fig-dot" data-node="p" data-node-color="red" cx="92" cy="150" r="3.5"/><circle class="fig-dot" data-node="n" data-node-color="blue" cx="100" cy="76" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="red" cx="190" cy="130" r="3.5"/><circle class="fig-dot" data-node="m1" data-node-color="blue" cx="250" cy="130" r="3.5"/><circle class="fig-dot" data-node="x" data-node-color="red" cx="330" cy="150" r="3.5"/><circle class="fig-dot" data-node="m2" data-node-color="blue" cx="390" cy="150" r="3.5"/><circle class="fig-dot" data-node="y" data-node-color="red" cx="470" cy="115" r="3.5"/><circle class="fig-dot" data-node="y" data-node-color="red" cx="470" cy="170" r="3.5"/><text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="20" y="132" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" x="58" y="130" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text><text class="fig-text fig-math" x="208" y="202" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">5</tspan></text><text class="fig-text fig-math" x="143" y="56" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">6</tspan></text><text class="fig-text fig-math" x="283" y="12" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text><text class="fig-text fig-math" x="218" y="110" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="290" y="73" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" x="362" y="130" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" x="430" y="91" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-node="vout" data-node-color="red" x="196" y="156" text-anchor="start">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" data-node="x" data-node-color="red" x="313" y="131" text-anchor="middle">X</text><text class="fig-text fig-math" data-node="y" data-node-color="red" x="481" y="175" text-anchor="start">Y</text><text class="fig-text fig-loc" style="font-size:17px" x="176" y="152" text-anchor="middle">㉠</text><text class="fig-text fig-loc" style="font-size:17px" x="346" y="179" text-anchor="middle">㉡</text><text class="fig-text fig-loc" style="font-size:17px" x="470" y="196" text-anchor="middle">㉢</text></svg><figcaption><span class="loc">㉠</span> 첫 op amp 출력 $V_{out}$ · <span class="loc">㉡</span> 한 번 적분한 노드 $X$ · <span class="loc">㉢</span> 두 번 적분한 노드 $Y$ (강의노트 s30)</figcaption></figure><h4 class="sub">KHN에서 단자를 한 칸 옮기면</h4><p><span class="loc">㉠</span> 가산기 출력의 분자는 $\alpha s^2$예요. 같은 회로에서 <span class="loc">㉡</span> 첫 적분기 출력으로 옮기면 $-1/(sR_1C_1)$을 곱해 분자가 $-\alpha s/(R_1C_1)$가 돼요. <span class="loc">㉢</span> 둘째 적분기를 거치면 $-1/(sR_2C_2)$가 다시 곱해져 양의 상수만 남아요.</p><p><b>가산기에서 출발하면 고역통과, 대역통과, 저역통과 순서로 읽어요.</b></p><h4 class="sub">한 가지 응답만 필요할 때</h4><p>Sallen–Key는 증폭기 한 개로 만들 수 있어 회로가 간단하고 전력 소모가 작아요. 저역통과형과 고역통과형은 저항과 커패시터를 다르게 배치해요. <b>원하는 응답을 정하고 그에 맞는 결선을 골라요.</b></p><h4 class="sub">Tow–Thomas에서 첫 단자를 찾으면</h4><p>가산기와 첫 적분기를 한 증폭기에 합쳐서 <b>첫 출력부터 대역통과</b>예요. 둘째 적분기 출력에서는 저역통과를 얻어요. 단일 종단 회로의 마지막 반전기는 귀환 부호를 맞추므로 새로운 종류의 응답을 만들지 않아요.</p></div><div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>“이걸 한 번 적분하면 밴드패스 필터의 식이에요.”</blockquote></div><div class="layer warn"><span class="layer-title">꼭 기억해요</span><p>회로마다 X의 역할을 먼저 확인해요. KHN의 X는 첫 적분기 출력이고, Tow–Thomas의 X는 귀환용 반전기 출력이에요.</p></div><div class="quiz after"><p class="q">확인해 봐요. KHN의 대역통과 출력을 한 번 더 적분한 단자는 어떤 주파수를 통과시키나요?</p><details><summary>답 보기</summary><p>분자의 $s$ 하나가 약분되어 낮은 주파수를 통과시켜요.</p></details></div><div class="sum" hidden><p class="sum-lead">KHN은 고역·대역·저역통과 세 출력을 동시에 얻어요.</p><p>Tow–Thomas의 첫 출력은 대역통과이고 다음 출력은 저역통과예요.</p><p>Sallen–Key는 증폭기 하나로 결선에 맞는 응답을 얻어요.</p></div></article>
+<article class="topic" id="s0-transfer"><h3>두 출력이 공유하는 분모</h3><div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s31–33</span></div><div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">Tow–Thomas에서 첫 출력은 가운데 대역만 통과시키고, 다음 출력은 직류까지 통과시켜요.</p><figure class="figure"><svg id="fig-tt-outputs" viewBox="0 0 340 140" role="img" aria-label="Tow-Thomas의 두 출력 흐름도. V in이 가산 겸 적분 상자를 지나 V out이 되고, V out 아래에는 가운데가 솟은 대역 통과 곡선이 있어요. V out이 다시 적분기 상자를 지나 Y가 되고, Y 아래에는 낮은 주파수에서 평평하다가 높은 주파수에서 떨어지는 저역 통과 곡선이 있어요. 상자는 테두리 선만 있고 곡선은 강조색 선이에요."><text class="fig-text fig-math" x="16" y="34" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><rect class="fig-ink" x="40" y="14" width="80" height="30" rx="6"/><text class="fig-text" x="80" y="34" text-anchor="middle">가산 + 적분</text><text class="fig-text fig-math" x="150" y="34" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><rect class="fig-ink" x="184" y="14" width="80" height="30" rx="6"/><text class="fig-text" x="224" y="34" text-anchor="middle">적분기</text><text class="fig-text fig-math" x="300" y="34" text-anchor="middle">Y</text><path class="fig-ink" d="M28 29H38M38 29l-6 -4M38 29l-6 4M122 29H134M134 29l-6 -4M134 29l-6 4M168 29H182M182 29l-6 -4M182 29l-6 4M266 29H290M290 29l-6 -4M290 29l-6 4"/><path class="fig-ink" d="M118 108H184M118 108V58M262 108H328M262 108V58"/><path class="fig-accent" d="M120 106C136 106 140 66 151 66C162 66 166 106 182 106"/><path class="fig-accent" d="M264 70H284C298 70 304 104 326 106"/><text class="fig-text" x="151" y="128" text-anchor="middle">대역 통과</text><text class="fig-text" x="295" y="128" text-anchor="middle">저역 통과</text></svg><figcaption>KHN에 있던 고역 통과 출력은 가산기와 첫 적분기를 합치면서 사라져요.</figcaption></figure></div><div class="layer formal"><span class="layer-title">정확히 말하면</span><figure class="figure circuit"><svg id="fig-circuit-s0-transfer" viewBox="0 0 342 242" role="img" aria-label="Tow-Thomas 바이쿼드 회로. 왼쪽 V in이 R 1을 지나 첫 op amp의 반전 입력 노드로 들어가고, 이 노드와 첫 op amp 출력 V out 사이에 R 3과 C 1이 병렬로 걸려 있어요. V out은 R 2를 지나 둘째 op amp의 반전 입력으로 가고, C 2가 그 입력과 출력 Y 사이에 걸린 적분기예요. Y는 마이너스 1 반전기를 지나 X가 되고, X는 맨 위 R 4를 지나 첫 op amp의 반전 입력 노드로 되돌아가요. 두 op amp의 비반전 입력은 접지예요. 노드 점은 V in, V out, Y가 파랑, 첫 op amp 입력 노드, 둘째 op amp 입력 노드, X가 빨강으로 색칠돼 있어요. 둘째 적분기의 R 2와 C 2는 강조색 선으로 그렸어요. 위치 표시 ㉠은 V out 단자 아래, ㉡은 C 2 라벨 위, ㉢은 Y 라벨 왼쪽에 있어요."><path class="fig-ink" d="M16 182H28M64 182H82M70 182V40H178M214 40H318V202M70 88H85M121 88H136M70 136H100M106 136H158M136 88V192M120 192H146M182 192H202M190 192V150H220M226 150H256V202M240 202H276M304 202H318M82 202H76V220M202 212H196V228"/><g data-symbol="resistor" id="fig-circuit-s0-transfer-r1"><path class="fig-ink" d="M28 182l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s0-transfer-r4"><path class="fig-ink" d="M178 40l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s0-transfer-r3"><path class="fig-ink" d="M85 88l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s0-transfer-c1"><path class="fig-ink" d="M100 129V143M106 129V143"/></g><g data-symbol="resistor" id="fig-circuit-s0-transfer-r2"><path class="fig-accent" d="M146 192l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s0-transfer-c2"><path class="fig-accent" d="M220 143V157M226 143V157"/></g><g data-symbol="amp" id="fig-circuit-s0-transfer-oa1"><path class="fig-ink" style="stroke-width:2.5" d="M82 170L120 192L82 214Z"/><path class="fig-ink" d="M85 182h7M85 202h7M88.5 198.5v7"/></g><g data-symbol="amp" id="fig-circuit-s0-transfer-oa2"><path class="fig-ink" style="stroke-width:2.5" d="M202 180L240 202L202 224Z"/><path class="fig-ink" d="M205 192h7M205 212h7M208.5 208.5v7"/></g><g data-symbol="inverter" id="fig-circuit-s0-transfer-inv"><path class="fig-ink" style="stroke-width:2.5" d="M276 186L304 202L276 218Z"/><path class="fig-ink" d="M280 202h5M288 198v8M286 199l2 -1"/></g><g data-symbol="ground"><path class="fig-ink" d="M66 220H86M70 225H82M73 230H79"/></g><g data-symbol="ground"><path class="fig-ink" d="M186 228H206M190 233H202M193 238H199"/></g><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="16" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="88" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="192" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="158" cy="136" r="3.5"/><circle class="fig-dot" data-node="d" data-node-color="red" cx="190" cy="192" r="3.5"/><circle class="fig-dot" data-node="y" data-node-color="blue" cx="256" cy="202" r="3.5"/><circle class="fig-dot" data-node="x" data-node-color="red" cx="318" cy="202" r="3.5"/><text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="16" y="158" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-r1" x="46" y="208" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-r4" x="196" y="20" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-r3" x="103" y="68" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-c1" x="103" y="114" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-r2" x="164" y="218" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s0-transfer-c2" x="223" y="128" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-node="vout" data-node-color="blue" x="146" y="119">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" data-node="y" data-node-color="blue" x="256" y="228" text-anchor="middle">Y</text><text class="fig-text fig-math" data-node="x" data-node-color="red" x="329" y="207">X</text><text class="fig-text fig-loc" style="font-size:17px" x="152" y="166" text-anchor="middle">㉠</text><text class="fig-text fig-loc" style="font-size:17px" x="223" y="104" text-anchor="middle">㉡</text><text class="fig-text fig-loc" style="font-size:17px" x="232" y="236" text-anchor="middle">㉢</text></svg><figcaption><span class="loc">㉠</span> 첫 op amp 출력 $V_{out}$(대역 통과) · <span class="loc">㉡</span> 둘째 적분기 $R_2C_2$ · <span class="loc">㉢</span> 둘째 적분기 출력 Y(저역 통과) (강의노트 s33)</figcaption></figure><h4 class="sub">끝 단자의 전압에서 거꾸로 읽기</h4><p>직류 입력을 넣으면 <span class="loc">㉠</span>의 대역통과 출력은 사라져도 <span class="loc">㉢</span>의 저역통과 출력은 남아요. 이상적인 연산증폭기에서 전달비를 구하려고 <span class="loc">㉢</span> $V_Y=1$로 정규화해요. <b>반전기와 <span class="loc">㉡</span> 적분기를 거꾸로 읽으면 두 귀환 전압이 바로 정해져요.</b></p><ol class="steps"><li><div class="drow"><div>$$V_X=-V_Y=-1$$</div><p class="why">단위 이득 반전기</p></div></li><li><div class="drow"><div>$$V_{out}=-sR_2C_2V_Y=-sR_2C_2$$</div><p class="why"><span class="loc">㉡</span> 둘째 적분기</p></div></li></ol><h4 class="sub">첫 합산점에서 입력 전압 구하기</h4><p>첫 합산 적분기의 반전 입력은 가상 접지예요. 입력은 $R_1$을, $V_X$는 $R_4$를, <span class="loc">㉠</span> $V_{out}$은 병렬인 $R_3$과 $C_1$을 통해 이 점에 연결돼요. <b>합산점으로 들어오는 전류의 합을 0으로 두면 입력이 $s$의 2차식이 돼요.</b></p><ol class="steps"><li><div class="drow"><div>$$0=\frac{V_{in}}{R_1}+\frac{V_X}{R_4}+V_{out}\left(\frac1{R_3}+sC_1\right)$$</div><p class="why">가상 접지의 전류 합</p></div></li><li><div class="drow"><div>$$\frac{V_{in}}{R_1}=\frac1{R_4}+\frac{sR_2C_2}{R_3}+s^2R_2C_1C_2$$</div><p class="why">두 귀환 전압 대입</p></div></li></ol><h4 class="sub">분자로 두 출력을 구분하기</h4><p>입력 식의 최고차항 계수를 나누어 공통 분모 $D(s)$를 정의해요. <b><span class="loc">㉠</span>에서 읽으면 분자에 $-s$가, <span class="loc">㉢</span>에서 읽으면 양의 상수가 남아요.</b></p><ol class="steps"><li><div class="drow"><div>$$D(s)=s^2+\frac{s}{R_3C_1}+\frac1{R_2R_4C_1C_2}$$</div><p class="why">최고차항 계수를 1로 맞춤</p></div></li><li><div class="drow"><div>$$\frac{V_{out}}{V_{in}}=-\frac{s}{R_1C_1D(s)}$$</div><p class="why"><span class="loc">㉠</span> 대역통과</p></div></li><li><div class="drow"><div>$$\frac{V_Y}{V_{in}}=\frac{1}{R_1R_2C_1C_2D(s)}$$</div><p class="why"><span class="loc">㉢</span> 저역통과</p></div></li></ol><p>직류에서 첫 출력 이득은 0이고 둘째 출력 이득은 $R_4/R_1$이에요. 예를 들어 $R_4=2R_1$이면 직류 이득은 2예요. 높은 주파수에서는 두 출력 모두 0으로 가까워져요.</p></div><div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>“하나의 적분기와 애더를 합해 놓은 거죠.”</blockquote></div><div class="quiz after"><p class="q">확인해 봐요. 저항 $R_4$가 $R_1$의 세 배일 때 둘째 출력의 직류 이득은 얼마인가요?</p><details><summary>답 보기</summary><p>$s=0$에서 $V_Y/V_{in}=R_4/R_1=3$이에요.</p></details></div><div class="sum" hidden><p class="sum-lead">두 출력의 극점은 같고 분자가 달라요.</p><p>첫 출력은 분자가 $s$에 비례해 직류와 고주파에서 모두 사라져요.</p><p>둘째 출력의 분자는 상수이고 직류 이득은 $R_4/R_1$이에요.</p></div></article>
+    </section>
+    <section id="s1"><h2>2. 중심 주파수와 폭, 이득을 정하는 순서</h2>
+<article class="topic" id="s1-bandwidth"><h3>중심 주파수와 3 dB 대역폭</h3><div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s34</span></div><div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">중심 주파수는 가장 크게 통과시키는 신호의 위치이고, 대역폭은 그 주변에서 얼마나 넓게 통과시키는지를 나타내요. 중심이 10 MHz여도 폭은 5 MHz로 따로 정할 수 있어요.</p><figure class="figure"><svg id="fig-s1-bandwidth-example" viewBox="0 0 330 177" role="img" aria-label="대역통과 응답은 중심 10 MHz에서 최대이고 7.81 MHz와 12.81 MHz에서 각각 3 dB 낮아져요."><text class="fig-text" x="10" y="17" font-size="12">중심 이득 기준 (dB)</text><path d="M35 28 V135 H310" fill="none" stroke="currentColor"/><g stroke="currentColor" fill="none" opacity=".6" stroke-dasharray="3 3"><path d="M35 56.36 H201.50 V135 M136.50 56.36 V135 M165 38 V135"/></g><polyline points="73.52,135.00 74.00,134.23 74.65,133.21 75.30,132.19 75.95,131.19 76.60,130.20 77.25,129.22 77.90,128.25 78.55,127.29 79.20,126.34 79.85,125.39 80.50,124.46 81.15,123.53 81.80,122.61 82.45,121.70 83.10,120.79 83.75,119.90 84.40,119.00 85.05,118.12 85.70,117.24 86.35,116.37 87.00,115.50 87.65,114.63 88.30,113.78 88.95,112.92 89.60,112.08 90.25,111.23 90.90,110.39 91.55,109.56 92.20,108.73 92.85,107.90 93.50,107.07 94.15,106.25 94.80,105.44 95.45,104.62 96.10,103.81 96.75,103.00 97.40,102.20 98.05,101.39 98.70,100.59 99.35,99.80 100.00,99.00 100.65,98.21 101.30,97.41 101.95,96.62 102.60,95.84 103.25,95.05 103.90,94.27 104.55,93.48 105.20,92.70 105.85,91.92 106.50,91.14 107.15,90.36 107.80,89.59 108.45,88.81 109.10,88.04 109.75,87.26 110.40,86.49 111.05,85.72 111.70,84.95 112.35,84.18 113.00,83.41 113.65,82.64 114.30,81.87 114.95,81.10 115.60,80.34 116.25,79.57 116.90,78.80 117.55,78.04 118.20,77.27 118.85,76.51 119.50,75.75 120.15,74.99 120.80,74.23 121.45,73.46 122.10,72.71 122.75,71.95 123.40,71.19 124.05,70.43 124.70,69.68 125.35,68.92 126.00,68.17 126.65,67.42 127.30,66.67 127.95,65.92 128.60,65.18 129.25,64.44 129.90,63.69 130.55,62.96 131.20,62.22 131.85,61.49 132.50,60.76 133.15,60.03 133.80,59.31 134.45,58.60 135.10,57.88 135.75,57.17 136.40,56.47 137.05,55.77 137.70,55.08 138.35,54.40 139.00,53.72 139.65,53.05 140.30,52.38 140.95,51.73 141.60,51.08 142.25,50.44 142.90,49.81 143.55,49.20 144.20,48.59 144.85,47.99 145.50,47.41 146.15,46.84 146.80,46.28 147.45,45.73 148.10,45.20 148.75,44.68 149.40,44.18 150.05,43.70 150.70,43.23 151.35,42.78 152.00,42.35 152.65,41.93 153.30,41.53 153.95,41.16 154.60,40.80 155.25,40.46 155.90,40.15 156.55,39.85 157.20,39.58 157.85,39.32 158.50,39.09 159.15,38.88 159.80,38.70 160.45,38.53 161.10,38.39 161.75,38.27 162.40,38.17 163.05,38.10 163.70,38.04 164.35,38.01 165.00,38.00 165.65,38.01 166.30,38.04 166.95,38.09 167.60,38.17 168.25,38.26 168.90,38.37 169.55,38.50 170.20,38.64 170.85,38.81 171.50,38.99 172.15,39.19 172.80,39.40 173.45,39.63 174.10,39.88 174.75,40.13 175.40,40.40 176.05,40.69 176.70,40.98 177.35,41.29 178.00,41.61 178.65,41.93 179.30,42.27 179.95,42.62 180.60,42.97 181.25,43.33 181.90,43.70 182.55,44.08 183.20,44.46 183.85,44.85 184.50,45.25 185.15,45.65 185.80,46.05 186.45,46.46 187.10,46.87 187.75,47.28 188.40,47.70 189.05,48.12 189.70,48.55 190.35,48.97 191.00,49.40 191.65,49.83 192.30,50.26 192.95,50.69 193.60,51.12 194.25,51.55 194.90,51.99 195.55,52.42 196.20,52.85 196.85,53.29 197.50,53.72 198.15,54.15 198.80,54.58 199.45,55.01 200.10,55.44 200.75,55.87 201.40,56.30 202.05,56.72 202.70,57.15 203.35,57.57 204.00,57.99 204.65,58.41 205.30,58.83 205.95,59.25 206.60,59.66 207.25,60.08 207.90,60.49 208.55,60.90 209.20,61.30 209.85,61.71 210.50,62.11 211.15,62.51 211.80,62.91 212.45,63.31 213.10,63.71 213.75,64.10 214.40,64.49 215.05,64.88 215.70,65.26 216.35,65.65 217.00,66.03 217.65,66.41 218.30,66.79 218.95,67.16 219.60,67.54 220.25,67.91 220.90,68.28 221.55,68.64 222.20,69.01 222.85,69.37 223.50,69.73 224.15,70.09 224.80,70.44 225.45,70.80 226.10,71.15 226.75,71.50 227.40,71.84 228.05,72.19 228.70,72.53 229.35,72.87 230.00,73.21 230.65,73.55 231.30,73.88 231.95,74.22 232.60,74.55 233.25,74.87 233.90,75.20 234.55,75.52 235.20,75.85 235.85,76.17 236.50,76.49 237.15,76.80 237.80,77.12 238.45,77.43 239.10,77.74 239.75,78.05 240.40,78.36 241.05,78.66 241.70,78.97 242.35,79.27 243.00,79.57 243.65,79.87 244.30,80.16 244.95,80.46 245.60,80.75 246.25,81.04 246.90,81.33 247.55,81.62 248.20,81.91 248.85,82.19 249.50,82.48 250.15,82.76 250.80,83.04 251.45,83.31 252.10,83.59 252.75,83.87 253.40,84.14 254.05,84.41 254.70,84.68 255.35,84.95 256.00,85.22 256.65,85.49 257.30,85.75 257.95,86.01 258.60,86.27 259.25,86.53 259.90,86.79 260.55,87.05 261.20,87.31 261.85,87.56 262.50,87.82 263.15,88.07 263.80,88.32 264.45,88.57 265.10,88.82 265.75,89.06 266.40,89.31 267.05,89.55 267.70,89.80 268.35,90.04 269.00,90.28 269.65,90.52 270.30,90.75 270.95,90.99 271.60,91.23 272.25,91.46 272.90,91.69 273.55,91.93 274.20,92.16 274.85,92.39 275.50,92.62 276.15,92.84 276.80,93.07 277.45,93.30 278.10,93.52 278.75,93.74 279.40,93.97 280.05,94.19 280.70,94.41 281.35,94.63 282.00,94.84 282.65,95.06 283.30,95.28 283.95,95.49 284.60,95.71 285.25,95.92 285.90,96.13 286.55,96.34 287.20,96.55 287.85,96.76 288.50,96.97 289.15,97.18 289.80,97.38 290.45,97.59 291.10,97.79 291.75,98.00 292.40,98.20 293.05,98.40 293.70,98.60 294.35,98.80 295.00,99.00 295.65,99.20 296.30,99.40 296.95,99.59 297.60,99.79 298.25,99.98 298.90,100.18 299.55,100.37 300.20,100.56 300.85,100.75 301.50,100.95" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><circle cx="136.50" cy="56.36" r="3"/><circle cx="201.50" cy="56.36" r="3"/><circle cx="165" cy="38" r="3"/></g><g class="fig-text" font-size="12"><text x="27" y="42" text-anchor="end">0</text><text x="27" y="61" text-anchor="end">−3</text><text x="165" y="30" text-anchor="middle">10 MHz</text><text x="133.50" y="151" text-anchor="end">하한 7.81</text><text x="204.50" y="151">상한 12.81</text><text x="308" y="170" text-anchor="end">주파수 (MHz)</text><text x="169.00" y="107" text-anchor="middle">폭 5 MHz</text></g><path d="M136.50 113 v8 m0 -4 H201.50 m0 -4 v8" stroke="currentColor" fill="none"/></svg><figcaption>봉우리에서 3 dB 낮은 두 점 사이가 신호의 대역폭이에요.</figcaption></figure></div><div class="layer formal"><span class="layer-title">정확히 말하면</span><figure class="figure circuit"><svg id="fig-circuit-s1-bandwidth" viewBox="0 0 342 242" role="img" aria-label="Tow-Thomas 바이쿼드 회로. 왼쪽 V in이 R 1을 지나 첫 op amp의 반전 입력 노드로 들어가고, 이 노드와 첫 op amp 출력 V out 사이에 R 3과 C 1이 병렬로 걸려 있어요. V out은 R 2를 지나 둘째 op amp의 반전 입력으로 가고, C 2가 그 입력과 출력 Y 사이에 걸린 적분기예요. Y는 마이너스 1 반전기를 지나 X가 되고, X는 맨 위 R 4를 지나 첫 op amp의 반전 입력 노드로 되돌아가요. 두 op amp의 비반전 입력은 접지예요. 노드 점은 V in, V out, Y가 파랑, 첫 op amp 입력 노드, 둘째 op amp 입력 노드, X가 빨강으로 색칠돼 있어요. R 3과 C 1은 강조색 선으로 그렸어요. 위치 표시 ㉠은 R 1 위, ㉡은 R 4 아래, ㉢은 R 3과 C 1 병렬쌍의 왼쪽, ㉣은 반전기 위에 있어요."><path class="fig-ink" d="M16 182H28M64 182H82M70 182V40H178M214 40H318V202M70 88H85M121 88H136M70 136H100M106 136H158M136 88V192M120 192H146M182 192H202M190 192V150H220M226 150H256V202M240 202H276M304 202H318M82 202H76V220M202 212H196V228"/><g data-symbol="resistor" id="fig-circuit-s1-bandwidth-r1"><path class="fig-ink" d="M28 182l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s1-bandwidth-r4"><path class="fig-ink" d="M178 40l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s1-bandwidth-r3"><path class="fig-accent" d="M85 88l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s1-bandwidth-c1"><path class="fig-accent" d="M100 129V143M106 129V143"/></g><g data-symbol="resistor" id="fig-circuit-s1-bandwidth-r2"><path class="fig-ink" d="M146 192l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s1-bandwidth-c2"><path class="fig-ink" d="M220 143V157M226 143V157"/></g><g data-symbol="amp" id="fig-circuit-s1-bandwidth-oa1"><path class="fig-ink" style="stroke-width:2.5" d="M82 170L120 192L82 214Z"/><path class="fig-ink" d="M85 182h7M85 202h7M88.5 198.5v7"/></g><g data-symbol="amp" id="fig-circuit-s1-bandwidth-oa2"><path class="fig-ink" style="stroke-width:2.5" d="M202 180L240 202L202 224Z"/><path class="fig-ink" d="M205 192h7M205 212h7M208.5 208.5v7"/></g><g data-symbol="inverter" id="fig-circuit-s1-bandwidth-inv"><path class="fig-ink" style="stroke-width:2.5" d="M276 186L304 202L276 218Z"/><path class="fig-ink" d="M280 202h5M288 198v8M286 199l2 -1"/></g><g data-symbol="ground"><path class="fig-ink" d="M66 220H86M70 225H82M73 230H79"/></g><g data-symbol="ground"><path class="fig-ink" d="M186 228H206M190 233H202M193 238H199"/></g><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="16" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="88" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="192" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="158" cy="136" r="3.5"/><circle class="fig-dot" data-node="d" data-node-color="red" cx="190" cy="192" r="3.5"/><circle class="fig-dot" data-node="y" data-node-color="blue" cx="256" cy="202" r="3.5"/><circle class="fig-dot" data-node="x" data-node-color="red" cx="318" cy="202" r="3.5"/><text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="16" y="158" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-r1" x="46" y="208" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-r4" x="196" y="20" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-r3" x="103" y="68" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-c1" x="103" y="114" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-r2" x="164" y="218" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-bandwidth-c2" x="223" y="128" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-node="vout" data-node-color="blue" x="146" y="119">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" data-node="y" data-node-color="blue" x="256" y="228" text-anchor="middle">Y</text><text class="fig-text fig-math" data-node="x" data-node-color="red" x="329" y="207">X</text><text class="fig-text fig-loc" style="font-size:17px" x="46" y="166" text-anchor="middle">㉠</text><text class="fig-text fig-loc" style="font-size:17px" x="196" y="72" text-anchor="middle">㉡</text><text class="fig-text fig-loc" style="font-size:17px" x="52" y="118" text-anchor="middle">㉢</text><text class="fig-text fig-loc" style="font-size:17px" x="290" y="178" text-anchor="middle">㉣</text></svg><figcaption><span class="loc">㉠</span> 입력 저항 $R_1$ · <span class="loc">㉡</span> 되돌림 저항 $R_4$ · <span class="loc">㉢</span> 귀환 $R_3\parallel C_1$ · <span class="loc">㉣</span> −1 반전기(같은 저항 두 개의 반전 증폭기) (강의노트 s34)</figcaption></figure><h4 class="sub">분모의 어느 항이 중심을 정할까요?</h4><p>이상적인 연산증폭기와 <span class="loc">㉣</span> 단위 반전기를 쓰면, 첫 증폭기 출력의 대역 통과 전달함수 분모는 아래와 같아요. 앞 항부터 표준형과 비교해요.</p>
+<p>$$D(s)=s^2+\frac{s}{R_3C_1}+\frac{1}{R_2R_4C_1C_2}$$</p>
+<p>$$D(s)=s^2+\frac{\omega_n}{Q}s+\omega_n^2$$</p>
+<p><b>두 커패시터와 두 번째 적분기의 $R_2$, <span class="loc">㉡</span> 되돌림 저항 $R_4$가 상수항을 정해요.</b> 커패시터와 $R_2$를 선택했다면 목표 중심 주파수에서 $R_4$를 역산해요.</p>
+<p>$$\omega_n=2\pi f_n=2\pi\times10^7\ \mathrm{rad/s}$$</p><p>$$R_4=\frac{1}{\omega_n^2R_2C_1C_2}$$</p>
+<h4 class="sub">폭이 5 MHz가 되려면?</h4><p>중심에서의 전압 이득 크기가 $1/\sqrt{2}$배로 떨어지는 두 주파수를 $f_L,f_H$라 해요. 대역폭은 두 주파수의 차이예요.</p>
+<p>$$Q=\frac{f_n}{f_H-f_L}=\frac{10\ \mathrm{MHz}}{5\ \mathrm{MHz}}=2$$</p>
+<p>$$\Delta\omega=\frac{\omega_n}{Q}=\frac{1}{R_3C_1}$$</p>
+<p>$$R_3=\frac{1}{2\pi (5\times10^6\ \mathrm{Hz}) C_1}$$</p>
+<p><b><span class="loc">㉢</span> 귀환 저항 $R_3$만 두 배로 키우면 중심은 그대로이고 폭은 절반이 돼요.</b> <span class="loc">㉠</span> 입력 저항 $R_1$은 분모에 없으므로 마지막 이득 설계에 남겨 둬요.</p></div><div class="layer prof"><span class="layer-title">교수님 말씀</span><p>“지금 이제 여러 가지 해가 나올 수 있습니다.” 같은 중심을 만드는 소자 곱이 여럿이라 선택한 커패시터에 맞춰 저항을 정해요.</p></div><div class="layer warn"><span class="layer-title">꼭 기억해요</span><p>강의자료에 적힌 식의 왼쪽은 $1/Q$예요. 예제에서 $Q=2$이면 그 식에 넣을 값은 $1/2$예요.</p></div><div class="quiz after"><p class="q">확인해 봐요. 중심 10 MHz에서 목표 대역폭을 2 MHz로 줄이면 $Q$는 얼마일까요?</p><details><summary>답 보기</summary><p>$Q=10/2=5$예요.</p></details></div><div class="sum" hidden><p class="sum-lead">소자 곱으로 중심을 먼저 정하고 귀환 저항으로 폭을 맞춰요.</p><p>중심 10 MHz와 폭 5 MHz이면 $Q=2$이고, 강의자료의 역수는 $1/Q=1/2$예요.</p><p>커패시터 선택에 따라 가능한 저항 조합은 여러 개예요.</p><p class="panel-label">핵심 식</p><ul class="eq-list"><li><span class="eq-name">중심 주파수와 3 dB 대역폭</span>$$\Delta\omega=\frac{\omega_n}{Q}=\frac{1}{R_3C_1}$$</li></ul></div></article>
+<article class="topic" id="s1-gain"><h3>중심 이득을 마지막에 정하는 이유</h3><div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s34</span></div><div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">중심 주파수에 맞춘 신호가 몇 배로 나올지는 입력 저항으로 정해요. 예를 들어 입력 저항을 절반으로 줄이면 같은 입력 전압에서 흘러드는 전류가 두 배가 되어 출력도 두 배로 커져요.</p><figure class="figure"><svg id="fig-s1-gain-example" viewBox="0 0 330 48" role="img" aria-label="입력 저항 절반 · 입력 전류 두 배 · 출력 진폭 두 배"><text class="fig-text" x="55" y="28" text-anchor="middle">입력 저항 절반</text><text class="fig-text" x="165" y="28" text-anchor="middle">입력 전류 두 배</text><text class="fig-text" x="275" y="28" text-anchor="middle">출력 진폭 두 배</text></svg><figcaption>같은 입력 전압에서의 변화예요.</figcaption></figure></div><div class="layer formal"><span class="layer-title">정확히 말하면</span><figure class="figure circuit"><svg id="fig-circuit-s1-gain" viewBox="0 0 342 242" role="img" aria-label="Tow-Thomas 바이쿼드 회로. 왼쪽 V in이 R 1을 지나 첫 op amp의 반전 입력 노드로 들어가고, 이 노드와 첫 op amp 출력 V out 사이에 R 3과 C 1이 병렬로 걸려 있어요. V out은 R 2를 지나 둘째 op amp의 반전 입력으로 가고, C 2가 그 입력과 출력 Y 사이에 걸린 적분기예요. Y는 마이너스 1 반전기를 지나 X가 되고, X는 맨 위 R 4를 지나 첫 op amp의 반전 입력 노드로 되돌아가요. 두 op amp의 비반전 입력은 접지예요. 노드 점은 V in, V out, Y가 파랑, 첫 op amp 입력 노드, 둘째 op amp 입력 노드, X가 빨강으로 색칠돼 있어요. R 3과 C 1은 강조색 선으로 그렸어요. 위치 표시 ㉠은 R 1 위, ㉡은 R 4 아래, ㉢은 R 3과 C 1 병렬쌍의 왼쪽, ㉣은 반전기 위에 있어요."><path class="fig-ink" d="M16 182H28M64 182H82M70 182V40H178M214 40H318V202M70 88H85M121 88H136M70 136H100M106 136H158M136 88V192M120 192H146M182 192H202M190 192V150H220M226 150H256V202M240 202H276M304 202H318M82 202H76V220M202 212H196V228"/><g data-symbol="resistor" id="fig-circuit-s1-gain-r1"><path class="fig-ink" d="M28 182l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s1-gain-r4"><path class="fig-ink" d="M178 40l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="resistor" id="fig-circuit-s1-gain-r3"><path class="fig-accent" d="M85 88l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s1-gain-c1"><path class="fig-accent" d="M100 129V143M106 129V143"/></g><g data-symbol="resistor" id="fig-circuit-s1-gain-r2"><path class="fig-ink" d="M146 192l3 -6 6 12 6 -12 6 12 6 -12 6 12 3 -6"/></g><g data-symbol="capacitor" id="fig-circuit-s1-gain-c2"><path class="fig-ink" d="M220 143V157M226 143V157"/></g><g data-symbol="amp" id="fig-circuit-s1-gain-oa1"><path class="fig-ink" style="stroke-width:2.5" d="M82 170L120 192L82 214Z"/><path class="fig-ink" d="M85 182h7M85 202h7M88.5 198.5v7"/></g><g data-symbol="amp" id="fig-circuit-s1-gain-oa2"><path class="fig-ink" style="stroke-width:2.5" d="M202 180L240 202L202 224Z"/><path class="fig-ink" d="M205 192h7M205 212h7M208.5 208.5v7"/></g><g data-symbol="inverter" id="fig-circuit-s1-gain-inv"><path class="fig-ink" style="stroke-width:2.5" d="M276 186L304 202L276 218Z"/><path class="fig-ink" d="M280 202h5M288 198v8M286 199l2 -1"/></g><g data-symbol="ground"><path class="fig-ink" d="M66 220H86M70 225H82M73 230H79"/></g><g data-symbol="ground"><path class="fig-ink" d="M186 228H206M190 233H202M193 238H199"/></g><circle class="fig-dot" data-node="vin" data-node-color="blue" cx="16" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="182" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="88" r="3.5"/><circle class="fig-dot" data-node="a" data-node-color="red" cx="70" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="136" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="136" cy="192" r="3.5"/><circle class="fig-dot" data-node="vout" data-node-color="blue" cx="158" cy="136" r="3.5"/><circle class="fig-dot" data-node="d" data-node-color="red" cx="190" cy="192" r="3.5"/><circle class="fig-dot" data-node="y" data-node-color="blue" cx="256" cy="202" r="3.5"/><circle class="fig-dot" data-node="x" data-node-color="red" cx="318" cy="202" r="3.5"/><text class="fig-text fig-math" data-node="vin" data-node-color="blue" x="16" y="158" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-r1" x="46" y="208" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-r4" x="196" y="20" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-r3" x="103" y="68" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-c1" x="103" y="114" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-r2" x="164" y="218" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-label-for="fig-circuit-s1-gain-c2" x="223" y="128" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text><text class="fig-text fig-math" data-node="vout" data-node-color="blue" x="146" y="119">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text><text class="fig-text fig-math" data-node="y" data-node-color="blue" x="256" y="228" text-anchor="middle">Y</text><text class="fig-text fig-math" data-node="x" data-node-color="red" x="329" y="207">X</text><text class="fig-text fig-loc" style="font-size:17px" x="46" y="166" text-anchor="middle">㉠</text><text class="fig-text fig-loc" style="font-size:17px" x="196" y="72" text-anchor="middle">㉡</text><text class="fig-text fig-loc" style="font-size:17px" x="52" y="118" text-anchor="middle">㉢</text><text class="fig-text fig-loc" style="font-size:17px" x="290" y="178" text-anchor="middle">㉣</text></svg><figcaption><span class="loc">㉠</span> 입력 저항 $R_1$ · <span class="loc">㉡</span> 되돌림 저항 $R_4$ · <span class="loc">㉢</span> 귀환 $R_3\parallel C_1$ · <span class="loc">㉣</span> −1 반전기(같은 저항 두 개의 반전 증폭기) (강의노트 s34)</figcaption></figure><h4 class="sub">중심에서 어떤 항이 남나요?</h4><p><span class="loc">㉣</span> 반전기를 거쳐 <span class="loc">㉡</span> 되돌림 가지가 닫힌 회로에서 첫 증폭기 출력을 읽어요. 입력 저항 <span class="loc">㉠</span>을 거친 신호는 반전되므로 대역 통과 분자에 음수가 붙어요.</p>
+<p>$$H_{BP}(s)=\frac{-s/(R_1C_1)}{s^2+s/(R_3C_1)+\omega_n^2}$$</p>
+<p>중심에서 $s=j\omega_n$을 넣으면 $s^2=-\omega_n^2$여서 분모의 두 항이 상쇄돼요. <span class="loc">㉢</span> 귀환 가지가 만든 일차항만 남아요.</p>
+<p>$$H_{BP}(j\omega_n)=\frac{-j\omega_n/(R_1C_1)}{j\omega_n/(R_3C_1)}=-\frac{R_3}{R_1}$$</p><p><b>중심 이득의 부호는 반전을, 절댓값은 진폭 비를 나타내요.</b></p>
+<h4 class="sub">20 dB를 어떤 저항비로 만들까요?</h4><p>전압 이득은 $20\log_{10}|H|$로 환산해요.</p><p>$$|H_{BP}(j\omega_n)|=10^{20/20}=10$$</p><p>$$R_1=\frac{R_3}{10}$$</p>
+<p><b>폭을 맞춰 놓은 $R_3$를 유지하고 $R_1$을 선택하면 분모가 그대로예요.</b> 다시 넣으면 중심에서 $-10\ [\mathrm{V/V}]$가 나와요.</p><h4 class="sub">KHN에서는 어느 저항비를 다시 확인할까요?</h4><p>수업에서 직접 정리해 보라고 한 계산이에요. 강의노트 30쪽 KHN 회로의 소자 번호를 써요. 합산단 출력을 $V_{out}=aV_{in}+bV_X-cV_Y$로 쓰면, 대역 통과 출력 $V_X$의 전달함수에서 분자는 $-as/(R_1C_1)$이고 분모의 일차항은 $bs/(R_1C_1)$이에요. 중심에서는 이 두 항의 비만 남아요.</p><p>$$a=\left(1+\frac{R_6}{R_3}\right)\frac{R_5}{R_4+R_5}$$</p><p>$$b=\left(1+\frac{R_6}{R_3}\right)\frac{R_4}{R_4+R_5}$$</p><p>$$H_{BP}(j\omega_n)=-\frac{a}{b}=-\frac{R_5}{R_4}$$</p><p><b>20 dB가 되려면 $R_5/R_4=10$이어야 해요.</b> 이 저항비를 바꾸면 $b$도 변해 $\omega_n/Q=b/(R_1C_1)$로 정한 대역폭을 다시 확인해야 해요.</p></div><div class="layer prof"><span class="layer-title">교수님 말씀</span><p>“첫 번째 센터 프리퀀시, 두 번째 밴드위스, 세 번째 패스밴드 게인.” 수업의 KHN 회로는 이득을 정하는 저항비가 $Q$ 식에도 들어가므로 한쪽을 조정하면 다른 사양도 다시 확인해요.</p></div><div class="layer warn"><span class="layer-title">꼭 기억해요</span><p>표준 2차 저역·고역 통과 응답은 $Q>1/\sqrt{2}$이면 평탄한 통과대역 이득보다 높은 봉우리가 생겨요. 위의 $R_3/R_1$은 대역 통과 출력의 중심에서 읽은 값이에요.</p></div><div class="quiz after"><p class="q">확인해 봐요. 20 dB의 중심 이득이 필요하고 폭을 맞춘 $R_3$가 30 kΩ이면 입력 저항은 얼마일까요?</p><details><summary>답 보기</summary><p>$R_1=30/10=3\ \mathrm{k\Omega}$예요.</p></details></div><div class="sum" hidden><p class="sum-lead">중심에서 제곱항과 상수항이 상쇄돼요.</p><p>20 dB이면 $R_1=R_3/10$을 선택해 중심과 폭을 보존해요.</p><p>KHN의 중심 이득은 $-R_5/R_4$이고 이 저항비가 $Q$에도 영향을 주므로, 20 dB에 맞춰 $R_5/R_4=10$을 선택한 뒤 폭도 다시 확인해요.</p><p>표준 저역·고역 통과 응답은 $Q>1/\sqrt{2}$에서 봉우리가 생겨요.</p><p class="panel-label">핵심 식</p><ul class="eq-list"><li><span class="eq-name">중심 이득을 마지막에 정하는 이유</span>$$H_{BP}(j\omega_n)=-\frac{R_3}{R_1}$$</li></ul></div></article>
+    </section>
+    <section id="s2"><h2>3. 반전기 하나를 줄이는 차동 회로</h2>
+<article class="topic" id="s2-differential"><h3>반대 위상 출력을 귀환하는 방법</h3><div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s35</span></div>
+<div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">차동 적분기는 한 출력이 오를 때 다른 출력이 같은 만큼 내려가므로, 반대 부호가 필요하면 다른 쪽 출력을 골라 되먹여요.</p><figure class="figure"><svg id="fig-s2-opposite" viewBox="0 0 330 78" role="img" aria-label="공통 기준에서 한 출력은 10 mV 오르고 다른 출력은 10 mV 내림"><path class="fig-ink" d="M16 39H315"/><path class="fig-accent" d="M52 39H95L121 15H176"/><path class="fig-danger" d="M52 39H95L121 63H176"/><text class="fig-text" x="190" y="19">+10 mV</text><text class="fig-text" x="190" y="67">−10 mV</text></svg><figcaption>두 출력의 공통 기준 전압에서 잰 변화량이에요.</figcaption></figure></div>
+<div class="layer formal"><span class="layer-title">정확히 말하면</span>
+<figure class="figure circuit"><svg id="fig-circuit-s2-differential" viewBox="0 0 375 224" role="img" aria-label="차동 Tow-Thomas 회로에서 두 번째 적분기의 두 출력이 교차해 반대편 첫 단 입력으로 돌아가는 결선"><path class="fig-ink" d="M16 95H33 M51 95H70"/>
+<g id="s2-inp" data-symbol="resistor"><path class="fig-ink" d="M33 95 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M152 95H177 M195 95H211"/>
+<g id="s2-seriesp" data-symbol="resistor"><path class="fig-ink" d="M177 95 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M70 95H90 M90 95V31H177 M195 31H360 V95 L319 145 H301"/>
+<g id="s2-outerp" data-symbol="resistor"><path class="fig-ink" d="M177 31 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M90 50H109 M127 50H152 V95 M90 72H115 M120 72H152"/>
+<g id="s2-parallelp" data-symbol="resistor"><path class="fig-ink" d="M109 50 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<g id="s2-c1p" data-symbol="capacitor"><path class="fig-ink" d="M115 66v12 M120 66v12"/></g>
+<path class="fig-ink" d="M70 95H102 M144 95H152 M211 95H231 M211 95V72H251 M256 72H301 V95 M273 95H301"/>
+<g id="s2-c2p" data-symbol="capacitor"><path class="fig-ink" d="M251 66v12 M256 66v12"/></g>
+<circle class="fig-dot" cx="16" cy="95" r="2.5" data-node="inp" data-node-color="blue"/>
+<circle class="fig-dot" cx="90" cy="95" r="2.5" data-node="sump" data-node-color="blue"/>
+<circle class="fig-dot" cx="90" cy="72" r="2.5" data-node="sump" data-node-color="blue"/>
+<circle class="fig-dot" cx="90" cy="50" r="2.5" data-node="sump" data-node-color="blue"/>
+<circle class="fig-dot" cx="152" cy="95" r="2.5" data-node="midp" data-node-color="blue"/>
+<circle class="fig-dot" cx="152" cy="72" r="2.5" data-node="midp" data-node-color="blue"/>
+<circle class="fig-dot" cx="211" cy="95" r="2.5" data-node="intp" data-node-color="blue"/>
+<circle class="fig-dot" cx="301" cy="95" r="2.5" data-node="outp" data-node-color="blue"/>
+<text class="fig-text" style="font-size:11px" x="116" y="114" text-anchor="middle">+</text>
+<text class="fig-text" style="font-size:11px" x="135" y="114" text-anchor="middle">−</text>
+<text class="fig-text" style="font-size:11px" x="245" y="114" text-anchor="middle">+</text>
+<text class="fig-text" style="font-size:11px" x="264" y="114" text-anchor="middle">−</text>
+<path class="fig-ink" d="M16 145H33 M51 145H70"/>
+<g id="s2-inm" data-symbol="resistor"><path class="fig-ink" d="M33 145 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M152 145H177 M195 145H211"/>
+<g id="s2-seriesm" data-symbol="resistor"><path class="fig-ink" d="M177 145 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M70 145H90 M90 145V209H177 M195 209H360 V145 L319 95 H301"/>
+<g id="s2-outerm" data-symbol="resistor"><path class="fig-ink" d="M177 209 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<path class="fig-ink" d="M90 190H109 M127 190H152 V145 M90 168H115 M120 168H152"/>
+<g id="s2-parallelm" data-symbol="resistor"><path class="fig-ink" d="M109 190 l3 -4 4 8 4 -8 4 8 3 -4"/></g>
+<g id="s2-c1m" data-symbol="capacitor"><path class="fig-ink" d="M115 162v12 M120 162v12"/></g>
+<path class="fig-ink" d="M70 145H102 M144 145H152 M211 145H231 M211 145V168H251 M256 168H301 V145 M273 145H301"/>
+<g id="s2-c2m" data-symbol="capacitor"><path class="fig-ink" d="M251 162v12 M256 162v12"/></g>
+<circle class="fig-dot" cx="16" cy="145" r="2.5" data-node="inm" data-node-color="red"/>
+<circle class="fig-dot" cx="90" cy="145" r="2.5" data-node="summ" data-node-color="red"/>
+<circle class="fig-dot" cx="90" cy="168" r="2.5" data-node="summ" data-node-color="red"/>
+<circle class="fig-dot" cx="90" cy="190" r="2.5" data-node="summ" data-node-color="red"/>
+<circle class="fig-dot" cx="152" cy="145" r="2.5" data-node="midm" data-node-color="red"/>
+<circle class="fig-dot" cx="152" cy="168" r="2.5" data-node="midm" data-node-color="red"/>
+<circle class="fig-dot" cx="211" cy="145" r="2.5" data-node="intm" data-node-color="red"/>
+<circle class="fig-dot" cx="301" cy="145" r="2.5" data-node="outm" data-node-color="red"/>
+<text class="fig-text" style="font-size:11px" x="116" y="134" text-anchor="middle">−</text>
+<text class="fig-text" style="font-size:11px" x="135" y="134" text-anchor="middle">+</text>
+<text class="fig-text" style="font-size:11px" x="245" y="134" text-anchor="middle">−</text>
+<text class="fig-text" style="font-size:11px" x="264" y="134" text-anchor="middle">+</text>
+<g id="s2-amp102" data-symbol="amplifier"><path class="fig-ink" d="M102 82 V158 L182 120 Z"/></g>
+<g id="s2-amp231" data-symbol="amplifier"><path class="fig-ink" d="M231 82 V158 L311 120 Z"/></g>
+<path class="fig-ink" d="M129.37 95H144"/>
+<path class="fig-ink" d="M129.37 145H144"/>
+<path class="fig-ink" d="M258.37 95H273"/>
+<path class="fig-ink" d="M258.37 145H273"/>
+<text class="fig-text fig-math" x="5" y="124">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+<text class="fig-text fig-loc" style="font-size:17px" x="313" y="83">㉠</text><text class="fig-text fig-loc" style="font-size:17px" x="338" y="22">㉡</text></svg><figcaption><span class="loc">㉠</span> 두 번째 적분기의 출력 쌍 · <span class="loc">㉡</span> 반대편 출력에서 돌아오는 저항 가지 (강의노트 s35)</figcaption></figure>
+<h4 class="sub">부호를 어디서 바꿀까요?</h4><p><span class="loc">㉠</span>에서 위쪽 출력이 공통 기준보다 10 mV 높다면, 대칭인 아래쪽 출력은 10 mV 낮아요. 두 선을 바꿔 읽으면 차동 전압도 부호가 뒤집혀요.</p><p>단일종단 회로는 두 번째 적분기 출력 $Y$를 한 번 더 반전해 $X=-Y$를 만들어요. <b>차동 회로는 <span class="loc">㉡</span>의 위쪽 귀환 저항을 아래쪽 출력에, 아래쪽 귀환 저항을 위쪽 출력에 연결해 같은 반전을 얻어요.</b> 오른쪽 두 선은 서로 접속하지 않고 교차해요. 이로써 증폭기가 세 개에서 두 개로 줄어요.</p>
+<h4 class="sub">두 경로의 균형은 어떻게 유지할까요?</h4><p><b>대응하는 저항의 값과 커패시터의 값이 각각 잘 맞아야 두 경로가 같은 크기로 반응해요.</b> 이처럼 한 쌍의 특성이 서로 가까운 정도를 정합(matching)이라고 해요. 브레드보드에 꽂은 개별 저항은 같은 공칭값이라도 허용오차 안에서 서로 다른 값을 가질 수 있어요. 한 칩 안에 함께 만든 소자들은 같은 공정 변화를 겪으므로 상대적인 값을 맞추기 유리해요.</p></div>
+<div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>차동 적분기로 구성하면 여기서 인버전을 하지 않고 그냥 피드백합니다.</blockquote><p>교수님은 칩 안에서는 소자 정합을 확보하기 쉽고, 반전 전용 증폭기를 덜어내면 소비전력을 줄이는 데도 유리하다고 설명했어요.</p></div>
+<div class="quiz after"><p class="q">확인해 봐요. 대칭인 출력 쌍에서 위쪽 출력이 공통 기준보다 6 mV 높아요. 반대 위상 신호를 첫 단에 돌려주려면 어느 출력을 골라야 할까요?</p><details><summary>답 보기</summary><p>아래쪽 출력이에요. 공통 기준에서의 변화가 −6 mV이므로 별도의 반전기가 필요 없어요.</p></details></div>
+<div class="sum" hidden><p class="sum-lead">두 번째 차동 적분기의 출력을 교차해 귀환하면 반전기 하나를 줄여요.</p><p>대칭인 두 출력의 변화량은 크기가 같고 부호가 반대예요.</p><p>두 경로의 균형을 유지하려면 대응 소자의 정합이 필요해요.</p></div></article>
+    </section>
+    <section id="s3"><h2>4. 요약 · 예고</h2>
+<article class="topic" id="s3-cheatsheet">
+<h3>세 설계 조건 한눈에 보기</h3>
+<div class="tags"><span class="tag date">1209 수업</span><span class="tag slide">L07 s33–34</span></div>
+<p>Tow–Thomas 대역통과 출력의 설계 목표를 응답 곡선에서 읽어 봐요. 봉우리의 위치가 중심 주파수, 봉우리보다 3 dB 낮은 두 점 사이의 폭이 대역폭, 봉우리의 높이가 중심 이득이에요.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">설계 순서</th><th scope="col">소자 선택과 검산</th></tr></thead><tbody>
+<tr><th scope="row">① 중심 10 MHz</th><td>$C_1,C_2$를 고른 뒤 $R_2,R_4$의 곱을 맞춰요. $f_0=1/(2\pi\sqrt{R_2R_4C_1C_2})$예요.</td></tr>
+<tr><th scope="row">② 대역폭 5 MHz</th><td>정해 둔 $C_1$에 맞춰 귀환 저항 $R_3$을 골라요. 폭을 Hz로 쓰면 $B=1/(2\pi R_3C_1)$예요. 이때 $Q=f_0/B=2$예요.</td></tr>
+<tr><th scope="row">③ 중심 이득 20 dB</th><td>전압비의 크기는 10이에요. 입력 저항을 $R_1=R_3/10$으로 두면 중심에서 부호를 포함한 이득은 $-R_3/R_1=-10$ V/V예요.</td></tr>
+</tbody></table></div>
+<p>$R_3$은 폭과 중심 이득에 모두 들어가요. 폭을 먼저 맞추고 마지막에 $R_1$을 고르면 중심 주파수와 폭을 그대로 유지할 수 있어요.</p>
+</article>
+<article class="topic" id="s3-next">
+<h3>마지막 수업에서 이어지는 공부</h3><div class="tags"><span class="tag date">1209 수업</span></div>
+<p>12월 9일은 종강 수업이었어요. 교수님은 캡스톤 설계에서 회로 지식을 어떻게 꺼내 쓸지 이야기하며 수업을 마쳤어요.</p>
+<ul><li>센서 전압처럼 연속적으로 변하는 신호는 아날로그 회로가 걸러 주고, 디지털 회로는 변환된 값을 논리 연산으로 처리해요.</li>
+<li>캡스톤에서 필터를 고를 때는 필요한 출력과 허용 전력부터 적어 보세요. 두 가지 출력이 모두 필요하다면 어느 단자에서 각각 꺼낼 수 있는지가 회로 선택의 기준이 돼요.</li>
+<li>만든 회로의 출력이 예상과 다르면 각 단의 입력과 출력을 차례로 측정해 보세요. 예상 응답과 처음 달라지는 단을 찾으면 그 단의 결선과 소자값부터 확인할 수 있어요.</li></ul></article>
+<article class="topic" id="s3-links"><h3>함께 보면 좋은 자료</h3><div class="tags"><span class="tag date">1209 수업</span></div>
+<ul><li><a href="../1204/정리노트_1204_Biquad_Filters.html#s2-khn-outputs">12월 4일 복습 · KHN 필터의 세 출력</a>에서 적분기 하나를 지날 때마다 분자의 차수가 어떻게 낮아지는지 따라가 보세요. 같은 노트의 Tow–Thomas 회로에서는 첫 단이 합산과 적분을 함께 하므로 그 출력에서 바로 대역통과 응답을 얻어요.</li></ul>
+<p>이번 범위에는 workbook 문제가 없어요.</p></article>
+    </section>
+  </main>
+  <footer>출처: 권익진 교수님 강의자료(Lec7) · 수업 녹음 전사(1209) · B. Razavi, <i>Microelectronics</i>, 2nd ed. (Wiley) 15장.</footer>
+    </div>
+    <aside class="panel panel-right" id="panel-right" aria-labelledby="panel-right-title">
+      <div class="panel-resize" data-side="right" role="separator" aria-orientation="vertical" aria-controls="panel-right" aria-label="오른쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 자동 너비" tabindex="0"></div>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 id="panel-right-title">요약</h2>
+          <button class="text-btn panel-close" type="button" data-panel-close>닫기</button>
+        </div>
+        <p class="panel-empty" id="sum-empty">페이지를 넘기면 그 페이지의 핵심 식과 용어가 여기에 나옵니다.</p>
+        <div class="sums" id="sum-for"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="scrim" id="panel-scrim" aria-hidden="true"></div>
+  <nav class="pager" aria-label="화면 이동">
+    <div class="pager-inner">
+      <button class="btn btn-ghost" id="pager-prev" type="button">이전</button>
+      <span class="pager-count" id="pager-count"></span>
+      <button class="btn btn-primary" id="pager-next" type="button">시작하기</button>
+    </div>
+  </nav>
+  <p class="sr-only" id="pager-status" aria-live="polite"></p>
+
+  <script id="theme-ui">
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const sysDark = matchMedia('(prefers-color-scheme: dark)');
+      const KEY = 'od-theme';
+      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+      function label() {
+        const next = isDark() ? '라이트 모드로 전환' : '다크 모드로 전환';
+        btn.setAttribute('aria-label', next);
+        btn.title = next;
+      }
+      btn.addEventListener('click', () => {
+        const t = isDark() ? 'light' : 'dark';
+        // 시스템 설정과 같아지면 저장을 지워 다시 시스템을 따른다
+        if ((t === 'dark') === sysDark.matches) { delete root.dataset.theme; try { localStorage.removeItem(KEY); } catch (e) {} }
+        else { root.dataset.theme = t; try { localStorage.setItem(KEY, t); } catch (e) { /* 저장 불가: 이번 방문에만 유지 */ } }
+        label();
+      });
+      sysDark.addEventListener('change', label);
+      window.addEventListener('storage', (e) => {
+        if (e.key !== KEY) return;
+        if (e.newValue === 'light' || e.newValue === 'dark') root.dataset.theme = e.newValue; else delete root.dataset.theme;
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script id="panels-ui">
+    (function () {
+      const body = document.body;
+      const layout = document.querySelector('.layout');
+      const kind = body.dataset.panels;
+      const panels = { left: document.getElementById('panel-left'), right: document.getElementById('panel-right') };
+      const toggles = { left: document.getElementById('toggle-left'), right: document.getElementById('toggle-right') };
+      const scrim = document.getElementById('panel-scrim');
+      const blockers = [document.querySelector('.topbar'), document.querySelector('.content'), document.querySelector('.pager')];
+      const wideMq = matchMedia('(min-width: 1024px)');
+      const roomyMq = matchMedia('(min-width: 1280px)');
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가: 이번 방문에만 유지 */ } }
+      };
+      const PREF = 'od-panels:' + kind;
+      // 팩마다 문제·토픽 id가 p1, s1-…로 겹치므로 진행 기록은 기간별로 나눈다
+      const RANGE = body.dataset.range || '';
+      const ICON_TODO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>';
+      const ICON_DONE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>';
+      let overlay = null;
+
+      // ---------- 열고 닫기 ----------
+      function docked() {
+        const pref = store.get(PREF, {});
+        return { left: pref.left ?? true, right: pref.right ?? roomyMq.matches };
+      }
+      function sync() {
+        const wide = wideMq.matches;
+        const d = docked();
+        ['left', 'right'].forEach((side) => {
+          const open = wide ? d[side] : overlay === side;
+          const p = panels[side];
+          layout.dataset[side] = open ? 'open' : 'closed';
+          p.classList.toggle('is-open', !wide && open);
+          p.inert = !open;
+          if (!wide && open) { p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); }
+          else { p.removeAttribute('role'); p.removeAttribute('aria-modal'); }
+          toggles[side].setAttribute('aria-expanded', String(open));
+        });
+        const drawer = !wide && overlay !== null;
+        scrim.classList.toggle('is-on', drawer);
+        body.classList.toggle('drawer-open', drawer);
+        blockers.forEach((el) => { el.inert = drawer; });
+      }
+      function openDrawer(side) {
+        overlay = side;
+        sync();
+        requestAnimationFrame(() => panels[side].querySelector('[data-panel-close]').focus());
+      }
+      function closeDrawer(refocus) {
+        if (overlay === null) return;
+        const side = overlay;
+        overlay = null;
+        sync();
+        if (refocus) toggles[side].focus();
+      }
+      function toggle(side) {
+        if (wideMq.matches) {
+          const d = docked();
+          d[side] = !d[side];
+          store.set(PREF, d);
+          sync();
+          if (d[side]) { const p = panels[side]; p.classList.remove('is-shown'); void p.offsetWidth; p.classList.add('is-shown'); }
+        } else if (overlay === side) closeDrawer(true);
+        else openDrawer(side);
+      }
+
+      toggles.left.addEventListener('click', () => toggle('left'));
+      toggles.right.addEventListener('click', () => toggle('right'));
+      scrim.addEventListener('click', () => closeDrawer(true));
+      document.querySelectorAll('[data-panel-close]').forEach((b) => b.addEventListener('click', () => closeDrawer(true)));
+      panels.left.addEventListener('click', (e) => { if (e.target.closest('.toc a')) closeDrawer(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay !== null) { e.preventDefault(); closeDrawer(true); } });
+
+      // ---------- 패널 너비: 기본은 화면 폭에 맞춰 자동, 경계를 끌면 직접 조절 ----------
+      const WIDTH = { left: { min: 220, max: 480, prop: '--panel-l-user' }, right: { min: 280, max: 720, prop: '--panel-r-user' } };
+      function applyWidths() {
+        const w = store.get(PREF + ':w', {});
+        ['left', 'right'].forEach((side) => {
+          if (w[side]) layout.style.setProperty(WIDTH[side].prop, w[side] + 'px');
+          else layout.style.removeProperty(WIDTH[side].prop);
+        });
+      }
+      function maxFor(side) {
+        const other = side === 'left' ? panels.right : panels.left;
+        const otherW = layout.dataset[side === 'left' ? 'right' : 'left'] === 'open' ? other.getBoundingClientRect().width : 0;
+        return Math.max(WIDTH[side].min, Math.min(WIDTH[side].max, window.innerWidth - otherW - 400));
+      }
+      function setWidth(side, px, save) {
+        const v = Math.round(Math.min(Math.max(px, WIDTH[side].min), maxFor(side)));
+        layout.style.setProperty(WIDTH[side].prop, v + 'px');
+        panels[side].querySelector('.panel-resize').setAttribute('aria-valuenow', String(v));
+        if (save) { const w = store.get(PREF + ':w', {}); w[side] = v; store.set(PREF + ':w', w); }
+      }
+      function resetWidth(side) {
+        const w = store.get(PREF + ':w', {});
+        delete w[side];
+        store.set(PREF + ':w', w);
+        layout.style.removeProperty(WIDTH[side].prop);
+      }
+      document.querySelectorAll('.panel-resize').forEach((handle) => {
+        const side = handle.dataset.side;
+        const dir = side === 'left' ? 1 : -1;
+        handle.setAttribute('aria-valuemin', String(WIDTH[side].min));
+        handle.setAttribute('aria-valuemax', String(WIDTH[side].max));
+        handle.addEventListener('pointerdown', (e) => {
+          if (!wideMq.matches || e.button !== 0) return;
+          e.preventDefault();
+          const startX = e.clientX;
+          const startW = panels[side].getBoundingClientRect().width;
+          handle.setPointerCapture(e.pointerId);
+          body.classList.add('is-resizing');
+          const move = (ev) => setWidth(side, startW + dir * (ev.clientX - startX), false);
+          const up = () => {
+            handle.removeEventListener('pointermove', move);
+            handle.removeEventListener('pointerup', up);
+            handle.removeEventListener('pointercancel', up);
+            body.classList.remove('is-resizing');
+            setWidth(side, panels[side].getBoundingClientRect().width, true);
+          };
+          handle.addEventListener('pointermove', move);
+          handle.addEventListener('pointerup', up);
+          handle.addEventListener('pointercancel', up);
+        });
+        handle.addEventListener('dblclick', () => resetWidth(side));
+        handle.addEventListener('keydown', (e) => {
+          const step = e.shiftKey ? 64 : 16;
+          const cur = panels[side].getBoundingClientRect().width;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            setWidth(side, cur + (e.key === 'ArrowRight' ? step : -step) * dir, true);
+          } else if (e.key === 'Home') { e.preventDefault(); resetWidth(side); }
+        });
+      });
+      applyWidths();
+      const onMq = () => { overlay = null; sync(); };
+      wideMq.addEventListener('change', onMq);
+      roomyMq.addEventListener('change', onMq);
+
+      // ---------- 목차의 진행 표시 ----------
+      const progressN = document.getElementById('progress-n');
+      const progressBar = document.getElementById('progress-bar');
+      const progressTotal = document.getElementById('progress-total');
+      function markToc(done, total, doneLabel) {
+        panels.left.querySelectorAll('.toc-list a').forEach((a) => {
+          const id = decodeURIComponent(a.getAttribute('href').slice(1));
+          let mark = a.querySelector('.toc-mark');
+          if (!mark) {
+            mark = document.createElement('span');
+            mark.className = 'toc-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            const state = document.createElement('span');
+            state.className = 'sr-only toc-state';
+            a.append(mark, state);
+          }
+          const isDone = done.has(id);
+          mark.classList.toggle('is-done', isDone);
+          mark.innerHTML = isDone ? ICON_DONE : ICON_TODO;
+          a.querySelector('.toc-state').textContent = isDone ? ' (' + doneLabel + ')' : '';
+        });
+        progressN.textContent = String(done.size);
+        progressTotal.textContent = String(total);
+        progressBar.style.transform = 'scaleX(' + (total ? done.size / total : 0) + ')';
+      }
+      function revealCurrent() {
+        const link = panels.left.querySelector('.toc-list a[aria-current="true"]');
+        if (link && layout.dataset.left === 'open') link.scrollIntoView({ block: 'nearest' });
+      }
+
+      // ---------- 복습문제: 오른쪽 = 원문 · 힌트 · 풀이 ----------
+      function setupReview() {
+        const KEY = 'od-review-solved:' + RANGE;
+        const cards = Array.from(document.querySelectorAll('main article.card'));
+        const aids = panels.right.querySelector('.aids');
+        const empty = panels.right.querySelector('.panel-empty');
+        const btn = document.getElementById('solved-btn');
+        const groups = {};
+        const solved = new Set(store.get(KEY, []).filter((id) => cards.some((c) => c.id === id)));
+        cards.forEach((card) => {
+          const g = document.createElement('div');
+          g.className = 'aid';
+          g.hidden = true;
+          card.querySelectorAll(':scope > details').forEach((d) => g.appendChild(d));
+          aids.appendChild(g);
+          groups[card.id] = g;
+        });
+        let curId = null;
+        function paintBtn() {
+          const on = solved.has(curId);
+          btn.setAttribute('aria-pressed', String(on));
+          btn.innerHTML = (on ? ICON_DONE : ICON_TODO) + '<span>' + (on ? '푼 문제 · 표시 해제' : '푼 문제로 표시') + '</span>';
+        }
+        btn.addEventListener('click', () => {
+          if (!curId) return;
+          if (solved.has(curId)) solved.delete(curId); else solved.add(curId);
+          store.set(KEY, Array.from(solved));
+          paintBtn();
+          markToc(solved, cards.length, '푼 문제');
+        });
+        document.addEventListener('od:screen', (e) => {
+          const s = e.detail.screen;
+          curId = s.matches('article.card') ? s.id : null;
+          Object.keys(groups).forEach((id) => { groups[id].hidden = id !== curId; });
+          empty.hidden = Boolean(curId);
+          btn.hidden = !curId;
+          if (curId) paintBtn();
+          panels.right.querySelector('.panel-inner').scrollTop = 0;
+          markToc(solved, cards.length, '푼 문제');
+          revealCurrent();
+        });
+      }
+
+      // ---------- 정리노트: 오른쪽 = 페이지(토픽)별 요약 ----------
+      function setupNote() {
+        const KEY = 'od-note-read:' + RANGE;
+        const topics = Array.from(document.querySelectorAll('main article.topic'));
+        const read = new Set(store.get(KEY, []).filter((id) => topics.some((t) => t.id === id)));
+        // 조각의 <div class="sum" hidden> 을 오른쪽 패널로 옮긴다. 없으면 안내 문구만 보인다.
+        const box = panels.right.querySelector('.sums');
+        const sums = {};
+        topics.forEach((t) => {
+          const el = t.querySelector(':scope > .sum');
+          if (!el) return;
+          el.hidden = true;
+          box.appendChild(el);
+          sums[t.id] = el;
+        });
+        const empty = document.getElementById('sum-empty');
+        document.addEventListener('od:screen', (e) => {
+          const s = e.detail.screen;
+          const key = s.matches('article.topic') ? s.id : 'intro';
+          Object.keys(sums).forEach((id) => { sums[id].hidden = id !== key; });
+          empty.hidden = Boolean(sums[key]);
+          if (s.matches('article.topic') && !read.has(s.id)) { read.add(s.id); store.set(KEY, Array.from(read)); }
+          panels.right.querySelector('.panel-inner').scrollTop = 0;
+          markToc(read, topics.length, '읽음');
+          revealCurrent();
+        });
+      }
+
+      if (kind === 'review') setupReview();
+      if (kind === 'note') setupNote();
+      sync();
+    })();
+  </script>
+  <script id="pager-ui">
+    (function () {
+      const root = document.documentElement;
+      const main = document.querySelector('main');
+      const hero = main.querySelector('.hero');
+      const screens = [hero].concat(Array.from(main.querySelectorAll(document.body.dataset.screens)));
+      if (screens.length < 2) { root.classList.remove('js'); return; }
+      screens.forEach((s) => s.classList.add('screen'));
+
+      const last = screens.length - 1;
+      const prevBtn = document.getElementById('pager-prev');
+      const nextBtn = document.getElementById('pager-next');
+      const count = document.getElementById('pager-count');
+      const bar = document.getElementById('pager-bar');
+      const status = document.getElementById('pager-status');
+      const toc = document.querySelector('#panel-left .toc');
+      const scroller = document.querySelector('.content');
+      const titleOf = (s) => ((s.querySelector('h3') || s.querySelector('h1') || {}).textContent || '').trim();
+      let cur = -1;
+
+      // 목차: 섹션 링크 아래에 화면(토픽·카드) 목록을 붙인다
+      const tocLinks = [];
+      Array.from(toc.querySelectorAll(':scope > a')).forEach((a) => {
+        const sec = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        const group = document.createElement('div');
+        group.className = 'toc-group';
+        a.replaceWith(group);
+        group.appendChild(a);
+        if (!sec) return;
+        const list = document.createElement('ol');
+        list.className = 'toc-list';
+        screens.forEach((s, i) => {
+          if (!sec.contains(s)) return;
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#' + s.id;
+          link.innerHTML = '<span class="toc-title"></span>';
+          link.firstChild.textContent = titleOf(s);
+          li.appendChild(link);
+          list.appendChild(li);
+          tocLinks[i] = link;
+        });
+        group.appendChild(list);
+      });
+
+      function indexFor(hash) {
+        const id = decodeURIComponent((hash || '').replace(/^#/, ''));
+        const el = id && document.getElementById(id);
+        if (!el || !main.contains(el)) return { i: 0 };
+        const i = screens.findIndex((s) => s.contains(el) || el.contains(s));
+        return { i: Math.max(i, 0), target: i >= 0 && screens[i].contains(el) && screens[i] !== el ? el : null };
+      }
+
+      function render(i, target) {
+        const dir = cur < 0 ? '' : i > cur ? 'enter-next' : 'enter-prev';
+        if (i !== cur) {
+          if (cur >= 0) screens[cur].classList.remove('is-current', 'enter-next', 'enter-prev');
+          main.querySelectorAll(':scope > section.is-on').forEach((sec) => sec.classList.remove('is-on'));
+          const s = screens[i];
+          const sec = s.closest('section');
+          if (sec) sec.classList.add('is-on');
+          s.classList.add('is-current');
+          if (dir) { s.classList.remove('enter-next', 'enter-prev'); void s.offsetWidth; s.classList.add(dir); }
+          cur = i;
+          document.body.classList.toggle('at-end', i === last);
+          prevBtn.disabled = i === 0;
+          nextBtn.textContent = i === 0 ? '시작하기' : i === last ? '처음으로' : '다음';
+          count.textContent = i === 0 ? '' : i + ' / ' + last;
+          bar.style.transform = 'scaleX(' + (i / last) + ')';
+          status.textContent = i === 0 ? titleOf(s) : i + ' / ' + last + ', ' + titleOf(s);
+          tocLinks.forEach((link, k) => link && link.setAttribute('aria-current', String(k === i)));
+          document.dispatchEvent(new CustomEvent('od:screen', { detail: { index: i, screen: s } }));
+        }
+        if (target) target.scrollIntoView({ block: 'start' });
+        else scroller.scrollTo(0, 0);
+      }
+
+      function go(i) {
+        i = Math.min(Math.max(i, 0), last);
+        if (i === cur) return;
+        const url = i === 0 ? location.pathname + location.search : '#' + screens[i].id;
+        history.pushState(null, '', url);
+        render(i);
+      }
+
+      prevBtn.addEventListener('click', () => go(cur - 1));
+      nextBtn.addEventListener('click', () => go(cur === last ? 0 : cur + 1));
+      const fromUrl = () => { const r = indexFor(location.hash); render(r.i, r.target); };
+      window.addEventListener('hashchange', fromUrl);
+      window.addEventListener('popstate', fromUrl);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.body.classList.contains('drawer-open')) return;
+        if (e.target.closest('input, select, textarea, [contenteditable="true"]')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+
+      // 좌우로 밀어서 넘기기 (가로로 스크롤되는 영역은 제외)
+      let sx = 0, sy = 0, skip = true;
+      main.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        sx = t.clientX; sy = t.clientY;
+        skip = e.touches.length > 1 || Boolean(e.target.closest('.widget, .katex-display, .table-wrap, svg, input, details'));
+      }, { passive: true });
+      main.addEventListener('touchend', (e) => {
+        if (skip) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      fromUrl();
+    })();
+  </script>
+</body>
+</html>
