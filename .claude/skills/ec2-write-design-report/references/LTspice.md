@@ -39,9 +39,15 @@ perl -e 'alarm 120; exec @ARGV' "/Applications/LTspice.app/Contents/SharedSuppor
 
 ## 캡처
 
+### 회로도 (`.op`)
 1. GUI 는 같은 명령에서 `-b -ascii` 대신 `-Run` 을 주고 `nohup … &` 로 띄운다.
 2. `.op` 결과 창을 닫고 Space(Zoom to Fit) 한 뒤 사용자가 창을 캡처한다.
 3. 캡처를 회로 영역만 남게 잘라 `report/figs/NN_schematic.png` 로 저장한다 (`NN` 은 본문 그림 순서, 양식.md §서식).
 4. 확인: 학번·이름이 보이는지, 라벨이 배선이나 서로 겹치지 않는지, 라벨 값이 보고서 노드 표와 맞는지.
+
+### 시뮬레이션 결과 (AC / TR)
+- DC·AC·TR 모든 시뮬레이션 결과는 별도 Python 그래프가 아니라 LTspice 원본 파형 창을 캡처해 `report/figs/NN_*.png` 로 저장한다 (과제1 조교 피드백).
+- 이득·출력 진폭·극점 등 본문에 인용하는 핵심 수치는 커서(cursor) 창 또는 `.meas` 결과(SPICE Error Log)가 화면에 보이도록 캡처한다.
+- 극점(pole)을 구할 때는 AC simulation 의 magnitude·phase response 에서 phase(−45°, −135°, −225°) 지점, magnitude 기울기 변화 지점, 또는 노드별 분리 주파수 응답의 −3 dB 지점에 커서를 올려 직접 측정한 화면을 캡처한다 (과제2 조교 피드백).
 
 `.asc` 와 `make_asc.py` 는 커밋하고, LTspice 가 만드는 `.log`·`.net`·`.raw` 는 산출물이다.
