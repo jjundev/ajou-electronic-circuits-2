@@ -1,0 +1,16 @@
+RM -> oo limit of E12.32 == P12.53: PASS
+A_closed (2-port) = -R_D*g_m2*r_O2/(R_D*g_m2*r_O2 + R_F + R_L + r_O2)
+A_closed (exact)  = (-R_D*g_m1*g_m2*r_O2 - 1)/(R_D*g_m1*g_m2*r_O2 + R_F*g_m1 + R_L*g_m1 + g_m1*r_O2 + 1)
+Rout_cl (formula) = R_D*g_m2*r_O2 + R_F + r_O2
+Rout_cl (exact)   = R_D*g_m2*r_O2 + R_F + r_O2 + 1/g_m1
+Rout_cl_exact - (Rout_OL + RL)(1 - A_OL) + RL = 1/g_m1
+
+Numeric check (gm1=gm2=10mS, RD=2k, ro2=20k, RF=1k, RL=50):
+A_open    = -19.0024 A/A
+A_cl 2p   = -0.95001 vs exact = -0.95002
+Rin_cl 2p = 4.9994 vs exact = 4.9982
+Rout_cl formula = 421000.0 ohm
+Rout_cl exact   = 421100.0 ohm
+Rout_cl Razavi  = 420049.9 ohm
+2-port vs exact KCL agreement (<0.5%): PASS
+Q3 ALL CHECKS PASSED

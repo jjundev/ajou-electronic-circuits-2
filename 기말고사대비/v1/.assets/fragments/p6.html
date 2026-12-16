@@ -1,0 +1,151 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="MOSFET 천이 주파수 소신호 시험 회로" data-answer-subpart="1">
+    <svg id="fig-mosfet-ft" viewBox="0 0 475 205" role="img" aria-label="왼쪽 입력 전류원 i_in이 게이트 노드 G로 들어가요. G에서 C_GS가 접지로 연결되고, C_GD가 게이트 G와 드레인 D 사이를 가로질러 연결돼요. 드레인 D에서는 제어 전류원 g_m v_gs가 아래 접지로 흐르며, 오른쪽으로 뻗은 도선이 드레인 D를 교류 접지에 단락시키고 그 도선에서 드레인 쪽으로 유입하는 단락 출력 전류 i_out이 정의돼요.">
+      <path class="fig-ink" d="M48 105 V60 H204 M214 60 H396 V176"/>
+      <path class="fig-ink" d="M48 135 V176"/>
+      <path class="fig-ink" d="M124 60 V112 M124 122 V176"/>
+      <path class="fig-ink" d="M294 60 V96 M294 140 V176"/>
+      <g data-symbol="source"><circle class="fig-accent" cx="48" cy="120" r="15" fill="none"/><path class="fig-accent" d="M48 129 V111 M43 116 L48 111 L53 116"/></g>
+      <g data-symbol="capacitor"><path class="fig-accent" d="M110 112 H138 M110 122 H138"/></g>
+      <g data-symbol="capacitor"><path class="fig-danger" d="M204 46 V74 M214 46 V74"/></g>
+      <g data-symbol="vccs"><polygon class="fig-ink" points="294,96 312,118 294,140 276,118" fill="none"/><path class="fig-ink" d="M294 106 V130 M289 124 L294 130 L299 124"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M38 176 H58 M42 181 H54 M46 186 H50"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M114 176 H134 M118 181 H130 M122 186 H126"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M284 176 H304 M288 181 H300 M292 186 H296"/></g>
+      <g data-symbol="ground"><path class="fig-ink" d="M386 176 H406 M390 181 H402 M394 186 H398"/></g>
+      <path class="fig-accent" d="M372 48 H332 M338 43 L332 48 L338 53"/>
+      <circle class="fig-dot" data-node="G" data-node-color="blue" cx="124" cy="60" r="3.5"/>
+      <circle class="fig-dot" data-node="D" data-node-color="red" cx="294" cy="60" r="3.5"/>
+      <text class="fig-text fig-math" x="24" y="124" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text class="fig-text fig-math" x="124" y="38" text-anchor="middle" data-node="G" data-node-color="blue">G</text>
+      <text class="fig-text fig-math" x="100" y="122" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <text class="fig-text fig-math" x="150" y="84" data-node="G" data-node-color="blue">+</text>
+      <text class="fig-text fig-math" x="150" y="122" data-node="G" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+      <text class="fig-text fig-math" x="150" y="160" data-node="G" data-node-color="blue">−</text>
+      <text class="fig-text fig-math" x="209" y="34" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">GD</tspan></text>
+      <text class="fig-text fig-math" x="266" y="122" text-anchor="end">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+      <text class="fig-text fig-math" x="294" y="38" text-anchor="middle" data-node="D" data-node-color="red">D</text>
+      <text class="fig-text fig-math" x="352" y="34" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text class="fig-text fig-math" x="408" y="122" data-node="D" data-node-color="red">v<tspan baseline-shift="sub" font-size="78%">d</tspan> = 0</text>
+      <text class="fig-loc" x="86" y="48" font-size="17">㉠</text>
+      <text class="fig-loc" x="316" y="84" font-size="17">㉡</text>
+    </svg>
+    <figcaption class="circuit-state">드레인을 교류 접지($v_d=0$)로 단락하고 $C_{GD}$ 피드포워드 경로를 포함한 MOSFET $f_T$ 측정 소신호 등가회로</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) $C_{GD}$ 포함 MOSFET $f_T$ 유도 및 $L$ 미세화 효과</h4>
+
+    <div data-answer-step="천이 주파수 f_T의 정의">
+      <p>MOSFET의 천이 주파수(transit frequency, $f_T$)는 드레인 단자를 교류 접지(AC short, $v_d=0$)로 단락했을 때 소신호 전류 이득(current gain)의 크기가 $1$($0\ \mathrm{dB}$)이 되는 주파수예요. 소자가 전류 증폭 능력을 유지하는 고속 한계 지표예요.</p>
+      <p>$$\left|\frac{i_{out}}{i_{in}}(j\omega_T)\right|=1$$</p>
+      <p>$$f_T=\frac{\omega_T}{2\pi}$$</p>
+    </div>
+
+    <div data-answer-step="게이트와 드레인 KCL로 전류 이득 유도">
+      <p><span class="loc">㉠</span> 드레인이 교류 접지($v_d=0$)이므로 $C_{GS}$와 $C_{GD}$의 양단 전압이 모두 $v_{gs}$로 같아져 게이트에서 병렬로 보여요. 게이트 노드 KCL을 세워요.</p>
+      <p>$$i_{in}=s(C_{GS}+C_{GD})v_{gs}$$</p>
+      <p><span class="loc">㉡</span> 드레인 노드에서는 제어 전류원 $g_m v_{gs}$뿐 아니라 $C_{GD}$를 거쳐 게이트에서 드레인으로 직접 흘러드는 피드포워드(feedforward) 전류 $sC_{GD}v_{gs}$도 함께 작용해요. 오른쪽 단락 경로에서 드레인으로 유입하는 전류 $i_{out}$을 양으로 두고 드레인 KCL을 세워요.</p>
+      <p>$$i_{out}+sC_{GD}v_{gs}=g_m v_{gs}$$</p>
+      <p>$$i_{out}=(g_m-sC_{GD})v_{gs}$$</p>
+      <p>두 식의 비로 전류 이득 전달함수를 얻어요.</p>
+      <p>$$\frac{i_{out}}{i_{in}}(s)=\frac{g_m-sC_{GD}}{s(C_{GS}+C_{GD})}$$</p>
+    </div>
+
+    <div data-answer-step="단위 전류 이득 조건에서 정확한 ω_T 도출">
+      <p>$s=j\omega_T$를 넣고 크기 제곱을 $1$로 두어 $\omega_T$를 풀어요.</p>
+      <p>$$\left|\frac{i_{out}}{i_{in}}(j\omega_T)\right|^2=\frac{g_m^2+\omega_T^2 C_{GD}^2}{\omega_T^2(C_{GS}+C_{GD})^2}=1$$</p>
+      <p>양변에 분모를 곱해 전개하면 $\omega_T^2 C_{GD}^2$ 항이 양쪽에서 상쇄돼요.</p>
+      <p>$$g_m^2+\omega_T^2 C_{GD}^2=\omega_T^2\left(C_{GS}^2+2C_{GS}C_{GD}+C_{GD}^2\right)$$</p>
+      <p>$$\omega_T^2\left(C_{GS}^2+2C_{GS}C_{GD}\right)=g_m^2$$</p>
+      <p>$$\omega_T=\frac{g_m}{\sqrt{C_{GS}(C_{GS}+2C_{GD})}}$$</p>
+      <p>시험 주의점: 드레인 KCL에서 피드포워드 항 $-sC_{GD}v_{gs}$를 빠뜨리고 $i_{out}=g_m v_{gs}$로 두면 $\omega_T=\dfrac{g_m}{C_{GS}+C_{GD}}$가 나오지만, 실제 식은 분자의 $+\omega_T^2 C_{GD}^2$ 때문에 $\sqrt{C_{GS}(C_{GS}+2C_{GD})}&lt;C_{GS}+C_{GD}$가 되어 정확한 $\omega_T$가 약간 더 커요.</p>
+    </div>
+
+    <div data-answer-step="C_GD ≪ C_GS 극한 물리식과 채널 길이 L 축소 효과">
+      <p>$C_{GD}\ll C_{GS}$이면 분모의 $2C_{GD}$가 무시되어 $\omega_T\approx g_m/C_{GS}$로 단순화돼요. 여기에 포화 영역(saturation region)의 $g_m=\mu_n C_{ox}\dfrac{W}{L}(V_{GS}-V_{TH})$와 $C_{GS}=\dfrac{2}{3}WLC_{ox}$를 대입해요.</p>
+      <p>$$\omega_T\approx\frac{g_m}{C_{GS}}=\frac{\mu_n C_{ox}\dfrac{W}{L}(V_{GS}-V_{TH})}{\dfrac{2}{3}WLC_{ox}}=\frac{3\mu_n(V_{GS}-V_{TH})}{2L^2}$$</p>
+      <p>채널 폭 $W$와 단위 면적당 산화막 용량 $C_{ox}$는 분자·분모에서 모두 약분돼요. 반면 채널 길이 $L$은 $g_m\propto 1/L$과 $C_{GS}\propto L$ 두 곳에서 동시에 작용하므로 $\omega_T\propto 1/L^2$로 반비례해요. 따라서 공정 미세화로 $L$을 줄이면 캐리어의 채널 통과 시간이 제곱으로 짧아져 고속 동작 성능($f_T$)이 크게 높아져요.</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>$$\left|\frac{i_{out}}{i_{in}}(j\omega)\right|=\frac{\sqrt{g_m^2+\omega^2 C_{GD}^2}}{\omega(C_{GS}+C_{GD})}$$</p>
+      <p>$$\omega_T=\frac{g_m}{\sqrt{C_{GS}(C_{GS}+2C_{GD})}}$$</p>
+      <p>$$\omega_T\approx\frac{3\mu_n(V_{GS}-V_{TH})}{2L^2}\quad(C_{GD}\ll C_{GS})$$</p>
+      <p>$W$는 약분되고 $\omega_T\propto 1/L^2$이므로, 공정 미세화($L$ 축소)가 소자의 고속 동작 주파수를 제곱 비율로 높여요.</p>
+      <p>성립 조건: 포화 영역 장기 채널 모델($g_m=\mu_n C_{ox}(W/L)(V_{GS}-V_{TH})$, $C_{GS}=\frac{2}{3}WLC_{ox}$), 드레인 AC 단락($v_d=0$).</p>
+    </div>
+  </div>
+
+  <div data-subpart="2">
+    <h4>(2) 2차 능동 필터 3종 비교 및 Differential Tow-Thomas</h4>
+
+    <div data-answer-step="2차 능동 필터 3종 구조·튜닝·감도 비교">
+      <p>Sallen-Key, KHN Biquad, Tow-Thomas Biquad를 op-amp 수, 동시 출력 응답, 독립 튜닝 가능성, 고-$Q$ 감도 관점에서 비교해요.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th>Sallen-Key</th>
+            <th>KHN Biquad</th>
+            <th>Tow-Thomas Biquad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Op-amp 수</td>
+            <td>1개 (최소 전력·면적)</td>
+            <td>3개 (합산기 1 + 적분기 2)</td>
+            <td>단일 종단 3개 / 차동(Differential) 2개</td>
+          </tr>
+          <tr>
+            <td>동시 출력 응답</td>
+            <td>단일 출력 (토폴로지별 LPF 또는 HPF)</td>
+            <td>LPF, BPF, HPF 3종 동시 출력</td>
+            <td>LPF, BPF 2종 동시 출력 (HPF 없음)</td>
+          </tr>
+          <tr>
+            <td>$\omega_n, Q$, 이득 독립 튜닝</td>
+            <td>불가 ($\omega_n, Q, K$가 강하게 결합)</td>
+            <td>부분 독립 (합산 저항비에 이득과 $Q$가 연동)</td>
+            <td>완전 독립 ($R_2, R_4\to\omega_n$, $R_3\to\mathrm{BW}/Q$, $R_1\to$ 이득)</td>
+          </tr>
+          <tr>
+            <td>고-$Q$ 감도 및 안정성</td>
+            <td>매우 높음 ($S_K^Q=KQ$, $K\to 3$에서 발진 위험)</td>
+            <td>낮음 ($S\sim 1$ 수준, 고-$Q$ 구현 유리)</td>
+            <td>낮음 ($S\sim 1$ 수준, 고-$Q$ BPF·LPF에 안정적)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div data-answer-step="Differential Tow-Thomas의 반전기 제거 원리와 IC 장점">
+      <p><strong>반전기(op-amp 1개) 제거 원리:</strong> 단일 종단(single-ended) Tow-Thomas에서는 두 반전 적분기의 부호 곱이 $(-1)(-1)=+1$이라 음귀환(negative feedback) 루프를 닫으려면 이득 $-1$ 반전기(세 번째 op-amp)가 꼭 필요해요. 반면 완전 차동(fully differential) Tow-Thomas에서는 각 신호가 $(V^+, V^-)$ 쌍으로 존재하므로, 두 번째 차동 적분기의 출력 배선을 첫 번째 차동 적분기 입력으로 되돌릴 때 <strong>$+$와 $-$ 두 도선만 교차 연결(cross-coupling)</strong>하면 별도의 반전기 op-amp 없이 정확히 $-1$ 위상 반전을 구현할 수 있어요.</p>
+      <p><strong>집적회로(IC) 구현상 장점:</strong></p>
+      <p>① 소비 전력과 칩 면적 절감: 세 번째 op-amp와 반전용 저항을 제거해 전력·면적을 약 $1/3$ 줄여요.</p>
+      <p>② 고주파 위상 오차(기생 극점) 제거: 반전기 op-amp의 유한 대역폭 때문에 생기던 루프 내 초과 위상 지연(excess phase shift)이 사라져 고주파에서 $Q$ 증대(Q-enhancement)와 발진 위험이 줄어요.</p>
+      <p>③ 차동 신호의 잡음 내성과 선형성 확보: 전원·기판의 공통 모드 잡음(common-mode noise)을 제거하고, 짝수 차수 고조파 왜곡(even-order distortion)을 상쇄하며, 출력 전압 스윙(swing)을 2배로 넓혀요.</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>Sallen-Key는 op-amp 1개로 간단하지만 고-$Q$ 감도($S_K^Q=KQ$)가 크고 독립 튜닝이 불가해요. KHN은 LPF·BPF·HPF를 모두 내고 저감도지만 합산단 저항이 결합돼요. Tow-Thomas는 HPF는 없지만 저감도이면서 $\omega_n \to \mathrm{BW}(Q) \to$ 이득의 완전 독립 튜닝이 가능해요.</p>
+      <p>Differential Tow-Thomas는 차동 귀환 도선의 교차 연결($+\leftrightarrow -$)만으로 $-1$ 위상 반전을 대체해 세 번째 op-amp 반전기를 없애며, 전력·면적 절감, 고주파 초과 위상 지연 제거, 공통 모드 잡음 억제 및 짝수 차수 왜곡 상쇄 장점을 얻어요.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$C_{GD}$ 피드포워드 전류를 드레인 KCL에 포함하면 $\omega_T=g_m/\sqrt{C_{GS}(C_{GS}+2C_{GD})}$이며, Differential Tow-Thomas는 배선 교차로 반전기를 없애요.</p>
+  <div class="summary-group">
+    <h5>MOSFET $f_T$ 유도 핵심</h5>
+    <p>$$i_{in}=s(C_{GS}+C_{GD})v_{gs}$$</p>
+    <p>$$i_{out}=(g_m-sC_{GD})v_{gs}$$</p>
+    <p>$$\omega_T=\frac{g_m}{\sqrt{C_{GS}(C_{GS}+2C_{GD})}}$$</p>
+    <p>$$\omega_T\approx\frac{3\mu_n(V_{GS}-V_{TH})}{2L^2}\quad(C_{GD}\ll C_{GS})$$</p>
+  </div>
+  <div class="summary-group">
+    <h5>필터 3종 및 Differential Tow-Thomas</h5>
+    <p>Sallen-Key(1 op-amp, 고감도) vs KHN(3종 출력, 저감도) vs Tow-Thomas(LPF·BPF, 완전 독립 튜닝, 저감도).</p>
+    <p>차동 배선 교차($+\leftrightarrow -$)로 $-1$ 반전기 제거 → 전력·면적 절감, 초과 위상 지연 제거, 공통 모드 잡음 억제.</p>
+  </div>
+</div>
