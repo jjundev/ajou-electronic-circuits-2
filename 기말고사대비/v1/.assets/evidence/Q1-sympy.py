@@ -54,6 +54,9 @@ R_out = 1 / G_out
 v_b1_ratio = rpi1 / (RB + rpi1)
 Av_B1 = -gm1_s * R_out
 Av0_diff = v_b1_ratio * Av_B1
+beta1 = gm1_s * rpi1
+Av0_reflected = -R_out / (1 / gm1_s + RB / beta1)
+assert sp.simplify(Av0_diff - Av0_reflected) == 0
 
 # Miller decomposition across C_mu1 (between B1 and out1, gain = Av_B1)
 R_in_node = RB * rpi1 / (RB + rpi1)

@@ -340,14 +340,13 @@
       <p><span class="loc">㉢</span> $V_A&lt;\infty$와 유한 $r_{\pi3}$를 모두 포함하면, 출력 노드 $V_{out1}$에는 $Q_1$의 출력 저항 $r_{O1}$, 전류원 $Q_5$의 $r_{O5}$, 그리고 다이오드 접속 $Q_3$의 $r_{O3}\parallel r_{\pi3}\parallel (1/g_{m3})$가 병렬로 걸려요.</p>
       $$R_{out} = r_{O1} \parallel r_{O5} \parallel r_{O3} \parallel r_{\pi3} \parallel \frac{1}{g_{m3}}$$
       <p>($\beta_3\gg 1$이면 $r_{\pi3}\gg 1/g_{m3}$이므로 $R_{out}\approx r_{O1}\parallel r_{O5}\parallel r_{O3}\parallel \dfrac{1}{g_{m3}}$로 근사할 수 있어요.)</p>
-      <p><span class="loc">㉠</span> 입력 $v_{in}/2$는 $R_B$와 $Q_1$의 베이스 입력 저항 $r_{\pi1}$으로 분압되어 베이스 전압 $v_{b1}$을 만들고, $B_1$에서 $V_{out1}$까지는 공통 이미터 이득 $-g_{m1}R_{out}$으로 증폭돼요.</p>
-      $$\frac{v_{b1}}{v_{in}/2} = \frac{r_{\pi1}}{R_B + r_{\pi1}}$$
-      $$A_{v,B1} = \frac{v_{out1}}{v_{b1}} = -g_{m1}R_{out}$$
-      $$A_{v0} = \frac{V_{out}}{V_{in}} = \frac{v_{b1}}{v_{in}/2}\cdot\frac{v_{out1}}{v_{b1}} = -\frac{r_{\pi1}}{R_B + r_{\pi1}} g_{m1} R_{out}$$
+      <p><span class="loc">㉠</span> 베이스 직렬 저항 $R_B$를 이미터 쪽으로 반사($R_B/\beta_1$)하면 총 이미터 등가 저항은 $\frac{1}{g_{m1}} + \frac{R_B}{\beta_1}$이 되므로, 저주파 차동 전압 이득 $A_{v0}$는 다음과 같아요($r_{\pi1} = \beta_1 / g_{m1}$).</p>
+      $$A_{v0} = \frac{V_{out}}{V_{in}} = -\frac{R_{out}}{\dfrac{1}{g_{m1}} + \dfrac{R_B}{\beta_1}} = -\frac{r_{\pi1}}{R_B + r_{\pi1}} g_{m1} R_{out}$$
+      <p>한편 베이스 노드 $B_1$에서 출력 $V_{out1}$까지의 이득(밀러 배수용)은 $R_B$가 빠진 공통 이미터 이득 $A_{v,B1} = \dfrac{v_{out1}}{v_{b1}} = -g_{m1}R_{out}$이에요.</p>
     </div>
 
     <div data-answer-step="입력·출력 극점과 밀러 이득 주의점">
-      <p><span class="loc">㉡</span> 밀러 커패시터 $C_{\mu1}$은 신호원 $v_{in}/2$가 아니라 <strong>베이스 노드 $B_1$과 출력 노드 $V_{out1}$ 사이</strong>에 걸려 있어요. 따라서 밀러 배수에 들어가는 이득은 $R_B$ 분압 인자를 제외한 $A_{v,B1}=-g_{m1}R_{out}$이에요.</p>
+      <p><span class="loc">㉡</span> 밀러 커패시터 $C_{\mu1}$은 신호원 $v_{in}/2$가 아니라 <strong>베이스 노드 $B_1$과 출력 노드 $V_{out1}$ 사이</strong>에 걸려 있어요. 따라서 밀러 배수에 들어가는 이득은 $R_B/\beta_1$ 항을 제외한 $A_{v,B1}=-g_{m1}R_{out}$이에요.</p>
       <p><span class="loc">㉠</span> 입력을 영점($v_{in}/2=0$)으로 둘 때 노드 $B_1$의 등가 저항은 $R_B$와 $r_{\pi1}$의 병렬이고, 등가 커패시턴스 $C_{in}$과 입력 극점 각주파수 $|\omega_{p,in}|$은 다음과 같아요.</p>
       $$R_{in} = R_B \parallel r_{\pi1}$$
       $$C_{in} = C_{\pi1} + \bigl(1 - A_{v,B1}\bigr)C_{\mu1} = C_{\pi1} + \bigl(1 + g_{m1}R_{out}\bigr)C_{\mu1}$$
@@ -365,7 +364,7 @@
 
     <div data-answer-final="">
       $$R_{out} = r_{O1} \parallel r_{O5} \parallel r_{O3} \parallel r_{\pi3} \parallel \frac{1}{g_{m3}}$$
-      $$A_{v0} = -\frac{r_{\pi1}}{R_B + r_{\pi1}} g_{m1} R_{out}$$
+      $$A_{v0} = -\frac{R_{out}}{\dfrac{1}{g_{m1}} + \dfrac{R_B}{\beta_1}}$$
       $$|\omega_{p,in}| = \frac{1}{(R_B \parallel r_{\pi1})\bigl[C_{\pi1} + (1 + g_{m1}R_{out})C_{\mu1}\bigr]}$$
       $$|\omega_{p,out}| = \frac{1}{R_{out}\left[C_{CS1} + \left(1 + \dfrac{1}{g_{m1}R_{out}}\right)C_{\mu1} + C_{\pi3} + C_{CS3} + C_{\mu5} + C_{CS5}\right]}$$
       $$H(s) = \frac{A_{v0}}{\left(1 + \dfrac{s}{|\omega_{p,in}|}\right)\left(1 + \dfrac{s}{|\omega_{p,out}|}\right)}$$
@@ -381,6 +380,6 @@
   <p>$W_2=2W_1$은 출력 용량 $C_{DB2}+C_{GD2}$를 2배로 키워 주극점이 표준 캐스코드의 절반, 기준 CS 단의 $0.84$배로 줄어요.</p>
   <p class="panel-label">(2) BJT 능동 부하 차동쌍</p>
   <p>$$R_{out}=r_{O1}\parallel r_{O5}\parallel r_{O3}\parallel r_{\pi3}\parallel \frac{1}{g_{m3}}$$</p>
-  <p>$$A_{v0}=-\frac{r_{\pi1}}{R_B+r_{\pi1}}g_{m1}R_{out}$$</p>
-  <p>$C_{\mu1}$ 밀러 이득은 $R_B$ 분압이 빠진 $A_{v,B1}=-g_{m1}R_{out}$이고, $Q_3$의 $C_{\mu3}$와 $Q_5$의 $C_{\pi5}$는 단락 소거돼요.</p>
+  <p>$$A_{v0}=-\frac{R_{out}}{\dfrac{1}{g_{m1}}+\dfrac{R_B}{\beta_1}}$$</p>
+  <p>$C_{\mu1}$ 밀러 이득은 $R_B/\beta_1$ 항이 빠진 $A_{v,B1}=-g_{m1}R_{out}$이고, $Q_3$의 $C_{\mu3}$와 $Q_5$의 $C_{\pi5}$는 단락 소거돼요.</p>
 </div>
