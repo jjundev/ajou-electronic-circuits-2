@@ -1,0 +1,166 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> Tow-Thomas는 $V_{out}$ = BPF · $V_Y$ = LPF이며, <b>① $\omega_n$ ($R_2, R_4$) → ② BW/$Q$ ($R_3$) → ③ Gain ($R_1$)</b>로 3요소를 독립 설계한다.</p>
+</div>
+
+<figure class="figure circuit" id="fig-tow-thomas">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" role="img" aria-label="Tow-Thomas Biquad 회로 및 3요소 독립 튜닝 저항 R4, R3, R1 매핑">
+    <!-- Outer frame -->
+    <rect class="fig-box" x="10" y="10" width="740" height="275" rx="8"/>
+
+    <!-- Top feedback path through R4 (accent: ω_n) at y=48 -->
+    <path class="fig-accent" fill="none" d="M 694 182 L 718 182 L 718 48 L 446 48 L 443 42 L 437 54 L 431 42 L 425 54 L 419 42 L 413 54 L 410 48 L 116 48 L 116 88"/>
+    <text class="fig-label-accent" x="428" y="33" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">4</tspan> (ω<tspan baseline-shift="sub" font-size="78%">n</tspan>)</text>
+
+    <!-- ===== STAGE 1: Lossy Summing Integrator ===== -->
+    <!-- V_in -> R1 (accent: Gain) -> n1 -->
+    <circle class="fig-dot-ink" cx="40" cy="162" r="3.2"/>
+    <text class="fig-text" x="40" y="144" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <path class="fig-accent" fill="none" d="M 43 162 L 56 162 L 59 156 L 65 168 L 71 156 L 77 168 L 83 156 L 89 168 L 92 162 L 116 162"/>
+    <text class="fig-label-accent" x="74" y="144" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-muted" x="74" y="184" text-anchor="middle">(Gain)</text>
+
+    <!-- Virtual ground bus n1 -->
+    <path class="fig-ink" fill="none" d="M 116 88 L 116 162"/>
+    <circle class="fig-dot-ink" cx="116" cy="88" r="3"/>
+    <circle class="fig-dot-ink" cx="116" cy="124" r="3"/>
+    <circle class="fig-dot-ink" cx="116" cy="162" r="3.4"/>
+
+    <!-- Feedback R3 (accent: BW/Q) at y=88 -->
+    <path class="fig-accent" fill="none" d="M 116 88 L 160 88 L 163 82 L 169 94 L 175 82 L 181 94 L 187 82 L 193 94 L 196 88 L 248 88 L 248 172"/>
+    <text class="fig-label-accent" x="178" y="73" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan> (BW / Q)</text>
+
+    <!-- Feedback C1 at y=124 -->
+    <path class="fig-ink" fill="none" d="M 116 124 L 174 124"/>
+    <path class="fig-ink" fill="none" d="M 174 114 L 174 134 M 182 114 L 182 134"/>
+    <path class="fig-ink" fill="none" d="M 182 124 L 248 124"/>
+    <circle class="fig-dot-ink" cx="248" cy="124" r="3"/>
+    <text class="fig-text" x="216" y="115" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+    <!-- Op-Amp 1 (center y=172) -->
+    <path class="fig-ink" fill="none" d="M 116 162 L 146 162"/>
+    <path class="fig-fill-surf" d="M 146 146 L 146 198 L 200 172 Z"/>
+    <text class="fig-text" x="156" y="166" text-anchor="middle">−</text>
+    <text class="fig-text" x="156" y="188" text-anchor="middle">+</text>
+    <path class="fig-ink" fill="none" d="M 146 184 L 132 184 L 132 208"/>
+    <path class="fig-ink" fill="none" d="M 123 208 L 141 208 M 127 213 L 137 213 M 130 218 L 134 218"/>
+
+    <!-- Output 1: V_out (BPF) -->
+    <path class="fig-ink" fill="none" d="M 200 172 L 284 172"/>
+    <circle class="fig-dot-ink" cx="248" cy="172" r="3.6"/>
+    <text class="fig-text" x="248" y="201" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan> (BPF)</text>
+
+    <!-- ===== STAGE 2: Integrator ===== -->
+    <!-- Series R2 -->
+    <path class="fig-ink" fill="none" d="M 284 172 L 287 166 L 293 178 L 299 166 L 305 178 L 311 166 L 317 178 L 320 172 L 352 172"/>
+    <text class="fig-text" x="302" y="153" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+    <!-- Virtual ground n2 -->
+    <circle class="fig-dot-ink" cx="352" cy="172" r="3.4"/>
+    <!-- Feedback C2 at y=114 -->
+    <path class="fig-ink" fill="none" d="M 352 172 L 352 114 L 410 114"/>
+    <path class="fig-ink" fill="none" d="M 410 104 L 410 124 M 418 104 L 418 124"/>
+    <path class="fig-ink" fill="none" d="M 418 114 L 482 114 L 482 182"/>
+    <text class="fig-text" x="414" y="94" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+    <!-- Op-Amp 2 -->
+    <path class="fig-ink" fill="none" d="M 352 172 L 382 172"/>
+    <path class="fig-fill-surf" d="M 382 156 L 382 208 L 436 182 Z"/>
+    <text class="fig-text" x="392" y="176" text-anchor="middle">−</text>
+    <text class="fig-text" x="392" y="198" text-anchor="middle">+</text>
+    <path class="fig-ink" fill="none" d="M 382 194 L 368 194 L 368 216"/>
+    <path class="fig-ink" fill="none" d="M 359 216 L 377 216 M 363 221 L 373 221 M 366 226 L 370 226"/>
+
+    <!-- Output 2: V_Y (LPF) -->
+    <path class="fig-ink" fill="none" d="M 436 182 L 556 182"/>
+    <circle class="fig-dot-ink" cx="482" cy="182" r="3.6"/>
+    <text class="fig-text" x="482" y="210" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">Y</tspan> (LPF)</text>
+
+    <!-- ===== STAGE 3: Unity Inverter (-1) ===== -->
+    <rect class="fig-dash" x="536" y="146" width="110" height="72" rx="6"/>
+    <path class="fig-fill-surf" d="M 556 158 L 556 206 L 622 182 Z"/>
+    <text class="fig-text" x="580" y="187" text-anchor="middle">−1</text>
+    <text class="fig-muted" x="591" y="135" text-anchor="middle">차동 시 제거</text>
+
+    <!-- Output 3: V_X = -V_Y -->
+    <path class="fig-ink" fill="none" d="M 622 182 L 694 182"/>
+    <circle class="fig-dot-ink" cx="694" cy="182" r="3.4"/>
+    <text class="fig-text" x="688" y="210" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">X</tspan> = −V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+
+    <!-- Bottom Legend Strip -->
+    <text class="fig-muted" x="154" y="264" text-anchor="middle">① ω<tspan baseline-shift="sub" font-size="78%">n</tspan>: R<tspan baseline-shift="sub" font-size="78%">2</tspan>, R<tspan baseline-shift="sub" font-size="78%">4</tspan>, C<tspan baseline-shift="sub" font-size="78%">1</tspan>, C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+    <text class="fig-muted" x="392" y="264" text-anchor="middle">② BW (ω<tspan baseline-shift="sub" font-size="78%">n</tspan> / Q): R<tspan baseline-shift="sub" font-size="78%">3</tspan> · C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+    <text class="fig-muted" x="614" y="264" text-anchor="middle">③ Gain: R<tspan baseline-shift="sub" font-size="78%">1</tspan> 독립 조절</text>
+  </svg>
+  <figcaption>Tow-Thomas: $V_{out}$ = BPF, $V_Y$ = LPF. 강조 저항 $R_4 \to R_3 \to R_1$으로 3요소 독립 튜닝.</figcaption>
+</figure>
+
+<div class="layer formal">
+  <span class="layer-title">1. 전달함수 ($V_Y = 1$ 역방향 KCL)</span>
+  <p><span class="recall">$V_X = -1$</span> → <span class="recall">$V_{out} = -sR_2C_2$</span> → $\frac{V_{in}}{R_1} + \frac{V_X}{R_4} + V_{out}(\frac{1}{R_3} + sC_1) = 0$ 대입:</p>
+
+  <div class="drow">
+    <div>$$H_{\text{BP}} = \frac{-s/(R_1C_1)}{s^2 + \frac{1}{R_3C_1}s + \frac{1}{R_2R_4C_1C_2}},\quad H_{\text{LP}} = \frac{+1/(R_1R_2C_1C_2)}{s^2 + \frac{1}{R_3C_1}s + \frac{1}{R_2R_4C_1C_2}}$$</div>
+    <p class="why"><b>$V_{out}$ = BPF</b>(이득 <span class="recall">$-R_3/R_1$</span>) · <b>$V_Y$ = LPF</b>(DC 이득 <span class="recall">$+R_4/R_1$</span>, 반전 2회 → 양수).</p>
+  </div>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">2. 3요소 독립 튜닝 &amp; Differential (2-op-amp)</span>
+  <ol class="steps">
+    <li><b>① $\omega_n$</b>: <span class="recall">$C_1 = C_2 = C,\; R_2 = R_4 = R$</span> 설정 후 <span class="recall">$\omega_n = 2\pi f_n = \frac{1}{\sqrt{R_2R_4C_1C_2}}$</span>로 $R_2, R_4$ 결정.</li>
+    <li><b>② BW / $Q$</b>: <span class="recall">$\Delta\omega = \frac{\omega_n}{Q} = \frac{1}{R_3C_1} \Rightarrow R_3 = \frac{Q}{\omega_n C_1} = \frac{1}{2\pi\,\mathrm{BW}_f\,C_1}$</span> ($\omega_n$ 불변).</li>
+    <li><b>③ Gain</b>: BPF <span class="recall">$R_1 = R_3/\text{Gain}$</span> · LPF <span class="recall">$R_1 = R_4/\text{Gain}$</span> ($\omega_n, Q$ 불변).</li>
+  </ol>
+  <p><b>차동 2-op-amp</b>: $+ / -$ 출력 쌍을 <span class="recall">교차 귀환(Cross-coupling)해 반전기 op-amp 1개 제거</span> → 전력 · 면적 절감, 정합 우수.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">3. 능동 필터 3종 비교 (10점 서술형)</span>
+  <p><b>Active RC 이유</b>: 수십 MHz 이하 인덕터는 부피 · 기생저항(저 $Q$) · 집적 불가 → op-amp + R + C 대체.</p>
+
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th>구조</th>
+          <th>Op-amp</th>
+          <th>출력</th>
+          <th>독립 튜닝</th>
+          <th>고-$Q$ · 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Sallen-Key</b></td>
+          <td><span class="recall">1개</span></td>
+          <td>단일 (LPF/HPF)</td>
+          <td>불가 ($\omega_n, Q$ 연동)</td>
+          <td><span class="recall">저전력</span> · $K \to 3$ 감도 폭증</td>
+        </tr>
+        <tr>
+          <td><b>KHN</b></td>
+          <td><span class="recall">3개</span></td>
+          <td><span class="recall">3출력 (HP · BP · LP)</span></td>
+          <td>$\omega_n, Q$ (이득-$Q$ 연동)</td>
+          <td>고-$Q$ 안정 · 전력 증가</td>
+        </tr>
+        <tr>
+          <td><b>Tow-Thomas</b></td>
+          <td>3 (<span class="recall">차동 2</span>)</td>
+          <td><span class="recall">2출력 (BP · LP)</span></td>
+          <td><span class="recall">$\omega_n, Q, \text{Gain}$ 완전 독립</span></td>
+          <td>고-$Q$ 유리 · 차동 최우수</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sum" hidden>
+  <span class="panel-label">Tow-Thomas 핵심</span>
+  <ul class="flow">
+    <li>$V_{out}$(BPF, $-R_3/R_1$) · $V_Y$(LPF, $+R_4/R_1$) · $D(s) = s^2 + \frac{1}{R_3C_1}s + \frac{1}{R_2R_4C_1C_2}$</li>
+    <li>튜닝: ① $\omega_n(R_2, R_4)$ → ② $\Delta\omega = \frac{1}{R_3C_1}(R_3)$ → ③ Gain$(R_1)$</li>
+    <li>차동 교차 귀환 → 반전기 op-amp 제거 (3 → 2개)</li>
+  </ul>
+</div>

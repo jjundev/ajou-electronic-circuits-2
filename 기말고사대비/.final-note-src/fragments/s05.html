@@ -1,0 +1,111 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> Ch 12(40점)는 극성 → 복제 종단 → 개루프 저항 선행 → $A_{\mathrm{open}}, K$ 분리 → 폐루프 조립 5단계로 고정 풀이한다.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. 핵심 도구 — 노턴 → 테브난 변환 &amp; 레이저 직렬 포트</span>
+
+  <figure class="figure circuit">
+    <svg id="fig-fb-laser-thevenin" viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="전류 입력 노턴-테브난 변환과 레이저 다이오드 직렬 전류 감지 출력 포트">
+      <!-- Left Panel: Norton to Thevenin -->
+      <rect x="10" y="10" width="362" height="255" rx="8" class="fig-box"/>
+      <text x="191" y="34" text-anchor="middle" class="fig-title">노턴 → 테브난 변환 (전류 입력 개루프)</text>
+      <path d="M 66 178 L 66 146 M 66 114 L 66 84 L 138 84" class="fig-ink" fill="none"/>
+      <circle cx="66" cy="130" r="16" class="fig-fill-surf"/>
+      <path d="M 66 140 L 66 120 M 61 126 L 66 120 L 71 126" class="fig-ink" fill="none"/>
+      <text x="38" y="134" text-anchor="middle" class="fig-text">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <path d="M 112 84 L 112 108 M 112 152 L 112 178" class="fig-ink" fill="none"/>
+      <rect x="101" y="108" width="22" height="44" rx="3" class="fig-fill-surf"/>
+      <text x="132" y="134" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <path d="M 52 178 L 126 178 M 79 178 L 99 178 M 83 184 L 95 184 M 86 190 L 92 190" class="fig-ink" fill="none"/>
+      <circle cx="138" cy="84" r="3.5" class="fig-dot-ink"/>
+      <!-- Conversion arrow (accent) -->
+      <path d="M 156 130 L 188 130 M 181 124 L 188 130 L 181 136" class="fig-accent" fill="none"/>
+      <path d="M 218 178 L 218 148 M 218 112 L 218 84 L 240 84 M 284 84 L 308 84" class="fig-ink" fill="none"/>
+      <circle cx="218" cy="130" r="18" class="fig-fill-surf"/>
+      <text x="218" y="125" text-anchor="middle" class="fig-muted">+</text>
+      <text x="218" y="143" text-anchor="middle" class="fig-muted">−</text>
+      <path d="M 206 178 L 230 178 M 210 184 L 226 184 M 214 190 L 222 190" class="fig-ink" fill="none"/>
+      <text x="218" y="212" text-anchor="middle" class="fig-text">V<tspan baseline-shift="sub" font-size="78%">Th</tspan> = I<tspan baseline-shift="sub" font-size="78%">in</tspan>R<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <rect x="240" y="73" width="44" height="22" rx="3" class="fig-fill-surf"/>
+      <text x="262" y="62" text-anchor="middle" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">p</tspan></text>
+      <circle cx="298" cy="84" r="3.5" class="fig-dot-ink"/>
+      <text x="298" y="68" text-anchor="middle" class="fig-text">X</text>
+      <rect x="308" y="64" width="44" height="40" rx="4" class="fig-fill-surf"/>
+      <text x="330" y="89" text-anchor="middle" class="fig-muted">Amp</text>
+      <text x="191" y="246" text-anchor="middle" class="fig-text">V<tspan baseline-shift="sub" font-size="78%">X</tspan> / I<tspan baseline-shift="sub" font-size="78%">in</tspan> = R<tspan baseline-shift="sub" font-size="78%">p</tspan> · (V<tspan baseline-shift="sub" font-size="78%">X</tspan> / V<tspan baseline-shift="sub" font-size="78%">Th</tspan>)</text>
+
+      <!-- Right Panel: Laser Diode Series Output Port -->
+      <rect x="388" y="10" width="362" height="255" rx="8" class="fig-box"/>
+      <text x="569" y="34" text-anchor="middle" class="fig-title">레이저 다이오드 R<tspan baseline-shift="sub" font-size="78%">L</tspan> 직렬 전류 감지 출력</text>
+      <rect x="414" y="50" width="84" height="26" rx="4" class="fig-fill-surf"/>
+      <text x="456" y="68" text-anchor="middle" class="fig-muted">출력단 (M<tspan baseline-shift="sub" font-size="78%">2</tspan>)</text>
+      <path d="M 456 76 L 456 98" class="fig-ink" fill="none"/>
+      <circle cx="456" cy="88" r="3.5" class="fig-dot-ink"/>
+      <text x="438" y="92" text-anchor="end" class="fig-text">A</text>
+      <!-- Laser R_L slot (accent) -->
+      <rect x="432" y="98" width="48" height="30" rx="4" class="fig-accent"/>
+      <text x="456" y="118" text-anchor="middle" class="fig-label-accent">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <path d="M 456 128 L 456 150" class="fig-ink" fill="none"/>
+      <circle cx="456" cy="140" r="3.5" class="fig-dot-ink"/>
+      <text x="438" y="144" text-anchor="end" class="fig-text">B</text>
+      <rect x="444" y="150" width="24" height="34" rx="3" class="fig-fill-surf"/>
+      <text x="434" y="172" text-anchor="end" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <path d="M 456 184 L 456 198 M 444 198 L 468 198 M 448 203 L 464 203 M 452 208 L 460 208" class="fig-ink" fill="none"/>
+      <path d="M 518 88 L 518 68 M 513 74 L 518 68 L 523 74" class="fig-ink" fill="none"/>
+      <text x="532" y="82" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">up</tspan> (1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan>, r<tspan baseline-shift="sub" font-size="78%">O</tspan>)</text>
+      <path d="M 518 152 L 518 174 M 513 168 L 518 174 L 523 168" class="fig-ink" fill="none"/>
+      <text x="532" y="168" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">dn</tspan> = R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <text x="532" y="114" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">out,open</tspan> = R<tspan baseline-shift="sub" font-size="78%">up</tspan> + R<tspan baseline-shift="sub" font-size="78%">dn</tspan></text>
+      <text x="532" y="134" text-anchor="start" class="fig-muted">(R<tspan baseline-shift="sub" font-size="78%">L</tspan> 제거 후 A–B 직렬 합)</text>
+      <text x="569" y="246" text-anchor="middle" class="fig-label-accent">R<tspan baseline-shift="sub" font-size="78%">out,CL</tspan> = (R<tspan baseline-shift="sub" font-size="78%">out,open</tspan> + R<tspan baseline-shift="sub" font-size="78%">L</tspan>)(1 + KA) − R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+    </svg>
+    <figcaption>좌: 노턴 → 테브난 변환 · 우: $R_L$ 제거 $R_{out,\mathrm{open}}$과 폐루프 $R_{out,CL}$.</figcaption>
+  </figure>
+
+  <h4 class="sub">2. 비이상 귀환 5단계 루틴</h4>
+  <ol class="steps">
+    <li><strong>극성 판정</strong>: 단별 부호(CS/CE −, CG/SF +) × $K$ 부호 → <strong>$KA_{\mathrm{open}}&gt;0$ 부귀환</strong> vs <strong>$&lt;0$ 양귀환</strong>.
+      <ul>
+        <li><code>2021 Q3</code> (CG+SF, $R_F$ V–C): $A&gt;0, K=-1/R_F \Rightarrow$ <span class="recall">양귀환 $1-|KA_{\mathrm{open}}|$</span>.</li>
+        <li><code>2023 Q2</code> (CG+PMOS CS, $R_F$ V–C): $A&lt;0, K=-1/R_F \Rightarrow$ <span class="recall">부귀환 $1+|KA_{\mathrm{open}}|$</span>.</li>
+      </ul>
+    </li>
+    <li><strong>복제 종단 배치</strong>: 출력 · 입력 복제를 원 회로에 기입(단락 복제 포트 ≠ 증폭기 실제 입출력 저항).</li>
+    <li><strong>개루프 저항 선행 ($R_{in,\mathrm{open}}, R_{out,\mathrm{open}}$)</strong>:
+      <ul>
+        <li>① $\lambda&gt;0$ CG 소스: <span class="recall">$(1/g_m)\parallel r_O$</span> ($R_D\sim r_O$ 시 $(R_D+r_O)/(1+g_mr_O)$ 확인).</li>
+        <li>② BJT CB <span class="recall">$1/g_m+R_B/\beta$</span>, CE $r_\pi$.</li>
+        <li>③ 레이저 직렬: $R_L$ 제거 후 AC 접지 직렬 합 <span class="recall">$R_{out,\mathrm{open}} = R_{\mathrm{up}} + R_{\mathrm{dn}}$</span>.</li>
+      </ul>
+    </li>
+    <li><strong>$A_{\mathrm{open}}, K$ 분리 (단위 명시)</strong>:
+      <ul>
+        <li>전류 입력: 노턴 → 테브난 <span class="recall">$A_{\mathrm{open}} = R_p \cdot \frac{v_X}{v_{\mathrm{Th}}} \cdot \frac{v_{out}}{v_X}\ [\mathrm{V/A}]$</span> ($R_{out,\mathrm{open}}$ 재사용).</li>
+        <li>$K$ 부호: 반송량 화살표 명시 → V–C <span class="recall">$K = -1/R_F\ [\mathrm{A/V}]$</span>, C–V <span class="recall">$K = R_M\ [\mathrm{V/A}]$</span>.</li>
+      </ul>
+    </li>
+    <li><strong>폐루프 조립 (<code>2021 Q4</code> · <code>2023 Q3</code>)</strong>:
+      <div class="drow">
+        <div class="recall">$$A_{\mathrm{closed}} = \frac{A_{\mathrm{open}}}{1+KA_{\mathrm{open}}}, \qquad R_{out,CL} = (R_{out,\mathrm{open}}+R_L)(1+KA_{\mathrm{open}}) - R_L$$</div>
+        <p class="why">$A_{\mathrm{open}}$은 $R_L$ 포함, $R_{out,\mathrm{open}}$은 $R_L$ 제거.</p>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<div class="layer warn">
+  <span class="layer-title"><code>2023 Q3</code>형 함정 &amp; 극한 검산</span>
+  <ul>
+    <li><strong>능동 거울 차동쌍 + $\lambda&gt;0$</strong>: 첫 단 $G_{m,\mathrm{diff}}=g_{m3}$, $R_{out,1}=r_{O3}\parallel r_{O5}$, 출력 PMOS $r_{O1}$과 $R_L+R_M$ 경로 누락 금지.</li>
+    <li><strong>극한 검산</strong>: <span class="recall">$R_F\to\infty$</span>(V–C → $-R_F$) · <span class="recall">$R_M\to 0$</span>(C–V → $1/R_M$) 환원 확인.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead"><strong>극성 → 복제 종단 → $R_{in}, R_{out}$ → $A_{\mathrm{open}}, K$ → 폐루프</strong>.</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">극성 · 노턴</span>$1\pm|KA|$ · $A_{\mathrm{open}}=R_p\frac{v_X}{v_{\mathrm{Th}}}\frac{v_{out}}{v_X}$</li>
+    <li><span class="eq-name">레이저 · 검산</span>$(R_{out,\mathrm{open}}+R_L)(1+KA)-R_L$ · $R_F\to\infty, R_M\to 0$</li>
+  </ul>
+</div>

@@ -1,0 +1,182 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> CS/CE는 $C_{GD}$ 밀러 · RHP 영점, CG/CB는 밀러 0, SF/EF는 $Z_{out}(s)$ 2갈래, 캐스코드는 저저항 $X$, 차동쌍은 반회로 · 병렬 $r_O$.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. 기본 3단 (CS · CG · SF) 비교</span>
+
+  <figure class="figure circuit">
+    <svg id="fig-ch11-stages" viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CS, CG, SF 3단 증폭기의 핵심 기생 커패시턴스 위치 비교">
+      <!-- Panel 1: CS -->
+      <rect x="10" y="10" width="236" height="255" rx="8" class="fig-box"/>
+      <text x="128" y="32" text-anchor="middle" class="fig-title">1. CS (반전 · 밀러)</text>
+      <path d="M 48 128 L 110 128" class="fig-ink" fill="none"/>
+      <path d="M 110 108 L 110 148 M 118 108 L 118 148" class="fig-ink" fill="none"/>
+      <path d="M 118 112 L 150 112 L 150 78 M 150 100 L 212 100" class="fig-ink" fill="none"/>
+      <path d="M 118 144 L 150 144 L 150 178" class="fig-ink" fill="none"/>
+      <path d="M 138 178 L 162 178 M 142 184 L 158 184 M 146 190 L 154 190" class="fig-ink" fill="none"/>
+      <!-- Bridge C_GD (accent) -->
+      <path d="M 78 128 L 78 78 L 110 78 M 118 78 L 150 78" class="fig-accent" fill="none"/>
+      <path d="M 110 69 L 110 87 M 118 69 L 118 87" class="fig-accent" fill="none"/>
+      <text x="114" y="54" text-anchor="middle" class="fig-label-accent">C<tspan baseline-shift="sub" font-size="78%">GD</tspan> (브리지)</text>
+      <!-- C_GS -->
+      <path d="M 78 128 L 78 148 M 78 156 L 78 178" class="fig-ink" fill="none"/>
+      <path d="M 70 148 L 86 148 M 70 156 L 86 156" class="fig-ink" fill="none"/>
+      <path d="M 68 178 L 88 178 M 72 184 L 84 184" class="fig-ink" fill="none"/>
+      <text x="44" y="158" text-anchor="middle" class="fig-muted">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <circle cx="48" cy="128" r="3.5" class="fig-dot-ink"/>
+      <text x="35" y="114" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle cx="212" cy="100" r="3.5" class="fig-dot-ink"/>
+      <text x="212" y="86" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text x="128" y="226" text-anchor="middle" class="fig-muted">밀러 (1 − A<tspan baseline-shift="sub" font-size="78%">v</tspan>) · RHP 영점</text>
+      <text x="128" y="248" text-anchor="middle" class="fig-text">ω<tspan baseline-shift="sub" font-size="78%">z</tspan> = +g<tspan baseline-shift="sub" font-size="78%">m</tspan> / C<tspan baseline-shift="sub" font-size="78%">GD</tspan></text>
+
+      <!-- Panel 2: CG -->
+      <rect x="262" y="10" width="236" height="255" rx="8" class="fig-box"/>
+      <text x="380" y="32" text-anchor="middle" class="fig-title">2. CG (게이트 접지 · 분리)</text>
+      <path d="M 282 122 L 478 122" class="fig-dash" fill="none"/>
+      <path d="M 318 122 L 354 122 M 318 122 L 318 140" class="fig-ink" fill="none"/>
+      <path d="M 308 140 L 328 140 M 312 145 L 324 145" class="fig-ink" fill="none"/>
+      <text x="314" y="108" text-anchor="middle" class="fig-muted">V<tspan baseline-shift="sub" font-size="78%">b</tspan>(0)</text>
+      <path d="M 354 102 L 354 142 M 362 102 L 362 142" class="fig-ink" fill="none"/>
+      <path d="M 362 106 L 396 106 L 396 72 L 472 72" class="fig-ink" fill="none"/>
+      <path d="M 362 138 L 396 138 L 396 162 L 294 162" class="fig-ink" fill="none"/>
+      <!-- C_GD to GND (accent) -->
+      <path d="M 436 72 L 436 86 M 436 94 L 436 108" class="fig-accent" fill="none"/>
+      <path d="M 426 86 L 446 86 M 426 94 L 446 94" class="fig-accent" fill="none"/>
+      <path d="M 426 108 L 446 108 M 430 113 L 442 113" class="fig-ink" fill="none"/>
+      <text x="472" y="96" text-anchor="middle" class="fig-label-accent">C<tspan baseline-shift="sub" font-size="78%">GD</tspan></text>
+      <!-- C_GS to GND (accent) -->
+      <path d="M 352 162 L 352 174 M 352 182 L 352 194" class="fig-accent" fill="none"/>
+      <path d="M 342 174 L 362 174 M 342 182 L 362 182" class="fig-accent" fill="none"/>
+      <path d="M 342 194 L 362 194 M 346 199 L 358 199" class="fig-ink" fill="none"/>
+      <text x="378" y="184" text-anchor="start" class="fig-label-accent">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <circle cx="294" cy="162" r="3.5" class="fig-dot-ink"/>
+      <text x="294" y="148" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle cx="472" cy="72" r="3.5" class="fig-dot-ink"/>
+      <text x="468" y="58" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text x="380" y="226" text-anchor="middle" class="fig-muted">브리지 캡 없음 → 밀러 0</text>
+      <text x="380" y="248" text-anchor="middle" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">in</tspan> = 1/g<tspan baseline-shift="sub" font-size="78%">m</tspan> (‖ r<tspan baseline-shift="sub" font-size="78%">O</tspan>)</text>
+
+      <!-- Panel 3: SF -->
+      <rect x="514" y="10" width="236" height="255" rx="8" class="fig-box"/>
+      <text x="632" y="32" text-anchor="middle" class="fig-title">3. SF (부트스트랩 · 유도성)</text>
+      <path d="M 548 108 L 598 108" class="fig-ink" fill="none"/>
+      <path d="M 598 88 L 598 128 M 606 88 L 606 128" class="fig-ink" fill="none"/>
+      <path d="M 606 92 L 644 92 L 644 68 M 630 68 L 658 68" class="fig-ink" fill="none"/>
+      <text x="644" y="56" text-anchor="middle" class="fig-muted">V<tspan baseline-shift="sub" font-size="78%">DD</tspan>(0)</text>
+      <path d="M 606 124 L 644 124 L 644 138 L 716 138" class="fig-ink" fill="none"/>
+      <!-- Bridge C_GS (accent) -->
+      <path d="M 570 108 L 570 168 L 602 168 M 610 168 L 644 168 L 644 138" class="fig-accent" fill="none"/>
+      <path d="M 602 158 L 602 178 M 610 158 L 610 178" class="fig-accent" fill="none"/>
+      <text x="612" y="198" text-anchor="middle" class="fig-label-accent">C<tspan baseline-shift="sub" font-size="78%">GS</tspan> (A<tspan baseline-shift="sub" font-size="78%">v</tspan> ≈ +1)</text>
+      <circle cx="548" cy="108" r="3.5" class="fig-dot-ink"/>
+      <text x="542" y="92" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle cx="716" cy="138" r="3.5" class="fig-dot-ink"/>
+      <text x="716" y="122" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text x="632" y="226" text-anchor="middle" class="fig-muted">C<tspan baseline-shift="sub" font-size="78%">in</tspan> 축소: (1 − A<tspan baseline-shift="sub" font-size="78%">v</tspan>)C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <text x="632" y="248" text-anchor="middle" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">S</tspan> &gt; 1/g<tspan baseline-shift="sub" font-size="78%">m</tspan> ⇒ Z<tspan baseline-shift="sub" font-size="78%">out</tspan> 유도성</text>
+    </svg>
+    <figcaption>기본 3단 기생 캡 — 브리지 캡 위치(G–D vs 없음 vs G–S)가 주파수 응답 결정.</figcaption>
+  </figure>
+
+  <h4 class="sub">① CS / CE: 밀러 vs 직접해석</h4>
+  <ul>
+    <li><strong>밀러</strong>: $\omega_{p,\mathrm{in}}=[R_S\{C_{GS}+C_{GD}(1+g_mR_D)\}]^{-1}$, $\omega_{p,\mathrm{out}}=[R_D\{C_{DB}+C_{GD}(1+1/g_mR_D)\}]^{-1}$ (CE: $R_S\parallel r_\pi, C_\pi, C_\mu$).</li>
+    <li><strong>직접</strong>: $H(s)=\frac{-g_mR_D(1-sC_{GD}/g_m)}{1+b_1s+b_2s^2}$ · <span class="recall">$\omega_z=+g_m/C_{GD}$ (RHP)</span> · <span class="recall">$\omega_{p1}\approx 1/b_1, \omega_{p2}\approx b_1/b_2$</span> ($b_1=R_SC_{GS}+[R_S(1+g_mR_D)+R_D]C_{GD}+R_DC_{DB}$, $b_2=R_SR_D(C_{GS}C_{GD}+C_{GS}C_{DB}+C_{GD}C_{DB})$). 밀러는 $\omega_z$ 누락.</li>
+  </ul>
+
+  <h4 class="sub">② CG / CB: 밀러 0 · 독립 극점</h4>
+  <ul>
+    <li><strong>입력</strong>: MOS $1/g_m$, <span class="recall">$\lambda&gt;0\Rightarrow (1/g_m)\parallel r_O$</span> ($(R_D+r_O)/(1+g_mr_O)$). BJT CB <span class="recall">$1/g_m+R_B/\beta$</span>.</li>
+    <li><strong>극점</strong>: $\omega_{p,\mathrm{in}}=[(R_S\parallel R_{in})(C_{GS}+C_{SB})]^{-1}$, $\omega_{p,\mathrm{out}}=[R_{out}(C_{GD}+C_{DB})]^{-1}$.</li>
+  </ul>
+
+  <h4 class="sub">③ SF / EF: $C_{in}=C_{GD}+(1-g_mR_Y)C_{GS}$ · $Z_{out}(s)$ 2갈래</h4>
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>A: 1차 ($C$ 1개)</h4>
+      <p>개방 $Z(0)$($1/g_m$ · EF $1/g_m+R_B/(\beta+1)$) · 단락 $Z(\infty)$($R_S\parallel r_o$) · 포트단락 $\tau_z=R_{C,\mathrm{short}}C$, <span class="recall">$\tau_p=\tau_z\frac{Z(0)}{Z(\infty)}$</span> → <span class="recall">$Z(s)=Z(0)\frac{1+s\tau_z}{1+s\tau_p}$</span> · 유도성 <span class="recall">$R_S&gt;1/g_m$</span>.</p>
+    </div>
+    <div class="mini-card">
+      <h4>B: 2차 ($C_\pi, C_\mu$)</h4>
+      <p>$Z_B=R_B\parallel\frac{1}{sC_\mu}$, $Z_\pi=r_\pi\parallel\frac{1}{sC_\pi}$, <span class="recall">$\beta\to g_m Z_\pi$</span> → <span class="recall">$Z_{out}(s)=\frac{Z_\pi+Z_B}{1+g_m Z_\pi}$</span>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">2. 캐스코드 · 능동부하 차동쌍</span>
+
+  <figure class="figure circuit">
+    <svg id="fig-ch11-cascode-diff" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="캐스코드 증폭기와 능동부하 차동쌍 반회로의 고주파 병목 노드 비교">
+      <!-- Panel 1: Cascode -->
+      <rect x="10" y="10" width="362" height="260" rx="8" class="fig-box"/>
+      <text x="191" y="34" text-anchor="middle" class="fig-title">4. 캐스코드 (중간 노드 X 저저항)</text>
+      <path d="M 44 184 L 92 184 M 92 166 L 92 202 M 100 166 L 100 202" class="fig-ink" fill="none"/>
+      <path d="M 100 198 L 130 198 L 130 218 M 118 218 L 142 218 M 122 223 L 138 223 M 126 228 L 134 228" class="fig-ink" fill="none"/>
+      <path d="M 100 170 L 130 170 L 130 114 L 100 114" class="fig-ink" fill="none"/>
+      <path d="M 60 98 L 92 98 M 92 80 L 92 116 M 100 80 L 100 116" class="fig-ink" fill="none"/>
+      <text x="44" y="102" text-anchor="middle" class="fig-muted">V<tspan baseline-shift="sub" font-size="78%">b</tspan>(0)</text>
+      <path d="M 100 84 L 130 84 L 130 66 L 174 66" class="fig-ink" fill="none"/>
+      <!-- Bridge C_GD1 & Node X (accent) -->
+      <path d="M 72 184 L 72 142 L 92 142 M 100 142 L 130 142" class="fig-accent" fill="none"/>
+      <path d="M 92 132 L 92 152 M 100 132 L 100 152" class="fig-accent" fill="none"/>
+      <text x="44" y="146" text-anchor="middle" class="fig-label-accent">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <path d="M 130 142 L 184 142" class="fig-dash" fill="none"/>
+      <circle cx="44" cy="184" r="3.5" class="fig-dot-ink"/>
+      <text x="40" y="168" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle cx="130" cy="142" r="4.5" class="fig-dot"/>
+      <text x="144" y="134" text-anchor="start" class="fig-label-accent">X</text>
+      <circle cx="174" cy="66" r="3.5" class="fig-dot-ink"/>
+      <text x="158" y="54" text-anchor="middle" class="fig-text">Y (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text>
+      <text x="142" y="192" text-anchor="start" class="fig-muted">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <text x="142" y="102" text-anchor="start" class="fig-muted">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <text x="216" y="96" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">X</tspan> ≈ 1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan></text>
+      <text x="216" y="124" text-anchor="start" class="fig-muted">보조 M<tspan baseline-shift="sub" font-size="78%">3</tspan>: 1/(g<tspan baseline-shift="sub" font-size="78%">m2</tspan>+g<tspan baseline-shift="sub" font-size="78%">m3</tspan>)</text>
+      <text x="216" y="156" text-anchor="start" class="fig-label-accent">A<tspan baseline-shift="sub" font-size="78%">v,X</tspan> ≈ −1 ⇒ 2C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <text x="216" y="186" text-anchor="start" class="fig-text">다이오드 M<tspan baseline-shift="sub" font-size="78%">4</tspan>: C<tspan baseline-shift="sub" font-size="78%">GD4</tspan> = 0</text>
+      <text x="191" y="250" text-anchor="middle" class="fig-muted">입력 밀러 억제 · 출력 노드 고저항 주극점</text>
+
+      <!-- Panel 2: Active-load Diff Pair Half-Circuit -->
+      <rect x="388" y="10" width="362" height="260" rx="8" class="fig-box"/>
+      <text x="569" y="34" text-anchor="middle" class="fig-title">5. 능동부하 차동쌍 반회로 (Ch 10 융합)</text>
+      <path d="M 548 56 L 548 220" class="fig-dash" fill="none"/>
+      <rect x="466" y="58" width="58" height="30" rx="5" class="fig-fill-surf"/>
+      <text x="495" y="78" text-anchor="middle" class="fig-text">M<tspan baseline-shift="sub" font-size="78%">3</tspan>/M<tspan baseline-shift="sub" font-size="78%">5</tspan></text>
+      <path d="M 428 158 L 462 158 M 462 140 L 462 176 M 470 140 L 470 176" class="fig-ink" fill="none"/>
+      <path d="M 470 144 L 495 144 L 495 88" class="fig-ink" fill="none"/>
+      <path d="M 495 114 L 534 114" class="fig-ink" fill="none"/>
+      <path d="M 470 172 L 495 172 L 495 200 L 548 200" class="fig-ink" fill="none"/>
+      <path d="M 536 200 L 560 200 M 540 206 L 556 206 M 544 212 L 552 212" class="fig-ink" fill="none"/>
+      <circle cx="428" cy="158" r="3.5" class="fig-dot-ink"/>
+      <text x="428" y="140" text-anchor="middle" class="fig-text">+v<tspan baseline-shift="sub" font-size="78%">id</tspan>/2</text>
+      <circle cx="534" cy="114" r="3.5" class="fig-dot-ink"/>
+      <text x="526" y="100" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">o</tspan></text>
+      <text x="510" y="166" text-anchor="start" class="fig-muted">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Accent only on lambda>0 output resistance lines -->
+      <text x="576" y="86" text-anchor="start" class="fig-label-accent">λ &gt; 0 출력저항 필수</text>
+      <text x="576" y="114" text-anchor="start" class="fig-label-accent">R<tspan baseline-shift="sub" font-size="78%">out</tspan> = (1/g<tspan baseline-shift="sub" font-size="78%">m3</tspan>) ‖ r<tspan baseline-shift="sub" font-size="78%">O3</tspan></text>
+      <text x="610" y="138" text-anchor="start" class="fig-label-accent">‖ r<tspan baseline-shift="sub" font-size="78%">O5</tspan> ‖ r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+      <text x="576" y="174" text-anchor="start" class="fig-text">BJT 차동쌍 체크:</text>
+      <text x="576" y="198" text-anchor="start" class="fig-muted">R<tspan baseline-shift="sub" font-size="78%">S</tspan> ‖ r<tspan baseline-shift="sub" font-size="78%">π</tspan>, C<tspan baseline-shift="sub" font-size="78%">π</tspan>, C<tspan baseline-shift="sub" font-size="78%">μ</tspan></text>
+      <text x="569" y="250" text-anchor="middle" class="fig-muted">대칭면 가상접지 (0) · 전체 H(s) 작성</text>
+    </svg>
+    <figcaption>캐스코드(저저항 X)와 능동부하 차동쌍(반회로 · $\lambda &gt; 0$ 병렬 $r_O$) 비교.</figcaption>
+  </figure>
+
+  <h4 class="sub">④ 캐스코드 &amp; ⑤ 능동부하 차동쌍</h4>
+  <ul>
+    <li><strong>캐스코드</strong>: $R_X\approx 1/g_{m2} \Rightarrow$ <span class="recall">$A_{v,X}\approx -g_{m1}/g_{m2}\approx -1$</span> → 밀러 $2C_{GD1}$. <strong><code>2023 Q1a</code></strong>: 보조 $M_3$ 접속 시 <span class="recall">$R_A = 1/(g_{m2}+g_{m3})$</span>, 다이오드 $M_4$는 <span class="recall">$C_{GD4}=0$</span>(<code>Y–Y</code>).</li>
+    <li><strong>차동쌍 (<code>2023 Q1b</code>)</strong>: 대칭면 가상접지(<code>0</code>) 반회로 → $\lambda&gt;0$ 출력 <span class="recall">$R_{out}=(1/g_{m3})\parallel r_{O3}\parallel r_{O5}\parallel r_{O1}$</span> → $H(s)=\frac{A_0}{(1+s/\omega_{p1})(1+s/\omega_{p2})}$. BJT 반회로는 $R_S\parallel r_\pi, C_\pi, C_\mu$.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead">5대 토폴로지 핵심 식.</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">CS · CG</span>$\omega_z=+g_m/C_{GD}$, $\omega_{p1}\approx 1/b_1$ · CG 밀러 0, CB $1/g_m+R_B/\beta$</li>
+    <li><span class="eq-name">SF · EF</span>$Z(0)\frac{1+s\tau_z}{1+s\tau_p}$ · $\frac{Z_\pi+Z_B}{1+g_m Z_\pi}$</li>
+    <li><span class="eq-name">캐스코드 · 차동</span>$2C_{GD1}$, $R_A=\frac{1}{g_{m2}+g_{m3}}$ · $(1/g_{m3})\parallel r_{O3}\parallel r_{O5}\parallel r_{O1}$</li>
+  </ul>
+</div>

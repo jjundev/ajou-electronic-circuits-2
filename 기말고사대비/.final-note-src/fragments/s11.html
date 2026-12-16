@@ -1,0 +1,141 @@
+<div class="drill-group">
+  <h4 class="sub">Ch 11 · 주파수 응답 &amp; $f_T$ (Q1 ~ Q5)</h4>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q1</span><span>CS($A_v = -g_m R_D$)에서 $C_{GD}$ 밀러 입력 · 출력 용량은?</span></summary>
+    <div class="drill-ans">
+      <p>입력 $C_{GD}(1 + g_m R_D)$, 출력 $C_{GD}(1 + 1/(g_m R_D))$. 직접 해석 시 RHP 영점 $\omega_z = +g_m/C_{GD}$.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q2</span><span>캐스코드 $M_1$ 드레인 이득 $A_{v1} \approx -1$일 때 $C_{GD1}$ 입력 밀러 용량은?</span></summary>
+    <div class="drill-ans">
+      <p>$C_{GD1}(1 - (-1)) = \mathbf{2C_{GD1}}$ (CS 대비 대폭 억제).</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q3</span><span>소스 팔로워 $Z_{out}(s)$는 $R_G &gt; 1/g_m$일 때 어떤 특성?</span></summary>
+    <div class="drill-ans">
+      <p>$Z_{out}(0) = 1/g_m &lt; Z_{out}(\infty) = R_G$ → <b>유도성(Inductive)</b>.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q4</span><span>대칭 차동쌍 차동 입력 시 테일 노드와 다이오드 $C_{GD}$ 처리는?</span></summary>
+    <div class="drill-ans">
+      <p>테일 <b>AC 가상 접지</b>($C_{SB}$ 제외) · 다이오드 $G = D$ → <b>$C_{GD}$ 단락 소거</b>.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q5</span><span>$(V_{GS} - V_{TH})$ 고정, $L$ 절반이면 MOSFET $f_T$는?</span></summary>
+    <div class="drill-ans">
+      <p>$\omega_T = \frac{g_m}{C_{GS}} = \frac{3\mu_n(V_{GS} - V_{TH})}{2L^2} \propto L^{-2}$ → <b>4배</b>.</p>
+    </div>
+  </details>
+</div>
+
+<div class="drill-group">
+  <h4 class="sub">Ch 12 · 부귀환 &amp; 비이상 I/O 로딩 (Q6 ~ Q10)</h4>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q6</span><span>전압 감지 vs 전류 감지 시 입력 복제망 출력 포트 종단은?</span></summary>
+    <div class="drill-ans">
+      <p><b>전압 감지</b> → <b>단락(Short)</b> · <b>전류 감지</b> → <b>개방(Open)</b>.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q7</span><span>귀환 저항 $R_F$의 V-C 귀환 로딩 저항과 $K$는?</span></summary>
+    <div class="drill-ans">
+      <p>양쪽 포트 <b>$R_F$ 병렬</b> · $\mathbf{K = -1/R_F\ [\mathrm{A/V}]}$.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q8</span><span>V-C 귀환 개루프가 CG + SF(비반전)일 때 분모는?</span></summary>
+    <div class="drill-ans">
+      <p>$A_{\mathrm{open}} &gt; 0,\; K &lt; 0$ → <b>양귀환</b>, 분모 $\mathbf{1 - A_{\mathrm{open}}/R_F}$.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q9</span><span>C-V 레이저($R_L$) 구동 귀환의 폐루프 출력저항 공식은?</span></summary>
+    <div class="drill-ans">
+      <p>$R_{\mathrm{out,closed}} = \mathbf{(R_{\mathrm{out,open}} + R_L)(1 + KA_{\mathrm{open}}) - R_L}$.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q10</span><span>$A_0 = 100,\; f_{3\mathrm{dB},OL} = 1\ \mathrm{MHz}$, $K = 0.09$일 때 $A_{CL}$과 $f_{3\mathrm{dB},CL}$은?</span></summary>
+    <div class="drill-ans">
+      <p>$1 + KA_0 = 10$ → $A_{CL} = \mathbf{10}$, $f_{3\mathrm{dB},CL} = \mathbf{10\ \mathrm{MHz}}$ (GBW 일정).</p>
+    </div>
+  </details>
+</div>
+
+<div class="drill-group">
+  <h4 class="sub">Ch 15 · 2차 필터 &amp; Biquad (Q11 ~ Q15)</h4>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q11</span><span>직렬 RLC에서 $L$ 양단 출력의 필터 종류와 $Q$는?</span></summary>
+    <div class="drill-ans">
+      <p>분자 $s^2$ → <b>2차 HPF</b> · $\omega_n = 1/\sqrt{LC}$, $Q = \mathbf{\frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_n L}{R}}$.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q12</span><span>2차 LPF 피킹 경계 $Q$와 경계에서 $\omega = \omega_n$ 감쇠량은?</span></summary>
+    <div class="drill-ans">
+      <p>$\mathbf{Q = 1/\sqrt{2} \approx 0.707}$ (Butterworth) · $\omega = \omega_n$에서 <b>$-3\ \mathrm{dB}$</b>.</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q13</span><span>동일 $R, C$ Sallen-Key LPF의 발진 임계 이득 $K$는?</span></summary>
+    <div class="drill-ans">
+      <p>$Q = 1/(3 - K)$ → $\mathbf{K \to 3}$에서 발진 (비대칭 소자면 $K \ge 3$ 안정 가능).</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q14</span><span>KHN과 Tow-Thomas의 BPF · LPF 출력 노드는?</span></summary>
+    <div class="drill-ans">
+      <p><b>KHN</b>: $V_{out}$(HP) · $V_X$(BP) · $V_Y$(LP) / <b>TT</b>: $V_{out}$(BP) · $V_Y$(LP).</p>
+    </div>
+  </details>
+
+  <details class="drill-card">
+    <summary><span class="drill-qnum">Q15</span><span>Tow-Thomas BPF에서 $\omega_n, \Delta\omega$ 유지 채 중심 이득만 2배 키우려면?</span></summary>
+    <div class="drill-ans">
+      <p><b>입력 저항 $R_1$만 $R_1 / 2$</b>로 감소 (이득 $R_3 / R_1$만 2배).</p>
+    </div>
+  </details>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">실전 모의고사 (<code>v1</code> → <code>v2</code> → <code>v3</code>)</span>
+
+  <ul class="check-box-list">
+    <li><label><input type="checkbox" data-check-id="chk-v1"><span><b>v1 (표준형 · 75~90분)</b> — <a href="v1/기말고사대비_v1-문제.pdf" target="_blank" rel="noopener">문제지 PDF</a> · <a href="v1/문제해설_기말고사대비_v1.html" target="_blank" rel="noopener">해설 HTML</a></span></label></li>
+    <li><label><input type="checkbox" data-check-id="chk-v2"><span><b>v2 (상보형 · 75~90분)</b> — <a href="v2/기말고사대비_v2-문제.pdf" target="_blank" rel="noopener">문제지 PDF</a> · <a href="v2/문제해설_기말고사대비_v2.html" target="_blank" rel="noopener">해설 HTML</a></span></label></li>
+    <li><label><input type="checkbox" data-check-id="chk-v3"><span><b>v3 (심화형 · 80~90분)</b> — <a href="v3/기말고사대비_v3-문제.pdf" target="_blank" rel="noopener">문제지 PDF</a> · <a href="v3/문제해설_기말고사대비_v3.html" target="_blank" rel="noopener">해설 HTML</a></span></label></li>
+    <li><label><input type="checkbox" data-check-id="chk-essay"><span><b>서술형 백지 15분</b> — MOS $f_T$ · 부귀환 4대 효과 · 능동 필터 3종</span></label></li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <span class="panel-label">시험 직전 15분 점검 순서</span>
+  <ol class="flow">
+    <li><a href="#s10">함정 Top 10 (#s10)</a> → <a href="#s11">퀵 드릴 (#s11)</a> → 서술형 백지</li>
+  </ol>
+  <span class="panel-label">단원별 바로가기</span>
+  <ul class="flow">
+    <li><a href="#s01">Ch 11 · 기생 캡 &amp; 밀러 (#s01)</a></li>
+    <li><a href="#s04">Ch 12 · 4대 귀환 매트릭스 (#s04)</a></li>
+    <li><a href="#s07">Ch 15 · 2차 표준형 &amp; RLC (#s07)</a></li>
+    <li><a href="#s10">감점 함정 Top 10 (#s10)</a></li>
+  </ul>
+</div>

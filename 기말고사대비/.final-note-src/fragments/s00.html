@@ -1,0 +1,66 @@
+<div class="layer formal">
+  <span class="layer-title">1. 배점 (<code>30 : 40 : 30</code>) &amp; 75~90분 타임라인</span>
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr><th>순서</th><th>단원</th><th>배점</th><th>시간</th><th>핵심 (기호 · 서술 80~90%, 과정 필수)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pill-tag">1</span></td><td><strong>Ch 11 · $f_T$</strong></td><td><span class="recall">10점</span></td><td><strong>5분</strong></td><td>4단계 백지 유도 즉시 확보</td></tr>
+        <tr><td><span class="pill-tag">2</span></td><td><strong>Ch 15 · 필터</strong></td><td><span class="recall">30점</span></td><td><strong>20분</strong></td><td>기준 노드 $=1$ 역방향 KCL · 치환</td></tr>
+        <tr><td><span class="pill-tag">3</span></td><td><strong>Ch 11 · 극점</strong></td><td><span class="recall">20점</span></td><td><strong>20분</strong></td><td>전 소자 단자 표(부하 · $r_O$ 체크)</td></tr>
+        <tr><td><span class="pill-tag">4</span></td><td><strong>Ch 12 · 귀환</strong></td><td><span class="recall">40점</span></td><td><strong>30분</strong></td><td>극성 → 복제 → $R_{in},R_{out}$ → $A,K$</td></tr>
+        <tr><td><span class="pill-tag">검산</span></td><td><strong>3대 검산</strong></td><td>방어</td><td><strong>10분</strong></td><td>차원 · 극한 · 부호 (75분 시 5분)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="sub">2. 5초 유형 판별 맵</h4>
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr><th>패턴</th><th>유형</th><th>첫 줄 작업</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>MOS/BJT · $f_T$</td><td>Ch 11</td><td><span class="recall">드레인/컬렉터 AC 단락($v_{out}=0$), $|i_{out}/i_{in}|=1$</span></td></tr>
+        <tr><td>CS · 캐스코드 · 차동</td><td>Ch 11</td><td><span class="recall">단자 표 → <code>0–0</code> 소거 → 브리지 캡 밀러</span></td></tr>
+        <tr><td>SF/EF · $Z_{out}(s)$</td><td>Ch 11</td><td><span class="recall">1차: $Z(0)\to Z(\infty)\to\tau_z\to\tau_p$ / 2차: $Z_B, Z_\pi, \beta\to g_m Z_\pi$</span></td></tr>
+        <tr><td>능동부하 차동 ($\lambda\neq 0$)</td><td>Ch 10+11</td><td><span class="recall">대칭면 가상접지 반회로 → 출력 모든 $r_O$ 병렬</span></td></tr>
+        <tr><td>귀환 ($R_F, R_1, R_2, R_M$)</td><td>Ch 12</td><td><span class="recall">극성 → 복제 종단 → $R_{in,\mathrm{open}}, R_{out,\mathrm{open}}$</span></td></tr>
+        <tr><td>레이저 $R_L$ · $R_{out,CL}$</td><td>Ch 12</td><td><span class="recall">$(R_{out,\mathrm{open}} + R_L)(1 + KA_{\mathrm{open}}) - R_L$</span></td></tr>
+        <tr><td>op-amp 1 + RC 2쌍</td><td>Sallen-Key</td><td><span class="recall">$V_X=1, V_{out}=K$ 역방향 KCL → $H(s)=K/V_{in}$</span></td></tr>
+        <tr><td>op-amp 3 (가산+적분2)</td><td>KHN</td><td><span class="recall">$V_{out}=aV_{in}+bV_X-cV_Y$ → $V_Y=1$ 대입</span></td></tr>
+        <tr><td>op-amp 3 (감쇠+적분+반전)</td><td>Tow-Thomas</td><td><span class="recall">BPF=$V_{out}$, LPF=$V_Y$ → $\omega_n, Q, |H_0|$ 독립</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="sub">3. 기호식 3대 만능 검산</h4>
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>① 차원</h4>
+      <p>$\omega_p = [1/RC]$, <span class="recall">$KA_{\mathrm{open}}$ 무차원</span>, 분모 $s^2+(\omega_n/Q)s+\omega_n^2$ 일치.</p>
+    </div>
+    <div class="mini-card">
+      <h4>② 극한</h4>
+      <p>귀환 <span class="recall">$R_F\to\infty, R_M\to 0$</span> · $Z_{out}$ $s=0,\infty$ · LPF/HPF/BPF 양 끝값.</p>
+    </div>
+    <div class="mini-card">
+      <h4>③ 부호 · 극성</h4>
+      <p>CS/CE(−), CG/SF(+) · <span class="recall">부귀환 $1+|KA|$, 양귀환 $1-|KA|$</span> · 필터 반전 수.</p>
+    </div>
+  </div>
+</div>
+
+<div class="layer warn">
+  <span class="layer-title">범위 경계</span>
+  <p><strong>포함:</strong> Ch 11($f_T$ · 주파수 응답) · Ch 12(귀환 · 4대 토폴로지 · 비이상 로딩) · Ch 15(1 · 2차 필터, Sallen-Key, KHN, Tow-Thomas, Diff Tow-Thomas). <strong>제외:</strong> Ch 12.6~12.8(안정성 · 보상), 15.4.3(GIC), 15.5(고차 합성). 단 $Q=1/\sqrt{2}$ 평탄 vs $Q&gt;1/\sqrt{2}$ 피킹은 포함.</p>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead"><strong>30 : 40 : 30</strong> · 순서: $f_T$(5) → 필터(20) → 극점(20) → 귀환(30) → 검산(10).</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">차원 · 극한</span>$KA$ 무차원 · $R_F\to\infty$, $R_M\to 0$, $s=0,\infty$</li>
+    <li><span class="eq-name">부호 · 극성</span>반전 단 수 · $1 \pm |KA|$</li>
+  </ul>
+</div>

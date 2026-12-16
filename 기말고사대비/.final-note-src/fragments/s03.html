@@ -1,0 +1,92 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> <code>2021 Q7 = 2023 Q6</code> 10점 고정 — 풀이 과정 누락 시 0점이므로 4단계 유도를 빠짐없이 쓴다.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. MOSFET $f_T$ 측정 회로 &amp; 4단계 백지 유도</span>
+
+  <figure class="figure circuit">
+    <svg id="fig-ft-test" viewBox="0 0 680 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOSFET 천이 주파수 f_T 측정을 위한 드레인 AC 단락 소신호 회로">
+      <rect x="10" y="10" width="660" height="225" rx="8" class="fig-box"/>
+      <path d="M 72 200 L 496 200" class="fig-ink" fill="none"/>
+      <path d="M 268 200 L 300 200 M 274 206 L 294 206 M 280 212 L 288 212" class="fig-ink" fill="none"/>
+      <!-- Input current source i_in -->
+      <path d="M 92 200 L 92 166 M 92 126 L 92 96 L 204 96" class="fig-ink" fill="none"/>
+      <circle cx="92" cy="146" r="20" class="fig-fill-surf"/>
+      <path d="M 92 158 L 92 134 M 86 141 L 92 134 L 98 141" class="fig-ink" fill="none"/>
+      <text x="54" y="150" text-anchor="middle" class="fig-text">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <path d="M 128 84 L 166 84 M 159 79 L 166 84 L 159 89" class="fig-ink" fill="none"/>
+      <text x="147" y="72" text-anchor="middle" class="fig-text">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <!-- Gate node & C_GS -->
+      <circle cx="204" cy="96" r="4" class="fig-dot-ink"/>
+      <text x="192" y="82" text-anchor="end" class="fig-text">G</text>
+      <path d="M 204 96 L 204 140 M 204 152 L 204 200" class="fig-ink" fill="none"/>
+      <path d="M 188 140 L 220 140 M 188 152 L 220 152" class="fig-ink" fill="none"/>
+      <text x="232" y="150" text-anchor="start" class="fig-text">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <text x="176" y="126" text-anchor="end" class="fig-text">+v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+      <text x="176" y="178" text-anchor="end" class="fig-muted">−</text>
+      <!-- Optional C_GD (dashed) -->
+      <path d="M 204 96 L 204 60 L 314 60 M 326 60 L 436 60 L 436 96" class="fig-dash" fill="none"/>
+      <path d="M 314 50 L 314 70 M 326 50 L 326 70" class="fig-dash" fill="none"/>
+      <text x="320" y="37" text-anchor="middle" class="fig-muted">C<tspan baseline-shift="sub" font-size="78%">GD</tspan> (변형 ① 포함 시)</text>
+      <!-- Controlled current source g_m v_gs -->
+      <path d="M 356 96 L 356 122 M 356 170 L 356 200" class="fig-ink" fill="none"/>
+      <polygon points="356,122 378,146 356,170 334,146" class="fig-fill-surf"/>
+      <path d="M 356 134 L 356 158 M 350 151 L 356 158 L 362 151" class="fig-ink" fill="none"/>
+      <text x="388" y="150" text-anchor="start" class="fig-text">g<tspan baseline-shift="sub" font-size="78%">m</tspan>v<tspan baseline-shift="sub" font-size="78%">gs</tspan></text>
+      <!-- Drain node & AC short to GND (accent) -->
+      <path d="M 356 96 L 482 96" class="fig-ink" fill="none"/>
+      <circle cx="436" cy="96" r="4" class="fig-dot"/>
+      <text x="448" y="84" text-anchor="start" class="fig-text">D</text>
+      <path d="M 482 96 L 482 200" class="fig-accent" fill="none"/>
+      <path d="M 498 122 L 498 166 M 492 158 L 498 166 L 504 158" class="fig-accent" fill="none"/>
+      <text x="518" y="128" text-anchor="start" class="fig-label-accent">i<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <text x="518" y="152" text-anchor="start" class="fig-label-accent">AC 단락</text>
+      <text x="518" y="174" text-anchor="start" class="fig-muted">(v<tspan baseline-shift="sub" font-size="78%">ds</tspan> = 0)</text>
+      <text x="584" y="62" text-anchor="middle" class="fig-text">|i<tspan baseline-shift="sub" font-size="78%">out</tspan> / i<tspan baseline-shift="sub" font-size="78%">in</tspan>| = 1</text>
+      <text x="584" y="84" text-anchor="middle" class="fig-label-accent">⇒ ω<tspan baseline-shift="sub" font-size="78%">T</tspan> = 2πf<tspan baseline-shift="sub" font-size="78%">T</tspan></text>
+    </svg>
+    <figcaption>드레인 AC 단락($v_{ds}=0$) 상태에서 단위 전류 이득 주파수 정의.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><strong>정의</strong>: 드레인 <span class="recall">AC 단락($v_{ds}=0$)</span>에서 <span class="recall">$|i_{out}/i_{in}| = 1$</span>인 주파수 $f_T = \omega_T/(2\pi)$.</li>
+    <li><strong>소신호 식 ($C_{GD}$ 무시)</strong>: <span class="recall">$i_{in} = sC_{GS}v_{gs},\; i_{out} = g_mv_{gs}$</span>.</li>
+    <li><strong>이득 크기 $= 1$</strong>: <span class="recall">$|i_{out}/i_{in}| = \frac{g_m}{\omega C_{GS}} = 1 \Rightarrow \omega_T = \frac{g_m}{C_{GS}}$</span>.</li>
+    <li><strong>포화영역 대입</strong>: <span class="recall">$g_m = \mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{TH})$</span>, <span class="recall">$C_{GS} = \frac{2}{3}WLC_{ox}$</span> 대입 → $W, C_{ox}$ 약분:
+      <div class="drow">
+        <div class="recall">$$\omega_T = \frac{3\,\mu_n(V_{GS}-V_{TH})}{2\,L^2}, \qquad f_T = \frac{3\,\mu_n(V_{GS}-V_{TH})}{4\pi L^2}$$</div>
+        <p class="why">$\omega_T$ vs $f_T$ 요구 확인.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h4 class="sub">2. 출제 변형 3종</h4>
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>① $C_{GD}$ 포함 MOS</h4>
+      <p>$i_{in}=s(C_{GS}+C_{GD})v_{gs}$, $i_{out}\approx g_mv_{gs}$ → <span class="recall">$\omega_T \approx \frac{g_m}{C_{GS}+C_{GD}}$</span>.</p>
+    </div>
+    <div class="mini-card">
+      <h4>② BJT $f_T$</h4>
+      <p><span class="recall">$\omega_T = \frac{g_m}{C_\pi+C_\mu} = \frac{g_m}{g_m\tau_F+C_{je}+C_\mu}$</span>.<br>
+      저전류: $I_C\uparrow \Rightarrow f_T\uparrow$ · 고전류: <span class="recall">$f_T\to\frac{1}{2\pi\tau_F}$</span>.</p>
+    </div>
+    <div class="mini-card">
+      <h4>③ MOS 스케일링</h4>
+      <ul>
+        <li>$V_{ov}$ 고정: <span class="recall">$f_T \propto 1/L^2$</span> ($W$ 무관).</li>
+        <li>$I_D$ 고정: <span class="recall">$f_T \propto \frac{\sqrt{I_D}}{L^{3/2}\sqrt{W}}$</span> ($W\uparrow\Rightarrow f_T\downarrow$).</li>
+        <li>$L\to 2L, W\to 2W$ ($V_{ov}$ 고정): <span class="recall">$f_T$는 $1/4$배</span>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead">$v_{ds}=0$ → $|i_{out}/i_{in}|=1$ → $\omega_T=\frac{g_m}{C_{GS}}=\frac{3\mu_n V_{ov}}{2L^2}$.</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">소자식</span>$g_m=\mu_n C_{ox}\frac{W}{L}V_{ov}$, $C_{GS}=\frac{2}{3}WLC_{ox}$</li>
+    <li><span class="eq-name">변형</span>$C_{GD}$: $\frac{g_m}{C_{GS}+C_{GD}}$ · BJT: $\frac{g_m}{g_m\tau_F+C_{je}+C_\mu}$ · $I_D$ 고정 $\frac{\sqrt{I_D}}{L^{3/2}\sqrt{W}}$</li>
+  </ul>
+</div>

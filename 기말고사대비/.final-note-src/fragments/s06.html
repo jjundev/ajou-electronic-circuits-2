@@ -1,0 +1,91 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> 개루프($A_{\mathrm{open}}$) · 루프($T = KA_{\mathrm{open}}$, 무차원) · 폐루프($A_{CL}$)를 구분하고 4대 효과는 모두 $(1 + KA_0)$로 묶는다.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. 3대 이득 비교 &amp; 시험점 루프 이득</span>
+
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>식</th>
+          <th>차원</th>
+          <th>핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>개루프</b></td>
+          <td><span class="recall">$A_{\mathrm{open}} = \frac{Y_{\mathrm{out}}}{X_{\mathrm{in}}}\big|_{\text{개방}}$</span></td>
+          <td><span class="recall">$\mathrm{V/V, V/A, A/V, A/A}$</span></td>
+          <td>귀환망 <b>로딩 포함</b> 전달비</td>
+        </tr>
+        <tr>
+          <td><b>루프</b></td>
+          <td><span class="recall">$T = KA_{\mathrm{open}} = -\frac{V_N}{V_{\mathrm{test}}}\big|_{X_{\mathrm{in}}=0}$</span></td>
+          <td><span class="recall"><b>무차원 (1)</b></span></td>
+          <td>부귀환 <span class="recall">$T &gt; 0$</span> · 양귀환 <span class="recall">$T &lt; 0$</span></td>
+        </tr>
+        <tr>
+          <td><b>폐루프</b></td>
+          <td><span class="recall">$A_{CL} = \frac{A_{\mathrm{open}}}{1 + KA_{\mathrm{open}}}$</span></td>
+          <td>$A_{\mathrm{open}}$과 동일</td>
+          <td>$|T| \gg 1$ → <span class="recall">$A_{CL} \approx 1/K$</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ol class="steps">
+    <li><b>영점화</b>: 전압원 단락($v_{in} = 0$), 전류원 개방($i_{in} = 0$).</li>
+    <li><b>절단</b>: 게이트 · op-amp 입력 등 $\infty$ 임피던스 지점에 $V_{\mathrm{test}}$ 주입 → $V_N$ 측정.</li>
+    <li><b>단별 곱</b>: $T = -\left(\frac{v_1}{V_{\mathrm{test}}}\right)\cdots\left(\frac{V_N}{v_k}\right)$ — 정의 $-$는 맨 앞 1회만 (반전 홀수 → <span class="recall">$T &gt; 0$</span>).</li>
+  </ol>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">2. 부귀환 4대 효과 (10점 서술형)</span>
+
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>① 이득 안정화</h4>
+      <p class="recall">$\frac{\Delta A_{CL}/A_{CL}}{\Delta A_0/A_0} = \frac{1}{1 + KA_0}$</p>
+      <p>PVT 변동 $(1 + KA_0)$배 둔감 · 대가: 이득 $(1 + KA_0)$배 감소.</p>
+    </div>
+
+    <div class="mini-card">
+      <h4>② 대역폭 확장</h4>
+      <p class="recall">$\omega_{3\mathrm{dB},CL} = \omega_{3\mathrm{dB},OL}(1 + KA_0)$</p>
+      <p>단일 극점 기준 <span class="recall">$\mathrm{GBW} = A_{CL}\omega_{3\mathrm{dB},CL}$</span> 일정 (<code>Ch 12.6~12.8</code> 제외).</p>
+    </div>
+
+    <div class="mini-card">
+      <h4>③ 입출력 임피던스 조절</h4>
+      <ul>
+        <li>직렬(전압 합산 · 전류 감지) → <span class="recall">$\times(1 + KA_0)$</span></li>
+        <li>병렬(전류 합산 · 전압 감지) → <span class="recall">$\div(1 + KA_0)$</span></li>
+      </ul>
+    </div>
+
+    <div class="mini-card">
+      <h4>④ 선형성 개선</h4>
+      <p>비선형 기울기 변동 · 고조파 왜곡(HD) <span class="recall">$(1 + KA_0)$배</span> 억제 (선형 수동 귀환망 $K$ 필요).</p>
+    </div>
+  </div>
+</div>
+
+<div class="layer warn">
+  <span class="layer-title">부호 주의</span>
+  <p>반전 입력($-A_1$)이어도 $T &gt; 0$이면 <span class="recall">$A_{CL} = \frac{-A_1}{1 + T}$</span> (분모 $-$ 금지). $K$와 $A_{\mathrm{open}}$은 역수 단위.</p>
+</div>
+
+<div class="sum" hidden>
+  <span class="panel-label">3대 이득 · 4대 효과</span>
+  <ul class="flow">
+    <li>$A_{CL} = \frac{A_{\mathrm{open}}}{1 + KA_{\mathrm{open}}} \approx \frac{1}{K}$ · $T = -\frac{V_N}{V_{\mathrm{test}}}$ (무차원)</li>
+    <li>① 감도 $\frac{1}{1 + KA_0}$ · ② 대역폭 $\times(1 + KA_0)$ (GBW 일정)</li>
+    <li>③ 직렬 $\times$, 병렬 $\div$ $(1 + KA_0)$ · ④ 왜곡 $(1 + KA_0)$배 억제</li>
+  </ul>
+</div>

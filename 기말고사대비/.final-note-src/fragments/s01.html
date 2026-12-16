@@ -1,0 +1,68 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> 고주파 극점은 원 회로 위 노드명($X, Y$)과 전 소자 기생 캡 단자 표부터 작성한다.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. 기생 캡 단자 표 4단계</span>
+  <ol class="steps">
+    <li><strong>전 소자 열거</strong>: MOS <span class="recall">4행 ($C_{GS},C_{GD},C_{DB},C_{SB}$)</span>, BJT <span class="recall">3행 ($C_\pi,C_\mu,C_{CS}$)</span> · 열은 입력 + 부하 · 전류원 · 캐스코드 · 다이오드 전부.</li>
+    <li><strong>양 끝 노드</strong>: $V_{DD},V_{CC},V_b$ = <span class="recall"><code>0</code> (AC 접지)</span>, 벌크/기판 실제 접속 기입.</li>
+    <li><strong>동일 노드 소거</strong>: <span class="recall"><code>0–0</code> · 다이오드 $C_{GD}$(<code>Y–Y</code>)</span> 취소선 소거.</li>
+    <li><strong>분류</strong>: <code>X–0</code>, <code>Y–0</code>은 $C_{\mathrm{tot},i}$ 합산, <strong><code>X–Y</code>만</strong> 밀러 분리.</li>
+  </ol>
+
+  <h4 class="sub">표준 틀 (CS $M_1$ + 부하 $M_2$ / CE $Q_1$ + 부하 $Q_2$)</h4>
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>MOS 4행</h4>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead><tr><th>캡</th><th>$M_1$</th><th>$M_2$</th></tr></thead>
+          <tbody>
+            <tr><td>$C_{GS}$</td><td>$X\text{–}0$</td><td><del>$0\text{–}0$</del></td></tr>
+            <tr><td>$C_{GD}$</td><td><strong>$X\text{–}Y$</strong></td><td><span class="recall">$0\text{–}Y$</span></td></tr>
+            <tr><td>$C_{DB}$</td><td>$Y\text{–}0$</td><td><span class="recall">$Y\text{–}0$</span></td></tr>
+            <tr><td>$C_{SB}$</td><td><del>$0\text{–}0$</del></td><td><del>$0\text{–}0$</del></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h4>BJT 3행</h4>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead><tr><th>캡</th><th>$Q_1$</th><th>$Q_2$</th></tr></thead>
+          <tbody>
+            <tr><td>$C_\pi$</td><td>$X\text{–}0$</td><td><del>$0\text{–}0$</del></td></tr>
+            <tr><td>$C_\mu$</td><td><strong>$X\text{–}Y$</strong></td><td><span class="recall">$0\text{–}Y$</span></td></tr>
+            <tr><td>$C_{CS}$</td><td>$Y\text{–}0$</td><td><span class="recall">$Y\text{–}0$</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">2. 밀러 정리 &amp; 노드 극점</h4>
+  <div class="drow">
+    <div class="recall">$$C_{M,\mathrm{in}}=C_F(1-A_v),\quad C_{M,\mathrm{out}}=C_F(1-1/A_v),\quad \omega_{p,i}=\frac{1}{R_{\mathrm{eq},i}C_{\mathrm{tot},i}}$$</div>
+    <p class="why">$A_v$ 부호 필수 · 입력 $R_{\mathrm{eq}}$($v_{in}=0$: $R_S\parallel r_\pi$), 출력 모든 병렬 $r_O$ 합산.</p>
+  </div>
+  <ul>
+    <li><strong>반전 ($A_v=-|A_v|$)</strong>: $C_{M,\mathrm{in}}=$ <span class="recall">$C_F(1+|A_v|)$</span>, $C_{M,\mathrm{out}}=$ <span class="recall">$C_F(1+1/|A_v|)$</span>.</li>
+    <li><strong>팔로워 ($0&lt;A_v\lesssim 1$)</strong>: $C_{M,\mathrm{in}}=$ <span class="recall">$C_{GS}(1-g_mR_Y)$</span> (부트스트랩 감소 · 덧셈 금지).</li>
+  </ul>
+
+  <h4 class="sub">3. 대표 기출 골격</h4>
+  <ul>
+    <li><strong><code>2021 Q1</code> (보조 $M_3$ 캐스코드)</strong>: $I_{D2}=I_{D1}-I_{D3}\downarrow \Rightarrow g_{m2}\downarrow \Rightarrow |A_{v,Y}|=g_{m1}/g_{m2}\uparrow$($C_{GD1}$ 확대) + <span class="recall">$M_3$ $C_{GD3},C_{DB3}$ 노드 $Y$ 합산</span>.</li>
+    <li><strong><code>2021 Q2</code> (pnp 부하 CE)</strong>: $R_{in}=R_S\parallel r_{\pi 1}$, $R_{out}=r_{o1}\parallel r_{o2}$, $A_v=-g_{m1}R_{out}$ → $C_{\mu 1}$ 밀러 + <span class="recall">$Q_2$ $C_{\mu 2},C_{CS2}$ 출력 합산</span>.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead">전 소자 단자 표 → <code>0–0</code> · <code>Y–Y</code> 소거 → 브리지 밀러.</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">공식</span>$C_{M,\mathrm{in}}=C_F(1-A_v)$, $\omega_{p,i}=1/(R_{\mathrm{eq},i}C_{\mathrm{tot},i})$</li>
+    <li><span class="eq-name">주의</span>부하 열 누락 금지 · 팔로워 $(1-g_mR_Y)$</li>
+  </ul>
+</div>

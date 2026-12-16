@@ -1,0 +1,161 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> 오른쪽 기준 노드를 $1$로 두고 $V_{in}$까지 역방향 KCL, KHN은 $a, b, c$ 치환 후 마지막 줄만 복원한다.</p>
+</div>
+
+<figure class="figure circuit" id="fig-sk-khn">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" role="img" aria-label="왼쪽: 이득 K를 갖는 Sallen-Key LPF, 오른쪽: KHN Biquad 3출력(HPF, BPF, LPF) 블록도">
+    <!-- Panel frames -->
+    <rect class="fig-box" x="10" y="10" width="358" height="275" rx="8"/>
+    <rect class="fig-box" x="384" y="10" width="366" height="275" rx="8"/>
+
+    <!-- ===== LEFT: Sallen-Key LPF (Gain K) ===== -->
+    <text class="fig-title" x="189" y="34" text-anchor="middle">Sallen-Key LPF · V<tspan baseline-shift="sub" font-size="78%">X</tspan> = 1, V<tspan baseline-shift="sub" font-size="78%">out</tspan> = K</text>
+
+    <!-- V_in -> R1 -> Y -->
+    <circle class="fig-dot-ink" cx="34" cy="124" r="3.2"/>
+    <text class="fig-text" x="34" y="107" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <path class="fig-ink" fill="none" d="M 37 124 L 46 124 L 49 118 L 55 130 L 61 118 L 67 130 L 73 118 L 79 130 L 82 124 L 96 124"/>
+    <text class="fig-text" x="64" y="107" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+    <!-- Node Y -->
+    <circle class="fig-dot-ink" cx="96" cy="124" r="3.4"/>
+    <text class="fig-text" x="96" y="147" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">Y</tspan></text>
+
+    <!-- R2 from Y to X -->
+    <path class="fig-ink" fill="none" d="M 96 124 L 108 124 L 111 118 L 117 130 L 123 118 L 129 130 L 135 118 L 141 130 L 144 124 L 172 124"/>
+    <text class="fig-text" x="126" y="107" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+    <!-- Node X (accent: V_X = 1) -->
+    <circle class="fig-dot" cx="172" cy="124" r="3.6"/>
+    <text class="fig-label-accent" x="172" y="107" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">X</tspan> = 1</text>
+
+    <!-- Shunt C2 from X to GND -->
+    <path class="fig-ink" fill="none" d="M 172 124 L 172 158"/>
+    <path class="fig-ink" fill="none" d="M 162 158 L 182 158 M 162 166 L 182 166"/>
+    <path class="fig-ink" fill="none" d="M 172 166 L 172 190"/>
+    <path class="fig-ink" fill="none" d="M 163 190 L 181 190 M 167 195 L 177 195 M 170 200 L 174 200"/>
+    <text class="fig-text" x="152" y="167" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+
+    <!-- Feedback C1 from Y to V_out (accent) -->
+    <path class="fig-accent" fill="none" d="M 96 124 L 96 76 L 214 76"/>
+    <path class="fig-accent" fill="none" d="M 214 66 L 214 86 M 222 66 L 222 86"/>
+    <path class="fig-accent" fill="none" d="M 222 76 L 298 76 L 298 136"/>
+    <text class="fig-label-accent" x="218" y="59" text-anchor="middle">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+
+    <!-- Op-Amp triangle -->
+    <path class="fig-ink" fill="none" d="M 172 124 L 208 124"/>
+    <path class="fig-fill-surf" d="M 208 108 L 208 164 L 262 136 Z"/>
+    <text class="fig-text" x="218" y="128" text-anchor="middle">+</text>
+    <text class="fig-text" x="218" y="152" text-anchor="middle">−</text>
+    <path class="fig-ink" fill="none" d="M 262 136 L 336 136"/>
+    <circle class="fig-dot-ink" cx="298" cy="136" r="3.4"/>
+    <circle class="fig-dot-ink" cx="336" cy="136" r="3.2"/>
+    <text class="fig-text" x="352" y="119" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">out</tspan> = K</text>
+
+    <!-- Gain network R3, R4 -->
+    <path class="fig-ink" fill="none" d="M 208 148 L 196 148 L 196 192"/>
+    <circle class="fig-dot-ink" cx="196" cy="192" r="3"/>
+    <path class="fig-ink" fill="none" d="M 196 192 L 222 192 L 225 186 L 231 198 L 237 186 L 243 198 L 249 186 L 255 198 L 258 192 L 298 192 L 298 136"/>
+    <text class="fig-text" x="240" y="180" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">3</tspan></text>
+    <path class="fig-ink" fill="none" d="M 196 192 L 196 204 L 190 207 L 202 213 L 190 219 L 202 225 L 190 231 L 202 237 L 196 240 L 196 252"/>
+    <path class="fig-ink" fill="none" d="M 187 252 L 205 252 M 191 257 L 201 257 M 194 262 L 198 262"/>
+    <text class="fig-text" x="180" y="226" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+    <text class="fig-muted" x="286" y="256" text-anchor="middle">K = 1 + R<tspan baseline-shift="sub" font-size="78%">3</tspan> / R<tspan baseline-shift="sub" font-size="78%">4</tspan></text>
+
+    <!-- ===== RIGHT: KHN Biquad 3-Output Block Diagram ===== -->
+    <text class="fig-title" x="567" y="34" text-anchor="middle">KHN Biquad · 3출력 동시 확보</text>
+
+    <!-- V_in into Summer -->
+    <text class="fig-text" x="405" y="133" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <path class="fig-ink" fill="none" d="M 397 148 L 424 148"/>
+    <path class="fig-ink" fill="none" d="M 418 144 L 425 148 L 418 152"/>
+
+    <!-- Summer Circle -->
+    <circle class="fig-fill-surf" cx="442" cy="148" r="16"/>
+    <text class="fig-text" x="442" y="153" text-anchor="middle">Σ</text>
+    <text class="fig-muted" x="415" y="167" text-anchor="middle">+a</text>
+
+    <!-- Summer -> V_out (HPF) -->
+    <path class="fig-ink" fill="none" d="M 458 148 L 502 148"/>
+    <circle class="fig-dot-ink" cx="480" cy="148" r="3.4"/>
+    <text class="fig-muted" x="480" y="114" text-anchor="middle">HPF</text>
+    <text class="fig-text" x="480" y="132" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+
+    <!-- Integrator 1 (w=82, h=40) -->
+    <rect class="fig-fill-surf" x="502" y="128" width="82" height="40" rx="6"/>
+    <text class="fig-text" font-size="11.5" x="543" y="152" text-anchor="middle">−1/(sR<tspan baseline-shift="sub" font-size="78%">1</tspan>C<tspan baseline-shift="sub" font-size="78%">1</tspan>)</text>
+
+    <!-- Integrator 1 -> V_X (BPF) -->
+    <path class="fig-ink" fill="none" d="M 584 148 L 626 148"/>
+    <circle class="fig-dot-ink" cx="605" cy="148" r="3.4"/>
+    <text class="fig-muted" x="605" y="114" text-anchor="middle">BPF</text>
+    <text class="fig-text" x="605" y="132" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">X</tspan></text>
+
+    <!-- Integrator 2 (w=82, h=40) -->
+    <rect class="fig-fill-surf" x="626" y="128" width="82" height="40" rx="6"/>
+    <text class="fig-text" font-size="11.5" x="667" y="152" text-anchor="middle">−1/(sR<tspan baseline-shift="sub" font-size="78%">2</tspan>C<tspan baseline-shift="sub" font-size="78%">2</tspan>)</text>
+
+    <!-- Integrator 2 -> V_Y (LPF) -->
+    <path class="fig-ink" fill="none" d="M 708 148 L 732 148"/>
+    <circle class="fig-dot-ink" cx="732" cy="148" r="3.4"/>
+    <text class="fig-muted" x="716" y="184" text-anchor="middle">LPF</text>
+    <text class="fig-text" x="716" y="202" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">Y</tspan> = 1</text>
+
+    <!-- Upper feedback: V_Y -> Summer (-c, accent) -->
+    <path class="fig-accent" fill="none" d="M 732 148 L 732 76 L 442 76 L 442 130"/>
+    <path class="fig-accent" fill="none" d="M 438 124 L 442 131 L 446 124"/>
+    <text class="fig-label-accent" x="587" y="62" text-anchor="middle">−c 귀환 (R<tspan baseline-shift="sub" font-size="78%">3</tspan>, R<tspan baseline-shift="sub" font-size="78%">6</tspan> · ω<tspan baseline-shift="sub" font-size="78%">n</tspan><tspan baseline-shift="super" font-size="78%">2</tspan> 결정)</text>
+
+    <!-- Lower feedback: V_X -> Summer (+b, accent) -->
+    <path class="fig-accent" fill="none" d="M 605 148 L 605 212 L 442 212 L 442 166"/>
+    <path class="fig-accent" fill="none" d="M 438 172 L 442 165 L 446 172"/>
+    <text class="fig-label-accent" x="524" y="234" text-anchor="middle">+b 귀환 (R<tspan baseline-shift="sub" font-size="78%">4</tspan>, R<tspan baseline-shift="sub" font-size="78%">5</tspan> · Q 결정)</text>
+
+    <!-- Bottom tip -->
+    <text class="fig-muted" x="567" y="268" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">Y</tspan> = 1 → V<tspan baseline-shift="sub" font-size="78%">X</tspan> = −sR<tspan baseline-shift="sub" font-size="78%">2</tspan>C<tspan baseline-shift="sub" font-size="78%">2</tspan> → V<tspan baseline-shift="sub" font-size="78%">out</tspan> = s<tspan baseline-shift="super" font-size="78%">2</tspan>R<tspan baseline-shift="sub" font-size="78%">1</tspan>R<tspan baseline-shift="sub" font-size="78%">2</tspan>C<tspan baseline-shift="sub" font-size="78%">1</tspan>C<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+  </svg>
+  <figcaption>(좌) Sallen-Key LPF: $V_X = 1, V_{out} = K$ 역방향 KCL. (우) KHN: 가산기 → $V_{out}$(HPF) → $V_X$(BPF) → $V_Y$(LPF).</figcaption>
+</figure>
+
+<div class="layer formal">
+  <span class="layer-title">1. Sallen-Key — $V_X = 1$ 역방향 KCL</span>
+
+  <ol class="steps">
+    <li><b>정규화</b>: <span class="recall">$K = 1 + R_3/R_4$</span>, <span class="recall">$V_X = 1,\; V_{out} = K$</span> → 노드 $X$ KCL: <span class="recall">$V_Y = 1 + sR_2C_2$</span>.</li>
+    <li><b>노드 $Y$ KCL</b>: $(V_{in} - V_Y)/R_1 = sC_2 + sC_1(V_Y - K)$ 대입:
+      <div class="recall">$$V_{in} = s^2 R_1 R_2 C_1 C_2 + s\big[(R_1+R_2)C_2 + (1-K)R_1C_1\big] + 1$$</div>
+    </li>
+    <li><b>완성</b>: $H(s) = K / V_{in}$을 최고차항으로 정규화 후 마지막 줄에 $K$ 복원 (버퍼는 $K = 1$).</li>
+  </ol>
+
+  <h4 class="sub">HPF 대칭 &amp; $K \to 3$ 발진 경계</h4>
+  <div class="drow">
+    <div>$$H_{\text{HP}}\big|_{K=1} = \frac{s^2 R_1 R_2 C_1 C_2}{s^2 R_1 R_2 C_1 C_2 + s R_2(C_1+C_2) + 1}$$</div>
+    <p class="why">$R \leftrightarrow C$ 대칭. 동일 $C$ 시 <span class="recall">$\omega_n = \frac{1}{\sqrt{R_1R_2}C},\; Q = \frac{1}{2}\sqrt{\frac{R_1}{R_2}}$</span>.</p>
+  </div>
+  <div class="drow">
+    <div>$$R_1=R_2,\; C_1=C_2 \implies \omega_n = \frac{1}{RC},\; Q = \frac{1}{3-K},\; S_K^Q = \frac{K}{3-K}$$</div>
+    <p class="why">동일 $R, C$ 시 <span class="recall">$K \to 3$ 발진</span> · 감도 폭증 (비대칭이면 $K \ge 3$도 안정 가능).</p>
+  </div>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">2. KHN Biquad — $a, b, c$ 4줄 치환</span>
+
+  <ol class="steps">
+    <li><b>합산단</b>: <span class="recall">$a V_{in} = V_{out} - b V_X + c V_Y$</span> ($c = \frac{R_6}{R_3}$, $a = (1+c)\frac{R_5}{R_4+R_5}$, $b = \frac{1+c}{1+R_5/R_4}$).</li>
+    <li><b>$V_Y = 1$</b>: <span class="recall">$V_X = -sR_2C_2 \to V_{out} = s^2 R_1 R_2 C_1 C_2$</span> → $aV_{in} = s^2 R_1 R_2 C_1 C_2 + b\,sR_2C_2 + c$.</li>
+    <li><b>3출력</b>: <span class="recall">$D(s) = s^2 + \frac{b}{R_1C_1}s + \frac{c}{R_1R_2C_1C_2}$</span>,
+      HPF $\frac{a s^2}{D}$ · BPF <span class="recall">$\frac{-a s/(R_1C_1)}{D}$</span> · LPF $\frac{a/(R_1R_2C_1C_2)}{D}$.</li>
+    <li><b>역산</b>: ① $\omega_n^2 \to c(R_6)$ → ② $\frac{\omega_n}{Q} \to b(R_5)$. $V_{out}$(HP) · <b>$V_X$(BP)</b> · $V_Y$(LP) (이득 $-R_5/R_4$와 $Q$ 연동).</li>
+  </ol>
+</div>
+
+<div class="sum" hidden>
+  <span class="panel-label">Sallen-Key · KHN</span>
+  <ul class="flow">
+    <li>SK: $V_X = 1, V_{out} = K \to V_Y = 1 + sR_2C_2$ · $Q = \frac{1}{3-K}$ ($K \to 3$ 발진)</li>
+    <li>KHN: $aV_{in} = V_{out} - bV_X + cV_Y$ · $V_Y = 1$ → $\omega_n^2 \to c(R_6)$ 후 $b \to R_5$</li>
+    <li>출력 매핑: $V_{out}$(HPF) · $V_X$(BPF) · $V_Y$(LPF)</li>
+  </ul>
+</div>

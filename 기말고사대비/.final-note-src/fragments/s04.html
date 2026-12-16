@@ -1,0 +1,131 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> 귀환망을 출력 · 입력에 복제하고 반대편 포트를 개방($I=0$) · 단락($V=0$)해 개루프 해석으로 환원한다.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">1. 4대 귀환 2×2 맵 &amp; 복제 종단표</span>
+
+  <figure class="figure circuit">
+    <svg id="fig-fb-4topologies" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4대 귀환 토폴로지 V-V, V-C, C-V, C-C의 포트 접속과 복제 종단 비교">
+      <!-- Q1: Top-Left V-V -->
+      <rect x="10" y="10" width="362" height="202" rx="8" class="fig-box"/>
+      <text x="191" y="36" text-anchor="middle" class="fig-title">1. V–V (병렬 감지 · 직렬 반송)</text>
+      <rect x="142" y="54" width="98" height="34" rx="5" class="fig-fill-surf"/>
+      <text x="191" y="76" text-anchor="middle" class="fig-text">A (V/V)</text>
+      <rect x="142" y="108" width="98" height="32" rx="5" class="fig-fill-surf"/>
+      <text x="191" y="129" text-anchor="middle" class="fig-text">K (V/V)</text>
+      <path d="M 66 64 L 142 64 M 142 78 L 104 78 L 104 116 L 142 116 M 66 132 L 142 132" class="fig-ink" fill="none"/>
+      <circle cx="66" cy="64" r="3.5" class="fig-dot-ink"/>
+      <circle cx="66" cy="132" r="3.5" class="fig-dot-ink"/>
+      <text x="44" y="102" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text x="82" y="102" text-anchor="middle" class="fig-muted">직렬</text>
+      <path d="M 240 71 L 324 71 M 282 71 L 282 124 L 240 124" class="fig-accent" fill="none"/>
+      <circle cx="282" cy="71" r="3.5" class="fig-dot"/>
+      <circle cx="324" cy="71" r="3.5" class="fig-dot"/>
+      <text x="342" y="75" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">o</tspan></text>
+      <text x="316" y="112" text-anchor="middle" class="fig-label-accent">병렬</text>
+      <text x="191" y="170" text-anchor="middle" class="fig-text">출력복제(반대편): 개방 (I = 0)</text>
+      <text x="191" y="192" text-anchor="middle" class="fig-muted">입력복제(반대편): 단락 (V = 0) · R<tspan baseline-shift="sub" font-size="78%">in</tspan>↑, R<tspan baseline-shift="sub" font-size="78%">out</tspan>↓</text>
+
+      <!-- Q2: Top-Right V-C -->
+      <rect x="388" y="10" width="362" height="202" rx="8" class="fig-box"/>
+      <text x="569" y="36" text-anchor="middle" class="fig-title">2. V–C (병렬 감지 · 병렬 반송) ★기출 2회</text>
+      <rect x="520" y="54" width="98" height="34" rx="5" class="fig-fill-surf"/>
+      <text x="569" y="76" text-anchor="middle" class="fig-text">A (V/A)</text>
+      <rect x="520" y="108" width="98" height="32" rx="5" class="fig-fill-surf"/>
+      <text x="569" y="129" text-anchor="middle" class="fig-text">K (A/V)</text>
+      <path d="M 440 71 L 520 71 M 480 71 L 480 124 L 520 124" class="fig-ink" fill="none"/>
+      <circle cx="480" cy="71" r="3.5" class="fig-dot-ink"/>
+      <text x="422" y="75" text-anchor="middle" class="fig-text">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text x="452" y="112" text-anchor="middle" class="fig-muted">병렬</text>
+      <path d="M 618 71 L 702 71 M 660 71 L 660 124 L 618 124" class="fig-accent" fill="none"/>
+      <circle cx="660" cy="71" r="3.5" class="fig-dot"/>
+      <circle cx="702" cy="71" r="3.5" class="fig-dot"/>
+      <text x="720" y="75" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">o</tspan></text>
+      <text x="694" y="112" text-anchor="middle" class="fig-label-accent">병렬</text>
+      <text x="569" y="170" text-anchor="middle" class="fig-text">출력복제(반대편): 단락 (V = 0)</text>
+      <text x="569" y="192" text-anchor="middle" class="fig-muted">입력복제(반대편): 단락 (V = 0) · R<tspan baseline-shift="sub" font-size="78%">in</tspan>↓, R<tspan baseline-shift="sub" font-size="78%">out</tspan>↓</text>
+
+      <!-- Q3: Bottom-Left C-V -->
+      <rect x="10" y="228" width="362" height="202" rx="8" class="fig-box"/>
+      <text x="191" y="254" text-anchor="middle" class="fig-title">3. C–V (직렬 감지 · 직렬 반송) ★기출 2회</text>
+      <rect x="142" y="272" width="98" height="34" rx="5" class="fig-fill-surf"/>
+      <text x="191" y="294" text-anchor="middle" class="fig-text">A (A/V)</text>
+      <rect x="142" y="326" width="98" height="32" rx="5" class="fig-fill-surf"/>
+      <text x="191" y="347" text-anchor="middle" class="fig-text">K (V/A)</text>
+      <path d="M 66 282 L 142 282 M 142 296 L 104 296 L 104 334 L 142 334 M 66 350 L 142 350" class="fig-ink" fill="none"/>
+      <circle cx="66" cy="282" r="3.5" class="fig-dot-ink"/>
+      <circle cx="66" cy="350" r="3.5" class="fig-dot-ink"/>
+      <text x="44" y="320" text-anchor="middle" class="fig-text">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text x="82" y="320" text-anchor="middle" class="fig-muted">직렬</text>
+      <path d="M 240 289 L 276 289 L 276 300 M 276 332 L 276 342 L 240 342" class="fig-accent" fill="none"/>
+      <rect x="260" y="300" width="32" height="32" rx="4" class="fig-fill-surf"/>
+      <text x="276" y="321" text-anchor="middle" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <text x="310" y="321" text-anchor="start" class="fig-label-accent">직렬(i<tspan baseline-shift="sub" font-size="78%">o</tspan>)</text>
+      <text x="191" y="388" text-anchor="middle" class="fig-text">출력복제(반대편): 개방 (I = 0)</text>
+      <text x="191" y="410" text-anchor="middle" class="fig-muted">입력복제(반대편): 개방 (I = 0) · R<tspan baseline-shift="sub" font-size="78%">in</tspan>↑, R<tspan baseline-shift="sub" font-size="78%">out</tspan>↑</text>
+
+      <!-- Q4: Bottom-Right C-C -->
+      <rect x="388" y="228" width="362" height="202" rx="8" class="fig-box"/>
+      <text x="569" y="254" text-anchor="middle" class="fig-title">4. C–C (직렬 감지 · 병렬 반송)</text>
+      <rect x="520" y="272" width="98" height="34" rx="5" class="fig-fill-surf"/>
+      <text x="569" y="294" text-anchor="middle" class="fig-text">A (A/A)</text>
+      <rect x="520" y="326" width="98" height="32" rx="5" class="fig-fill-surf"/>
+      <text x="569" y="347" text-anchor="middle" class="fig-text">K (A/A)</text>
+      <path d="M 440 289 L 520 289 M 480 289 L 480 342 L 520 342" class="fig-ink" fill="none"/>
+      <circle cx="480" cy="289" r="3.5" class="fig-dot-ink"/>
+      <text x="422" y="293" text-anchor="middle" class="fig-text">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <text x="452" y="330" text-anchor="middle" class="fig-muted">병렬</text>
+      <path d="M 618 289 L 654 289 L 654 300 M 654 332 L 654 342 L 618 342" class="fig-accent" fill="none"/>
+      <rect x="638" y="300" width="32" height="32" rx="4" class="fig-fill-surf"/>
+      <text x="654" y="321" text-anchor="middle" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+      <text x="688" y="321" text-anchor="start" class="fig-label-accent">직렬(i<tspan baseline-shift="sub" font-size="78%">o</tspan>)</text>
+      <text x="569" y="388" text-anchor="middle" class="fig-text">출력복제(반대편): 단락 (V = 0)</text>
+      <text x="569" y="410" text-anchor="middle" class="fig-muted">입력복제(반대편): 개방 (I = 0) · R<tspan baseline-shift="sub" font-size="78%">in</tspan>↓, R<tspan baseline-shift="sub" font-size="78%">out</tspan>↑</text>
+    </svg>
+    <figcaption>좌열(직렬 반송) 출력복제 개방 · 우열(병렬 반송) 단락 / 상행(병렬 감지) 입력복제 단락 · 하행(직렬 감지) 개방.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr><th>유형</th><th>감지 · 반송</th><th>출력 복제</th><th>입력 복제</th><th>단위 ($A$, $K$)</th><th>$R_{in,CL}$</th><th>$R_{out,CL}$</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>V–V</strong></td><td>병렬 · 직렬</td><td><span class="recall">개방 ($I=0$)</span></td><td><span class="recall">단락 ($V=0$)</span></td><td>$\mathrm{V/V}$, $\mathrm{V/V}$</td><td><span class="recall">$R_{in}(1+KA)$</span></td><td><span class="recall">$\dfrac{R_{out}}{1+KA}$</span></td></tr>
+        <tr><td><strong>V–C</strong></td><td>병렬 · 병렬</td><td><span class="recall">단락 ($V=0$)</span></td><td><span class="recall">단락 ($V=0$)</span></td><td>$\mathrm{V/A}$, $\mathrm{A/V}$</td><td><span class="recall">$\dfrac{R_{in}}{1+KA}$</span></td><td><span class="recall">$\dfrac{R_{out}}{1+KA}$</span></td></tr>
+        <tr><td><strong>C–V</strong></td><td>직렬 · 직렬</td><td><span class="recall">개방 ($I=0$)</span></td><td><span class="recall">개방 ($I=0$)</span></td><td>$\mathrm{A/V}$, $\mathrm{V/A}$</td><td><span class="recall">$R_{in}(1+KA)$</span></td><td><span class="recall">$R_{out}(1+KA)$</span></td></tr>
+        <tr><td><strong>C–C</strong></td><td>직렬 · 병렬</td><td><span class="recall">단락 ($V=0$)</span></td><td><span class="recall">개방 ($I=0$)</span></td><td>$\mathrm{A/A}$, $\mathrm{A/A}$</td><td><span class="recall">$\dfrac{R_{in}}{1+KA}$</span></td><td><span class="recall">$R_{out}(1+KA)$</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>① 접속</h4>
+      <p>V: <span class="recall">병렬 감지 · 직렬 반송</span><br>I: <span class="recall">직렬 감지 · 병렬 반송</span></p>
+    </div>
+    <div class="mini-card">
+      <h4>② 반대편 종단</h4>
+      <p>$V=0$ → <span class="recall">단락</span> · $I=0$ → <span class="recall">개방</span></p>
+    </div>
+    <div class="mini-card">
+      <h4>③ 폐루프 저항</h4>
+      <p>직렬 <span class="recall">$\times(1+KA_{\mathrm{open}})$</span> · 병렬 <span class="recall">$\div(1+KA_{\mathrm{open}})$</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="layer warn">
+  <span class="layer-title">$K$ 측정 종단 (V–V · C–C 로테이션 대비)</span>
+  <p>감지 포트에 출력과 같은 시험원(V → $V_1$, I → $I_1$), 반송 포트는 V 반송이면 <strong>개방</strong>($V_2$), I 반송이면 <strong>단락</strong>($I_2$) 측정.</p>
+</div>
+
+<div class="sum" hidden>
+  <p class="sum-lead">V = 병렬감지 · 직렬반송, I = 직렬감지 · 병렬반송. 직렬 $\times(1+KA)$, 병렬 $\div(1+KA)$.</p>
+  <ul class="eq-list">
+    <li><span class="eq-name">출력 / 입력 복제</span>V–V 개방/단락 · V–C 단락/단락</li>
+    <li><span class="eq-name">출력 / 입력 복제</span>C–V 개방/개방 · C–C 단락/개방</li>
+    <li><span class="eq-name">종단 원칙</span>전압 0 = 단락 · 전류 0 = 개방 · $KA_{\mathrm{open}}$ 무차원</li>
+  </ul>
+</div>

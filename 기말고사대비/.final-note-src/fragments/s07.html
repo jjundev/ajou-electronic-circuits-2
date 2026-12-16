@@ -1,0 +1,172 @@
+<div class="trigger-card">
+  <p><strong>핵심:</strong> $s^2$ 계수를 1로 정규화해 $D(s) = s^2 + \frac{\omega_n}{Q}s + \omega_n^2$와 비교한다 ($\omega_n = 2\pi f_n$).</p>
+</div>
+
+<figure class="figure circuit" id="fig-rlc-3types">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" role="img" aria-label="수동 2차 직렬 RLC 전압분배기 3종: LPF(C 양단), HPF(L 양단), BPF(R 양단)">
+    <!-- 3 panel frames -->
+    <rect class="fig-box" x="10" y="10" width="236" height="235" rx="8"/>
+    <rect class="fig-box" x="262" y="10" width="236" height="235" rx="8"/>
+    <rect class="fig-box" x="514" y="10" width="236" height="235" rx="8"/>
+
+    <!-- ===== PANEL 1: LPF (C shunt) ===== -->
+    <text class="fig-title" x="128" y="36" text-anchor="middle">LPF · C 양단 출력</text>
+    <circle class="fig-dot-ink" cx="38" cy="96" r="3.2"/>
+    <text class="fig-text" x="38" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <!-- Series R -->
+    <path class="fig-ink" fill="none" d="M 41 96 L 52 96 L 55 90 L 61 102 L 67 90 L 73 102 L 79 90 L 85 102 L 88 96 L 102 96"/>
+    <text class="fig-text" x="70" y="78" text-anchor="middle">R</text>
+    <!-- Series L -->
+    <path class="fig-ink" fill="none" d="M 102 96 C 102 82 116 82 116 96 C 116 82 130 82 130 96 C 130 82 144 82 144 96 L 176 96"/>
+    <text class="fig-text" x="123" y="74" text-anchor="middle">L</text>
+    <!-- Output junction & V_out -->
+    <circle class="fig-dot-ink" cx="176" cy="96" r="3.2"/>
+    <path class="fig-ink" fill="none" d="M 176 96 L 216 96"/>
+    <circle class="fig-dot-ink" cx="216" cy="96" r="3.2"/>
+    <text class="fig-text" x="216" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+    <!-- Shunt C (accent) -->
+    <path class="fig-accent" fill="none" d="M 176 96 L 176 126"/>
+    <path class="fig-accent" fill="none" d="M 163 126 L 189 126 M 163 134 L 189 134"/>
+    <path class="fig-accent" fill="none" d="M 176 134 L 176 164"/>
+    <text class="fig-label-accent" x="198" y="135" text-anchor="start">C</text>
+    <!-- GND -->
+    <path class="fig-ink" fill="none" d="M 166 164 L 186 164 M 170 169 L 182 169 M 174 174 L 178 174"/>
+    <!-- Footer -->
+    <text class="fig-text" x="128" y="204" text-anchor="middle">분자: 1 / (LC)</text>
+    <text class="fig-muted" x="128" y="226" text-anchor="middle">DC = 1 · 고주파 → 0</text>
+
+    <!-- ===== PANEL 2: HPF (L shunt) ===== -->
+    <text class="fig-title" x="380" y="36" text-anchor="middle">HPF · L 양단 출력</text>
+    <circle class="fig-dot-ink" cx="290" cy="96" r="3.2"/>
+    <text class="fig-text" x="290" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <!-- Series R -->
+    <path class="fig-ink" fill="none" d="M 293 96 L 306 96 L 309 90 L 315 102 L 321 90 L 327 102 L 333 90 L 339 102 L 342 96 L 368 96"/>
+    <text class="fig-text" x="324" y="78" text-anchor="middle">R</text>
+    <!-- Series C -->
+    <path class="fig-ink" fill="none" d="M 368 84 L 368 108 M 376 84 L 376 108"/>
+    <path class="fig-ink" fill="none" d="M 376 96 L 428 96"/>
+    <text class="fig-text" x="372" y="74" text-anchor="middle">C</text>
+    <!-- Output junction & V_out -->
+    <circle class="fig-dot-ink" cx="428" cy="96" r="3.2"/>
+    <path class="fig-ink" fill="none" d="M 428 96 L 468 96"/>
+    <circle class="fig-dot-ink" cx="468" cy="96" r="3.2"/>
+    <text class="fig-text" x="468" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+    <!-- Shunt L (accent) -->
+    <path class="fig-accent" fill="none" d="M 428 96 L 428 112 C 441 112 441 124 428 124 C 441 124 441 136 428 136 C 441 136 441 148 428 148 L 428 164"/>
+    <text class="fig-label-accent" x="450" y="135" text-anchor="start">L</text>
+    <!-- GND -->
+    <path class="fig-ink" fill="none" d="M 418 164 L 438 164 M 422 169 L 434 169 M 426 174 L 430 174"/>
+    <!-- Footer -->
+    <text class="fig-text" x="380" y="204" text-anchor="middle">분자: s<tspan baseline-shift="super" font-size="78%">2</tspan></text>
+    <text class="fig-muted" x="380" y="226" text-anchor="middle">DC = 0 · 고주파 → 1</text>
+
+    <!-- ===== PANEL 3: BPF (R shunt) ===== -->
+    <text class="fig-title" x="632" y="36" text-anchor="middle">BPF · R 양단 출력</text>
+    <circle class="fig-dot-ink" cx="542" cy="96" r="3.2"/>
+    <text class="fig-text" x="542" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+    <!-- Series L -->
+    <path class="fig-ink" fill="none" d="M 545 96 L 554 96 C 554 82 568 82 568 96 C 568 82 582 82 582 96 C 582 82 596 82 596 96 L 622 96"/>
+    <text class="fig-text" x="575" y="74" text-anchor="middle">L</text>
+    <!-- Series C -->
+    <path class="fig-ink" fill="none" d="M 622 84 L 622 108 M 630 84 L 630 108"/>
+    <path class="fig-ink" fill="none" d="M 630 96 L 680 96"/>
+    <text class="fig-text" x="626" y="74" text-anchor="middle">C</text>
+    <!-- Output junction & V_out -->
+    <circle class="fig-dot-ink" cx="680" cy="96" r="3.2"/>
+    <path class="fig-ink" fill="none" d="M 680 96 L 720 96"/>
+    <circle class="fig-dot-ink" cx="720" cy="96" r="3.2"/>
+    <text class="fig-text" x="720" y="78" text-anchor="middle">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+    <!-- Shunt R (accent) -->
+    <path class="fig-accent" fill="none" d="M 680 96 L 680 112 L 674 115 L 686 121 L 674 127 L 686 133 L 674 139 L 686 145 L 680 148 L 680 164"/>
+    <text class="fig-label-accent" x="698" y="135" text-anchor="start">R</text>
+    <!-- GND -->
+    <path class="fig-ink" fill="none" d="M 670 164 L 690 164 M 674 169 L 686 169 M 678 174 L 682 174"/>
+    <!-- Footer -->
+    <text class="fig-text" x="632" y="204" text-anchor="middle">분자: (R / L) · s</text>
+    <text class="fig-muted" x="632" y="226" text-anchor="middle">s = jω<tspan baseline-shift="sub" font-size="78%">n</tspan>에서 1 (LC 단락)</text>
+  </svg>
+  <figcaption>직렬 RLC 3종은 공통 분모 D(s) = s² + (R/L)s + 1/(LC)를 공유하며, 출력 소자(C · L · R)만 다르다.</figcaption>
+</figure>
+
+<div class="layer formal">
+  <span class="layer-title">1. 2차 표준형 &amp; 극한 검산</span>
+
+  <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>$H(s)$ (분모 $D(s) = s^2 + \frac{\omega_n}{Q}s + \omega_n^2$)</th>
+          <th>$0$</th>
+          <th>$\infty$</th>
+          <th>$j\omega_n$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>LPF</b></td>
+          <td><span class="recall">$A_0\,\omega_n^2 / D(s)$</span></td>
+          <td>$A_0$</td>
+          <td>$0$</td>
+          <td><span class="recall">$-jQA_0$</span></td>
+        </tr>
+        <tr>
+          <td><b>HPF</b></td>
+          <td><span class="recall">$A_\infty\,s^2 / D(s)$</span></td>
+          <td>$0$</td>
+          <td>$A_\infty$</td>
+          <td><span class="recall">$+jQA_\infty$</span></td>
+        </tr>
+        <tr>
+          <td><b>BPF</b></td>
+          <td><span class="recall">$A_{\mathrm{mid}}(\omega_n/Q)s / D(s)$</span></td>
+          <td>$0$</td>
+          <td>$0$</td>
+          <td><span class="recall">$A_{\mathrm{mid}}$</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>BPF 3-dB 대역폭</b>: <span class="recall">$\Delta\omega = \omega_H - \omega_L = \frac{\omega_n}{Q}$</span> (분모 $s$ 계수 자체) · $\mathrm{BW}_f = \frac{f_n}{Q}$ · $f_n = \sqrt{f_L f_H}$.</p>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">2. Butterworth vs 피킹 ($Q = 1/\sqrt{2}$)</span>
+
+  <div class="playbook-grid">
+    <div class="mini-card">
+      <h4>평탄 ($Q \le 1/\sqrt{2}$)</h4>
+      <ul>
+        <li><span class="recall">$Q = 1/\sqrt{2} \approx 0.707$</span>: 최대 평탄.</li>
+        <li><span class="recall">$|H|^2 = \frac{1}{1 + (\omega/\omega_n)^4}$</span> → $\omega_n$에서 $-3\ \mathrm{dB}$.</li>
+        <li>$Q &lt; 0.5$ 과감쇠 · $Q = 0.5$ 임계감쇠.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>피킹 ($Q &gt; 1/\sqrt{2}$)</h4>
+      <ul>
+        <li>피크 주파수: <span class="recall">$\omega_p = \omega_n\sqrt{1 - \frac{1}{2Q^2}}$</span></li>
+        <li>피크 배율: <span class="recall">$M_p = \frac{Q}{\sqrt{1 - 1/(4Q^2)}}$</span></li>
+        <li>1 dB 피킹 → <span class="recall">$Q \approx 0.956$</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="layer formal">
+  <span class="layer-title">3. 수동 2차 RLC (직렬 vs 병렬)</span>
+  <div class="drow">
+    <div>$$\omega_n = \frac{1}{\sqrt{LC}},\quad Q_{\text{직렬}} = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_n L}{R} = \frac{1}{\omega_n RC}$$</div>
+    <p class="why"><b>병렬 RLC</b>는 <span class="recall">직렬 $Q$의 역수</span>: $Q_{\text{병렬}} = R\sqrt{\frac{C}{L}} = \omega_n RC$ (범위 외: <code>15.5</code>, <code>GIC</code>).</p>
+  </div>
+</div>
+
+<div class="sum" hidden>
+  <span class="panel-label">표준형 · 피킹 · RLC</span>
+  <ul class="flow">
+    <li>$D(s) = s^2 + \frac{\omega_n}{Q}s + \omega_n^2$ · $\Delta\omega = \frac{\omega_n}{Q}$ · $\omega_n = 2\pi f_n$</li>
+    <li>평탄 $Q = 1/\sqrt{2}$ · 피킹 $\omega_p, M_p$ ($Q &gt; 1/\sqrt{2}$)</li>
+    <li>직렬 $\omega_n = 1/\sqrt{LC}$, $Q = \frac{1}{R}\sqrt{\frac{L}{C}}$ (병렬은 역수)</li>
+  </ul>
+</div>
