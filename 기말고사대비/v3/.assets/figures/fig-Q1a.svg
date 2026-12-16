@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="305" viewBox="0 0 380 305" role="img" aria-label="부하 커패시턴스 C_L을 구동하는 공통 게이트(CG) 증폭기 회로도 (Fig 11.37 + C_L)">
+<style>
+svg text, svg text tspan { font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-style: normal; }
+.wire { stroke: #1a1a1a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rail { stroke: #1a1a1a; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.bar { stroke: #1a1a1a; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wire-in { stroke: #1b64da; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wire-out { stroke: #c92a2a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: #1a1a1a; fill: #ffffff; stroke-width: 2; stroke-linejoin: round; }
+.box-fill { stroke: #1a1a1a; fill: #f8fafc; stroke-width: 2; stroke-linejoin: round; }
+.arrow { fill: #1a1a1a; stroke: none; }
+.arrow-in { fill: #1b64da; stroke: none; }
+.arrow-out { fill: #c92a2a; stroke: none; }
+.dot { fill: #1a1a1a; }
+.dot-in { fill: #1b64da; }
+.dot-out { fill: #c92a2a; }
+.open { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.open-in { fill: #ffffff; stroke: #1b64da; stroke-width: 2; }
+.open-out { fill: #ffffff; stroke: #c92a2a; stroke-width: 2; }
+.lbl { fill: #111827; font-size: 14px; }
+.lbl-sm { fill: #111827; font-size: 12.5px; }
+.lbl-in { fill: #1b64da; font-size: 14px; }
+.lbl-out { fill: #c92a2a; font-size: 14px; }
+.lbl-out-sm { fill: #c92a2a; font-size: 12px; }
+.lbl-muted { fill: #475569; font-size: 11.5px; font-weight: 500; }
+.badge-bg { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; }
+.badge-txt { fill: #1d4ed8; font-size: 11.5px; font-weight: 600; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <!-- V_DD rail & R_D -->
+  <line class="rail" x1="186" y1="34" x2="226" y2="34"/>
+  <text class="lbl" x="206" y="23" text-anchor="middle">V<tspan baseline-shift="sub" font-size="75%">DD</tspan></text>
+  <line class="wire" x1="206" y1="34" x2="206" y2="44"/>
+  <path class="wire" d="M206 44 v6 l6.5 3 l-13 6 l13 6 l-13 6 l13 6 l-13 6 l6.5 3 v6"/>
+  <line class="wire" x1="206" y1="92" x2="206" y2="146"/>
+  <text class="lbl" x="188" y="73" text-anchor="end">R<tspan baseline-shift="sub" font-size="75%">D</tspan></text>
+  <!-- Output node Y, C_L, V_out -->
+  <line class="wire" x1="206" y1="118" x2="268" y2="118"/>
+  <line class="wire-out" x1="268" y1="118" x2="314" y2="118"/>
+  <circle class="dot-out" cx="206" cy="118" r="3.3"/>
+  <text class="lbl-out" x="191" y="123" text-anchor="end">Y</text>
+  <circle class="dot-out" cx="268" cy="118" r="3.3"/>
+  <circle class="open-out" cx="314" cy="118" r="3.8"/>
+  <text class="lbl-out" x="325" y="123">V<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+  <!-- Load capacitor C_L to GND -->
+  <line class="wire" x1="268" y1="118" x2="268" y2="158.5"/>
+  <path class="bar" d="M257 158.5 H279 M257 165.5 H279"/>
+  <text class="lbl" x="288" y="167">C<tspan baseline-shift="sub" font-size="75%">L</tspan></text>
+  <line class="wire" x1="268" y1="165.5" x2="268" y2="200"/>
+  <path class="wire" d="M257 200 H279 M261 205 H275 M265 210 H271"/>
+  <!-- NMOS M_1 -->
+  <line class="wire" x1="184" y1="156" x2="184" y2="184"/>
+  <line class="bar" x1="191" y1="154" x2="191" y2="186"/>
+  <path class="wire" d="M191 158 H206 V146"/>
+  <path class="wire" d="M191 182 H206 V194"/>
+  <polygon class="arrow" points="205.5,182 198.0,178 198.0,186"/>
+  <text class="lbl" x="220" y="175">M<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <!-- Gate bias V_b -->
+  <line class="wire" x1="136" y1="170" x2="184" y2="170"/>
+  <circle class="dot" cx="136" cy="170" r="3.3"/>
+  <text class="lbl" x="125" y="175" text-anchor="end">V<tspan baseline-shift="sub" font-size="75%">b</tspan></text>
+  <!-- Source node X, R_S, V_in -->
+  <path class="wire" d="M206 194 V226 H140"/>
+  <circle class="dot-in" cx="206" cy="226" r="3.3"/>
+  <text class="lbl-in" x="220" y="231">X</text>
+  <path class="wire" d="M92 226 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <text class="lbl" x="116" y="209" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">S</tspan></text>
+  <line class="wire-in" x1="64" y1="226" x2="92" y2="226"/>
+  <circle class="open-in" cx="64" cy="226" r="3.8"/>
+  <text class="lbl-in" x="53" y="231" text-anchor="end">V<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+  <!-- Subcaption -->
+  <text class="lbl-sm" x="190" y="284" text-anchor="middle">(a) 공통 게이트(CG) 단</text>
+</svg>

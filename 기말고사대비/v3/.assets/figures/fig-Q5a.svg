@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="335" viewBox="0 0 530 335" role="img" aria-label="이득 K를 갖는 Sallen-Key 저역통과 필터 회로도 (Fig 15.34)">
+<style>
+svg text, svg text tspan { font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-style: normal; }
+.wire { stroke: #1a1a1a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rail { stroke: #1a1a1a; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.bar { stroke: #1a1a1a; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wire-in { stroke: #1b64da; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wire-out { stroke: #c92a2a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: #1a1a1a; fill: #ffffff; stroke-width: 2; stroke-linejoin: round; }
+.box-fill { stroke: #1a1a1a; fill: #f8fafc; stroke-width: 2; stroke-linejoin: round; }
+.arrow { fill: #1a1a1a; stroke: none; }
+.arrow-in { fill: #1b64da; stroke: none; }
+.arrow-out { fill: #c92a2a; stroke: none; }
+.dot { fill: #1a1a1a; }
+.dot-in { fill: #1b64da; }
+.dot-out { fill: #c92a2a; }
+.open { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.open-in { fill: #ffffff; stroke: #1b64da; stroke-width: 2; }
+.open-out { fill: #ffffff; stroke: #c92a2a; stroke-width: 2; }
+.lbl { fill: #111827; font-size: 14px; }
+.lbl-sm { fill: #111827; font-size: 12.5px; }
+.lbl-in { fill: #1b64da; font-size: 14px; }
+.lbl-out { fill: #c92a2a; font-size: 14px; }
+.lbl-out-sm { fill: #c92a2a; font-size: 12px; }
+.lbl-muted { fill: #475569; font-size: 11.5px; font-weight: 500; }
+.badge-bg { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; }
+.badge-txt { fill: #1d4ed8; font-size: 11.5px; font-weight: 600; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <!-- Input V_in -> R_1 -> node Y -> R_2 -> node X -> Op-amp + -->
+  <line class="wire-in" x1="50" y1="120" x2="72" y2="120"/>
+  <circle class="open-in" cx="50" cy="120" r="3.8"/>
+  <text class="lbl-in" x="39" y="125" text-anchor="end">V<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+  <path class="wire" d="M72 120 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <text class="lbl" x="96" y="144" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="120" y1="120" x2="172" y2="120"/>
+  <path class="wire" d="M172 120 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <text class="lbl" x="196" y="144" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line class="wire" x1="220" y1="120" x2="324" y2="120"/>
+  <!-- Upper feedback capacitor C_1 from Y to V_out -->
+  <line class="wire" x1="148" y1="120" x2="148" y2="50"/>
+  <line class="wire" x1="148" y1="50" x2="281.5" y2="50"/>
+  <line class="wire" x1="288.5" y1="50" x2="422" y2="50"/>
+  <path class="bar" d="M281.5 39 V61 M288.5 39 V61"/>
+  <text class="lbl" x="285" y="28" text-anchor="middle">C<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="422" y1="50" x2="422" y2="138"/>
+  <circle class="dot-in" cx="148" cy="120" r="3.3"/>
+  <text class="lbl-in" x="148" y="142" text-anchor="middle">Y</text>
+  <!-- Capacitor C_2 from X to GND -->
+  <line class="wire" x1="258" y1="120" x2="258" y2="170.5"/>
+  <line class="wire" x1="258" y1="177.5" x2="258" y2="210"/>
+  <path class="bar" d="M247 170.5 H269 M247 177.5 H269"/>
+  <path class="wire" d="M247 210 H269 M251 215 H265 M255 220 H261"/>
+  <circle class="dot-in" cx="258" cy="120" r="3.3"/>
+  <text class="lbl-in" x="258" y="108" text-anchor="middle">X</text>
+  <text class="lbl" x="240" y="179" text-anchor="end">C<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <!-- Op-amp -->
+  <polygon class="body" points="324,104 324,172 388,138"/>
+  <path class="wire" d="M331.5 120 H340.5 M336 115.5 V124.5"/>
+  <path class="wire" d="M331.5 156 H340.5"/>
+  <line class="wire" x1="388" y1="138" x2="422" y2="138"/>
+  <line class="wire-out" x1="422" y1="138" x2="466" y2="138"/>
+  <circle class="dot-out" cx="422" cy="138" r="3.3"/>
+  <circle class="open-out" cx="466" cy="138" r="3.8"/>
+  <text class="lbl-out" x="477" y="143">V<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+  <!-- Gain divider R_3 & R_4 on Op-amp - input -->
+  <path class="wire" d="M324 156 H298 V204"/>
+  <line class="wire" x1="298" y1="204" x2="336" y2="204"/>
+  <path class="wire" d="M336 204 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <path class="wire" d="M384 204 H422 V138"/>
+  <text class="lbl" x="360" y="227" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+  <circle class="dot" cx="298" cy="204" r="3.2"/>
+  <line class="wire" x1="298" y1="204" x2="298" y2="218"/>
+  <path class="wire" d="M298 218 v6 l6.5 3 l-13 6 l13 6 l-13 6 l13 6 l-13 6 l6.5 3 v6"/>
+  <line class="wire" x1="298" y1="266" x2="298" y2="282"/>
+  <path class="wire" d="M287 282 H309 M291 287 H305 M295 292 H301"/>
+  <text class="lbl" x="314" y="247">R<tspan baseline-shift="sub" font-size="75%">4</tspan></text>
+  <!-- Subcaption -->
+  <text class="lbl-sm" x="265" y="318" text-anchor="middle">(a) Sallen-Key 저역통과 필터 (K = 1 + R<tspan baseline-shift="sub" font-size="75%">3</tspan>/R<tspan baseline-shift="sub" font-size="75%">4</tspan>)</text>
+</svg>

@@ -1,0 +1,23 @@
+=== Q4(1): Tow-Thomas LPF Transfer Function & All-Element Sensitivities ===
+H_LP(s) = R_3*R_4/(R_1*(C_1*C_2*R_2*R_3*R_4*s**2 + C_2*R_2*R_4*s + R_3))
+omega_n = 1/(sqrt(C_1)*sqrt(C_2)*sqrt(R_2)*sqrt(R_4)), Q = sqrt(C_1)*R_3/(sqrt(C_2)*sqrt(R_2)*sqrt(R_4)), H_LP(0) = R_4/R_1
+
+Sensitivities:
+  x = R_1 : S_x^wn = 0    , S_x^Q = 0    , S_x^H0 = -1   
+  x = R_2 : S_x^wn = -1/2 , S_x^Q = -1/2 , S_x^H0 = 0    
+  x = R_3 : S_x^wn = 0    , S_x^Q = 1    , S_x^H0 = 0    
+  x = R_4 : S_x^wn = -1/2 , S_x^Q = -1/2 , S_x^H0 = 1    
+  x = C_1 : S_x^wn = -1/2 , S_x^Q = 1/2  , S_x^H0 = 0    
+  x = C_2 : S_x^wn = -1/2 , S_x^Q = -1/2 , S_x^H0 = 0    
+
+=== Q4(2): 10 MHz, 1 dB Peaking, DC Gain = 2 Design (P15.32) ===
+Mp = 1.122018 (+1.0000 dB) => Q = 0.956520
+R_3 = 1000.0 Ohm (given)
+R_2 = R_4 = 1045.46 Ohm (1.0455 kOhm)
+C_1 = C_2 = 15.2235 pF
+R_1 = 522.73 Ohm
+Check: f_n = 10.0000 MHz
+Check: Q = 0.956520
+Check: |H_LP(0)| = 2.0000
+Check: f_p = 6.734 MHz, f_-3dB = 12.456 MHz
+ALL Q4 CHECKS PASSED.

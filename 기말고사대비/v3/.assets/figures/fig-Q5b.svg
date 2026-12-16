@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="265" viewBox="0 0 440 265" role="img" aria-label="병렬 RL 직렬가지 수동 RLC 후보 회로도 (Fig 15.30)">
+<style>
+svg text, svg text tspan { font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-style: normal; }
+.wire { stroke: #1a1a1a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rail { stroke: #1a1a1a; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.bar { stroke: #1a1a1a; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wire-in { stroke: #1b64da; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wire-out { stroke: #c92a2a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: #1a1a1a; fill: #ffffff; stroke-width: 2; stroke-linejoin: round; }
+.box-fill { stroke: #1a1a1a; fill: #f8fafc; stroke-width: 2; stroke-linejoin: round; }
+.arrow { fill: #1a1a1a; stroke: none; }
+.arrow-in { fill: #1b64da; stroke: none; }
+.arrow-out { fill: #c92a2a; stroke: none; }
+.dot { fill: #1a1a1a; }
+.dot-in { fill: #1b64da; }
+.dot-out { fill: #c92a2a; }
+.open { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.open-in { fill: #ffffff; stroke: #1b64da; stroke-width: 2; }
+.open-out { fill: #ffffff; stroke: #c92a2a; stroke-width: 2; }
+.lbl { fill: #111827; font-size: 14px; }
+.lbl-sm { fill: #111827; font-size: 12.5px; }
+.lbl-in { fill: #1b64da; font-size: 14px; }
+.lbl-out { fill: #c92a2a; font-size: 14px; }
+.lbl-out-sm { fill: #c92a2a; font-size: 12px; }
+.lbl-muted { fill: #475569; font-size: 11.5px; font-weight: 500; }
+.badge-bg { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; }
+.badge-txt { fill: #1d4ed8; font-size: 11.5px; font-weight: 600; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <!-- Input V_in -->
+  <line class="wire-in" x1="56" y1="94" x2="98" y2="94"/>
+  <circle class="open-in" cx="56" cy="94" r="3.8"/>
+  <text class="lbl-in" x="45" y="99" text-anchor="end">V<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+  <circle class="dot" cx="98" cy="94" r="3.3"/>
+  <!-- Upper parallel branch: R_1 -->
+  <path class="wire" d="M98 94 V56 H140"/>
+  <path class="wire" d="M140 56 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <path class="wire" d="M188 56 H230 V94"/>
+  <text class="lbl" x="164" y="38" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <!-- Lower parallel branch: L_1 -->
+  <path class="wire" d="M98 94 V130 H132"/>
+  <path class="wire" d="M132 130 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0"/>
+  <path class="wire" d="M196 130 H230 V94"/>
+  <text class="lbl" x="164" y="154" text-anchor="middle">L<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <!-- Recombine junction -> C_1 -> V_out -->
+  <circle class="dot" cx="230" cy="94" r="3.3"/>
+  <line class="wire" x1="230" y1="94" x2="292" y2="94"/>
+  <line class="wire-out" x1="292" y1="94" x2="362" y2="94"/>
+  <circle class="dot-out" cx="292" cy="94" r="3.3"/>
+  <circle class="open-out" cx="362" cy="94" r="3.8"/>
+  <text class="lbl-out" x="374" y="99">V<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+  <!-- Shunt capacitor C_1 to GND -->
+  <line class="wire" x1="292" y1="94" x2="292" y2="138.5"/>
+  <path class="bar" d="M281 138.5 H303 M281 145.5 H303"/>
+  <text class="lbl" x="314" y="147">C<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="292" y1="145.5" x2="292" y2="192"/>
+  <path class="wire" d="M281 192 H303 M285 197 H299 M289 202 H295"/>
+  <!-- Subcaption -->
+  <text class="lbl-sm" x="220" y="246" text-anchor="middle">(b) 수동 RLC 후보 회로</text>
+</svg>

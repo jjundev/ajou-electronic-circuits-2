@@ -1,0 +1,13 @@
+=== Q3: P12.39 CG + NMOS SF Laser C-C Positive Feedback (lambda = 0) ===
+Direct loop-break V_ret / V_test = +R_D*R_M*g_m1*g_m2/(R_F*R_L*g_m1*g_m2 + R_F*R_M*g_m1*g_m2 + R_F*g_m1 + R_L*R_M*g_m1*g_m2 + R_L*g_m2 + R_M*g_m1 + R_M*g_m2 + 1) (> 0 => POSITIVE FEEDBACK!)
+2-port A_I,open = R_D*g_m1*g_m2*(R_F + R_M)**2/((g_m1*(R_F + R_M) + 1)*(R_F*R_M*g_m2 + R_F + R_L*g_m2*(R_F + R_M) + R_M))
+2-port R_in,open = (R_F + R_M)/(g_m1*(R_F + R_M) + 1)
+2-port R_out,open = (R_F*R_M*g_m2 + R_F + R_M)/(g_m2*(R_F + R_M))
+2-port K = -R_M/(R_F + R_M), K*A_I,open = -R_D*R_M*g_m1*g_m2*(R_F + R_M)/((g_m1*(R_F + R_M) + 1)*(R_F*R_M*g_m2 + R_F + R_L*g_m2*(R_F + R_M) + R_M)) (< 0 => Positive Feedback)
+Numerical check (stable regime |KA|<1):
+  Direct loop-break T_break = +0.06369 vs |K*A_I,open| = 0.06371
+  A_I,CL:  2-port = 2.7900, Exact = 2.7755 (diff = 0.524%)
+  R_in,CL: 2-port = 194.6224 Ohm, Exact = 194.5578 Ohm (diff = 0.033%)
+  R_out,CL: 2-port = 226.5583 Ohm, Exact = 226.6667 Ohm (diff = 0.048%)
+EXACT IDENTITY VERIFIED: R_out,CL,exact + R_L == (1/gm2 + R_L + R_M||(R_F+1/gm1)) * (1 - V_ret/V_test)!
+ALL Q3 CHECKS PASSED.

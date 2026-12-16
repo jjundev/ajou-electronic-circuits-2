@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" role="img" aria-label="3저항 분압 귀환 MOS 트랜스임피던스(V-C) 증폭기 회로도 (Fig 12.110)">
+<style>
+svg text, svg text tspan { font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-style: normal; }
+.wire { stroke: #1a1a1a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rail { stroke: #1a1a1a; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.bar { stroke: #1a1a1a; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wire-in { stroke: #1b64da; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wire-out { stroke: #c92a2a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: #1a1a1a; fill: #ffffff; stroke-width: 2; stroke-linejoin: round; }
+.box-fill { stroke: #1a1a1a; fill: #f8fafc; stroke-width: 2; stroke-linejoin: round; }
+.arrow { fill: #1a1a1a; stroke: none; }
+.arrow-in { fill: #1b64da; stroke: none; }
+.arrow-out { fill: #c92a2a; stroke: none; }
+.dot { fill: #1a1a1a; }
+.dot-in { fill: #1b64da; }
+.dot-out { fill: #c92a2a; }
+.open { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.open-in { fill: #ffffff; stroke: #1b64da; stroke-width: 2; }
+.open-out { fill: #ffffff; stroke: #c92a2a; stroke-width: 2; }
+.lbl { fill: #111827; font-size: 14px; }
+.lbl-sm { fill: #111827; font-size: 12.5px; }
+.lbl-in { fill: #1b64da; font-size: 14px; }
+.lbl-out { fill: #c92a2a; font-size: 14px; }
+.lbl-out-sm { fill: #c92a2a; font-size: 12px; }
+.lbl-muted { fill: #475569; font-size: 11.5px; font-weight: 500; }
+.badge-bg { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; }
+.badge-txt { fill: #1d4ed8; font-size: 11.5px; font-weight: 600; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <!-- Top V_DD rail -->
+  <line class="rail" x1="142" y1="28" x2="366" y2="28"/>
+  <text class="lbl" x="376" y="33">V<tspan baseline-shift="sub" font-size="75%">DD</tspan></text>
+  <!-- Left branch: R_D1 -> node X -> M_1 (CG) -> node S_1 -->
+  <line class="wire" x1="176" y1="28" x2="176" y2="36"/>
+  <path class="wire" d="M176 36 v6 l6.5 3 l-13 6 l13 6 l-13 6 l13 6 l-13 6 l6.5 3 v6"/>
+  <line class="wire" x1="176" y1="84" x2="176" y2="144"/>
+  <text class="lbl" x="158" y="65" text-anchor="end">R<tspan baseline-shift="sub" font-size="75%">D1</tspan></text>
+  <!-- Node X & wire to M_2 gate -->
+  <circle class="dot-in" cx="176" cy="108" r="3.3"/>
+  <text class="lbl-in" x="162" y="113" text-anchor="end">X</text>
+  <path class="wire" d="M176 108 H286 V164 H308"/>
+  <!-- M_1 (flipped horizontally, gate right tied to V_b) -->
+  <line class="wire" x1="198" y1="154" x2="198" y2="182"/>
+  <line class="bar" x1="191" y1="152" x2="191" y2="184"/>
+  <path class="wire" d="M191 156 H176 V144"/>
+  <path class="wire" d="M191 180 H176 V192"/>
+  <polygon class="arrow" points="176.5,180 184.0,176 184.0,184"/>
+  <line class="wire" x1="198" y1="168" x2="232" y2="168"/>
+  <circle class="dot" cx="232" cy="168" r="3.3"/>
+  <text class="lbl" x="242" y="173">V<tspan baseline-shift="sub" font-size="75%">b</tspan></text>
+  <text class="lbl" x="162" y="173" text-anchor="end">M<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <!-- Input node S_1 & current source i_in -->
+  <line class="wire" x1="176" y1="192" x2="176" y2="248"/>
+  <circle class="dot-in" cx="176" cy="248" r="3.3"/>
+  <text class="lbl-in" x="164" y="238" text-anchor="end">S<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <path class="wire" d="M86 266 V248 H176"/>
+  <circle class="body" cx="86" cy="282" r="16"/>
+  <line class="wire" x1="86" y1="291" x2="86" y2="277"/>
+  <polygon class="arrow" points="86,271.5 81.5,279.5 90.5,279.5"/>
+  <text class="lbl-in" x="62" y="287" text-anchor="end">i<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+  <line class="wire" x1="86" y1="298" x2="86" y2="320"/>
+  <path class="wire" d="M75 320 H97 M79 325 H93 M83 330 H89"/>
+  <!-- Middle-right branch: I_1 (down) -> v_out -> M_2 (CS) -> GND -->
+  <line class="wire" x1="330" y1="28" x2="330" y2="50"/>
+  <circle class="body" cx="330" cy="66" r="16"/>
+  <line class="wire" x1="330" y1="57" x2="330" y2="71"/>
+  <polygon class="arrow" points="330,76.5 325.5,68.5 334.5,68.5"/>
+  <text class="lbl" x="306" y="71" text-anchor="end">I<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="330" y1="82" x2="330" y2="140"/>
+  <circle class="dot" cx="330" cy="108" r="3.3"/>
+  <!-- NMOS M_2 -->
+  <line class="wire" x1="308" y1="150" x2="308" y2="178"/>
+  <line class="bar" x1="315" y1="148" x2="315" y2="180"/>
+  <path class="wire" d="M315 152 H330 V140"/>
+  <path class="wire" d="M315 176 H330 V188"/>
+  <polygon class="arrow" points="329.5,176 322.0,172 322.0,180"/>
+  <text class="lbl" x="344" y="169">M<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line class="wire" x1="330" y1="188" x2="330" y2="206"/>
+  <path class="wire" d="M319 206 H341 M323 211 H337 M327 216 H333"/>
+  <!-- Right output tap & R_1 / R_2 divider -->
+  <line class="wire" x1="330" y1="108" x2="440" y2="108"/>
+  <line class="wire-out" x1="440" y1="108" x2="494" y2="108"/>
+  <circle class="dot-out" cx="440" cy="108" r="3.3"/>
+  <circle class="open-out" cx="494" cy="108" r="3.8"/>
+  <text class="lbl-out" x="505" y="113">v<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+  <!-- R_1 -->
+  <line class="wire" x1="440" y1="108" x2="440" y2="136"/>
+  <path class="wire" d="M440 136 v6 l6.5 3 l-13 6 l13 6 l-13 6 l13 6 l-13 6 l6.5 3 v6"/>
+  <line class="wire" x1="440" y1="184" x2="440" y2="260"/>
+  <text class="lbl" x="458" y="165">R<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <!-- Divider node F -->
+  <circle class="dot-in" cx="440" cy="248" r="3.3"/>
+  <text class="lbl-in" x="456" y="253">F</text>
+  <!-- R_2 to GND -->
+  <path class="wire" d="M440 260 v6 l6.5 3 l-13 6 l13 6 l-13 6 l13 6 l-13 6 l6.5 3 v6"/>
+  <text class="lbl" x="458" y="289">R<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line class="wire" x1="440" y1="308" x2="440" y2="320"/>
+  <path class="wire" d="M429 320 H451 M433 325 H447 M437 330 H443"/>
+  <!-- Feedback resistor R_F from node F to node S_1 -->
+  <line class="wire" x1="176" y1="248" x2="284" y2="248"/>
+  <path class="wire" d="M284 248 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <line class="wire" x1="332" y1="248" x2="440" y2="248"/>
+  <text class="lbl" x="308" y="272" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">F</tspan></text>
+</svg>

@@ -1,0 +1,332 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="M2 게이트 루프 절단 회로(양귀환 검증)" data-answer-subpart="1">
+    <svg id="fig-q3-loopbreak" viewBox="0 0 584 324" role="img" aria-label="입력 전류 I_in을 0으로 두고 M2 게이트에서 루프를 절단한 회로예요. 왼쪽 공통 게이트 M1의 드레인 노드 X에서 귀환 전압 V_ret을 관측하고, 오른쪽 NMOS 소스 폴로어 M2의 게이트에 시험 전압 V_test를 인가해요. M2 소스에서 레이저 저항 R_L을 거쳐 노드 P로 전류 I_out이 흐르고, P에서 감지 저항 R_M이 접지로, 귀환 저항 R_F가 M1 소스 S1으로 연결돼요.">
+      <!-- Top VDD rail -->
+      <path class="fig-ink" fill="none" d="M126 22 H462"/>
+      <text class="fig-text fig-math" x="472" y="27">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- R_D from VDD (162,22) to X (162,102) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M162 22 V42 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V102"/>
+      </g>
+      <text class="fig-text fig-math" x="144" y="64" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <!-- M1 (NMOS CG: drain X y=102, channel y=154..190, gate left to V_b(0), source S1 y=244) -->
+      <path class="fig-ink" fill="none" d="M162 102 V158 M162 186 V244"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M150 154 V190 M144 157 V187 M144 172 H98 M150 158 H162 M150 186 H162"/>
+        <path class="fig-ink" fill="none" d="M154 182.5 L160 186 L154 189.5"/>
+      </g>
+      <text class="fig-text fig-math" x="176" y="177">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <circle class="fig-muted" cx="98" cy="172" r="3.2"/>
+      <text class="fig-text fig-math" x="88" y="176" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Input I_in = 0 (open) note at left of S1 -->
+      <text class="fig-muted" x="136" y="238" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan> = 0 (개방)</text>
+      <!-- Loop break at y=102 between V_ret (236,102) and V_test (314,102) -->
+      <path class="fig-ink" fill="none" d="M162 102 H236"/>
+      <path class="mark-map" fill="none" d="M275 72 V132"/>
+      <path class="fig-ink" fill="none" d="M314 102 H402"/>
+      <!-- M2 (NMOS Source Follower: drain to VDD y=22, channel y=84..120, gate left y=102, source S2 y=140) -->
+      <path class="fig-ink" fill="none" d="M420 22 V88 M420 116 V170"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M408 84 V120 M402 87 V117 M408 88 H420 M408 116 H420"/>
+        <path class="fig-ink" fill="none" d="M412 112.5 L418 116 L412 119.5"/>
+      </g>
+      <text class="fig-text fig-math" x="436" y="107">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (SF)</tspan></text>
+      <!-- Downward I_out arrow above laser -->
+      <g data-symbol="arrow">
+        <path class="fig-accent" fill="none" d="M420 144 V162 M415 156 L420 162 L425 156"/>
+      </g>
+      <text class="fig-text fig-math" x="438" y="158">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Laser box R_L -->
+      <rect class="fig-ink" fill="none" x="382" y="170" width="76" height="34"/>
+      <text class="fig-text fig-math" x="420" y="192" text-anchor="middle">Laser (R<tspan baseline-shift="sub" font-size="78%">L</tspan>)</text>
+      <!-- Node P below laser (420,244) -> R_M -> GND (420,306) -->
+      <path class="fig-ink" fill="none" d="M420 204 V252"/>
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M420 252 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V306"/>
+      </g>
+      <text class="fig-text fig-math" x="438" y="280">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M410 306 H430 M414 311 H426 M418 316 H422"/>
+      </g>
+      <!-- Feedback resistor R_F from P (420,244) to S1 (162,244) -->
+      <path class="fig-ink" fill="none" d="M162 244 H254 M326 244 H420"/>
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M254 244 h6 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7 h6"/>
+      </g>
+      <text class="fig-text fig-math" x="290" y="226" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <!-- Feedback current i_s1 arrow going left toward S1 -->
+      <g data-symbol="arrow">
+        <path class="fig-danger" fill="none" d="M234 260 H198 M204 255 L198 260 L204 265"/>
+      </g>
+      <text class="fig-text fig-math" x="216" y="280" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">s1</tspan></text>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="162" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <circle class="fig-dot" cx="236" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="236" y="84" text-anchor="middle" data-node="X" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">ret</tspan> (X)</text>
+      <circle class="fig-dot" cx="314" cy="102" r="3.5" data-node="Vtest" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="314" y="84" text-anchor="middle" data-node="Vtest" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">test</tspan></text>
+      <circle class="fig-dot" cx="420" cy="136" r="3.5" data-node="S2" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="398" y="140" text-anchor="end" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <circle class="fig-dot" cx="420" cy="244" r="3.5" data-node="P" data-node-color="red"/>
+      <text class="fig-text fig-math" x="444" y="248" data-node="P" data-node-color="red">P (V<tspan baseline-shift="sub" font-size="78%">P</tspan>)</text>
+      <circle class="fig-dot" cx="162" cy="244" r="3.5" data-node="S1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="162" y="266" text-anchor="middle" data-node="S1" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Location pins -->
+      <text class="fig-loc" x="275" y="58" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="486" y="192" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="358" y="226" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">$I_{in}=0$에서 $M_2$ 게이트를 절단한 루프 이득 시험 회로예요($\lambda=0$, $\gamma=0$, $M_2$ 게이트 입력 저항 $\infty$로 절단 로딩 오차 0).</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) 직관적 양귀환 증명 및 $M_2$ 게이트 루프 절단 $V_{ret}/V_{test}$ 유도</h4>
+
+    <div data-answer-step="(a) 신호 극성 추적에 의한 직관적 양귀환 증명">
+      <p>입력 전류 $I_{in}$이 증가($I_{in}\uparrow$)할 때 루프를 한 바퀴 도는 전압·전류 극성을 따라가요.</p>
+      <p>① 입력 전류 $I_{in}\uparrow$가 $M_1$ 소스 노드 $S_1$로 유입 $\implies$ $v_{S1}\uparrow$.</p>
+      <p>② $M_1$은 공통 게이트(CG) 단이므로 게이트 교류 접지에서 $v_{gs1} = -v_{S1}\downarrow \implies$ 드레인 하향 전류가 줄어 $R_D$ 양단 강하가 감소 $\implies$ <strong>비반전</strong>으로 $v_X\uparrow$.</p>
+      <p>③ 오결선된 $M_2$는 PMOS 공통 소스(반전)가 아니라 <strong>NMOS 소스 폴로어(비반전)</strong>이므로 $v_X\uparrow \implies v_{S2}\uparrow \implies$ 레이저 $R_L$을 통해 노드 $P$로 내려가는 전류 $I_{out}\uparrow \implies v_P\uparrow$.</p>
+      <p>④ $v_P\uparrow$는 귀환 저항 $R_F$를 통해 노드 $S_1$로 들어가는 방향의 전류 $i_{s1}\uparrow$를 밀어 넣어요. 이는 원래 입력 $I_{in}\uparrow$과 <strong>같은 방향</strong>으로 더해져 $v_{S1}$을 더욱 상승시켜요.</p>
+      <p>따라서 순방향 경로의 두 단(CG $M_1$ + SF $M_2$)이 모두 비반전이 되어 원래 변화를 증폭·강화하는 <strong>양귀환(Positive Feedback)</strong>이 형성돼요.</p>
+    </div>
+
+    <div data-answer-step="(b) M2 게이트 루프 절단 및 V_ret / V_test 수식 증명">
+      <p><span class="loc">㉠</span> $I_{in}=0$으로 두고 입력 저항이 무한대인 $M_2$ 게이트에서 루프를 끊어(로딩 왜곡 없음) $V_{test}$를 인가하고 $M_1$ 드레인 $X$로 돌아오는 $V_{ret}$을 연쇄 곱으로 구해요.</p>
+      $$\frac{V_{ret}}{V_{test}} = \frac{I_{out}}{V_{test}} \cdot \frac{i_{s1}}{I_{out}} \cdot \frac{V_{ret}}{i_{s1}}$$
+      <p><span class="loc">㉢</span> 먼저 노드 $P$에서 아래로 보이는 유효 저항 $R_{P,\mathrm{eff}}$를 읽어요. $R_M$과, $R_F$ 직렬 $M_1$ 소스 입력 저항($\lambda=0 \implies 1/g_{m1}$) 가지가 병렬이에요.</p>
+      $$R_{P,\mathrm{eff}} = R_M \parallel \left(R_F + \frac{1}{g_{m1}}\right)$$
+      <p><span class="loc">㉡</span> NMOS 소스 폴로어 $M_2$가 총 소스 부하 $R_L + R_{P,\mathrm{eff}}$를 구동하므로 팔로워 전압 이득 $V_{S2}/V_{test}$와 레이저 전류 $I_{out} = V_{S2}/(R_L + R_{P,\mathrm{eff}})$에서 $I_{out}/V_{test}$를 구해요.</p>
+      $$\frac{V_{S2}}{V_{test}} = \frac{R_L + R_{P,\mathrm{eff}}}{\dfrac{1}{g_{m2}} + R_L + R_{P,\mathrm{eff}}}$$
+      $$\frac{I_{out}}{V_{test}} = \frac{V_{S2}/V_{test}}{R_L + R_{P,\mathrm{eff}}} = \frac{1}{\dfrac{1}{g_{m2}} + R_L + R_M \parallel \left(R_F + \dfrac{1}{g_{m1}}\right)}$$
+      <p><span class="loc">㉢</span> 노드 $P$로 들어온 $I_{out}$이 $R_M$과 $(R_F + 1/g_{m1})$로 전류 분배되어 $M_1$ 소스로 유입되는 전류 $i_{s1}$을 만들어요.</p>
+      $$\frac{i_{s1}}{I_{out}} = \frac{R_M}{R_M + R_F + \dfrac{1}{g_{m1}}}$$
+      <p>유입 전류 $i_{s1}$은 $\lambda=0$인 CG $M_1$을 그대로 통과해 $R_D$로 흐르므로 $V_{ret} = +i_{s1} R_D$예요.</p>
+      $$\frac{V_{ret}}{i_{s1}} = +R_D$$
+      <p>세 인자를 곱하면 루프 전달비 $V_{ret}/V_{test}$가 얻어지며, 모든 소자값이 양수이므로 부호가 반드시 양수예요.</p>
+      $$\frac{V_{ret}}{V_{test}} = +\frac{1}{\dfrac{1}{g_{m2}} + R_L + R_M \parallel \left(R_F + \dfrac{1}{g_{m1}}\right)} \cdot \frac{R_M}{R_M + R_F + \dfrac{1}{g_{m1}}} \cdot R_D &gt; 0$$
+      <p>표준 부귀환 판정 기준($T = -V_{ret}/V_{test} &gt; 0$)과 정반대인 $V_{ret}/V_{test} &gt; 0$($T &lt; 0$)이므로 수식으로도 <strong>양귀환</strong>임이 증명돼요.</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>(a) 직관적 증명: $I_{in}\uparrow \implies v_{S1}\uparrow \implies v_X\uparrow$ (CG 비반전) $\implies v_{S2}\uparrow, I_{out}\uparrow$ (NMOS SF 비반전) $\implies v_P\uparrow \implies$ $R_F$ 귀환 전류가 $S_1$으로 유입되어 $I_{in}\uparrow$과 동위상으로 합쳐지므로 <strong>양귀환(Positive Feedback)</strong>이에요.</p>
+      <p>(b) $M_2$ 게이트 루프 절단 전달비:</p>
+      $$\frac{V_{ret}}{V_{test}} = +\frac{1}{\dfrac{1}{g_{m2}} + R_L + R_M \parallel \left(R_F + \dfrac{1}{g_{m1}}\right)} \cdot \frac{R_M}{R_M + R_F + \dfrac{1}{g_{m1}}} \cdot R_D &gt; 0$$
+      <p>모든 항이 양수라 $V_{ret}/V_{test} &gt; 0$(즉 부귀환 기준 루프 이득 $T = -V_{ret}/V_{test} &lt; 0$)이므로 양귀환이에요.</p>
+      <p>성립 조건: $\lambda=0$, $\gamma=0$, $I_{in}=0$, 유한 $R_F, R_M, R_L$ 포함.</p>
+    </div>
+  </div>
+
+  <figure class="figure circuit" data-answer-step="C–C 귀환 복제 종단 개루프 회로" data-answer-subpart="2">
+    <svg id="fig-q3-open" viewBox="0 0 584 322" role="img" aria-label="레이저 구동 전류-전류 귀환 회로의 2포트 복제 종단 개루프 회로예요. 왼쪽 입력 전류 I_in이 공통 게이트 M1 소스 S1으로 들어가고, 감지 포트 개방 조건의 입력 복제 저항 R_F+R_M이 S1과 접지 사이에 연결돼요. M1 드레인 노드 X에는 R_D가 V_DD로 붙고 NMOS 소스 폴로어 M2 게이트를 구동해요. M2 소스 S2에서 출력 전류 I_out이 레이저 저항 R_L을 거쳐 노드 P로 흐르며, P와 접지 사이에는 반송 포트 단락 조건의 출력 복제 저항 R_M 병렬 R_F가 연결돼요.">
+      <!-- Top VDD rail -->
+      <path class="fig-ink" fill="none" d="M186 22 H462"/>
+      <text class="fig-text fig-math" x="472" y="27">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Input current source I_in at x=62 -->
+      <path class="fig-ink" fill="none" d="M62 204 V234 M62 262 V298"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" fill="none" cx="62" cy="248" r="14"/>
+        <path class="fig-ink" fill="none" d="M62 257 V239 M57 245 L62 239 L67 245"/>
+      </g>
+      <text class="fig-text fig-math" x="42" y="253" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M52 298 H72 M56 303 H68 M60 308 H64"/>
+      </g>
+      <!-- S1 bus (y=204, x=62..224) -->
+      <path class="fig-ink" fill="none" d="M62 204 H224"/>
+      <!-- Input return copy loading: R_F + R_M (sense port OPEN) at x=140 -->
+      <path class="fig-ink" fill="none" d="M140 204 V236 M140 264 V298"/>
+      <rect class="fig-accent" fill="none" x="104" y="236" width="72" height="28"/>
+      <text class="fig-text fig-math" x="140" y="255" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan> + R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M130 298 H150 M134 303 H146 M138 308 H142"/>
+      </g>
+      <!-- R_D from VDD (224,22) to X (224,102) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M224 22 V42 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V102"/>
+      </g>
+      <text class="fig-text fig-math" x="206" y="64" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <!-- M1 CG NMOS at x=224 -->
+      <path class="fig-ink" fill="none" d="M224 102 V140 M224 168 V204"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M212 136 V172 M206 139 V169 M206 154 H158 M212 140 H224 M212 168 H224"/>
+        <path class="fig-ink" fill="none" d="M216 164.5 L222 168 L216 171.5"/>
+      </g>
+      <text class="fig-text fig-math" x="238" y="159">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <circle class="fig-muted" cx="158" cy="154" r="3.2"/>
+      <text class="fig-text fig-math" x="148" y="158" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Wire X (y=102) to M2 gate -->
+      <path class="fig-ink" fill="none" d="M224 102 H396"/>
+      <!-- M2 NMOS SF at x=414 -->
+      <path class="fig-ink" fill="none" d="M414 22 V88 M414 116 V168"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M402 84 V120 M396 87 V117 M402 88 H414 M402 116 H414"/>
+        <path class="fig-ink" fill="none" d="M406 112.5 L412 116 L406 119.5"/>
+      </g>
+      <text class="fig-text fig-math" x="430" y="107">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (SF)</tspan></text>
+      <!-- I_out downward arrow -->
+      <g data-symbol="arrow">
+        <path class="fig-accent" fill="none" d="M414 142 V160 M409 154 L414 160 L419 154"/>
+      </g>
+      <text class="fig-text fig-math" x="432" y="156">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Laser box R_L -->
+      <rect class="fig-ink" fill="none" x="376" y="168" width="76" height="32"/>
+      <text class="fig-text fig-math" x="414" y="189" text-anchor="middle">Laser (R<tspan baseline-shift="sub" font-size="78%">L</tspan>)</text>
+      <!-- Node P and output sense copy R_M || R_F (return port SHORT) -->
+      <path class="fig-ink" fill="none" d="M414 200 V242 M414 270 V298"/>
+      <rect class="fig-accent" fill="none" x="378" y="242" width="72" height="28"/>
+      <text class="fig-text fig-math" x="414" y="261" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M404 298 H424 M408 303 H420 M412 308 H416"/>
+      </g>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="140" cy="204" r="3.5" data-node="S1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="224" cy="204" r="3.5" data-node="S1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="224" y="226" text-anchor="middle" data-node="S1" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <circle class="fig-dot" cx="224" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="296" y="88" text-anchor="middle" data-node="X" data-node-color="red">X (v<tspan baseline-shift="sub" font-size="78%">X</tspan>)</text>
+      <circle class="fig-dot" cx="414" cy="134" r="3.5" data-node="S2" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="394" y="138" text-anchor="end" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <circle class="fig-dot" cx="414" cy="222" r="3.5" data-node="P" data-node-color="red"/>
+      <text class="fig-text fig-math" x="436" y="226" data-node="P" data-node-color="red">P</text>
+      <!-- Location pins -->
+      <text class="fig-loc" x="102" y="188" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="348" y="88" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="478" y="226" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">2포트 C–C 복제 종단 개루프 회로예요($S_1$에는 감지 포트 개방으로 $R_F+R_M$, $P$에는 반송 포트 단락으로 $R_M\parallel R_F$가 붙어요).</figcaption>
+  </figure>
+
+  <div data-subpart="2">
+    <h4>(2) 2포트 C–C 로딩 해석 · 폐루프 레이저 출력 저항 · 불안정 경계 및 복구 수정안</h4>
+
+    <div data-answer-step="C–C 복제 종단 및 개루프 입출력 저항 R_in,open · R_out,open">
+      <p>출력 직렬 $R_M$으로 전류를 감지하고 입력 노드 $S_1$에 $R_F$로 전류를 병렬 반송하는 <strong>전류–전류(C–C, series–shunt)</strong> 귀환이에요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>C–C 귀환 감지·반송 및 복제 종단</caption>
+          <thead>
+            <tr>
+              <th scope="col">포트 구분</th>
+              <th scope="col">원 회로 위치 및 방식</th>
+              <th scope="col">복제 시 반대 포트 종단</th>
+              <th scope="col">남는 등가 로딩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출력 감지 (포트 1)</th>
+              <td>레이저 $R_L$과 직렬인 $R_M$ → <strong>전류 감지</strong></td>
+              <td>반송 포트(포트 2, $S_1$) 단락(short)</td>
+              <td>노드 $P$–접지: $R_M \parallel R_F$</td>
+            </tr>
+            <tr>
+              <th scope="row">입력 반송 (포트 2)</th>
+              <td>$S_1$에 병렬 연결된 $R_F$ → <strong>전류 반송</strong></td>
+              <td>감지 포트(포트 1, $I_{out}=0$) 개방(open)</td>
+              <td>노드 $S_1$–접지: $R_F + R_M$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="loc">㉠</span> 개루프 입력 저항은 $\lambda=0$인 CG $M_1$의 소스 입력 저항 $1/g_{m1}$과 입력 복제 저항 $(R_F + R_M)$의 병렬이에요.</p>
+      $$R_{in,open} = \frac{1}{g_{m1}} \parallel (R_F + R_M)$$
+      <figure class="figure">
+        <svg id="fig-q3-rout" viewBox="0 0 436 250" role="img" aria-label="입력 전류 I_in을 0으로 두고 레이저 저항 R_L을 제거한 개루프 출력 저항 측정 회로예요. M2 게이트가 교류 접지되어 위 단자 S2에서 M2 소스 쪽으로 1/gm2가 보이고, 아래 단자 P에서는 출력 복제 저항 R_M 병렬 R_F가 접지로 내려가요. 오른쪽 맨 끝 위 단자에 V_t(+), 점 왼쪽에 왼쪽을 향하는 시험 전류 i_t가 표시돼 있어요.">
+          <path class="fig-ink" fill="none" d="M120 18 H216"/>
+          <text class="fig-text fig-math" x="226" y="23">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+          <!-- M2 NMOS with grounded gate V_X = 0 -->
+          <path class="fig-ink" fill="none" d="M168 18 V56 M168 84 V102 H348"/>
+          <g data-symbol="nmos">
+            <path class="fig-ink" fill="none" d="M156 52 V88 M150 55 V85 M150 70 H108 V86 M156 56 H168 M156 84 H168"/>
+            <path class="fig-ink" fill="none" d="M160 80.5 L166 84 L160 87.5"/>
+          </g>
+          <text class="fig-text fig-math" x="182" y="75">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (1/g</tspan><tspan class="fig-muted" baseline-shift="sub" font-size="78%">m2</tspan><tspan class="fig-muted">)</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M98 86 H118 M102 91 H114 M106 96 H110"/>
+          </g>
+          <text class="fig-text fig-math" x="92" y="74" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">X</tspan> = 0</text>
+          <!-- Upper terminal S2 -> V_t(+) at rightmost dot (348,102) -->
+          <circle class="fig-dot" cx="256" cy="102" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="256" y="84" text-anchor="middle" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <circle class="fig-dot" cx="348" cy="102" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="348" y="82" text-anchor="middle" data-node="S2" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
+          <!-- Leftward test current i_t to the left of rightmost dot -->
+          <g data-symbol="arrow">
+            <path class="fig-accent" fill="none" d="M330 102 H302 M308 97 L302 102 L308 107"/>
+          </g>
+          <text class="fig-text fig-math" x="316" y="126" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+          <!-- Lower terminal P(-) at (348,176) -> R_M || R_F -> GND -->
+          <path class="fig-ink" fill="none" d="M348 176 H256 V192 M256 220 V234"/>
+          <rect class="fig-accent" fill="none" x="220" y="192" width="72" height="28"/>
+          <text class="fig-text fig-math" x="256" y="211" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M246 234 H266 M250 239 H262 M254 244 H258"/>
+          </g>
+          <circle class="fig-dot" cx="256" cy="176" r="3.5" data-node="P" data-node-color="red"/>
+          <text class="fig-text fig-math" x="238" y="181" text-anchor="end" data-node="P" data-node-color="red">P</text>
+          <circle class="fig-dot" cx="348" cy="176" r="3.5" data-node="P" data-node-color="red"/>
+          <text class="fig-text fig-math" x="348" y="198" text-anchor="middle" data-node="P" data-node-color="red">−</text>
+        </svg>
+        <figcaption class="circuit-state">$I_{in}=0$($v_X=0$)에서 레이저 $R_L$을 제거한 개루프 출력 두 단자($S_2$–$P$)예요.</figcaption>
+      </figure>
+      <p><span class="loc">㉢</span> $I_{in}=0$이면 $v_X=0$($M_2$ 게이트 교류 접지)이 돼요. 레이저 $R_L$을 뗀 두 단자($S_2$–$P$)에서 위로는 $M_2$ 소스 저항 $1/g_{m2}$, 아래로는 $R_M \parallel R_F$가 같은 교류 접지로 이어지므로 직렬 합이에요.</p>
+      $$R_{out,open} = \frac{1}{g_{m2}} + (R_M \parallel R_F)$$
+    </div>
+
+    <div data-answer-step="개루프 전류 이득 A_I,open 및 귀환율 K">
+      <p><span class="loc">㉠</span>·<span class="loc">㉡</span>·<span class="loc">㉢</span> 개루프 전류 이득 $A_{I,open} = I_{out}/I_{in}|_{\mathrm{open}}$을 입력 전류 분배 → CG $M_1$ 전달($+R_D$) → NMOS SF $M_2$ 부하 전류 전달의 연쇄 곱으로 구해요.</p>
+      $$A_{I,open} = \left.\frac{I_{out}}{I_{in}}\right|_{\mathrm{open}} = \frac{i_{s1}}{I_{in}} \cdot \frac{v_X}{i_{s1}} \cdot \frac{I_{out}}{v_X}\ [\mathrm{A/A}]$$
+      $$\frac{i_{s1}}{I_{in}} = \frac{R_F + R_M}{R_F + R_M + \dfrac{1}{g_{m1}}}$$
+      $$\frac{v_X}{i_{s1}} = +R_D$$
+      <p>NMOS 소스 폴로어 $M_2$는 총 소스 부하 $R_L + (R_M \parallel R_F)$를 구동하므로 $v_{S2}/v_X = \dfrac{R_L + (R_M \parallel R_F)}{1/g_{m2} + R_L + (R_M \parallel R_F)}$와 $I_{out} = \dfrac{v_{S2}}{R_L + (R_M \parallel R_F)}$에서 $I_{out}/v_X$를 얻어요.</p>
+      $$\frac{I_{out}}{v_X} = \frac{1}{\dfrac{1}{g_{m2}} + R_L + (R_M \parallel R_F)} = \frac{1}{R_{out,open} + R_L}$$
+      <p>세 인자를 곱하면 개루프 전류 이득은 양수($A_{I,open} &gt; 0$)예요.</p>
+      $$A_{I,open} = +\frac{R_F + R_M}{R_F + R_M + \dfrac{1}{g_{m1}}} \cdot \frac{R_D}{\dfrac{1}{g_{m2}} + R_L + (R_M \parallel R_F)}\ [\mathrm{A/A}] &gt; 0$$
+      <p><strong>귀환율 $K$:</strong> 반송 포트($S_1$)를 단락($v_2 = 0$)하고 감지 포트($P$)에 시험 전류 $I_1 = I_{out}$을 유입시키면 $R_M$과 $R_F$의 전류 분배로 $S_1$에 유입되는 전류가 $+I_1 \dfrac{R_M}{R_F + R_M}$이에요. 차감 기준($i_{\mathrm{err}} = I_{in} - I_2$, $I_2$는 $S_1$에서 $R_F$ 쪽으로 빠져나가는 방향)으로 쓰면 $K$는 음수예요.</p>
+      $$K = \left.\frac{I_2}{I_1}\right|_{v_2 = 0} = -\frac{R_M}{R_F + R_M}\ [\mathrm{A/A}] &lt; 0$$
+      <p>따라서 루프 곱 $K A_{I,open} &lt; 0$이 되어 폐루프 분모가 $1 + K A_{I,open} = 1 - |K A_{I,open}|$로 바뀌며 양귀환임이 2포트 해석에서도 그대로 확인돼요.</p>
+      $$K A_{I,open} = -\frac{R_M}{R_F + R_M + \dfrac{1}{g_{m1}}} \cdot \frac{R_D}{\dfrac{1}{g_{m2}} + R_L + (R_M \parallel R_F)} &lt; 0$$
+    </div>
+
+    <div data-answer-step="폐루프 전류 이득, 입출력 저항 및 SymPy 검산">
+      <p>C–C(series–shunt) 2포트 폐루프 식에 부호 있는 $K A_{I,open} = -|K A_{I,open}|$을 그대로 대입해요.</p>
+      $$A_{I,closed} = \frac{A_{I,open}}{1 + K A_{I,open}} = \frac{A_{I,open}}{1 - |K A_{I,open}|}\ [\mathrm{A/A}]$$
+      $$R_{in,closed} = \frac{R_{in,open}}{1 + K A_{I,open}} = \frac{\dfrac{1}{g_{m1}} \parallel (R_F + R_M)}{1 - |K A_{I,open}|}$$
+      <p>레이저 전류를 직렬로 감지하므로, 레이저 $R_L$을 포함한 총 직렬 저항 $(R_{out,open} + R_L)$에 $(1 + K A_{I,open})$을 곱한 뒤 마지막에 $R_L$을 빼서 레이저 자리 폐루프 출력 저항 $R_{out,closed}$를 구해요.</p>
+      $$R_{out,closed} = (R_{out,open} + R_L)(1 + K A_{I,open}) - R_L = \left(\frac{1}{g_{m2}} + (R_M \parallel R_F) + R_L\right)\bigl(1 - |K A_{I,open}|\bigr) - R_L$$
+      <p><strong>SymPy 수치 및 정확 항등식 검산:</strong> 안정 구간 대표 수치($g_{m1}=g_{m2}=5\ \mathrm{mS}$, $R_D=1\ \mathrm{k}\Omega$, $R_L=100\ \Omega$, $R_M=50\ \Omega$, $R_F=2\ \mathrm{k}\Omega$)에서 직접 루프 절단 $V_{ret}/V_{test} = +0.06369$와 2포트 $|K A_{I,open}| = 0.06371$이 일치하고, 전체 4노드 정확 KCL과 2포트 결과를 비교하면 $A_{I,closed}$ 오차 $0.524\%$($2.7900$ 대 $2.7755$), $R_{in,closed}$ 오차 $0.033\%$($194.62\ \Omega$ 대 $194.56\ \Omega$), $R_{out,closed}$ 오차 $0.048\%$($226.56\ \Omega$ 대 $226.67\ \Omega$)로 매우 정밀하게 일치해요. 또한 정확 KCL에서는 $R_{out,closed,\mathrm{exact}} + R_L = \left(\dfrac{1}{g_{m2}} + R_L + R_M\parallel\left(R_F + \dfrac{1}{g_{m1}}\right)\right)\left(1 - \dfrac{V_{ret}}{V_{test}}\right)$ 항등식이 정확히 성립해요.</p>
+    </div>
+
+    <div data-answer-step="|K A_I,open| >= 1 불안정 문제점 및 최소 소자 수정 방안">
+      <p><strong>$|K A_{I,open}| \ge 1$일 때 발생하는 문제점:</strong> 양귀환 루프 이득이 $1$에 도달하면 분모 $1 - |K A_{I,open}| \to 0$이 되어 폐루프 이득 $A_{I,closed}$와 입력 저항 $R_{in,closed}$가 발산하고, 레이저 자리 총 루프 저항 $R_{out,closed} + R_L \le 0$ 즉 <strong>음의 출력 저항($R_{out,closed} \le -R_L &lt; 0$)</strong>이 발생해요. 그 결과 폐루프 극점이 우반면(RHP)으로 이동해 회로가 <strong>불안정해져 전원 레일로 포화 래치(latch-up)되거나 자려 발진(oscillation)</strong>하므로 선형 레이저 구동기로 동작할 수 없어요.</p>
+      <p><strong>최소 소자 수정 방안:</strong> 출력단 NMOS 소스 폴로어 $M_2$를 원래의 반전 소자인 <strong>PMOS 공통 소스(CS) 단</strong>(소스 $V_{DD}$, 게이트 $X$, 드레인→레이저 $R_L$)으로 교체하면 순방향 전류 이득이 음수($A_{I,open} &lt; 0$)로 반전되어 $K A_{I,open} &gt; 0$인 정상 부귀환이 복구돼요.</p>
+    </div>
+
+    <div data-answer-final="">
+      $$R_{in,open} = \frac{1}{g_{m1}} \parallel (R_F + R_M)$$
+      $$R_{out,open} = \frac{1}{g_{m2}} + (R_M \parallel R_F)$$
+      $$A_{I,open} = +\frac{R_F + R_M}{R_F + R_M + \dfrac{1}{g_{m1}}} \cdot \frac{R_D}{\dfrac{1}{g_{m2}} + R_L + (R_M \parallel R_F)}\ [\mathrm{A/A}]$$
+      $$K = -\frac{R_M}{R_F + R_M}\ [\mathrm{A/A}]\quad (K A_{I,open} &lt; 0)$$
+      $$A_{I,closed} = \frac{A_{I,open}}{1 - |K A_{I,open}|}\ [\mathrm{A/A}]$$
+      $$R_{in,closed} = \frac{R_{in,open}}{1 - |K A_{I,open}|}$$
+      $$R_{out,closed} = (R_{out,open} + R_L)\bigl(1 - |K A_{I,open}|\bigr) - R_L$$
+      <p>$|K A_{I,open}| \ge 1$ 문제점: 분모 $1 - |K A_{I,open}| \le 0$으로 이득·입력저항이 발산하고 음의 출력 저항($R_{out,closed} \le -R_L$)과 RHP 극점이 생겨 전원 레일 래치 또는 발진(불안정)이 일어나요.</p>
+      <p>최소 수정 방안: NMOS 소스 폴로어 $M_2$를 원래의 반전 소자인 <strong>PMOS 공통 소스(CS) 단</strong>으로 복구하면 $A_{I,open} &lt; 0$이 되어 $K A_{I,open} &gt; 0$인 정상 부귀환으로 돌아와요.</p>
+      <p>성립 조건: $\lambda=0$, $\gamma=0$, 유한 $R_F, R_M, R_L$ 포함 2포트 C–C 복제 종단 모델.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">PMOS CS 대신 NMOS SF $M_2$를 쓰면 순방향 두 단이 모두 비반전($A_{I,open}&gt;0$)이 되어 $K&lt;0$과 결합한 양귀환($KA_{I,open}&lt;0$) 함정에 빠져요.</p>
+  <div class="summary-group">
+    <h5>(1) 루프 절단 양귀환 증명</h5>
+    <p>$$\frac{V_{ret}}{V_{test}} = +\frac{R_D}{\dfrac{1}{g_{m2}} + R_L + R_M\parallel\left(R_F+\dfrac{1}{g_{m1}}\right)}\cdot\frac{R_M}{R_M+R_F+\dfrac{1}{g_{m1}}} &gt; 0$$</p>
+  </div>
+  <div class="summary-group">
+    <h5>(2) 2포트 C–C 로딩과 불안정 경계</h5>
+    <p>$R_{in,open} = \dfrac{1}{g_{m1}}\parallel(R_F+R_M)$, $R_{out,open} = \dfrac{1}{g_{m2}} + (R_M\parallel R_F)$, $K = -\dfrac{R_M}{R_F+R_M}$.</p>
+    <p>폐루프 분모 $1 - |KA_{I,open}|$, 레이저 출력저항 $R_{out,closed} = (R_{out,open}+R_L)(1-|KA_{I,open}|) - R_L$.</p>
+    <p>$|KA_{I,open}|\ge 1$: 음의 저항·발진/래치 발생 $\to$ $M_2$를 <strong>PMOS CS</strong>로 복구해 부귀환 회복.</p>
+  </div>
+</div>

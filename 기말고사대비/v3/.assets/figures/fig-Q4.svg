@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="635" height="315" viewBox="0 0 635 315" role="img" aria-label="Tow-Thomas 바이쿼드 저역통과 필터 회로도 (Fig 15.37)">
+<style>
+svg text, svg text tspan { font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-style: normal; }
+.wire { stroke: #1a1a1a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rail { stroke: #1a1a1a; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.bar { stroke: #1a1a1a; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wire-in { stroke: #1b64da; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wire-out { stroke: #c92a2a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: #1a1a1a; fill: #ffffff; stroke-width: 2; stroke-linejoin: round; }
+.box-fill { stroke: #1a1a1a; fill: #f8fafc; stroke-width: 2; stroke-linejoin: round; }
+.arrow { fill: #1a1a1a; stroke: none; }
+.arrow-in { fill: #1b64da; stroke: none; }
+.arrow-out { fill: #c92a2a; stroke: none; }
+.dot { fill: #1a1a1a; }
+.dot-in { fill: #1b64da; }
+.dot-out { fill: #c92a2a; }
+.open { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.open-in { fill: #ffffff; stroke: #1b64da; stroke-width: 2; }
+.open-out { fill: #ffffff; stroke: #c92a2a; stroke-width: 2; }
+.lbl { fill: #111827; font-size: 14px; }
+.lbl-sm { fill: #111827; font-size: 12.5px; }
+.lbl-in { fill: #1b64da; font-size: 14px; }
+.lbl-out { fill: #c92a2a; font-size: 14px; }
+.lbl-out-sm { fill: #c92a2a; font-size: 12px; }
+.lbl-muted { fill: #475569; font-size: 11.5px; font-weight: 500; }
+.badge-bg { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; }
+.badge-txt { fill: #1d4ed8; font-size: 11.5px; font-weight: 600; }
+.badge-out-bg { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <!-- Input V_in & R_1 -->
+  <line class="wire-in" x1="48" y1="201" x2="64" y2="201"/>
+  <circle class="open-in" cx="48" cy="201" r="3.8"/>
+  <text class="lbl-in" x="38" y="206" text-anchor="end">V<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+  <path class="wire" d="M64 201 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <text class="lbl" x="88" y="224" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="112" y1="201" x2="164" y2="201"/>
+  <!-- Op-amp 1 (lossy integrator) -->
+  <polygon class="body" points="164,184 164,244 218,214"/>
+  <path class="wire" d="M170 201 H178"/>
+  <path class="wire" d="M170 227 H178 M174 223 V231"/>
+  <path class="wire" d="M164 227 H146 V254"/>
+  <path class="wire" d="M135 254 H157 M139 259 H153 M143 264 H149"/>
+  <line class="wire" x1="218" y1="214" x2="242" y2="214"/>
+  <!-- Feedback loop around Op-amp 1: C_1 // R_3 -->
+  <line class="wire" x1="136" y1="201" x2="136" y2="46"/>
+  <line class="wire" x1="242" y1="214" x2="242" y2="102"/>
+  <line class="wire" x1="136" y1="152" x2="185.5" y2="152"/>
+  <line class="wire" x1="192.5" y1="152" x2="242" y2="152"/>
+  <path class="bar" d="M185.5 141 V163 M192.5 141 V163"/>
+  <text class="lbl" x="189" y="130" text-anchor="middle">C<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <line class="wire" x1="136" y1="102" x2="165" y2="102"/>
+  <path class="wire" d="M165 102 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <line class="wire" x1="213" y1="102" x2="242" y2="102"/>
+  <text class="lbl" x="189" y="86" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+  <circle class="dot" cx="136" cy="201" r="3.2"/>
+  <circle class="dot" cx="136" cy="152" r="3.2"/>
+  <circle class="dot" cx="136" cy="102" r="3.2"/>
+  <circle class="dot" cx="242" cy="214" r="3.2"/>
+  <!-- Bandpass node V_out -->
+  <circle class="dot" cx="242" cy="152" r="3.2"/>
+  <line class="wire" x1="242" y1="152" x2="272" y2="152"/>
+  <circle class="open" cx="272" cy="152" r="3.8"/>
+  <text class="lbl" x="282" y="157">V<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+  <!-- R_2 & Op-amp 2 (lossless integrator) -->
+  <line class="wire" x1="242" y1="214" x2="264" y2="214"/>
+  <path class="wire" d="M264 214 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <text class="lbl" x="288" y="237" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line class="wire" x1="312" y1="214" x2="360" y2="214"/>
+  <polygon class="body" points="360,197 360,257 414,227"/>
+  <path class="wire" d="M366 214 H374"/>
+  <path class="wire" d="M366 240 H374 M370 236 V244"/>
+  <path class="wire" d="M360 240 H342 V266"/>
+  <path class="wire" d="M331 266 H353 M335 271 H349 M339 276 H345"/>
+  <!-- Feedback C_2 around Op-amp 2 -->
+  <line class="wire" x1="334" y1="214" x2="334" y2="166"/>
+  <line class="wire" x1="334" y1="166" x2="383.5" y2="166"/>
+  <line class="wire" x1="390.5" y1="166" x2="440" y2="166"/>
+  <path class="bar" d="M383.5 155 V177 M390.5 155 V177"/>
+  <text class="lbl" x="387" y="144" text-anchor="middle">C<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line class="wire" x1="440" y1="166" x2="440" y2="227"/>
+  <circle class="dot" cx="334" cy="214" r="3.2"/>
+  <line class="wire" x1="414" y1="227" x2="474" y2="227"/>
+  <!-- Highlighted LPF output node Y -->
+  <line class="wire-out" x1="440" y1="227" x2="440" y2="274"/>
+  <circle class="dot-out" cx="440" cy="227" r="3.3"/>
+  <circle class="open-out" cx="440" cy="274" r="3.8"/>
+  <text class="lbl-out" x="452" y="279">Y</text>
+  <rect class="badge-out-bg" x="468" y="264" width="60" height="20" rx="5"/>
+  <text class="lbl-out-sm" x="498" y="278" text-anchor="middle">LPF 출력</text>
+  <!-- -1 Inverting block -->
+  <polygon class="body" points="474,199 474,255 528,227"/>
+  <text class="lbl" x="493" y="232" text-anchor="middle">−1</text>
+  <!-- Outer feedback via X and R_4 -->
+  <path class="wire" d="M528 227 H564 V46 H380"/>
+  <circle class="dot-in" cx="564" cy="186" r="3.3"/>
+  <text class="lbl-in" x="577" y="191">X</text>
+  <path class="wire" d="M332 46 h6 l3 -6.5 l6 13 l6 -13 l6 13 l6 -13 l6 13 l3 -6.5 h6"/>
+  <line class="wire" x1="136" y1="46" x2="332" y2="46"/>
+  <text class="lbl" x="356" y="69" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">4</tspan></text>
+</svg>

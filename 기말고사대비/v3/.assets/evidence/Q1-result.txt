@@ -1,0 +1,18 @@
+=== Q1(1): CG Stage (X11.20 = E11.20 + CL=150 fF) ===
+Exact CG H(s) verified: A0 = R_D*g_m/(R_S*g_m + 1), exact 2-pole decoupling (no Miller, no zero)
+A0 = 40/7 = 5.7143 V/V (15.14 dB)
+R_X = 600/7 = 85.7143 Ohm, C_X = 350.0 fF
+f_p,X = 5.3052 GHz (5305.16 MHz)
+R_Y = 2000.0 Ohm, C_Y(with CL=150fF) = 330.0 fF
+f_p,Y(CL=150fF) = 241.14 MHz
+f_p,Y(CL=0, E11.20) = 442.10 MHz
+Exact f_-3dB(CL=150fF) = 240.65 MHz (fpX/fpY = 22.00)
+Comparison vs CS(E11.18, CL=0) f_p1=263.4 MHz: CG(CL=0) is 1.68x wider
+
+=== Q1(2): Active Inductor (P11.42, Fig 11.84) ===
+Z_in(s) = (C_1*R_1*s + 1)/(C_1*s + g_m1)
+Z_in(0) = 1/g_m1, Z_in(inf) = R_1
+omega_z = 1/(C_1*R_1), omega_p = g_m1/C_1
+Im(Z_in(jw)) = C_1*w*(R_1*g_m1 - 1)/(C_1**2*w**2 + g_m1**2)  (> 0 iff R_1 > 1/g_m1)
+Low-freq equivalent L_eq = C_1*(R_1*g_m1 - 1)/g_m1**2
+ALL Q1 CHECKS PASSED.

@@ -1,0 +1,276 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="3저항 V–C 귀환 복제 종단 개루프 회로" data-answer-subpart="1">
+    <svg id="fig-q2-open" viewBox="0 0 608 322" role="img" aria-label="3저항 분압 귀환 MOS 트랜스임피던스 증폭기의 복제 종단 개루프 회로예요. 왼쪽 입력 전류원 i_in이 공통 게이트 M1의 소스 노드 S1으로 들어가고, S1과 접지 사이에 출력 단락 조건의 입력 복제 저항 R_F 직렬 R1 병렬 R2가 연결돼요. M1은 드레인 부하 R_D1과 유한 출력 저항 r_O1을 포함하며 게이트는 교류 접지 V_b에 묶여 있어요. M1 드레인 노드 X가 공통 소스 M2 게이트를 구동하고, M2 드레인 출력 노드 v_out에는 이상적 전류원 I1, 유한 출력 저항 r_O2, 그리고 입력 단락 조건의 출력 복제 저항 R1 직렬 R2 병렬 R_F가 병렬로 연결돼요.">
+      <!-- Top VDD rail -->
+      <path class="fig-ink" fill="none" d="M188 22 H412"/>
+      <text class="fig-text fig-math" x="422" y="27">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Input current source i_in at x=62 (upward arrow to S1 y=204) -->
+      <path class="fig-ink" fill="none" d="M62 204 V234 M62 262 V298"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" fill="none" cx="62" cy="248" r="14"/>
+        <path class="fig-ink" fill="none" d="M62 257 V239 M57 245 L62 239 L67 245"/>
+      </g>
+      <text class="fig-text fig-math" x="42" y="253" text-anchor="end">i<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M52 298 H72 M56 303 H68 M60 308 H64"/>
+      </g>
+      <!-- S1 horizontal bus (y=204, x=62..276) -->
+      <path class="fig-ink" fill="none" d="M62 204 H276"/>
+      <!-- Input return copy loading at x=140: R_F + (R_1 || R_2) to GND -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M140 204 V212 l6 3 -12 5 12 5 -12 5 12 5 -6 3 V250"/>
+      </g>
+      <text class="fig-text fig-math" x="124" y="232" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <rect class="fig-accent" fill="none" x="108" y="250" width="64" height="26"/>
+      <text class="fig-text fig-math" x="140" y="268" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <path class="fig-ink" fill="none" d="M140 276 V298"/>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M130 298 H150 M134 303 H146 M138 308 H142"/>
+      </g>
+      <!-- R_D1 from VDD (224,22) to X (224,102) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M224 22 V42 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V102"/>
+      </g>
+      <text class="fig-text fig-math" x="206" y="64" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D1</tspan></text>
+      <!-- M1 (NMOS CG: drain at X y=102, channel y=136..172, gate left to V_b(0), source at S1 y=204) -->
+      <path class="fig-ink" fill="none" d="M224 102 V140 M224 168 V204"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M212 136 V172 M206 139 V169 M206 154 H158 M212 140 H224 M212 168 H224"/>
+        <path class="fig-ink" fill="none" d="M216 164.5 L222 168 L216 171.5"/>
+      </g>
+      <text class="fig-text fig-math" x="196" y="136" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <circle class="fig-muted" cx="158" cy="154" r="3.2"/>
+      <text class="fig-text fig-math" x="148" y="158" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Finite r_O1 across M1 (x=276, between X y=102 and S1 y=204) -->
+      <g data-symbol="resistor">
+        <path class="fig-danger" fill="none" d="M276 102 V132 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V204"/>
+      </g>
+      <text class="fig-text fig-math" x="292" y="158">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+      <!-- Node X wire from M1 drain (224,102) to M2 gate (362,184) -->
+      <path class="fig-ink" fill="none" d="M224 102 H334 V184 H362"/>
+      <!-- Ideal upper current source I_1 from VDD (380,22) to v_out (380,86) -->
+      <path class="fig-ink" fill="none" d="M380 22 V40 M380 68 V86"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" fill="none" cx="380" cy="54" r="14"/>
+        <path class="fig-ink" fill="none" d="M380 45 V63 M375 57 L380 63 L385 57"/>
+      </g>
+      <text class="fig-text fig-math" x="358" y="59" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- M2 (NMOS CS: drain at v_out y=86, channel y=166..202, gate left at y=184, source to GND y=298) -->
+      <path class="fig-ink" fill="none" d="M380 86 V170 M380 198 V298"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" fill="none" d="M368 166 V202 M362 169 V199 M368 170 H380 M368 198 H380"/>
+        <path class="fig-ink" fill="none" d="M372 194.5 L378 198 L372 201.5"/>
+      </g>
+      <text class="fig-text fig-math" x="394" y="189">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M370 298 H390 M374 303 H386 M378 308 H382"/>
+      </g>
+      <!-- v_out horizontal bus (y=86, x=380..576) -->
+      <path class="fig-ink" fill="none" d="M380 86 H576"/>
+      <!-- Finite r_O2 from v_out (448,86) to GND (448,298) -->
+      <g data-symbol="resistor">
+        <path class="fig-danger" fill="none" d="M448 86 V168 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V298"/>
+      </g>
+      <text class="fig-text fig-math" x="462" y="191">r<tspan baseline-shift="sub" font-size="78%">O2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M438 298 H458 M442 303 H454 M446 308 H450"/>
+      </g>
+      <!-- Output sense copy loading at x=524: R_1 + (R_2 || R_F) to GND -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" fill="none" d="M524 86 V110 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V198"/>
+      </g>
+      <text class="fig-text fig-math" x="506" y="132" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <rect class="fig-accent" fill="none" x="492" y="198" width="64" height="26"/>
+      <text class="fig-text fig-math" x="524" y="216" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">2</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <path class="fig-ink" fill="none" d="M524 224 V298"/>
+      <g data-symbol="ground">
+        <path class="fig-ink" fill="none" d="M514 298 H534 M518 303 H530 M522 308 H526"/>
+      </g>
+      <!-- Node dots and color-paired labels -->
+      <circle class="fig-dot" cx="140" cy="204" r="3.5" data-node="S1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="224" cy="204" r="3.5" data-node="S1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="224" y="226" text-anchor="middle" data-node="S1" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">1</tspan> (v<tspan baseline-shift="sub" font-size="78%">s1</tspan>)</text>
+      <circle class="fig-dot" cx="224" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <circle class="fig-dot" cx="276" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="304" y="86" text-anchor="middle" data-node="X" data-node-color="red">X (v<tspan baseline-shift="sub" font-size="78%">X</tspan>)</text>
+      <circle class="fig-dot" cx="380" cy="86" r="3.5" data-node="vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="448" cy="86" r="3.5" data-node="vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="524" cy="86" r="3.5" data-node="vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="576" cy="86" r="3.5" data-node="vout" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="576" y="68" text-anchor="middle" data-node="vout" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Location pins -->
+      <text class="fig-loc" x="102" y="188" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="250" y="156" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="486" y="70" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">3저항 V–C 귀환의 복제 종단 개루프 회로예요($S_1$에는 $R_F + R_1\parallel R_2$, $v_{out}$에는 $R_1 + R_2\parallel R_F$가 붙고 $\lambda &gt; 0$으로 $r_{O1}, r_{O2}$를 모두 포함해요).</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) V–C 귀환 판정 · 3저항 복제 종단 · $\lambda &gt; 0$ 개루프 입출력 저항 및 트랜스임피던스</h4>
+
+    <div data-answer-step="귀환 토폴로지·극성 판정 및 3저항 2포트 복제 종단">
+      <p>출력 노드 $v_{out}$과 입력 전류 노드 $S_1$($M_1$ 소스)의 연결을 원 회로에서 짚어 감지·반송 방식과 복제 종단을 정해요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>3저항 V–C 귀환 감지·반송 및 복제 종단</caption>
+          <thead>
+            <tr>
+              <th scope="col">포트 구분</th>
+              <th scope="col">원 회로 위치 및 방식</th>
+              <th scope="col">복제 시 반대 포트 종단</th>
+              <th scope="col">남는 등가 로딩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출력 감지 (포트 1)</th>
+              <td>$v_{out}$에 $R_1$이 병렬 연결 → <strong>전압 감지(Voltage sensing)</strong></td>
+              <td>반송 포트(포트 2, $S_1$) 단락(short)</td>
+              <td>$R_{fb,out} = R_1 + (R_2 \parallel R_F)$</td>
+            </tr>
+            <tr>
+              <th scope="row">입력 반송 (포트 2)</th>
+              <td>$S_1$에 $R_F$가 병렬 연결 → <strong>전류 반송(Current returning)</strong></td>
+              <td>감지 포트(포트 1, $v_{out}$) 단락(short)</td>
+              <td>$R_{fb,in} = R_F + (R_1 \parallel R_2)$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>따라서 <strong>전압–전류(Voltage–Current, V–C / shunt–shunt)</strong> 귀환이에요.</p>
+      <p><strong>극성 판정:</strong> 입력 전류 $i_{in}\uparrow \implies v_{s1}\uparrow \implies$ CG $M_1$은 비반전이므로 $v_X\uparrow \implies$ CS $M_2$는 반전이므로 $v_{out}\downarrow \implies$ 분압 노드 $N_3$ 전압 $v_3\downarrow \implies$ $R_F$를 통해 $S_1$에서 전류가 빠져나가 $i_{in}\uparrow$를 상쇄해요. 따라서 <strong>부귀환(negative feedback)</strong>이 성립해요($R_0 &lt; 0$, $K &lt; 0 \implies K R_0 &gt; 0$).</p>
+    </div>
+
+    <div data-answer-step="λ > 0에서 CG 단 M1의 입력 저항 R_in,M1과 드레인 전류 전달 증명">
+      <p><span class="loc">㉡</span> $\lambda &gt; 0$으로 $r_{O1} &lt; \infty$이므로, $M_1$ 소스로 유입되는 시험 전류 $i_{s1}$에 대해 드레인($X$)과 소스($S_1$) 두 노드에서 KCL을 세워요(게이트 교류 접지 $v_{gs1} = -v_{s1}$, 몸체 효과 무시).</p>
+      $$\frac{v_X}{R_{D1}} - g_{m1} v_{s1} + \frac{v_X - v_{s1}}{r_{O1}} = 0 \quad(\text{노드 } X)$$
+      $$-i_{s1} + g_{m1} v_{s1} + \frac{v_{s1} - v_X}{r_{O1}} = 0 \quad(\text{노드 } S_1)$$
+      <p>두 식을 변끼리 더하면 $M_1$ 내부의 $g_{m1} v_{s1}$과 $(v_X - v_{s1})/r_{O1}$ 항이 정확히 소거돼요.</p>
+      $$\frac{v_X}{R_{D1}} - i_{s1} = 0 \quad\implies\quad i_{d1\uparrow} = i_{s1}$$
+      $$\frac{v_X}{i_{s1}} = R_{D1}\ (\text{정확식!})$$
+      <p>즉, 게이트 전류가 0이고 $r_{O1}$은 드레인–소스 내부에 걸쳐 있으므로 유한 $r_{O1}$이 있더라도 소스로 들어온 전류 $i_{s1}$ 전량이 드레인 부하 $R_{D1}$으로 전달돼요. 이제 $v_X = i_{s1} R_{D1}$을 노드 $S_1$ 식에 대입하면 $M_1$의 정확한 CG 입력 저항 $R_{in,M1}$을 얻어요.</p>
+      $$i_{s1}\left(1 + \frac{R_{D1}}{r_{O1}}\right) = v_{s1}\left(g_{m1} + \frac{1}{r_{O1}}\right) \quad\implies\quad R_{in,M1} = \frac{v_{s1}}{i_{s1}} = \frac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}}$$
+    </div>
+
+    <div data-answer-step="개루프 입출력 저항 R_in,open · R_out,open 및 개루프 트랜스임피던스 R_0">
+      <p><span class="loc">㉠</span> 복제 종단이 끝난 개루프 회로에서 입력 노드 $S_1$의 개루프 입력 저항 $R_{in,open}$과 출력 노드 $v_{out}$의 개루프 출력 저항 $R_{out,open}$(이상 전류원 $I_1$ 개방, $i_{in}=0 \implies v_X=0$)을 먼저 읽어요.</p>
+      $$R_{in,open} = R_{in,M1} \parallel R_{fb,in} = \frac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}} \parallel \bigl[R_F + (R_1 \parallel R_2)\bigr]$$
+      <p><span class="loc">㉢</span> $v_{out}$에서는 $M_2$의 $r_{O2}$와 출력 감지 복제 저항 $R_{fb,out}$이 병렬이에요.</p>
+      $$R_{out,open} = r_{O2} \parallel R_{fb,out} = r_{O2} \parallel \bigl[R_1 + (R_2 \parallel R_F)\bigr]$$
+      <p>이제 개루프 트랜스임피던스 $R_0 = v_{out}/i_{in}|_{\mathrm{open}}$을 입력 전류 분배 → CG 전달($R_{D1}$) → CS $M_2$ 이득의 연쇄 곱으로 구해요.</p>
+      $$R_0 = \left.\frac{v_{out}}{i_{in}}\right|_{\mathrm{open}} = \frac{i_{s1}}{i_{in}} \cdot \frac{v_X}{i_{s1}} \cdot \frac{v_{out}}{v_X}\ [\Omega\ (\mathrm{V/A})]$$
+      $$\frac{i_{s1}}{i_{in}} = \frac{R_{fb,in}}{R_{fb,in} + R_{in,M1}} = \frac{R_F + (R_1 \parallel R_2)}{R_F + (R_1 \parallel R_2) + R_{in,M1}}$$
+      $$\frac{v_X}{i_{s1}} = R_{D1}$$
+      $$\frac{v_{out}}{v_X} = -g_{m2} R_{out,open} = -g_{m2}\Bigl(r_{O2} \parallel \bigl[R_1 + (R_2 \parallel R_F)\bigr]\Bigr)$$
+      <p>세 인자를 곱해 $R_0$를 정리해요.</p>
+      $$R_0 = -\frac{R_F + (R_1 \parallel R_2)}{R_F + (R_1 \parallel R_2) + \dfrac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}}}\, R_{D1}\, g_{m2}\Bigl(r_{O2} \parallel \bigl[R_1 + (R_2 \parallel R_F)\bigr]\Bigr)\ [\Omega]$$
+    </div>
+
+    <div data-answer-final="">
+      <p>토폴로지 및 극성: <strong>전압–전류(V–C, shunt–shunt) 부귀환</strong> ($R_0 &lt; 0$, $K &lt; 0 \implies K R_0 &gt; 0$).</p>
+      <p>$r_{O1}$ 영향: $R_{in,M1} = \dfrac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}}$로 증가하지만, $i_{d1\uparrow} = i_{s1}$이 항등 성립해 $\dfrac{v_X}{i_{s1}} = R_{D1}$은 유지돼요.</p>
+      $$R_{in,open} = \frac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}} \parallel \bigl[R_F + (R_1 \parallel R_2)\bigr]$$
+      $$R_{out,open} = r_{O2} \parallel \bigl[R_1 + (R_2 \parallel R_F)\bigr]$$
+      $$R_0 = -\frac{R_F + (R_1 \parallel R_2)}{R_F + (R_1 \parallel R_2) + R_{in,M1}}\, R_{D1}\, g_{m2}\, R_{out,open}\ [\Omega]$$
+      <p>성립 조건: $\lambda &gt; 0$($r_{O1}, r_{O2} &lt; \infty$), 몸체 효과 무시, 이상적 $V_b$·$I_1$, 3저항 로딩 포함.</p>
+    </div>
+  </div>
+
+  <div data-subpart="2">
+    <h4>(2) 3저항 귀환율 $K$ · 폐루프 전달비/임피던스 · 이상 극한 및 분압망 이점</h4>
+
+    <div data-answer-step="3저항 귀환망의 귀환율 K 유도">
+      <figure class="figure">
+        <svg id="fig-q2-ktest" viewBox="0 0 462 200" role="img" aria-label="3저항 귀환망의 귀환율 K 측정 회로예요. 왼쪽 포트 1에 시험 전압 v1을 인가하고 R1을 거쳐 중앙 분압 노드 N3에 연결되며, N3에서 R2가 접지로 내려가고 R_F가 오른쪽 단락된 포트 2(v2=0)로 이어져요. 반송 전류 i2는 단락된 포트 2에서 왼쪽 R_F 방향으로 흐르는 차감 기준 방향이에요.">
+          <!-- Port 1 v_1 on left -> R_1 -> N3 -> R_F -> shorted Port 2 (v_2=0) -->
+          <path class="fig-ink" fill="none" d="M44 74 H76"/>
+          <g data-symbol="resistor">
+            <path class="fig-ink" fill="none" d="M76 74 h8 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7 h8"/>
+          </g>
+          <text class="fig-text fig-math" x="115" y="54" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <path class="fig-ink" fill="none" d="M154 74 H238"/>
+          <!-- R_2 vertical from N3 (198,74) to GND (198,176) -->
+          <g data-symbol="resistor">
+            <path class="fig-ink" fill="none" d="M198 74 V98 l6 3 -12 5 12 5 -12 5 12 5 -12 5 6 3 V176"/>
+          </g>
+          <text class="fig-text fig-math" x="180" y="122" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M188 176 H208 M192 181 H204 M196 186 H200"/>
+          </g>
+          <!-- R_F horizontal from (238,74) to (316,74) -> shorted Port 2 at x=384 -->
+          <g data-symbol="resistor">
+            <path class="fig-ink" fill="none" d="M238 74 h8 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7 h8"/>
+          </g>
+          <text class="fig-text fig-math" x="277" y="54" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <path class="fig-ink" fill="none" d="M316 74 H384 V176"/>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M374 176 H394 M378 181 H390 M382 186 H386"/>
+          </g>
+          <!-- Return current i_2 arrow pointing left (subtraction conv: leaving node S1 into R_F) -->
+          <g data-symbol="arrow">
+            <path class="fig-accent" fill="none" d="M370 52 H334 M340 47 L334 52 L340 57"/>
+          </g>
+          <text class="fig-text fig-math" x="352" y="38" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <!-- Node dots and labels -->
+          <circle class="fig-dot" cx="44" cy="74" r="3.5" data-node="v1" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="44" y="54" text-anchor="middle" data-node="v1" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">1</tspan> (v<tspan baseline-shift="sub" font-size="78%">out</tspan>)</text>
+          <circle class="fig-dot" cx="198" cy="74" r="3.5" data-node="N3" data-node-color="red"/>
+          <text class="fig-text fig-math" x="198" y="54" text-anchor="middle" data-node="N3" data-node-color="red">N<tspan baseline-shift="sub" font-size="78%">3</tspan> (v<tspan baseline-shift="sub" font-size="78%">3</tspan>)</text>
+          <circle class="fig-dot" cx="384" cy="74" r="3.5" data-node="v2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="396" y="122" data-node="v2" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">2</tspan> = 0</text>
+          <text class="fig-muted" x="396" y="138">(단락)</text>
+          <!-- Location pin -->
+          <text class="fig-loc" x="198" y="32" font-size="17" text-anchor="middle">㉣</text>
+        </svg>
+        <figcaption class="circuit-state">반송 포트 단락($v_2 = 0$) 조건에서 3저항 귀환망의 귀환율 $K = i_2/v_1|_{v_2=0}$ 측정 회로예요($i_2$는 $S_1$에서 빠져나가는 차감 기준 방향).</figcaption>
+      </figure>
+      <p><span class="loc">㉣</span> 포트 2($S_1$)를 단락($v_2 = 0$)하고 포트 1($v_{out}$)에 시험 전압 $v_1$을 인가하면 $R_2$와 $R_F$가 병렬로 묶여 노드 $N_3$ 전압 $v_3$가 분압돼요.</p>
+      $$v_3 = v_1 \cdot \frac{R_2 \parallel R_F}{R_1 + (R_2 \parallel R_F)}$$
+      <p>차감 기준($i_{\mathrm{err}} = i_{in} - i_2$)에 따라 반송 전류 $i_2$를 단락된 입력 노드 $S_1$에서 $R_F$ 쪽으로 빠져나가는 방향으로 정의하면 $i_2 = (0 - v_3)/R_F$예요.</p>
+      $$i_2 = -\frac{v_3}{R_F} = -\frac{v_1}{R_F}\cdot\frac{\dfrac{R_2 R_F}{R_2 + R_F}}{R_1 + \dfrac{R_2 R_F}{R_2 + R_F}} = -\frac{R_2}{R_1 R_2 + R_1 R_F + R_2 R_F}\, v_1$$
+      $$K = \left.\frac{i_2}{v_1}\right|_{v_2 = 0} = -\frac{R_2}{R_1 R_2 + R_1 R_F + R_2 R_F}\ [\mathrm{A/V}\ (\mathrm{S})]$$
+      <p>부호 검산: $R_0 &lt; 0$이고 $K &lt; 0$이므로 루프 이득 $K R_0 &gt; 0$이 되어 부귀환이 정확히 확인돼요.</p>
+    </div>
+
+    <div data-answer-step="폐루프 트랜스임피던스 및 입출력 저항">
+      <p>V–C(shunt–shunt) 부귀환은 입·출력 포트 모두 병렬 연결이므로 전달비와 입·출력 저항 모두 $(1 + K R_0)$으로 나눠요.</p>
+      $$\left.\frac{v_{out}}{i_{in}}\right|_{\mathrm{closed}} = \frac{R_0}{1 + K R_0}\ [\Omega]$$
+      $$R_{in,closed} = \frac{R_{in,open}}{1 + K R_0}$$
+      $$R_{out,closed} = \frac{R_{out,open}}{1 + K R_0}$$
+    </div>
+
+    <div data-answer-step="고루프이득 극한(|KR_0| >> 1), 단일 R_F 비교 및 SymPy 검산">
+      <p>루프 이득이 충분히 큰 조건($|K R_0| \gg 1$, 즉 $K R_0 \gg 1$)에서는 폐루프 트랜스임피던스가 $1/K$로 수렴해요.</p>
+      $$\left.\frac{v_{out}}{i_{in}}\right|_{\mathrm{closed}} \approx \frac{1}{K} = -\frac{R_1 R_2 + R_1 R_F + R_2 R_F}{R_2} = -\left(R_F + R_1 + \frac{R_1 R_F}{R_2}\right)\ [\Omega]$$
+      <p><strong>단일 저항 극한 검산:</strong> $R_1 \to 0$, $R_2 \to \infty$를 대입하면 $-\left(R_F + 0 + 0\right) = -R_F$로 단일 저항 귀환(예제 12.29) 결과와 정확히 일치해요.</p>
+      <p><strong>분압망($R_1, R_2$) 도입의 이점:</strong> 출력 전압을 $R_1, R_2$로 분압해 귀환 전류를 줄임으로써, 큰 면적을 차지하는 초대형 단일 저항 $R_F$ 없이도 비교적 작은 저항값들의 조합만으로 $\left(1 + \dfrac{R_1}{R_2}\right)$배 이상 증폭된 높은 트랜스임피던스 이득 $|R_{\mathrm{CL}}| \approx R_F + R_1 + \dfrac{R_1 R_F}{R_2}$를 구현할 수 있어요.</p>
+      <p><strong>2-포트 대 전체 KCL 정확해 수치 검산:</strong> 대표 수치($g_{m1}=5\ \mathrm{mS}$, $g_{m2}=10\ \mathrm{mS}$, $r_{O1}=20\ \mathrm{k}\Omega$, $r_{O2}=15\ \mathrm{k}\Omega$, $R_{D1}=5\ \mathrm{k}\Omega$, $R_1=2\ \mathrm{k}\Omega$, $R_2=1\ \mathrm{k}\Omega$, $R_F=5\ \mathrm{k}\Omega \implies K R_0 = 6.72$, $1/K = -17.0\ \mathrm{k}\Omega$)에서 2-포트 복제 종단법과 순방향 누설을 포함한 4노드 정확 KCL을 대조하면 $R_{\mathrm{CL}}$ 오차 $0.004\%$($-14796.78\ \Omega$ 대 $-14796.22\ \Omega$), $R_{in,closed}$ 오차 $0.025\%$($30.74\ \Omega$ 대 $30.74\ \Omega$), $R_{out,closed}$ 오차 $0.025\%$($308.86\ \Omega$ 대 $308.94\ \Omega$)로 매우 정밀하게 일치해요.</p>
+    </div>
+
+    <div data-answer-final="">
+      $$K = -\frac{R_2}{R_1 R_2 + R_1 R_F + R_2 R_F}\ [\mathrm{A/V}]$$
+      $$\left.\frac{v_{out}}{i_{in}}\right|_{\mathrm{closed}} = \frac{R_0}{1 + K R_0}\ [\Omega]$$
+      $$R_{in,closed} = \frac{R_{in,open}}{1 + K R_0}$$
+      $$R_{out,closed} = \frac{R_{out,open}}{1 + K R_0}$$
+      $$\lim_{|K R_0|\gg 1}\left.\frac{v_{out}}{i_{in}}\right|_{\mathrm{closed}} = \frac{1}{K} = -\left(R_F + R_1 + \frac{R_1 R_F}{R_2}\right)\ [\Omega]$$
+      <p>단일 $R_F$ 대비 이점: 출력 전압을 $R_1, R_2$로 분압해 반송하므로 작은 칩 면적의 저항들만으로도 큰 유효 트랜스임피던스($R_F + R_1 + R_1 R_F / R_2$)를 실현할 수 있어요($R_1\to 0, R_2\to\infty$ 시 $-R_F$로 복귀).</p>
+      <p>성립 조건: $\lambda &gt; 0$, 몸체 효과 무시, 2-포트 복제 종단 귀환 모델.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">3저항 V–C 귀환은 $R_{fb,in}=R_F+R_1\parallel R_2$, $R_{fb,out}=R_1+R_2\parallel R_F$로 종단하며, $\lambda&gt;0$에서도 CG $M_1$의 드레인 전류 전달 $v_X/i_{s1}=R_{D1}$은 정확히 유지돼요.</p>
+  <div class="summary-group">
+    <h5>개루프 핵심 ($\lambda &gt; 0$)</h5>
+    <p>$$R_{in,M1} = \frac{r_{O1} + R_{D1}}{1 + g_{m1} r_{O1}}$$</p>
+    <p>$R_{in,open} = R_{in,M1} \parallel [R_F + (R_1 \parallel R_2)]$, $R_{out,open} = r_{O2} \parallel [R_1 + (R_2 \parallel R_F)]$.</p>
+    <p>$R_0 = -\dfrac{R_{fb,in}}{R_{fb,in}+R_{in,M1}} R_{D1} g_{m2} R_{out,open}\ [\Omega]$.</p>
+  </div>
+  <div class="summary-group">
+    <h5>귀환율과 폐루프 극한</h5>
+    <p>$$K = -\frac{R_2}{R_1 R_2 + R_1 R_F + R_2 R_F}\ [\mathrm{A/V}]$$</p>
+    <p>$R_{\mathrm{CL}}, R_{in,\mathrm{CL}}, R_{out,\mathrm{CL}}$ 모두 $(1+KR_0)$으로 나눠요.</p>
+    <p>$|KR_0|\gg 1$: $1/K = -\left(R_F + R_1 + \dfrac{R_1 R_F}{R_2}\right)$ (작은 저항으로 큰 이득 실현).</p>
+  </div>
+</div>
