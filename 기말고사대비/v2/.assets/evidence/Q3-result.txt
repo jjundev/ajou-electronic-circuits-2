@@ -1,0 +1,12 @@
+=== Q3: Op-amp + PNP Laser Driver C-V Feedback (P12.52) ===
+G_m,OL     = A_1*g_m1*r_O1/(R_L + R_M + r_O1)
+R_in,OL    = oo
+R_out,OL   = R_M + r_O1  (seen at laser diode D1 slot)
+K          = R_M
+G_m,CL     = A_1*g_m1*r_O1/(A_1*R_M*g_m1*r_O1 + R_L + R_M + r_O1)  (EXACT == 2-port!)
+R_in,CL    = oo
+R_out,CL   = (R_out,OL + R_L)*(1 + K*G_m,OL) - R_L = A_1*R_M*g_m1*r_O1 + R_M + r_O1  (EXACT == KCL!)
+  (Note: simplifies cleanly to r_O1 + R_M + A_1*g_m1*r_O1*R_M; R_L cancels identically!)
+  (Compare E12.30 textbook shorthand (r_O1+R_M)(1+R_M*G_m) at sample vals: exact=2.0051 MOhm vs shorthand=1.9857 MOhm)
+Limit A1 -> oo: G_m,CL -> 1/R_M
+ALL Q3 ASSERTIONS PASSED

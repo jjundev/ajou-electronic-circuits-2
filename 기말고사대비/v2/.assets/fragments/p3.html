@@ -1,0 +1,234 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="C–V 귀환 복제 종단 개루프 회로" data-answer-subpart="1">
+    <svg id="fig-q3-open" viewBox="0 0 576 318" role="img" aria-label="차동 증폭기 A1과 PNP 공통 이미터 Q1으로 구성된 레이저 다이오드 구동 전류-전압 귀환 증폭기의 복제 종단 개루프 회로예요. 왼쪽 입력 V_in이 차동 증폭기 A1의 반전 입력에 들어가고 비반전 입력은 교류 접지에 연결돼요. A1의 출력 노드 B1은 이미터가 V_CC에 연결된 PNP Q1의 베이스를 구동하고, Q1 컬렉터 노드 C1에는 V_CC로 이어지는 출력 저항 r_O1이 병렬로 붙어요. C1에서 출력 전류 I_out이 레이저 다이오드 D1(R_L)과 감지 저항 R_M을 직렬로 거쳐 접지로 흐르고, D1과 R_M 사이의 반송 포트 노드 F는 개방돼 있어요.">
+      <!-- Top VCC rail -->
+      <path class="fig-ink" d="M256 22 H424"/>
+      <text class="fig-text fig-math" x="434" y="27">V<tspan baseline-shift="sub" font-size="78%">CC</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Op-amp / Differential amp A_1 -->
+      <path class="fig-ink" d="M40 104 H108"/>
+      <path class="fig-ink" d="M108 142 H76 V182"/>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M66 182 H86 M70 187 H82 M74 192 H78"/>
+      </g>
+      <text class="fig-muted fig-text" x="66" y="164" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">+</tspan> = 0</text>
+      <g data-symbol="opamp">
+        <polygon class="fig-ink" points="108,82 108,162 186,122"/>
+      </g>
+      <text class="fig-text fig-math" x="120" y="109" text-anchor="middle">−</text>
+      <text class="fig-text fig-math" x="120" y="147" text-anchor="middle">+</text>
+      <text class="fig-text fig-math" x="148" y="127" text-anchor="middle">A<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- A_1 output to Q1 base (node B1) -->
+      <path class="fig-ink" d="M186 122 H286"/>
+      <!-- PNP Q1 (emitter to VCC x=298, base at y=122, collector to C1 y=166) -->
+      <path class="fig-ink" d="M298 22 V104 M298 140 V166"/>
+      <g data-symbol="pnp">
+        <path class="fig-ink" d="M286 102 V142 M286 112 L298 104 M286 132 L298 140 M293 111 L287 111.5 L290.5 106"/>
+      </g>
+      <text class="fig-text fig-math" x="272" y="148" text-anchor="end">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Parallel r_O1 from VCC (392,22) to C1 (392,166) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M392 22 V78 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V166"/>
+      </g>
+      <text class="fig-text fig-math" x="412" y="98">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+      <!-- C1 horizontal bus (y=166, x=298..462) -->
+      <path class="fig-ink" d="M298 166 H462"/>
+      <!-- Output series branch: I_out -> Laser D1 (R_L) -> Node F -> R_M -> GND -->
+      <path class="fig-ink" d="M462 166 V196"/>
+      <g data-symbol="arrow">
+        <path class="fig-accent" d="M462 172 V190 M457 184 L462 190 L467 184"/>
+      </g>
+      <text class="fig-text fig-math" x="478" y="186">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Laser diode box D1 (R_L) -->
+      <rect class="fig-ink" x="424" y="196" width="76" height="36"/>
+      <text class="fig-text fig-math" x="462" y="219" text-anchor="middle">D<tspan baseline-shift="sub" font-size="78%">1</tspan> (R<tspan baseline-shift="sub" font-size="78%">L</tspan>)</text>
+      <!-- Node F below laser (y=244) with open port 2 stub -->
+      <path class="fig-ink" d="M462 232 V252 M462 244 H522"/>
+      <circle class="fig-danger" cx="526" cy="244" r="3.8"/>
+      <text class="fig-text fig-math" x="534" y="226" text-anchor="middle" data-node="F" data-node-color="red">F (V<tspan baseline-shift="sub" font-size="78%">F</tspan>)</text>
+      <!-- Current-sensing resistor R_M from F (462,244) to GND (462,298) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M462 252 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V298"/>
+      </g>
+      <text class="fig-text fig-math" x="444" y="274" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M452 298 H472 M456 303 H468 M460 308 H464"/>
+      </g>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="40" cy="104" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="40" y="86" text-anchor="middle" data-node="vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="236" cy="122" r="3.5" data-node="B1" data-node-color="red"/>
+      <text class="fig-text fig-math" x="236" y="104" text-anchor="middle" data-node="B1" data-node-color="red">B<tspan baseline-shift="sub" font-size="78%">1</tspan> (V<tspan baseline-shift="sub" font-size="78%">B1</tspan>)</text>
+      <circle class="fig-dot" cx="298" cy="166" r="3.5" data-node="C1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="392" cy="166" r="3.5" data-node="C1" data-node-color="blue"/>
+      <circle class="fig-dot" cx="462" cy="166" r="3.5" data-node="C1" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="462" y="148" text-anchor="middle" data-node="C1" data-node-color="blue">C<tspan baseline-shift="sub" font-size="78%">1</tspan> (V<tspan baseline-shift="sub" font-size="78%">C1</tspan>)</text>
+      <circle class="fig-dot" cx="462" cy="244" r="3.5" data-node="F" data-node-color="red"/>
+      <!-- Location pins -->
+      <text class="fig-loc" x="80" y="86" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="346" y="148" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="402" y="218" font-size="17" text-anchor="middle">㉢</text>
+      <text class="fig-loc" x="526" y="274" font-size="17" text-anchor="middle">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">C–V 귀환의 복제 종단 개루프 회로예요($A_1$의 $+$ 입력은 교류 접지, 반송 포트 개방으로 $R_M$이 레이저 $D_1(R_L)$과 직렬로 남으며 $V_A&lt;\infty$로 $r_{O1}$을 포함해요).</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) 귀환 토폴로지·극성 및 개루프 트랜스컨덕턴스·입출력 저항</h4>
+
+    <div data-answer-step="감지·반송 포트 판정 및 극성 확인">
+      <p>출력 직렬 가지와 차동 증폭기 $A_1$의 입력 연결에서 감지·반송 방식과 복제 종단을 정해요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>C–V 귀환 감지·반송 및 복제 종단</caption>
+          <thead>
+            <tr>
+              <th scope="col">포트 구분</th>
+              <th scope="col">원 회로 위치 및 방식</th>
+              <th scope="col">복제 시 반대 포트 종단</th>
+              <th scope="col">남는 등가 로딩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출력 감지 (포트 1)</th>
+              <td>레이저 $D_1$과 직렬인 $R_M$ → <strong>전류 감지(Current sensing)</strong></td>
+              <td>반송 포트(포트 2) 개방(open)</td>
+              <td>출력 직렬 가지: $R_L + R_M$</td>
+            </tr>
+            <tr>
+              <th scope="row">입력 반송 (포트 2)</th>
+              <td>$A_1$ 비반전($+$) 입력에 $V_F$ 인가 → <strong>전압 반송(Voltage returning)</strong></td>
+              <td>감지 포트(포트 1) 개방(open)</td>
+              <td>$R_{in,A1}=\infty \implies V_+ = 0$ (로딩 없음)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>따라서 <strong>전류–전압(Current–Voltage, C–V / series–series)</strong> 귀환이에요.</p>
+      <p><strong>극성 판정:</strong> 입력 $V_{in}\uparrow$ ($A_1$의 $-$ 입력) $\implies V_{B1}\downarrow$ ($A_1$ 반전 출력) $\implies v_{eb1} = 0 - V_{B1}\uparrow$ (PNP 공통 이미터 $Q_1$의 순방향 구동 증가) $\implies I_{out}\uparrow \implies V_F = I_{out} R_M\uparrow$ ($A_1$의 $+$ 입력 상승) $\implies V_{B1}\uparrow \implies v_{eb1}\downarrow \implies I_{out}\downarrow$. 차동 증폭기 $A_1$의 반전($-$) 입력과 PNP $Q_1$의 반전 동작이 두 번 겹쳐 순방향 이득이 양수($G_{m,OL}&gt;0$)가 되고, 감지 전압 $V_F$가 $A_1$의 $+$ 입력에서 입력 $V_{in}$과 차감되므로 <strong>부귀환(negative feedback)</strong>이 성립해요.</p>
+    </div>
+
+    <div data-answer-step="개루프 입력 저항 및 연쇄 곱 개루프 트랜스컨덕턴스">
+      <p><span class="loc">㉠</span> 차동 증폭기 $A_1$의 입력 저항이 무한대($R_{in,A1} = \infty$)이므로 개루프 입력 저항은 무한대예요.</p>
+      $$R_{in,OL} = \infty$$
+      <p>신호가 노드 $B_1$과 $C_1$을 거쳐 출력 전류 $I_{out}$으로 전달되므로 개루프 트랜스컨덕턴스 $G_{m,OL}$을 연쇄 곱으로 분해해요.</p>
+      $$G_{m,OL} = \left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{open}} = \frac{V_{B1}}{V_{in}} \cdot \frac{V_{C1}}{V_{B1}} \cdot \frac{I_{out}}{V_{C1}}\ [\mathrm{A/V}]$$
+      <p><span class="loc">㉠</span> 개루프에서 $V_+ = 0$이고 $V_{in}$이 $A_1$의 반전($-$) 입력에 인가되므로 $V_{B1} = -A_1 V_{in}$이에요.</p>
+      $$\frac{V_{B1}}{V_{in}} = -A_1$$
+      <p><span class="loc">㉡</span> PNP 공통 이미터 $Q_1$은 출력 저항 $r_{O1}$이 직렬 가지 $(R_L + R_M)$과 병렬로 연결돼 있으므로 전압 이득은 다음과 같아요($R_{out,A1}=0$).</p>
+      $$\frac{V_{C1}}{V_{B1}} = -g_{m1}\bigl[r_{O1} \parallel (R_L + R_M)\bigr]$$
+      <p><span class="loc">㉢</span> 직렬 가지 $(R_L + R_M)$ 양단에 전압 $V_{C1}$이 걸리므로 레이저 전류 $I_{out}$은 다음과 같아요.</p>
+      $$I_{out} = \frac{V_{C1}}{R_L + R_M}$$
+      $$\frac{I_{out}}{V_{C1}} = \frac{1}{R_L + R_M}$$
+      <p>세 인자를 곱하고 병렬저항을 정리하면 개루프 트랜스컨덕턴스 $G_{m,OL}$이 나와요.</p>
+      $$G_{m,OL} = (-A_1)\cdot\Bigl(-g_{m1}\bigl[r_{O1} \parallel (R_L + R_M)\bigr]\Bigr)\cdot\frac{1}{R_L + R_M} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M}\ [\mathrm{A/V}]$$
+    </div>
+
+    <div data-answer-step="레이저 다이오드 자리 개루프 출력 저항">
+      <figure class="figure">
+        <svg id="fig-q3-rout" viewBox="0 0 430 245" role="img" aria-label="입력 전압 V_in을 0으로 두고 레이저 다이오드 D1을 제거한 개루프 출력 저항 측정 회로예요. V_B1이 0이 되어 PNP Q1의 에미터와 베이스가 모두 교류 접지이며, 위 단자 C1에서 r_O1이 교류 접지로 내려가요. 오른쪽 맨 끝 위 단자에 V_t(+), 점 왼쪽에 왼쪽을 향하는 시험 전류 i_t가 있고, 아래 단자 F(-)에서 R_M이 교류 접지로 내려가요.">
+          <path class="fig-ink" d="M126 18 H222"/>
+          <text class="fig-text fig-math" x="236" y="23">V<tspan baseline-shift="sub" font-size="78%">CC</tspan><tspan class="fig-muted"> (0)</tspan></text>
+          <g data-symbol="pnp">
+            <path class="fig-ink" d="M150 54 V88 M150 62 L166 54 M150 80 L166 88 M159 61 L153 61.5 L156.5 56"/>
+          </g>
+          <text class="fig-text fig-math" x="180" y="74">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <path class="fig-ink" d="M166 54 V18 M150 71 H106 V86"/>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M96 86 H116 M100 91 H112 M104 96 H108"/>
+          </g>
+          <text class="fig-text fig-math" x="86" y="76" text-anchor="end">V<tspan baseline-shift="sub" font-size="78%">B1</tspan> = 0</text>
+          <path class="fig-ink" d="M166 88 V98 H348 M254 98 V108 M254 139 V152"/>
+          <circle class="fig-dot" data-node="C1" data-node-color="blue" cx="254" cy="98" r="3.5"/>
+          <text class="fig-text fig-math" x="254" y="78" text-anchor="middle" data-node="C1" data-node-color="blue">C<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <g data-symbol="resistor">
+            <path class="fig-ink" d="M254 108 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/>
+          </g>
+          <text class="fig-text fig-math" x="236" y="131" text-anchor="end">r<tspan baseline-shift="sub" font-size="78%">O1</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M244 152 H264 M248 157 H260 M252 162 H256"/>
+          </g>
+          <circle class="fig-dot" data-node="C1" data-node-color="blue" cx="348" cy="98" r="3.5"/>
+          <text class="fig-text fig-math" x="348" y="78" text-anchor="middle" data-node="C1" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
+          <g data-symbol="arrow">
+            <path class="fig-accent" d="M330 98 H302 M308 93 L302 98 L308 103"/>
+          </g>
+          <text class="fig-text fig-math" x="316" y="123" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+          <path class="fig-ink" d="M348 176 H254 V186 M254 217 V226"/>
+          <circle class="fig-dot" data-node="F" data-node-color="red" cx="254" cy="176" r="3.5"/>
+          <text class="fig-text fig-math" x="236" y="181" text-anchor="end" data-node="F" data-node-color="red">F</text>
+          <circle class="fig-dot" data-node="F" data-node-color="red" cx="348" cy="176" r="3.5"/>
+          <text class="fig-text fig-math" x="348" y="198" text-anchor="middle" data-node="F" data-node-color="red">−</text>
+          <g data-symbol="resistor">
+            <path class="fig-ink" d="M254 186 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3"/>
+          </g>
+          <text class="fig-text fig-math" x="272" y="209">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M244 226 H264 M248 231 H260 M252 236 H256"/>
+          </g>
+        </svg>
+        <figcaption class="circuit-state">입력 $V_{in}=0$에서 레이저 다이오드 $D_1$을 제거한 개루프 출력 두 단자($C_1$–$F$).</figcaption>
+      </figure>
+      <p><span class="loc">㉢</span> $V_{in}=0$으로 두면 $V_{B1}=0$이 되어 $Q_1$의 에미터($V_{CC}$)와 베이스가 모두 교류 접지($v_{eb1}=0$)예요. 레이저 $D_1$을 뗀 두 단자($C_1$–$F$)에서 위로는 $r_{O1}$, 아래로는 $R_M$이 같은 교류 접지로 이어지므로 직렬 합이에요.</p>
+      $$R_{out,OL} = r_{O1} + R_M$$
+    </div>
+
+    <div data-answer-final="">
+      <p>귀환 토폴로지 및 극성: <strong>전류–전압(C–V, series–series) 부귀환</strong> ($A_1$ 반전과 PNP $Q_1$ 반전의 이중 반전으로 $G_{m,OL}&gt;0$, $K&gt;0 \implies K G_{m,OL}&gt;0$).</p>
+      $$G_{m,OL} = \left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{open}} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M}\ [\mathrm{A/V}]$$
+      $$R_{in,OL} = \infty$$
+      $$R_{out,OL} = r_{O1} + R_M$$
+      <p>성립 조건: 유한 $A_1$, $R_{in,A1}=\infty$, $R_{out,A1}=0$, $V_A&lt;\infty$($r_{O1}$ 포함), 유한 $R_M, R_L$.</p>
+    </div>
+  </div>
+
+  <div data-subpart="2">
+    <h4>(2) 귀환율 $K$, 폐루프 이득·입출력 저항 및 $A_1 \to \infty$ 극한</h4>
+
+    <div data-answer-step="귀환율 K와 루프 이득">
+      <p><span class="loc">㉣</span> 반송 포트(포트 2, 노드 $F$)를 개방($I_2 = 0$)하고 감지 포트(포트 1)에 시험 전류 $I_{out}$을 흘리면, 전류 전부가 $R_M$을 통과해 반송 전압 $V_F = I_{out} R_M$을 만들어요.</p>
+      $$K = \left.\frac{V_F}{I_{out}}\right|_{I_2=0} = R_M\ [\Omega]$$
+      <p>루프 이득 $K G_{m,OL}$은 양수가 되어 부귀환이 확인돼요.</p>
+      $$K G_{m,OL} = \frac{A_1 g_{m1} r_{O1} R_M}{r_{O1} + R_L + R_M} &gt; 0$$
+    </div>
+
+    <div data-answer-step="폐루프 트랜스컨덕턴스와 입력 저항">
+      <p>C–V(series–series) 부귀환에서 폐루프 트랜스컨덕턴스는 $(1 + K G_{m,OL})$로 나누고 직렬 반송 입력 저항은 $(1 + K G_{m,OL})$을 곱해요.</p>
+      $$G_{m,CL} = \left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{closed}} = \frac{G_{m,OL}}{1 + K G_{m,OL}} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M + A_1 g_{m1} r_{O1} R_M}\ [\mathrm{A/V}]$$
+      $$R_{in,CL} = R_{in,OL}(1 + K G_{m,OL}) = \infty$$
+      <p>(차동 증폭기 $A_1$의 입력 전류가 0이고 귀환망 순방향 누설 경로가 없으므로, 이 2-포트 식은 전체 폐루프 KCL 정확해와 완전히 동일해요.)</p>
+    </div>
+
+    <div data-answer-step="레이저 다이오드 자리 폐루프 출력 저항">
+      <p>레이저 전류를 직렬로 감지하므로, 레이저 $R_L$이 연결된 총 직렬 저항 $(R_{out,OL} + R_L)$에 귀환 배율 $(1 + K G_{m,OL})$을 곱한 뒤 마지막에 레이저 자체 저항 $R_L$을 빼요.</p>
+      $$\begin{aligned}R_{out,CL} &= (R_{out,OL} + R_L)(1 + K G_{m,OL}) - R_L\\ &= (r_{O1} + R_M + R_L)\left(1 + \frac{A_1 g_{m1} r_{O1} R_M}{r_{O1} + R_L + R_M}\right) - R_L\\ &= r_{O1} + R_M + A_1 g_{m1} r_{O1} R_M\end{aligned}$$
+      <p>분모 $(r_{O1} + R_L + R_M)$이 정확히 약분되고 $R_L$이 완전히 상쇄되어, 레이저를 떼고 시험 전압원 $V_t$를 걸어 푼 전체 폐루프 KCL 정확해와 완전히 일치해요. (참고: 교재 예제 12.30의 약식 표기 $(r_{O1} + R_M)(1 + R_M G_{m,OL})$은 $R_L$ 가감 단계를 생략해 $R_L\cdot K G_{m,OL}$만큼 약간 작게 나오며, 대표 수치 $A_1=100, g_{m1}=40\ \mathrm{mS}, r_{O1}=5\ \mathrm{k}\Omega, R_L=50\ \Omega, R_M=100\ \Omega$에서 정확식 $2.0051\ \mathrm{M}\Omega$ 대 약식 $1.9857\ \mathrm{M}\Omega$로 $1\%$ 미만의 차이를 보여요.)</p>
+    </div>
+
+    <div data-answer-step="A1 → ∞ 극한 및 차원 검산">
+      <p>차동 증폭기 이득 $A_1 \to \infty$ 극한을 취하면 분자·분모의 $A_1 g_{m1} r_{O1}$이 약분되어 트랜지스터 변수($g_{m1}, r_{O1}$)와 레이저 임피던스($R_L$)가 모두 사라져요.</p>
+      $$\lim_{A_1 \to \infty} G_{m,CL} = \lim_{A_1 \to \infty} \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M + A_1 g_{m1} r_{O1} R_M} = \frac{1}{R_M}\ [\mathrm{A/V}]$$
+      <p>차원 검산: $[K]=[\Omega]$, $[G_{m,OL}]=[\mathrm{A/V}]=[\Omega^{-1}]$이므로 루프 이득 $K G_{m,OL}$은 무차원이고, $A_1 g_{m1} r_{O1} R_M$은 $[1\cdot\mathrm{S}\cdot\Omega\cdot\Omega]=[\Omega]$으로 저항 차원이 정확해요.</p>
+    </div>
+
+    <div data-answer-final="">
+      $$K = R_M\ [\Omega]$$
+      $$G_{m,CL} = \left.\frac{I_{out}}{V_{in}}\right|_{\mathrm{closed}} = \frac{G_{m,OL}}{1 + R_M G_{m,OL}} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M + A_1 g_{m1} r_{O1} R_M}\ [\mathrm{A/V}]$$
+      $$R_{in,CL} = \infty$$
+      $$R_{out,CL} = (R_{out,OL} + R_L)(1 + K G_{m,OL}) - R_L = r_{O1} + R_M + A_1 g_{m1} r_{O1} R_M$$
+      $$\lim_{A_1 \to \infty} G_{m,CL} = \frac{1}{R_M}\ [\mathrm{A/V}]$$
+      <p>성립 조건: 유한 $A_1$, $R_{in,A1}=\infty$, $R_{out,A1}=0$, $V_A&lt;\infty$, 직렬 전류 감지 레이저 자리 출력 저항 적용.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">$A_1$ 반전과 PNP $Q_1$ 반전이 겹쳐 C–V 부귀환을 이루며, 레이저 자리 폐루프 출력 저항은 $(R_{out,OL}+R_L)(1+KG_{m,OL})-R_L$로 $R_L$이 정확히 상쇄돼요.</p>
+  <p class="panel-label">개루프 핵심 식</p>
+  <p>$$G_{m,OL} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M}\ [\mathrm{A/V}]$$</p>
+  <p>$$R_{in,OL} = \infty$$</p>
+  <p>$$R_{out,OL} = r_{O1} + R_M$$</p>
+  <p class="panel-label">귀환율과 폐루프</p>
+  <p>$$K = R_M\ [\Omega]$$</p>
+  <p>$$G_{m,CL} = \frac{A_1 g_{m1} r_{O1}}{r_{O1} + R_L + R_M + A_1 g_{m1} r_{O1} R_M}\xrightarrow{A_1\to\infty}\frac{1}{R_M}$$</p>
+  <p>$$R_{out,CL} = r_{O1} + R_M + A_1 g_{m1} r_{O1} R_M$$</p>
+</div>

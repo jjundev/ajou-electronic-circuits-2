@@ -1,0 +1,200 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="V–V 귀환 복제 종단 개루프 회로" data-answer-subpart="1">
+    <svg id="fig-q2-open" viewBox="0 0 580 308" role="img" aria-label="대칭 BJT 차동쌍 전압-전압 귀환 증폭기의 복제 종단 개루프 회로예요. 왼쪽 입력 V_in이 이미터 폴로어 Q1 베이스로 들어가고 Q1 컬렉터는 V_CC, 이미터는 공통 이미터 노드 E에 연결돼요. 노드 E 아래에는 이상적 테일 전류원 I_2가 접지로 연결되고, 오른쪽 공통 베이스 Q2 이미터로 이어져요. Q2 베이스 노드 B2에는 감지 포트를 단락한 입력 복제 저항 R1 병렬 R2가 접지로 연결돼요. Q2 컬렉터 출력 노드 V_out에는 V_CC에서 내려오는 이상적 전류원 I_1과 반송 포트를 개방한 출력 복제 직렬 분압기 R1, R2가 접지로 연결되고, 두 저항 사이 탭 V_F는 개방돼 있어요.">
+      <!-- Top VCC rail -->
+      <path class="fig-ink" d="M118 22 H414"/>
+      <text class="fig-text fig-math" x="424" y="27">V<tspan baseline-shift="sub" font-size="78%">CC</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- Input V_in -> Q1 base (y=134) -->
+      <path class="fig-ink" d="M38 134 H126"/>
+      <!-- Q1 (NPN Emitter Follower, collector to VCC, base at y=134, emitter to node E y=194) -->
+      <path class="fig-ink" d="M138 22 V118 M138 150 V194"/>
+      <g data-symbol="npn">
+        <path class="fig-ink" d="M126 116 V152 M126 126 L138 118 M126 142 L138 150 M131.5 149.5 L137.5 149.5 L134 144"/>
+      </g>
+      <text class="fig-text fig-math" x="154" y="138">Q<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Common emitter bus E (y=194, x=138..318) -->
+      <path class="fig-ink" d="M138 194 H318"/>
+      <!-- Ideal tail current source I_2 (AC open) at x=228 -->
+      <path class="fig-ink" d="M228 194 V216 M228 248 V282"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="228" cy="232" r="16"/>
+        <path class="fig-ink" d="M228 222 V242 M223 236 L228 242 L233 236"/>
+      </g>
+      <text class="fig-text fig-math" x="204" y="237" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M218 282 H238 M222 287 H234 M226 292 H230"/>
+      </g>
+      <!-- Ideal upper current source I_1 (AC open) from VCC to V_out at x=318 -->
+      <path class="fig-ink" d="M318 22 V44 M318 72 V98"/>
+      <g data-symbol="current-source">
+        <circle class="fig-ink" cx="318" cy="58" r="14"/>
+        <path class="fig-ink" d="M318 49 V67 M313 61 L318 67 L323 61"/>
+      </g>
+      <text class="fig-text fig-math" x="296" y="63" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Q2 (NPN Common Base, collector at V_out y=98, emitter at E y=194, base on right at y=142) -->
+      <path class="fig-ink" d="M318 98 V126 M318 158 V194"/>
+      <g data-symbol="npn">
+        <path class="fig-ink" d="M330 124 V160 M330 134 L318 126 M330 150 L318 158 M324.5 157.5 L318.5 157.5 L322 152"/>
+      </g>
+      <text class="fig-text fig-math" x="302" y="146" text-anchor="end">Q<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <!-- B_2 wire to input returning duplicate R1 || R2 -> GND (x=386) -->
+      <path class="fig-ink" d="M330 142 H386 V178"/>
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M386 178 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V282"/>
+      </g>
+      <text class="fig-text fig-math" x="402" y="198">R<tspan baseline-shift="sub" font-size="78%">1</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M376 282 H396 M380 287 H392 M384 292 H388"/>
+      </g>
+      <!-- V_out horizontal bus (y=98, x=318..544) -->
+      <path class="fig-ink" d="M318 98 H544"/>
+      <!-- Output sensing duplicate R1 + R2 in series at x=486 with open tap V_F -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M486 98 V116 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V182"/>
+      </g>
+      <text class="fig-text fig-math" x="468" y="138" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Open tap V_F at y=182 -->
+      <path class="fig-ink" d="M486 182 H518"/>
+      <circle class="fig-danger" cx="522" cy="182" r="3.8"/>
+      <text class="fig-text fig-math" x="536" y="186" data-node="VF" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M486 182 V204 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V282"/>
+      </g>
+      <text class="fig-text fig-math" x="468" y="226" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M476 282 H496 M480 287 H492 M484 292 H488"/>
+      </g>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="38" cy="134" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="38" y="116" text-anchor="middle" data-node="vin" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="138" cy="194" r="3.5" data-node="E" data-node-color="red"/>
+      <circle class="fig-dot" cx="228" cy="194" r="3.5" data-node="E" data-node-color="red"/>
+      <circle class="fig-dot" cx="318" cy="194" r="3.5" data-node="E" data-node-color="red"/>
+      <text class="fig-text fig-math" x="228" y="178" text-anchor="middle" data-node="E" data-node-color="red">E (V<tspan baseline-shift="sub" font-size="78%">E</tspan>)</text>
+      <circle class="fig-dot" cx="386" cy="142" r="3.5" data-node="B2" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="406" y="146" data-node="B2" data-node-color="blue">B<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <circle class="fig-dot" cx="318" cy="98" r="3.5" data-node="Vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="486" cy="98" r="3.5" data-node="Vout" data-node-color="red"/>
+      <circle class="fig-dot" cx="544" cy="98" r="3.5" data-node="Vout" data-node-color="red"/>
+      <text class="fig-text fig-math" x="544" y="80" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <circle class="fig-dot" cx="486" cy="182" r="3.5" data-node="VF" data-node-color="blue"/>
+      <!-- Location pins -->
+      <text class="fig-loc" x="86" y="118" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="358" y="126" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="432" y="82" font-size="17" text-anchor="middle">㉢</text>
+      <text class="fig-loc" x="522" y="164" font-size="17" text-anchor="middle">㉣</text>
+    </svg>
+    <figcaption class="circuit-state">V–V 귀환의 복제 종단 개루프 회로예요($B_2$에는 포트 1 단락으로 $R_1\parallel R_2$, $V_{out}$에는 포트 2 개방으로 $R_1+R_2$가 붙고 $I_1, I_2$는 소신호 개방, $V_A=\infty$).</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) 귀환 토폴로지·극성 및 개루프 저항·전압 이득</h4>
+
+    <div data-answer-step="감지·반송 포트 판정과 복제 종단">
+      <p>출력 노드 $V_{out}$과 입력 반송 노드 $B_2$의 연결을 원 회로에서 짚어 복제 종단을 정해요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>V–V 귀환 감지·반송 및 복제 종단</caption>
+          <thead>
+            <tr>
+              <th scope="col">포트 구분</th>
+              <th scope="col">원 회로 위치 및 방식</th>
+              <th scope="col">복제 시 반대 포트 종단</th>
+              <th scope="col">남는 등가 로딩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출력 감지 (포트 1)</th>
+              <td>$V_{out}$에 병렬 연결 → <strong>전압 감지(Voltage sensing)</strong></td>
+              <td>반송 포트(포트 2) 개방(open)</td>
+              <td>$V_{out}$–접지: $R_1 + R_2$</td>
+            </tr>
+            <tr>
+              <th scope="row">입력 반송 (포트 2)</th>
+              <td>$Q_2$ 베이스 $B_2$에 전압 인가 → <strong>전압 반송(Voltage returning)</strong></td>
+              <td>감지 포트(포트 1) 단락(short)</td>
+              <td>$B_2$–접지: $R_1 \parallel R_2$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>따라서 <strong>전압–전압(Voltage–Voltage, V–V / shunt–series)</strong> 귀환이에요.</p>
+      <p><strong>극성 판정:</strong> 입력 $V_{in}\uparrow \implies$ 이미터 팔로워 $Q_1$을 거쳐 $V_E\uparrow \implies V_{be2} = V_{B2} - V_E \downarrow \implies i_{c2}\downarrow \implies$ $Q_2$ 컬렉터에서 내려가는 전류가 줄어 $V_{out}\uparrow \implies$ 분압기 $R_1, R_2$를 거쳐 $V_{B2}\uparrow \implies V_{be2}\uparrow$. 원래의 $V_{be2}\downarrow$ 변화를 반대 방향으로 억제하므로 <strong>부귀환(negative feedback)</strong>이 성립해요.</p>
+    </div>
+
+    <div data-answer-step="개루프 입출력 저항 R_in,OL 및 R_out,OL">
+      <p><span class="loc">㉢</span> 개루프 출력 저항을 구하기 위해 $V_{in}=0$으로 두면 $V_E=0$, $V_{B2}=0$이 되어 $Q_2$ 제어 전류원이 꺼져요. $V_A=\infty$($r_{O2}\to\infty$)이고 상단 전류원 $I_1$은 소신호 개방이므로, $V_{out}$에서 보이는 저항은 출력 복제 직렬 저항뿐이에요.</p>
+      $$R_{out,OL} = R_1 + R_2$$
+      <p><span class="loc">㉡</span> 공통 베이스(CB) 단 $Q_2$의 베이스에는 입력 복제 저항 $R_B = R_1 \parallel R_2$가 교류 접지로 연결돼 있어요. 유한 $\beta$를 유지해 $Q_2$ 이미터로 들여다본 입력 저항 $R_{in,E2}$를 읽어요.</p>
+      $$R_{in,E2} = \frac{r_\pi + (R_1 \parallel R_2)}{\beta + 1}$$
+      <p><span class="loc">㉠</span> 하단 테일 전류원 $I_2$는 소신호 개방이므로 이미터 팔로워(EF) $Q_1$의 이미터 부하는 $R_{E1} = R_{in,E2}$뿐이에요. 대칭 조건($Q_1 = Q_2 \implies \beta_1 = \beta_2 = \beta$, $r_{\pi1} = r_{\pi2} = r_\pi$)에서 $(\beta+1)$이 정확히 약분되어 개루프 입력 저항 $R_{in,OL}$을 얻어요.</p>
+      $$R_{in,OL} = r_\pi + (\beta + 1) R_{in,E2} = r_\pi + (\beta + 1)\cdot\frac{r_\pi + (R_1 \parallel R_2)}{\beta + 1} = 2r_\pi + (R_1 \parallel R_2)$$
+    </div>
+
+    <div data-answer-step="EF(Q1) + CB(Q2) 연쇄 곱으로 개루프 전압 이득 유도">
+      <p>신호가 공통 이미터 노드 $E$를 차례로 거치므로 개루프 전압 이득 $A_{OL}$을 $Q_1$(EF)과 $Q_2$(CB)의 연쇄 곱으로 분해해요.</p>
+      $$A_{OL} = \left.\frac{V_{out}}{V_{in}}\right|_{\mathrm{open}} = \frac{V_E}{V_{in}} \cdot \frac{V_{out}}{V_E}\ [\mathrm{V/V}]$$
+      <p><span class="loc">㉠</span> 이미터 팔로워 $Q_1$의 전압 이득은 이미터 부하 $R_{in,E2}$에 대한 분압식이에요.</p>
+      $$\frac{V_E}{V_{in}} = \frac{(\beta + 1) R_{in,E2}}{r_\pi + (\beta + 1) R_{in,E2}} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)}$$
+      <p><span class="loc">㉡</span>·<span class="loc">㉢</span> 공통 베이스 $Q_2$는 이미터 유입 전류 $i_{e2\uparrow} = V_E / R_{in,E2}$의 $\alpha = \beta/(\beta+1)$배가 컬렉터 전류로 출력 복제 부하 $R_{out,OL} = R_1 + R_2$에 공급되므로 비반전 전압 이득을 가져요.</p>
+      $$\frac{V_{out}}{V_E} = +\frac{\alpha (R_1 + R_2)}{R_{in,E2}} = +\frac{\beta (R_1 + R_2)}{r_\pi + (R_1 \parallel R_2)}$$
+      <p>두 인자를 곱하면 분자·분모의 $r_\pi + (R_1 \parallel R_2)$가 정확히 약분돼요.</p>
+      $$A_{OL} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)} \cdot \frac{\beta(R_1 + R_2)}{r_\pi + (R_1 \parallel R_2)} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)}\ [\mathrm{V/V}]$$
+    </div>
+
+    <div data-answer-final="">
+      <p>귀환 토폴로지 및 극성: <strong>전압–전압(V–V, shunt–series) 부귀환</strong> ($A_{OL}&gt;0$, $K&gt;0 \implies K A_{OL}&gt;0$).</p>
+      $$R_{in,OL} = 2r_\pi + (R_1 \parallel R_2)$$
+      $$R_{out,OL} = R_1 + R_2$$
+      $$A_{OL} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)}\ [\mathrm{V/V}]$$
+      <p>성립 조건: $Q_1 = Q_2$, $V_A = \infty$, 이상적 전류원 $I_1, I_2$, 유한 $R_1, R_2$ 로딩 포함.</p>
+    </div>
+  </div>
+
+  <div data-subpart="2">
+    <h4>(2) 귀환율 $K$, 폐루프 이득·입출력 저항 및 근사 극한</h4>
+
+    <div data-answer-step="귀환율 K와 루프 이득">
+      <p><span class="loc">㉣</span> 반송 포트(포트 2, $V_F$)를 개방($I_F = 0$)하고 감지 포트(포트 1, $V_{out}$)에 시험 전압을 인가하면 $R_1, R_2$는 단순 전압 분배기예요.</p>
+      $$K = \left.\frac{V_F}{V_{out}}\right|_{I_F=0} = \frac{R_2}{R_1 + R_2}\ [\mathrm{V/V}]$$
+      <p>개루프 전압 이득 $A_{OL}$과 곱하면 루프 이득 $T = K A_{OL}$이 양수가 되어 부귀환이 확인돼요.</p>
+      $$K A_{OL} = \frac{R_2}{R_1 + R_2} \cdot \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)} = \frac{\beta R_2}{2r_\pi + (R_1 \parallel R_2)} &gt; 0$$
+    </div>
+
+    <div data-answer-step="폐루프 전압 이득과 입출력 저항">
+      <p>V–V(shunt–series) 부귀환이므로 전압 이득과 병렬 감지 출력 저항은 $(1 + K A_{OL})$로 나누고, 직렬 반송 입력 저항은 $(1 + K A_{OL})$을 곱해요.</p>
+      $$A_{CL} = \left.\frac{V_{out}}{V_{in}}\right|_{\mathrm{closed}} = \frac{A_{OL}}{1 + K A_{OL}} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2) + \beta R_2}\ [\mathrm{V/V}]$$
+      $$R_{in,CL} = R_{in,OL}(1 + K A_{OL}) = \bigl[2r_\pi + (R_1 \parallel R_2)\bigr]\left(1 + \frac{\beta R_2}{2r_\pi + (R_1 \parallel R_2)}\right) = 2r_\pi + (R_1 \parallel R_2) + \beta R_2$$
+      $$R_{out,CL} = \frac{R_{out,OL}}{1 + K A_{OL}} = \frac{R_1 + R_2}{1 + \dfrac{\beta R_2}{2r_\pi + (R_1 \parallel R_2)}} = \frac{(R_1 + R_2)\bigl[2r_\pi + (R_1 \parallel R_2)\bigr]}{2r_\pi + (R_1 \parallel R_2) + \beta R_2}$$
+    </div>
+
+    <div data-answer-step="고루프이득 근사 극한 및 정확 KCL 비교 검산">
+      <p>$2r_\pi \gg R_1 \parallel R_2$이면 $\beta / (2r_\pi) = g_m / 2$이므로 $A_{OL} \approx \dfrac{g_m}{2}(R_1 + R_2)$, $K A_{OL} \approx \dfrac{g_m}{2} R_2$로 단순화돼요. 여기에 고루프이득 조건($K A_{OL} \gg 1$)을 적용하면 아래와 같아요.</p>
+      $$A_{CL} \approx \frac{1}{K} = 1 + \frac{R_1}{R_2}\ [\mathrm{V/V}]$$
+      $$R_{out,CL} \approx \frac{R_1 + R_2}{K A_{OL}} \approx \frac{R_1 + R_2}{\dfrac{g_m}{2} R_2} = \frac{2}{g_m}\left(1 + \frac{R_1}{R_2}\right)$$
+      <p>검산: 대표 수치($\beta = 100$, $r_\pi = 2.5\ \mathrm{k}\Omega$, $R_1 = 9\ \mathrm{k}\Omega$, $R_2 = 1\ \mathrm{k}\Omega$)에서 2-포트 복제 종단법 결과와 순방향 누설을 포함한 전체 폐루프 KCL 정확해를 비교하면 $A_{CL}$ 오차 $0.0056\%$, $R_{in,CL}$ 오차 $0.094\%$, $R_{out,CL}$ 오차 $0.094\%$로 매우 정밀하게 일치해요.</p>
+    </div>
+
+    <div data-answer-final="">
+      $$K = \frac{R_2}{R_1 + R_2}\ [\mathrm{V/V}]$$
+      $$A_{CL} = \frac{A_{OL}}{1 + K A_{OL}} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2) + \beta R_2}\ [\mathrm{V/V}]$$
+      $$R_{in,CL} = R_{in,OL}(1 + K A_{OL}) = 2r_\pi + (R_1 \parallel R_2) + \beta R_2$$
+      $$R_{out,CL} = \frac{R_{out,OL}}{1 + K A_{OL}} = \frac{(R_1 + R_2)\bigl[2r_\pi + (R_1 \parallel R_2)\bigr]}{2r_\pi + (R_1 \parallel R_2) + \beta R_2}$$
+      <p>$K A_{OL} \gg 1$ 및 $2r_\pi \gg R_1 \parallel R_2$ 근사:</p>
+      $$A_{CL} \approx 1 + \frac{R_1}{R_2}$$
+      $$R_{out,CL} \approx \frac{2}{g_m}\left(1 + \frac{R_1}{R_2}\right)$$
+      <p>성립 조건: $Q_1 = Q_2$, $V_A = \infty$, 이상적 $I_1, I_2$, 2-포트 복제 종단 귀환 모델.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">대칭 BJT 차동쌍 V–V 부귀환은 $B_2$에 $R_1\parallel R_2$, $V_{out}$에 $R_1+R_2$ 로딩을 붙이고 EF($Q_1$)+CB($Q_2$) 연쇄 곱으로 바로 풀어요.</p>
+  <p class="panel-label">개루프 핵심 식</p>
+  <p>$$R_{in,OL} = 2r_\pi + (R_1 \parallel R_2)$$</p>
+  <p>$$R_{out,OL} = R_1 + R_2$$</p>
+  <p>$$A_{OL} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)}\ [\mathrm{V/V}]$$</p>
+  <p class="panel-label">귀환율과 폐루프</p>
+  <p>$$K = \frac{R_2}{R_1 + R_2}\ [\mathrm{V/V}]$$</p>
+  <p>$A_{CL}$·$R_{out,CL}$은 $(1+KA_{OL})$로 나누고 $R_{in,CL}$은 곱해요. $KA_{OL}\gg 1$, $2r_\pi\gg R_1\parallel R_2$에서 $A_{CL}\approx 1+R_1/R_2$, $R_{out,CL}\approx \dfrac{2}{g_m}(1+R_1/R_2)$예요.</p>
+</div>

@@ -1,0 +1,12 @@
+=== Q4: KHN Biquad 3-Output H(s) & Constrained BPF Design (P15.25) ===
+V_out = (1 + R6/R3)*(R5*Vin + R4*VX)/(R4+R5) - (R6/R3)*VY
+Let a = 1 + R6/R3, b = R4/(R4+R5), D(s) = s^2 + [a*b/(R1*C1)]*s + (R6/R3)/(R1*R2*C1*C2)
+H_HP(s) = a*(1-b)*s^2 / D(s)
+H_BP(s) = -a*(1-b)*[s/(R1*C1)] / D(s)
+H_LP(s) = a*(1-b)/(R1*R2*C1*C2) / D(s)
+w_n = sqrt((R6/R3)/(R1*R2*C1*C2)), Q = [1/(a*b)]*sqrt((R6/R3)*(R1*C1)/(R2*C2))
+|H_BP(j*w_n)| = (1-b)/b = R5/R4 = a*Q*sqrt((R2*C2)/(R1*C1*R6/R3)) - 1  (coupled to Q!)
+For R1=R2, C1=C2, R6=R3: a=2, |H_BP(j*w_n)| = 2Q - 1
+Design (fn=2 MHz, Q=2): C1=C2=20.0 pF, R1=R2=3.979 kOhm, R3=R6=10.0 kOhm, R4=5.0 kOhm, R5=15.0 kOhm
+Back-check: fn=2.000000 MHz, Q=2.000000, |H_BP(j*wn)|=3.000000, BW_f=1.000000 MHz (f1=1.5616, f2=2.5616 MHz)
+ALL Q4 ASSERTIONS PASSED

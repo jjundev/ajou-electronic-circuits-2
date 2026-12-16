@@ -1,0 +1,155 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="BJT 천이 주파수 f_T(I_C) 곡선 개형" data-answer-subpart="1">
+    <svg id="fig-bjt-ft-curve" viewBox="0 0 540 246" role="img" aria-label="가로축이 컬렉터 전류 IC, 세로축이 천이 주파수 fT인 곡선이에요. 원점에서 기울기 1/(2πVT Cje)로 선형 상승하다가 반값 전류 VT Cje/τF에서 최댓값의 절반인 1/(4πτF)을 지나고, 고전류에서 수평 점근선 1/(2πτF)으로 포화해요.">
+      <path class="axis" fill="none" d="M112 200 V24 M108 30 L112 24 L116 30"/>
+      <path class="axis" fill="none" d="M112 200 H518 M512 196 L518 200 L512 204"/>
+      <path class="plot-truth" fill="none" d="M112 56 H504"/>
+      <path class="plot-prior" fill="none" d="M112 200 L182 56"/>
+      <path class="mark-ml" fill="none" d="M112 128 H182"/>
+      <path class="mark-ml" fill="none" d="M182 128 V200"/>
+      <polyline class="plot-fit" points="112.0,200.0 122.5,181.2 133.0,166.8 147.0,152.0 164.5,138.3 182.0,128.0 210.0,116.0 238.0,107.4 273.0,99.6 308.0,93.9 350.0,88.7 392.0,84.8 441.0,81.3 490.0,78.5"/>
+      <circle class="fig-dot" data-node="knee" data-node-color="red" cx="182" cy="128" r="4"/>
+      <circle class="fig-dot" data-node="sat" data-node-color="blue" cx="441" cy="81.3" r="3.5"/>
+      <text class="fig-text fig-math" x="100" y="34" text-anchor="end">f<tspan baseline-shift="sub" font-size="78%">T</tspan></text>
+      <text class="fig-text fig-math" x="100" y="60" text-anchor="end" data-node="sat" data-node-color="blue">1/(2πτ<tspan baseline-shift="sub" font-size="78%">F</tspan>)</text>
+      <text class="fig-text fig-math" x="100" y="132" text-anchor="end" data-node="knee" data-node-color="red">1/(4πτ<tspan baseline-shift="sub" font-size="78%">F</tspan>)</text>
+      <text class="tick" x="100" y="214" text-anchor="end">0</text>
+      <text class="fig-text fig-math" x="182" y="224" text-anchor="middle" data-node="knee" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">T</tspan>C<tspan baseline-shift="sub" font-size="78%">je</tspan>/τ<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+      <text class="fig-text fig-math" x="516" y="224" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">C</tspan></text>
+      <text class="fig-muted" x="194" y="76">기울기 1/(2πV<tspan baseline-shift="sub" font-size="78%">T</tspan>C<tspan baseline-shift="sub" font-size="78%">je</tspan>)</text>
+      <text class="fig-text fig-math" x="360" y="114" data-node="sat" data-node-color="blue">f<tspan baseline-shift="sub" font-size="78%">T</tspan>(I<tspan baseline-shift="sub" font-size="78%">C</tspan>)</text>
+      <text class="fig-loc" x="150" y="178" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="200" y="146" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="441" y="44" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">저전류 선형 상승(㉠), 반값 전류 무릎점(㉡), 고전류 수평 점근선 $1/(2\pi\tau_F)$(㉢)을 보이는 BJT $f_T(I_C)$ 곡선($C_\mu$ 무시 모델)</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) BJT 천이 주파수 $f_T$ 정의, $f_T(I_C)$ 유도 및 극한·개형 서술</h4>
+
+    <div data-answer-step="BJT 천이 주파수 f_T의 정의">
+      <p>바이폴라 트랜지스터(BJT)의 천이 주파수(transit frequency, $f_T$)는 컬렉터 단자를 교류 접지(AC short, $v_c = 0$)로 단락했을 때 소신호 전류 이득(current gain)의 크기 $|i_{out}/i_{in}|$가 $1$($0\ \mathrm{dB}$)이 되는 주파수예요. 소자가 전류 증폭 능력을 유지하는 고속 동작의 상한 지표예요.</p>
+      <p>$$\left|\frac{i_{out}}{i_{in}}(j\omega_T)\right| = 1$$</p>
+      <p>$$f_T = \frac{\omega_T}{2\pi}$$</p>
+    </div>
+
+    <div data-answer-step="g_m과 C_π = g_m τ_F + C_je 대입으로 f_T(I_C) 유도">
+      <p>활성 영역(forward active region) BJT의 트랜스컨덕턴스 $g_m = I_C/V_T$와 베이스–이미터 커패시턴스 $C_\pi = C_b + C_{je} = g_m\tau_F + C_{je}$를 주어진 근사식 $2\pi f_T \approx g_m/C_\pi$에 대입해요.</p>
+      <p>$$g_m = \frac{I_C}{V_T}$$</p>
+      <p>$$C_\pi = g_m\tau_F + C_{je} = \frac{I_C}{V_T}\tau_F + C_{je}$$</p>
+      <p>$$\begin{aligned}f_T(I_C) \approx \frac{g_m}{2\pi C_\pi} &= \frac{I_C/V_T}{2\pi\left(\dfrac{I_C}{V_T}\tau_F + C_{je}\right)}\\ &= \frac{1}{2\pi\left(\tau_F + \dfrac{V_T C_{je}}{I_C}\right)} = \frac{I_C}{2\pi\left(I_C\tau_F + V_T C_{je}\right)}\end{aligned}$$</p>
+    </div>
+
+    <div data-answer-step="저·고전류 극한, 반값 전류 지점 및 곡선 개형 분석">
+      <p><span class="loc">㉠</span> <strong>저전류 극한 ($I_C \ll V_T C_{je}/\tau_F$, 즉 $C_b \ll C_{je}$):</strong> 접합 커패시턴스 $C_{je}$가 확산 커패시턴스 $C_b$보다 훨씬 커 분모에서 $I_C\tau_F$가 무시돼요. 따라서 $f_T$는 원점에서 기울기 $\dfrac{1}{2\pi V_T C_{je}}$로 $I_C$에 비례해 선형 증가해요.</p>
+      <p>$$f_T(I_C) \approx \frac{I_C}{2\pi V_T C_{je}} \propto I_C$$</p>
+      <p><span class="loc">㉡</span> <strong>반값 전류 지점 ($C_b = C_{je}$):</strong> 확산 커패시턴스와 접합 커패시턴스가 같아지는 조건 $\tau_F = V_T C_{je}/I_C$에서 $f_T$가 최댓값의 정확히 절반에 도달해요.</p>
+      <p>$$I_{C,\mathrm{half}} = \frac{V_T C_{je}}{\tau_F}$$</p>
+      <p>$$f_T\left(I_{C,\mathrm{half}}\right) = \frac{1}{2}\cdot\frac{1}{2\pi\tau_F} = \frac{1}{4\pi\tau_F}$$</p>
+      <p><span class="loc">㉢</span> <strong>고전류 극한 ($I_C \gg V_T C_{je}/\tau_F$, 즉 $C_b \gg C_{je}$):</strong> $C_\pi \approx g_m\tau_F$가 되어 분자·분모의 $g_m$($I_C$)이 약분되므로, $f_T$는 바이어스 전류와 무관한 베이스 통과 시간의 역수 한계(수평 점근선)로 포화해요.</p>
+      <p>$$\lim_{I_C\to\infty} f_T(I_C) = \frac{1}{2\pi\tau_F}$$</p>
+      <p><strong>개형 요약:</strong> $f_T(I_C)$는 원점에서 직선으로 상승하다가 $I_C = V_T C_{je}/\tau_F$에서 최댓값의 절반을 지나고, 이후 위로 볼록하게 완만해지며 수평 점근선 $\dfrac{1}{2\pi\tau_F}$에 접근해요(실제 소자에서는 매우 큰 전류에서 고주입·Kirk 효과로 다시 떨어지지만, 주어진 모델에서는 단조 증가 후 포화해요).</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>정의: 컬렉터를 교류 단락($v_c=0$)했을 때 전류 이득 크기 $|i_{out}/i_{in}(j\omega_T)| = 1$이 되는 주파수 $f_T = \omega_T/(2\pi)$.</p>
+      <p>$$f_T(I_C) = \frac{1}{2\pi\left(\tau_F + \dfrac{V_T C_{je}}{I_C}\right)} = \frac{I_C}{2\pi\left(I_C\tau_F + V_T C_{je}\right)}$$</p>
+      <p>저전류 극한($I_C \ll V_T C_{je}/\tau_F$): $f_T \approx \dfrac{I_C}{2\pi V_T C_{je}}$ (원점 선형 상승).</p>
+      <p>반값 지점: $I_C = \dfrac{V_T C_{je}}{\tau_F}$에서 $f_T = \dfrac{1}{4\pi\tau_F}$.</p>
+      <p>고전류 극한($I_C \gg V_T C_{je}/\tau_F$): $f_T \to \dfrac{1}{2\pi\tau_F}$ (수평 점근선 포화).</p>
+      <p>성립 조건: $g_m = I_C/V_T$, $C_\pi = g_m\tau_F + C_{je}$($C_{je}$는 $I_C$ 무관), $C_\mu$ 무시, $2\pi f_T \approx g_m/C_\pi$.</p>
+    </div>
+  </div>
+
+  <div data-subpart="2">
+    <h4>(2) 부귀환 4대 효과, 세 이득의 구분 및 4대 토폴로지 임피던스 변화 원리</h4>
+
+    <div data-answer-step="부귀환(Negative Feedback)의 4대 효과">
+      <p>부귀환($KA_0 &gt; 0$)은 높은 개루프 이득의 여유를 지불해 다음 네 가지 핵심 성능을 얻는 기법이에요.</p>
+      <p>① <strong>이득 둔감화(Gain Desensitization):</strong> 공정·전압·온도(PVT) 변화로 $A_0$가 변동해도 폐루프 이득의 상대 오차가 $(1+KA_0)$배 줄어들어 정밀한 수동 소자 비($1/K$)로 이득이 안정화돼요($\Delta A_{CL}/A_{CL} \approx \frac{1}{1+KA_0}\Delta A_0/A_0$).</p>
+      <p>② <strong>대역폭 확장(Bandwidth Extension, GBW 일정):</strong> 저주파 이득이 $(1+KA_0)$배 낮아지는 대신 $-3\ \mathrm{dB}$ 극점 주파수가 $(1+KA_0)$배 높아져($\omega_{CL} = (1+KA_0)\omega_0$), 이득–대역폭 곱($\mathrm{GBW} = A_{CL}\omega_{CL} = A_0\omega_0$)이 일정하게 유지돼요.</p>
+      <p>③ <strong>입·출력 임피던스 변형(I/O Impedance Modification):</strong> 출력 감지(sense)와 입력 반송(return) 방식에 따라 각 포트 임피던스를 $(1+KA_0)$배 키우거나 줄여 이상적인 증폭기 특성에 가깝게 만들어요.</p>
+      <p>④ <strong>선형성 개선(Linearity Improvement):</strong> 출력단에서 발생한 비선형 왜곡 성분이 귀환 경로를 통해 역위상으로 입력에 되돌아와 고조파 왜곡이 약 $(1+KA_0)$배 억제돼요.</p>
+    </div>
+
+    <div data-answer-step="개루프 이득(A_0), 루프 이득(KA_0), 폐루프 이득(A_CL)의 수식 구분">
+      <p>세 이득은 측정 대상과 단위가 서로 다르므로 명확히 구별해야 해요.</p>
+      <p><strong>개루프 이득(Open-loop gain, $A_0$):</strong> 귀환 루프를 끊은(귀환망 로딩 포함) 순방향 증폭기 자체의 입출력 전달비예요. 토폴로지에 따라 $[\mathrm{V/V}]$, $[\mathrm{V/A}]$, $[\mathrm{A/V}]$, $[\mathrm{A/A}]$의 차원을 가져요.</p>
+      <p><strong>루프 이득(Loop gain, $KA_0$):</strong> 신호가 순방향 증폭기($A_0$)와 귀환망($K$)을 한 바퀴 순환할 때 곱해지는 이득으로, 어떤 토폴로지에서도 <strong>항상 무차원(dimensionless)</strong>이에요. 부귀환의 강도(둔감도 인자 $1+KA_0$)를 결정해요.</p>
+      <p><strong>폐루프 이득(Closed-loop gain, $A_{CL}$):</strong> 귀환 루프를 닫았을 때의 최종 입출력 전달비로, $A_0$와 같은 단위를 가져요.</p>
+      <p>$$A_{CL} = \frac{A_0}{1 + KA_0}$$</p>
+      <p>루프 이득이 충분히 크면($KA_0 \gg 1$) $A_{CL} \approx 1/K$가 되어 능동 소자 편차($A_0$)에 무관해져요.</p>
+    </div>
+
+    <div data-answer-step="4대 귀환 토폴로지의 입·출력 임피던스 변화 원리">
+      <p>임피던스 증감은 <strong>직렬 접속이면 $(1+KA_0)$배 증가, 병렬 접속이면 $(1+KA_0)$배 감소</strong>하는 한 가지 원리로 통일돼요.</p>
+      <p>출력 감지(Sense): <strong>전압(V)</strong>은 부하와 병렬로 감지해 출력 전압 변동을 억제하므로 출력저항이 $(1+KA_0)$배 <strong>감소</strong>해요. <strong>전류(C)</strong>는 부하와 직렬로 감지해 출력 전류 변동을 억제하므로 출력저항이 $(1+KA_0)$배 <strong>증가</strong>해요.</p>
+      <p>입력 반송(Return): <strong>전압(V)</strong>은 입력원과 직렬로 빼 주어 입력 전류를 억제하므로 입력저항이 $(1+KA_0)$배 <strong>증가</strong>해요. <strong>전류(C)</strong>는 입력 노드와 병렬로 빼 주어 입력 전압 변동을 억제하므로 입력저항이 $(1+KA_0)$배 <strong>감소</strong>해요.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>토폴로지</th>
+              <th>출력 감지 (Sense)</th>
+              <th>입력 반송 (Return)</th>
+              <th>$R_{in,CL}$</th>
+              <th>$R_{out,CL}$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>V–V (전압 증폭기)</td>
+              <td>전압 (병렬)</td>
+              <td>전압 (직렬)</td>
+              <td>$R_{in,0}(1+KA_0)$ (증가)</td>
+              <td>$\dfrac{R_{out,0}}{1+KA_0}$ (감소)</td>
+            </tr>
+            <tr>
+              <td>V–C (트랜스임피던스)</td>
+              <td>전압 (병렬)</td>
+              <td>전류 (병렬)</td>
+              <td>$\dfrac{R_{in,0}}{1+KA_0}$ (감소)</td>
+              <td>$\dfrac{R_{out,0}}{1+KA_0}$ (감소)</td>
+            </tr>
+            <tr>
+              <td>C–V (트랜스컨덕턴스)</td>
+              <td>전류 (직렬)</td>
+              <td>전압 (직렬)</td>
+              <td>$R_{in,0}(1+KA_0)$ (증가)</td>
+              <td>$R_{out,0}(1+KA_0)$ (증가)</td>
+            </tr>
+            <tr>
+              <td>C–C (전류 증폭기)</td>
+              <td>전류 (직렬)</td>
+              <td>전류 (병렬)</td>
+              <td>$\dfrac{R_{in,0}}{1+KA_0}$ (감소)</td>
+              <td>$R_{out,0}(1+KA_0)$ (증가)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-answer-final="">
+      <p>부귀환 4대 효과: ① 이득 둔감화, ② 대역폭 확장(GBW 일정), ③ 입·출력 임피던스 변형, ④ 선형성 개선(왜곡 감소).</p>
+      <p>$$A_{CL} = \frac{A_0}{1 + KA_0}\quad(A_0\text{: 개루프 이득},\ KA_0\text{: 무차원 루프 이득},\ A_{CL}\text{: 폐루프 이득})$$</p>
+      <p>임피던스 원리: 직렬 접속(전압 반송 → $R_{in}\uparrow$, 전류 감지 → $R_{out}\uparrow$)은 $(1+KA_0)$배 증가, 병렬 접속(전류 반송 → $R_{in}\downarrow$, 전압 감지 → $R_{out}\downarrow$)은 $(1+KA_0)$배 감소(V–V: $\uparrow/\downarrow$, V–C: $\downarrow/\downarrow$, C–V: $\uparrow/\uparrow$, C–C: $\downarrow/\uparrow$).</p>
+      <p>성립 조건: 이상적 부귀환 루프($KA_0 &gt; 0$).</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">BJT $f_T(I_C)$는 저전류에서 $C_{je}$ 때문에 선형 상승하다 고전류에서 $1/(2\pi\tau_F)$로 포화하며, 부귀환은 직렬은 $(1+KA_0)$배 증가·병렬은 감소시켜요.</p>
+  <div class="summary-group">
+    <h5>BJT $f_T(I_C)$ 핵심 식과 개형</h5>
+    <p>$$f_T(I_C) = \frac{1}{2\pi\left(\tau_F + \dfrac{V_T C_{je}}{I_C}\right)}$$</p>
+    <p>저전류: $f_T \approx \dfrac{I_C}{2\pi V_T C_{je}}$ / 반값: $I_C = \dfrac{V_T C_{je}}{\tau_F}$ / 고전류: $\dfrac{1}{2\pi\tau_F}$.</p>
+  </div>
+  <div class="summary-group">
+    <h5>부귀환 4대 효과·세 이득·임피던스</h5>
+    <p>4대 효과: 이득 둔감화, 대역폭 확장(GBW 일정), I/O 임피던스 변형, 선형성 개선.</p>
+    <p>$$A_{CL} = \frac{A_0}{1 + KA_0}\quad(KA_0\text{: 항상 무차원})$$</p>
+    <p>V–V($R_{in}\uparrow, R_{out}\downarrow$), V–C($\downarrow,\downarrow$), C–V($\uparrow,\uparrow$), C–C($\downarrow,\uparrow$).</p>
+  </div>
+</div>

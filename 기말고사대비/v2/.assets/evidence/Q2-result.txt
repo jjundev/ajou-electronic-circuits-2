@@ -1,0 +1,14 @@
+=== Q2: Symmetric BJT Diff-Pair V-V Feedback Loading (P12.46) ===
+R_in,OL  = 2*r_pi + (R_1 || R_2)
+R_out,OL = R_1 + R_2
+A_OL     = beta*(R_1 + R_2) / [2*r_pi + (R_1 || R_2)]  (positive -> negative feedback at B2)
+K        = R_2 / (R_1 + R_2)
+Loop gain T = K*A_OL = beta*R_2 / [2*r_pi + (R_1 || R_2)]
+Approx (2*r_pi >> R_1||R_2 and T >> 1): A_CL -> 1 + R_1/R_2, R_out,CL -> (2/g_m)*(1 + R_1/R_2)
+  (Check beta->oo at fixed gm: A_CL -> g_m*(R_1 + R_2)/(R_2*g_m + 2), R_out,CL -> 2*(R_1 + R_2)/(R_2*g_m + 2))
+Numerical check (beta=100, rpi=2.5k, R1=9k, R2=1k):
+  A_OL = 169.4915, T = 16.9492
+  A_CL    : 2-port=9.4429 vs exact=9.4434 (diff=0.0056%)
+  R_in,CL : 2-port=105.9000 kOhm vs exact=106.0000 kOhm (diff=0.0943%)
+  R_out,CL: 2-port=557.1294 Ohm vs exact=556.6038 Ohm (diff=0.0944%)
+ALL Q2 ASSERTIONS PASSED

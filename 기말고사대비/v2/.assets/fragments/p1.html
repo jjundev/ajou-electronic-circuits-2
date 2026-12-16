@@ -1,0 +1,313 @@
+<div class="layer formal circuit-explanation" data-explanation="solve">
+  <figure class="figure circuit" data-answer-step="공통 소스 단 원 회로와 기생 커패시터" data-answer-subpart="1">
+    <svg id="fig-q1-cs" viewBox="0 0 540 280" role="img" aria-label="공통 소스 증폭기 원 회로에 기생 커패시터를 직접 연결한 그림이에요. 입력 v_in이 R_S를 거쳐 NMOS M1의 게이트 노드 X로 들어가고, X와 접지 사이에 C_GS가 연결돼요. M1 드레인 출력 노드 V_out에는 V_DD로 가는 R_D와 접지로 내려가는 C_DB가 연결되고, 노드 X와 V_out 사이에 피드포워드·밀러 커패시터 C_GD가 걸쳐 있어요.">
+      <!-- Top VDD rail -->
+      <path class="fig-ink" d="M240 24 H310"/>
+      <text class="fig-text fig-math" x="320" y="29">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- R_D from VDD to V_out (x=275, y=24..102) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M275 24 V44 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V102"/>
+      </g>
+      <text class="fig-text fig-math" x="255" y="64" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">D</tspan></text>
+      <!-- V_out horizontal bus (y=102, x=206..496) -->
+      <path class="fig-ink" d="M206 102 H496"/>
+      <!-- M1 (NMOS, drain at V_out y=102, gate on left at y=186, source to GND y=252) -->
+      <path class="fig-ink" d="M275 102 V170 M275 202 V252"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M263 168 V204 M257 171 V201 M257 186 H146 M263 172 H275 M263 200 H275"/>
+        <path class="fig-ink" d="M267 196.5 L273 200 L267 203.5"/>
+      </g>
+      <text class="fig-text fig-math" x="290" y="191">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M265 252 H285 M269 257 H281 M273 262 H277"/>
+      </g>
+      <!-- Input v_in -> R_S -> Node X (y=186) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M40 186 H62 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7 H146"/>
+      </g>
+      <text class="fig-text fig-math" x="80" y="166" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <!-- C_GS from X (146,186) to GND (146,252) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M146 186 V214 M146 222 V252"/>
+        <path class="fig-accent" d="M136 214 H156 M136 222 H156"/>
+      </g>
+      <text class="fig-text fig-math" x="128" y="223" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M136 252 H156 M140 257 H152 M144 262 H148"/>
+      </g>
+      <!-- Feedforward / Miller cap C_GD between X (206,186) and V_out (206,102) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M206 102 V138 M206 146 V186"/>
+        <path class="fig-danger" d="M196 138 H216 M196 146 H216"/>
+      </g>
+      <text class="fig-text fig-math" x="186" y="146" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GD</tspan></text>
+      <!-- C_DB from V_out (410,102) to GND (410,252) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M410 102 V172 M410 180 V252"/>
+        <path class="fig-accent" d="M400 172 H420 M400 180 H420"/>
+      </g>
+      <text class="fig-text fig-math" x="428" y="181">C<tspan baseline-shift="sub" font-size="78%">DB</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M400 252 H420 M404 257 H416 M408 262 H412"/>
+      </g>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="40" cy="186" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="40" y="168" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="146" cy="186" r="3.5" data-node="X" data-node-color="red"/>
+      <circle class="fig-dot" cx="206" cy="186" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="146" y="166" text-anchor="middle" data-node="X" data-node-color="red">X (V<tspan baseline-shift="sub" font-size="78%">X</tspan>)</text>
+      <circle class="fig-dot" cx="275" cy="102" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="410" cy="102" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="496" cy="102" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="496" y="84" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Location pins -->
+      <text class="fig-loc" x="178" y="210" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="232" y="146" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="342" y="86" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">공통 소스(CS) 단 원 회로에 기생 커패시터 $C_{GS}$, $C_{GD}$, $C_{DB}$를 직접 표시한 그림이에요($V_{DD}$는 교류 접지, $\lambda=0$, 몸체 효과 무시).</figcaption>
+  </figure>
+
+  <div data-subpart="1">
+    <h4>(1) 공통 소스(CS) 단: 밀러 근사 · 직접 2-노드 해석 · 주극점 근사 비교</h4>
+
+    <div data-answer-step="(a) 밀러 근사 입력·출력 극점">
+      <p>$\lambda=0$에서 저주파 전압 이득 $A_{v0}$는 다음과 같아요.</p>
+      $$A_{v0} = -g_m R_D = -\frac{2000\ \Omega}{150\ \Omega} = -\frac{40}{3}\ [\mathrm{V/V}] \approx -13.33\ [\mathrm{V/V}]\ (22.50\ \mathrm{dB})$$
+      <p><span class="loc">㉠</span>·<span class="loc">㉡</span> 밀러 정리(Miller's theorem)로 노드 $X$와 $V_{out}$ 사이의 $C_{GD}$를 입력과 출력 접지 용량으로 분리하면 입력 등가 용량 $C_{in,M}$과 입력 극점 $f_{p,in}$을 얻어요.</p>
+      $$C_{in,M} = C_{GS} + (1 - A_{v0})C_{GD} = 250 + \left(1 + \frac{40}{3}\right)\cdot 80 = \frac{4190}{3}\ \mathrm{fF} \approx 1396.67\ \mathrm{fF}$$
+      $$f_{p,in} = \frac{1}{2\pi R_S C_{in,M}} = \frac{1}{2\pi (200\ \Omega)\left(\dfrac{4190}{3}\ \mathrm{fF}\right)} \approx 569.77\ \mathrm{MHz}$$
+      <p><span class="loc">㉢</span> 출력 노드 $V_{out}$의 등가 저항은 $R_D = 2\ \mathrm{k}\Omega$이고, 출력측 밀러 등가 용량 $C_{out,M}$과 출력 극점 $f_{p,out}$은 다음과 같아요.</p>
+      $$C_{out,M} = C_{DB} + \left(1 - \frac{1}{A_{v0}}\right)C_{GD} = 100 + \left(1 + \frac{3}{40}\right)\cdot 80 = 186\ \mathrm{fF}$$
+      $$f_{p,out} = \frac{1}{2\pi R_D C_{out,M}} = \frac{1}{2\pi (2\ \mathrm{k}\Omega)(186\ \mathrm{fF})} \approx 427.84\ \mathrm{MHz}$$
+    </div>
+
+    <div data-answer-step="(b) 직접 2-노드 KCL 해석, 계수 a·b, RHP 영점 및 정확 극점">
+      <p>노드 전압을 $V_X$, $V_{out}$으로 두고 각 노드에서 바깥으로 나가는 전류 합이 0이 되도록 KCL을 세워요.</p>
+      <p><span class="loc">㉠</span> 노드 $X$ KCL:</p>
+      $$\frac{V_X - V_{in}}{R_S} + s C_{GS} V_X + s C_{GD}(V_X - V_{out}) = 0$$
+      <p><span class="loc">㉢</span> 노드 $V_{out}$ KCL ($\lambda=0$):</p>
+      $$g_m V_X + \frac{V_{out}}{R_D} + s C_{DB} V_{out} + s C_{GD}(V_{out} - V_X) = 0$$
+      <p>노드 $V_{out}$ 식을 $V_X$에 대해 정리해요.</p>
+      $$V_X = \frac{\dfrac{1}{R_D} + s(C_{GD} + C_{DB})}{s C_{GD} - g_m} V_{out}$$
+      <p>이를 노드 $X$ 식에 대입해 $s$의 내림차순으로 모으면 정확한 2차 전달함수 $H(s)$가 나와요.</p>
+      $$H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{(C_{GD} s - g_m) R_D}{a s^2 + b s + 1}$$
+      $$a = R_S R_D (C_{GS} C_{GD} + C_{DB} C_{GD} + C_{GS} C_{DB})$$
+      $$b = (1 + g_m R_D) R_S C_{GD} + R_S C_{GS} + R_D (C_{GD} + C_{DB})$$
+      <p>주어진 수치를 대입해 계수 $a$, $b$를 계산해요.</p>
+      $$C_{GS}C_{GD} + C_{DB}C_{GD} + C_{GS}C_{DB} = (250\cdot 80 + 100\cdot 80 + 250\cdot 100)\ \mathrm{fF}^2 = 5.3 \times 10^{-26}\ \mathrm{F}^2$$
+      $$a = (200\ \Omega)(2000\ \Omega)(5.3 \times 10^{-26}\ \mathrm{F}^2) = 2.12 \times 10^{-20}\ \mathrm{s}^2$$
+      $$b = \frac{43}{3}(200\ \Omega)(80\ \mathrm{fF}) + (200\ \Omega)(250\ \mathrm{fF}) + (2000\ \Omega)(180\ \mathrm{fF}) = \frac{1918}{3}\ \mathrm{ps} \approx 6.393 \times 10^{-10}\ \mathrm{s}$$
+      <p><span class="loc">㉡</span> 분자 $C_{GD} s - g_m = 0$에서 $C_{GD}$를 통한 고주파 피드포워드 전류가 반전 증폭 전류 $-g_m V_X$를 상쇄할 때 생기는 우반면(RHP) 영점 $f_z$를 구해요.</p>
+      $$s_z = +\frac{g_m}{C_{GD}} &gt; 0$$
+      $$f_z = \frac{g_m}{2\pi C_{GD}} = \frac{1}{2\pi (150\ \Omega)(80\ \mathrm{fF})} \approx +13.26\ \mathrm{GHz}\ (\mathrm{RHP})$$
+      <p>분모 $a s^2 + b s + 1 = 0$의 두 실근 $s_{p1}, s_{p2}$를 근의 공식으로 구하면 정확한 두 극점 주파수가 나와요.</p>
+      $$|\omega_{p1,2}| = \frac{b \mp \sqrt{b^2 - 4a}}{2a}$$
+      $$f_{p1} = \frac{|\omega_{p1}|}{2\pi} \approx 263.39\ \mathrm{MHz}$$
+      $$f_{p2} = \frac{|\omega_{p2}|}{2\pi} \approx 4.536\ \mathrm{GHz}$$
+    </div>
+
+    <div data-answer-step="(c) 주극점 근사와 밀러 근사 오차의 물리적 이유">
+      <p>두 극점이 멀리 떨어져 있다($|\omega_{p1}| \ll |\omega_{p2}|$)고 가정하는 주극점 근사(dominant-pole approximation)에서는 $b \approx 1/|\omega_{p1}|$, $a \approx 1/(|\omega_{p1}||\omega_{p2}|)$를 써요.</p>
+      $$f_{p1,\mathrm{dom}} \approx \frac{1}{2\pi b} = \frac{1}{2\pi (6.393 \times 10^{-10}\ \mathrm{s})} \approx 248.94\ \mathrm{MHz}$$
+      $$f_{p2,\mathrm{dom}} \approx \frac{b}{2\pi a} = \frac{6.393 \times 10^{-10}\ \mathrm{s}}{2\pi (2.12 \times 10^{-20}\ \mathrm{s}^2)} \approx 4.800\ \mathrm{GHz}$$
+      <p>주극점 근사는 정확 극점($263.39\ \mathrm{MHz}$, $4.536\ \mathrm{GHz}$)과 약 $5.5\%\text{--}5.8\%$ 오차로 근접하지만, 밀러 근사($569.77\ \mathrm{MHz}$, $427.84\ \mathrm{MHz}$)는 주극점을 2배 이상 과대평가하고 고주파 극점을 10배 이상 과소평가해요.</p>
+      <p><strong>밀러 근사 오차의 물리적 이유:</strong> 밀러 근사는 고주파에서 이득이 줄어드는 현상을 무시하고 중역(저주파) 이득 $-g_m R_D$를 전 주파수 대역에 일괄 적용하여 입출력 노드를 강제로 분리하므로, $C_{GD}$ 결합이 일으키는 극점 분리(pole splitting)와 피드포워드 RHP 영점을 반영하지 못하기 때문이에요.</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>(a) 밀러 근사:</p>
+      $$f_{p,in} \approx 569.77\ \mathrm{MHz}\ (569.8\ \mathrm{MHz})$$
+      $$f_{p,out} \approx 427.84\ \mathrm{MHz}\ (427.8\ \mathrm{MHz})$$
+      <p>(b) 직접 해석:</p>
+      $$a = 2.12 \times 10^{-20}\ \mathrm{s}^2$$
+      $$b = \frac{1918}{3}\ \mathrm{ps} \approx 6.393 \times 10^{-10}\ \mathrm{s}$$
+      $$f_z \approx +13.26\ \mathrm{GHz}\ (\mathrm{RHP})$$
+      $$f_{p1} \approx 263.39\ \mathrm{MHz}$$
+      $$f_{p2} \approx 4.536\ \mathrm{GHz}$$
+      <p>(c) 주극점 근사:</p>
+      $$f_{p1,\mathrm{dom}} \approx 248.94\ \mathrm{MHz}$$
+      $$f_{p2,\mathrm{dom}} \approx 4.800\ \mathrm{GHz}$$
+      <p>오차 이유: 중역 이득 $-g_m R_D$를 고주파까지 그대로 적용해 노드를 강제 분리하므로 $C_{GD}$ 결합에 의한 극점 분리(pole splitting)와 피드포워드 RHP 영점을 놓쳐요.</p>
+      <p>성립 조건: $\lambda=0$, 몸체 효과 무시.</p>
+    </div>
+  </div>
+
+  <figure class="figure circuit" data-answer-step="전류원 바이어스 소스 폴로어 원 회로와 기생 커패시터" data-answer-subpart="2">
+    <svg id="fig-q1-sf" viewBox="0 0 568 310" role="img" aria-label="전류원 M2로 바이어스된 소스 폴로어 원 회로에 살아남는 기생 커패시터를 직접 연결한 그림이에요. 입력 v_in이 R_S를 거쳐 M1 게이트 노드 X로 들어가며, X와 M1 드레인 V_DD 사이에 C_GD1이, X와 M1 소스 출력 노드 V_out 사이에 피드포워드 커패시터 C_GS1이 연결돼요. V_out 아래에는 전류원 NMOS M2가 놓이고 게이트는 교류 접지 V_b에 연결돼요. V_out과 교류 접지 사이에 C_SB1, C_GD2, C_DB2가 병렬로 남고, 양단이 교류 접지인 C_DB1, C_GS2, C_SB2는 단락 소거돼요.">
+      <!-- Top VDD rail -->
+      <path class="fig-ink" d="M122 24 H316"/>
+      <text class="fig-text fig-math" x="326" y="29">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- M1 (NMOS Source Follower, drain to VDD at x=278, gate on left at y=102, source to V_out y=154) -->
+      <path class="fig-ink" d="M278 24 V86 M278 118 V154"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M266 84 V120 M260 87 V117 M260 102 H140 M266 88 H278 M266 116 H278"/>
+        <path class="fig-ink" d="M270 112.5 L276 116 L270 119.5"/>
+      </g>
+      <text class="fig-text fig-math" x="292" y="107">M<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+      <!-- Input v_in -> R_S -> Node X (y=102) -->
+      <g data-symbol="resistor">
+        <path class="fig-ink" d="M38 102 H58 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7 H140"/>
+      </g>
+      <text class="fig-text fig-math" x="76" y="82" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">S</tspan></text>
+      <!-- C_GD1 between X (140,102) and VDD (140,24) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M140 24 V58 M140 66 V102"/>
+        <path class="fig-accent" d="M130 58 H150 M130 66 H150"/>
+      </g>
+      <text class="fig-text fig-math" x="122" y="66" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GD1</tspan></text>
+      <!-- Feedforward cap C_GS1 between X (198,102) and V_out (198,154) in fig-danger -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M198 102 V124 M198 132 V154"/>
+        <path class="fig-danger" d="M188 124 H208 M188 132 H208"/>
+      </g>
+      <text class="fig-text fig-math" x="180" y="132" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">GS1</tspan></text>
+      <!-- V_out horizontal bus (y=154, x=198..534) -->
+      <path class="fig-ink" d="M198 154 H534"/>
+      <!-- C_SB1 from V_out (216,154) to GND (216,286) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M216 154 V216 M216 224 V286"/>
+        <path class="fig-accent" d="M206 216 H226 M206 224 H226"/>
+      </g>
+      <text class="fig-text fig-math" x="198" y="224" text-anchor="end">C<tspan baseline-shift="sub" font-size="78%">SB1</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M206 286 H226 M210 291 H222 M214 296 H218"/>
+      </g>
+      <!-- M2 (Current-source NMOS, drain at V_out y=154, gate on right to V_b y=226, source to GND y=286) -->
+      <path class="fig-ink" d="M278 154 V210 M278 242 V286"/>
+      <g data-symbol="nmos">
+        <path class="fig-ink" d="M290 208 V244 M296 211 V241 M296 226 H392 M290 212 H278 M290 240 H278"/>
+        <path class="fig-ink" d="M286 236.5 L280 240 L286 243.5"/>
+      </g>
+      <text class="fig-text fig-math" x="262" y="231" text-anchor="end">M<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M268 286 H288 M272 291 H284 M276 296 H280"/>
+      </g>
+      <!-- V_b AC ground node on right of M2 gate -->
+      <circle class="fig-muted" cx="392" cy="226" r="3.2"/>
+      <text class="fig-text fig-math" x="402" y="231">V<tspan baseline-shift="sub" font-size="78%">b</tspan><tspan class="fig-muted"> (0)</tspan></text>
+      <!-- C_GD2 between V_out (358,154) and V_b (358,226) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M358 154 V186 M358 194 V226"/>
+        <path class="fig-accent" d="M348 186 H368 M348 194 H368"/>
+      </g>
+      <text class="fig-text fig-math" x="376" y="194">C<tspan baseline-shift="sub" font-size="78%">GD2</tspan></text>
+      <!-- C_DB2 from V_out (478,154) to GND (478,286) -->
+      <g data-symbol="capacitor">
+        <path class="fig-ink" d="M478 154 V216 M478 224 V286"/>
+        <path class="fig-accent" d="M468 216 H488 M468 224 H488"/>
+      </g>
+      <text class="fig-text fig-math" x="496" y="224">C<tspan baseline-shift="sub" font-size="78%">DB2</tspan></text>
+      <g data-symbol="ground">
+        <path class="fig-ink" d="M468 286 H488 M472 291 H484 M476 296 H480"/>
+      </g>
+      <!-- Node dots and labels -->
+      <circle class="fig-dot" cx="38" cy="102" r="3.5" data-node="vin" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="38" y="84" text-anchor="middle" data-node="vin" data-node-color="blue">v<tspan baseline-shift="sub" font-size="78%">in</tspan></text>
+      <circle class="fig-dot" cx="140" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <circle class="fig-dot" cx="198" cy="102" r="3.5" data-node="X" data-node-color="red"/>
+      <text class="fig-text fig-math" x="132" y="124" text-anchor="middle" data-node="X" data-node-color="red">X (V<tspan baseline-shift="sub" font-size="78%">X</tspan>)</text>
+      <circle class="fig-dot" cx="216" cy="154" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="278" cy="154" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="358" cy="154" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="478" cy="154" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <circle class="fig-dot" cx="534" cy="154" r="3.5" data-node="Vout" data-node-color="blue"/>
+      <text class="fig-text fig-math" x="534" y="136" text-anchor="middle" data-node="Vout" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+      <!-- Location pins -->
+      <text class="fig-loc" x="168" y="86" font-size="17" text-anchor="middle">㉠</text>
+      <text class="fig-loc" x="226" y="132" font-size="17" text-anchor="middle">㉡</text>
+      <text class="fig-loc" x="420" y="138" font-size="17" text-anchor="middle">㉢</text>
+    </svg>
+    <figcaption class="circuit-state">전류원 $M_2$ 바이어스 소스 폴로어에 유효 기생 커패시터를 직접 연결한 그림이에요($V_{DD}$, $V_b$는 교류 접지, $C_{DB1}$·$C_{GS2}$·$C_{SB2}$는 단락 소거, $\lambda=0$, 몸체 효과 무시).</figcaption>
+  </figure>
+
+  <div data-subpart="2">
+    <h4>(2) 전류원 바이어스 소스 폴로어: 기생 커패시턴스 분류 및 정확 $H(s)$·LHP 영점</h4>
+
+    <div data-answer-step="(a) 기생 커패시터 양단 노드 분류표">
+      <p>전원 $V_{DD}$와 바이어스 $V_b$는 교류 접지(0)이고 두 NMOS의 벌크는 접지(0)에 묶여 있어요. $M_1$의 드레인($V_{DD}$)과 벌크가 모두 교류 접지라 $C_{DB1}$이, $M_2$의 게이트($V_b$)·소스·벌크가 모두 교류 접지라 $C_{GS2}$와 $C_{SB2}$가 각각 단락되어 빠져요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>소스 폴로어 기생 용량</caption>
+          <thead>
+            <tr>
+              <th scope="col">기생 용량</th>
+              <th scope="col">$M_1$ (소스 폴로어)</th>
+              <th scope="col">$M_2$ (전류원 부하)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">$C_{GS}$</th>
+              <td>$X$–$V_{out}$ (피드포워드)</td>
+              <td><del>0–0</del> ($V_b$·소스 접지 단락)</td>
+            </tr>
+            <tr>
+              <th scope="row">$C_{GD}$</th>
+              <td>$X$–0 ($V_{DD}$)</td>
+              <td>0–$V_{out}$ ($V_b$–$V_{out}$)</td>
+            </tr>
+            <tr>
+              <th scope="row">$C_{DB}$</th>
+              <td><del>0–0</del> ($V_{DD}$·벌크 접지 단락)</td>
+              <td>$V_{out}$–0</td>
+            </tr>
+            <tr>
+              <th scope="row">$C_{SB}$</th>
+              <td>$V_{out}$–0</td>
+              <td><del>0–0</del> (소스·벌크 접지 단락)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="loc">㉢</span> 소거 항($C_{DB1}, C_{GS2}, C_{SB2}$)을 제외하고 출력 노드 $V_{out}$과 교류 접지 사이에 병렬로 묶이는 유효 부하 용량 $C_L$을 정의해요.</p>
+      $$C_L = C_{SB1} + C_{GD2} + C_{DB2}$$
+    </div>
+
+    <div data-answer-step="(b) 직접 2-노드 KCL 해석 및 계수 a·b, LHP 영점 유도">
+      <p>노드 전압을 $V_X$, $V_{out}$으로 두고($v_{gs1} = V_X - V_{out}$, $\lambda=0$, 몸체 효과 무시, $r_{O2}\to\infty$) 각 노드에서 나가는 전류 합으로 KCL을 세워요.</p>
+      <p><span class="loc">㉠</span> 노드 $X$ KCL:</p>
+      $$\frac{V_X - V_{in}}{R_S} + s C_{GD1} V_X + s C_{GS1}(V_X - V_{out}) = 0$$
+      <p><span class="loc">㉢</span> 노드 $V_{out}$ KCL (제어 전류 $g_{m1}(V_X - V_{out})$는 $V_{out}$으로 유입하므로 유출 부호는 마이너스예요):</p>
+      $$s C_{GS1}(V_{out} - V_X) - g_{m1}(V_X - V_{out}) + s C_L V_{out} = 0$$
+      <p>노드 $V_{out}$ 식에서 $V_X$와 $V_X - V_{out}$을 각각 $V_{out}$으로 정리해요.</p>
+      $$V_X = \frac{g_{m1} + s(C_{GS1} + C_L)}{g_{m1} + s C_{GS1}} V_{out}$$
+      $$V_X - V_{out} = \frac{s C_L}{g_{m1} + s C_{GS1}} V_{out}$$
+      <p>두 식을 노드 $X$ 식 $(1 + s R_S C_{GD1}) V_X + s R_S C_{GS1}(V_X - V_{out}) = V_{in}$에 대입하고 분자·분모를 $g_{m1}$으로 나누면 정확한 전달함수 $H(s)$를 얻어요.</p>
+      $$H(s) = \frac{V_{out}}{V_{in}}(s) = \frac{1 + (C_{GS1}/g_{m1}) s}{a s^2 + b s + 1}$$
+      $$a = \frac{R_S}{g_{m1}}\bigl[C_{GD1} C_{GS1} + (C_{GD1} + C_{GS1})(C_{SB1} + C_{GD2} + C_{DB2})\bigr]$$
+      $$b = R_S C_{GD1} + \frac{C_{GS1} + C_{SB1} + C_{GD2} + C_{DB2}}{g_{m1}}$$
+      <p>(주의: 교재 Razavi 식 (11.121)에는 $b$의 $1/g_{m1}$ 항 분자에 $C_{GS1}$ 대신 $C_{GD1}$이 잘못 인쇄된 오식이 있어요. 직접 KCL 유도 결과인 $C_{GS1}$이 정확한 식이에요.)</p>
+      <p><span class="loc">㉡</span> 분자 $1 + (C_{GS1}/g_{m1})s = 0$에서 좌반면(LHP) 영점과 각주파수 크기를 구해요.</p>
+      $$s_z = -\frac{g_{m1}}{C_{GS1}} &lt; 0\ (\mathrm{LHP})$$
+      $$|\omega_z| = \frac{g_{m1}}{C_{GS1}}$$
+      <p>극한 검산: $s=0$에서 $H(0)=1$로 이상적 소스 폴로어 저주파 이득과 일치하고, $R_S\to 0$이면 $a\to 0$, $b\to (C_{GS1}+C_L)/g_{m1}$이 되어 $H(s)=\dfrac{1+sC_{GS1}/g_{m1}}{1+s(C_{GS1}+C_L)/g_{m1}}$로 1차 극점·영점 식과 정확히 맞아요.</p>
+    </div>
+
+    <div data-answer-step="CS 단 RHP 영점과 소스 폴로어 LHP 영점의 부호 차이">
+      <p><strong>영점 부호 차이의 물리적 이유:</strong> (1)의 CS 단에서는 $C_{GD}$를 통한 양(+) 피드포워드 전류가 반전 증폭기 전류($-g_m V_X$)와 역위상으로 상쇄되어 우반면(RHP) 영점 $s_z = +g_m/C_{GD}$가 생기지만, 소스 폴로어에서는 $C_{GS1}$의 피드포워드 전류가 비반전 소스 팔로어 전류($+g_{m1} V_{gs1}$)와 동위상으로 더해져 좌반면(LHP) 영점 $s_z = -g_{m1}/C_{GS1}$이 생겨요.</p>
+    </div>
+
+    <div data-answer-final="">
+      <p>(a) 소거 커패시턴스: $C_{DB1}$, $C_{GS2}$, $C_{SB2}$ (모두 양단이 교류 접지).</p>
+      <p>유효 노드 커패시턴스: 입력–접지 $C_{GD1}$, 입출력 피드포워드 $C_{GS1}$, 출력–접지 $C_L = C_{SB1} + C_{GD2} + C_{DB2}$.</p>
+      <p>(b) 정확 전달함수 계수 및 영점:</p>
+      $$a = \frac{R_S}{g_{m1}}\bigl[C_{GD1} C_{GS1} + (C_{GD1} + C_{GS1})(C_{SB1} + C_{GD2} + C_{DB2})\bigr]$$
+      $$b = R_S C_{GD1} + \frac{C_{GS1} + C_{SB1} + C_{GD2} + C_{DB2}}{g_{m1}}$$
+      $$|\omega_z| = \frac{g_{m1}}{C_{GS1}}\quad\left(s_z = -\frac{g_{m1}}{C_{GS1}},\ \mathrm{LHP}\right)$$
+      <p>영점 부호 차이: CS 단은 $C_{GD}$ 피드포워드 전류가 반전 $-g_m$ 전류와 역위상 상쇄되어 RHP 영점을 만드는 반면, 소스 폴로어는 $C_{GS1}$ 피드포워드 전류가 비반전 $+g_{m1}$ 전류와 동위상으로 더해져 LHP 영점을 만들어요.</p>
+      <p>성립 조건: $\lambda=0$, 몸체 효과 무시, $r_{O2}\to\infty$.</p>
+    </div>
+  </div>
+</div>
+<div class="sum" hidden>
+  <p class="sum-lead">CS 단의 $C_{GD}$는 반전 이득과 역위상 피드포워드로 극점 분리와 RHP 영점을 만들고, 소스 폴로어의 $C_{GS1}$은 동위상 피드포워드로 LHP 영점을 만들어요.</p>
+  <p class="panel-label">(1) CS 단 수치 비교</p>
+  <p>밀러: $f_{p,in}\approx 569.77\ \mathrm{MHz}$, $f_{p,out}\approx 427.84\ \mathrm{MHz}$.</p>
+  <p>직접 해석: $a=2.12\times 10^{-20}\ \mathrm{s}^2$, $b\approx 6.393\times 10^{-10}\ \mathrm{s}$, $f_z\approx +13.26\ \mathrm{GHz}$(RHP), $f_{p1}\approx 263.39\ \mathrm{MHz}$, $f_{p2}\approx 4.536\ \mathrm{GHz}$.</p>
+  <p>주극점 근사: $f_{p1}\approx 248.94\ \mathrm{MHz}$, $f_{p2}\approx 4.800\ \mathrm{GHz}$.</p>
+  <p class="panel-label">(2) 소스 폴로어 $H(s)$와 LHP 영점</p>
+  <p>소거: $C_{DB1}, C_{GS2}, C_{SB2}$ · 출력 부하: $C_L = C_{SB1} + C_{GD2} + C_{DB2}$.</p>
+  <p>$$b = R_S C_{GD1} + \frac{C_{GS1} + C_L}{g_{m1}}$$</p>
+  <p>$$|\omega_z| = \frac{g_{m1}}{C_{GS1}}\ (\mathrm{LHP})$$</p>
+</div>

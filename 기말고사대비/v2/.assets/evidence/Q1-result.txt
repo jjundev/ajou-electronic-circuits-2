@@ -1,0 +1,16 @@
+=== Q1(1): CS Stage Direct Analysis vs Miller & Dominant-Pole (E11.18) ===
+DC gain |Av0| = gm*RD = 13.3333 (22.50 dB)
+(a) Miller: Cin=1396.67 fF -> fp,in=569.77 MHz; Cout=186.00 fF -> fp,out=427.84 MHz
+(b) Exact: a=2.1200e-20 s^2, b=6.3933e-10 s, fz=+13.26 GHz (RHP)
+    Exact poles: fp1=263.39 MHz, fp2=4.536 GHz (pole splitting)
+(c) Dominant-pole: fp1=248.94 MHz, fp2=4.800 GHz
+Part 1 ASSERTIONS PASSED
+
+=== Q1(2): Current-Source-Biased Source Follower Exact H(s) (E11.22) ===
+Eliminated caps (both terminals AC ground): C_DB1, C_GS2, C_SB2
+Effective output-node capacitance: C_L = C_SB1 + C_GD2 + C_DB2
+H(s) = (1 + (C_GS1/g_m1)*s) / (a*s^2 + b*s + 1)
+a = (R_S/g_m1) * [C_GD1*C_GS1 + (C_GD1 + C_GS1)*(C_SB1 + C_GD2 + C_DB2)]
+b = R_S*C_GD1 + (C_GS1 + C_SB1 + C_GD2 + C_DB2)/g_m1  [Razavi Eq.11.121 typo corrected]
+Zero: s_z = -g_m1/C_GS1 (LHP zero, |w_z| = g_m1/C_GS1)
+Part 2 ASSERTIONS PASSED
