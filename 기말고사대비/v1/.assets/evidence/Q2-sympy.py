@@ -29,7 +29,9 @@ A_open = sp.simplify(vA_over_Iin * vX_over_vA * vout_over_vX)
 # Plus vt/ro2 + vt/RF -> R_out_open = RF || ro2 || (rpi2 + RC||ro1)/(beta2+1)
 R_X = par(RC, ro1)
 R_e2 = (rpi2 + R_X) / (beta2 + 1)
+R_e2_approx = 1 / gm2 + R_X / beta2
 R_out_open = par(RF, ro2, R_e2)
+R_out_open_approx = par(RF, ro2, R_e2_approx)
 
 # Feedback factor: V-C with port 2 shorted -> I_2 = -V_1 / R_F -> K = -1/R_F
 K = -1 / RF
@@ -87,5 +89,10 @@ assert sp.simplify(sp.limit(loop_gain, RF, sp.oo)) == 0
 assert abs(float(A_closed.subs(vals)) - float(A_exact.subs(vals))) / abs(float(A_exact.subs(vals))) < 0.01
 assert abs(float(R_in_closed.subs(vals)) - float(Rin_exact.subs(vals))) / abs(float(Rin_exact.subs(vals))) < 0.01
 assert abs(float(R_out_closed.subs(vals)) - float(Rout_exact.subs(vals))) / abs(float(Rout_exact.subs(vals))) < 0.01
+# Relative error of beta2 >> 1 emitter resistance form (1/gm2 + R_X/beta2) at beta2=100
+rel_err_re2 = abs(float(R_e2_approx.subs(vals)) - float(R_e2.subs(vals))) / abs(float(R_e2.subs(vals)))
+rel_err_rout = abs(float(R_out_open_approx.subs(vals)) - float(R_out_open.subs(vals))) / abs(float(R_out_open.subs(vals)))
+print(f"R_e2 approx err = {rel_err_re2*100:.3f}%, R_out_open approx err = {rel_err_rout*100:.3f}%")
+assert rel_err_re2 < 0.015 and rel_err_rout < 0.015
 print("Limits & <1% 2-port vs exact KCL agreement: PASS")
 print("Q2 ALL CHECKS PASSED")

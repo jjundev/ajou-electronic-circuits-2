@@ -1107,9 +1107,9 @@
       <p>V–C(shunt–shunt) 귀환이므로 귀환망의 로딩을 반영할 때 양쪽 복제 회로의 반대 포트를 모두 교류 접지로 단락(short)해요. 그 결과 $R_F$가 입력 노드 $A$와 출력 노드 $V_{out}$에 각각 교류 접지로 병렬 연결돼요.</p>
       <p><span class="loc">㉠</span> 노드 $A$에서 들여다보면 입력 복제 $R_F$와 $Q_1$ 베이스 입력 저항 $r_{\pi1}$이 병렬이므로 개루프 입력 저항은 바로 읽혀요.</p>
       $$R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$
-      <p><span class="loc">㉢</span> 개루프 출력 저항을 구하기 위해 $I_{in}=0$으로 두면 $v_A=0$이라 $Q_1$ 제어 전류원이 꺼지고, $Q_2$ 베이스(노드 $X$)가 보는 저항은 $R_X = R_C \parallel r_{O1}$이에요. 이상적 $I_1$은 소신호 개방이므로 $V_{out}$에서 $Q_2$ 이미터 쪽 저항, $r_{O2}$, 출력 복제 $R_F$가 병렬로 합쳐져요.</p>
+      <p><span class="loc">㉢</span> 개루프 출력 저항을 구하기 위해 $I_{in}=0$으로 두면 $v_A=0$이라 $Q_1$ 제어 전류원이 꺼지고, $Q_2$ 베이스(노드 $X$)가 보는 저항은 $R_X = R_C \parallel r_{O1}$이에요. 이상적 $I_1$은 소신호 개방이므로 $V_{out}$에서 $Q_2$ 이미터 쪽 저항, $r_{O2}$, 출력 복제 $R_F$가 병렬로 합쳐져요. 현실적인 $\beta_2 \gg 1$ 조건에서 이미터 쪽 저항 $\frac{r_{\pi2}+R_X}{\beta_2+1}$은 $\frac{1}{g_{m2}}+\frac{R_X}{\beta_2}$로 근사돼요.</p>
       $$R_X = R_C \parallel r_{O1}$$
-      $$R_{out,\mathrm{open}} = R_F \parallel r_{O2} \parallel \frac{r_{\pi2} + (R_C \parallel r_{O1})}{\beta_2 + 1}$$
+      $$R_{out,\mathrm{open}} \approx R_F \parallel r_{O2} \parallel \left(\frac{1}{g_{m2}} + \frac{R_C \parallel r_{O1}}{\beta_2}\right)$$
     </div>
 
     <div data-answer-step="연쇄 곱으로 개루프 트랜스임피던스 이득 유도">
@@ -1131,9 +1131,9 @@
     <div data-answer-final="">
       <p>귀환 토폴로지 및 극성: <strong>전압–전류(V–C, shunt–shunt) 부귀환</strong> ($A_{\mathrm{open}}&lt;0$, $K&lt;0 \implies KA_{\mathrm{open}}&gt;0$).</p>
       $$R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$
-      $$R_{out,\mathrm{open}} = R_F \parallel r_{O2} \parallel \frac{r_{\pi2} + (R_C \parallel r_{O1})}{\beta_2 + 1}$$
+      $$R_{out,\mathrm{open}} \approx R_F \parallel r_{O2} \parallel \left(\frac{1}{g_{m2}} + \frac{R_C \parallel r_{O1}}{\beta_2}\right)$$
       $$\begin{aligned}A_{\mathrm{open}} &= -(R_F \parallel r_{\pi1})\cdot g_{m1}\Bigl(R_C \parallel r_{O1} \parallel \bigl[r_{\pi2}+(\beta_2+1)(r_{O2}\parallel R_F)\bigr]\Bigr)\\ &\quad\cdot\frac{(\beta_2 + 1)(r_{O2} \parallel R_F)}{r_{\pi2} + (\beta_2 + 1)(r_{O2} \parallel R_F)}\ [\Omega]\end{aligned}$$
-      <p>성립 조건: $V_A&lt;\infty$($r_{O1}, r_{O2}$ 유한), 유한 $\beta_1, \beta_2$, 이상적 전류원 $I_1$.</p>
+      <p>성립 조건: $V_A&lt;\infty$($r_{O1}, r_{O2}$ 유한), 유한 $\beta_1, \beta_2$($R_{out,\mathrm{open}}$ 표기는 $\beta_2 \gg 1$ 근사), 이상적 전류원 $I_1$.</p>
     </div>
   </div>
 
@@ -1193,19 +1193,19 @@
       <p>V–C(shunt–shunt) 부귀환이므로 폐루프 이득과 병렬 감지·병렬 반송 포트의 입출력 저항 모두 $(1 + KA_{\mathrm{open}})$으로 나눠요.</p>
       $$A_{\mathrm{closed}} = \left.\frac{V_{out}}{I_{in}}\right|_{\mathrm{closed}} = \frac{A_{\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{A_{\mathrm{open}}}{1 - A_{\mathrm{open}}/R_F}\ [\Omega]$$
       $$R_{in,\mathrm{closed}} = \frac{R_{in,\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{R_F \parallel r_{\pi1}}{1 + KA_{\mathrm{open}}}$$
-      $$R_{out,\mathrm{closed}} = \frac{R_{out,\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{R_F \parallel r_{O2} \parallel \dfrac{r_{\pi2} + (R_C \parallel r_{O1})}{\beta_2 + 1}}{1 + KA_{\mathrm{open}}}$$
+      $$R_{out,\mathrm{closed}} = \frac{R_{out,\mathrm{open}}}{1 + KA_{\mathrm{open}}} \approx \frac{R_F \parallel r_{O2} \parallel \left(\dfrac{1}{g_{m2}} + \dfrac{R_C \parallel r_{O1}}{\beta_2}\right)}{1 + KA_{\mathrm{open}}}$$
     </div>
 
     <div data-answer-step="차원 및 극한 검산">
       <p>차원 검산: $[K]=[\mathrm{A/V}]=[\Omega^{-1}]$, $[A_{\mathrm{open}}]=[\Omega]$이므로 루프 이득 $KA_{\mathrm{open}}$은 무차원이고, $A_{\mathrm{closed}}$는 $[\Omega]$ 차원을 유지해요.</p>
-      <p>극한 검산: $R_F\to\infty$(귀환 제거)이면 $K\to 0$이 되어 $R_{in,\mathrm{closed}}\to r_{\pi1}$, $R_{out,\mathrm{closed}}\to r_{O2}\parallel\frac{r_{\pi2}+(R_C\parallel r_{O1})}{\beta_2+1}$, $A_{\mathrm{closed}}\to A_{\mathrm{open}}$으로 원 개루프 회로와 일치해요. 반대로 $|KA_{\mathrm{open}}|\gg 1$이면 $A_{\mathrm{closed}}\approx 1/K = -R_F$에 수렴해요.</p>
+      <p>극한 검산: $R_F\to\infty$(귀환 제거)이면 $K\to 0$이 되어 $R_{in,\mathrm{closed}}\to r_{\pi1}$, $R_{out,\mathrm{closed}}\to r_{O2}\parallel\left(\frac{1}{g_{m2}}+\frac{R_C\parallel r_{O1}}{\beta_2}\right)$($\beta_2\gg1$), $A_{\mathrm{closed}}\to A_{\mathrm{open}}$으로 원 개루프 회로와 일치해요. 반대로 $|KA_{\mathrm{open}}|\gg 1$이면 $A_{\mathrm{closed}}\approx 1/K = -R_F$에 수렴해요.</p>
     </div>
 
     <div data-answer-final="">
       $$K = -\frac{1}{R_F}\ [\mathrm{A/V}]$$
       $$A_{\mathrm{closed}} = \frac{A_{\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{A_{\mathrm{open}}}{1 - A_{\mathrm{open}}/R_F}\ [\Omega]$$
       $$R_{in,\mathrm{closed}} = \frac{R_{in,\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{R_F \parallel r_{\pi1}}{1 + KA_{\mathrm{open}}}$$
-      $$R_{out,\mathrm{closed}} = \frac{R_{out,\mathrm{open}}}{1 + KA_{\mathrm{open}}} = \frac{R_F \parallel r_{O2} \parallel \dfrac{r_{\pi2} + (R_C \parallel r_{O1})}{\beta_2 + 1}}{1 + KA_{\mathrm{open}}}$$
+      $$R_{out,\mathrm{closed}} = \frac{R_{out,\mathrm{open}}}{1 + KA_{\mathrm{open}}} \approx \frac{R_F \parallel r_{O2} \parallel \left(\dfrac{1}{g_{m2}} + \dfrac{R_C \parallel r_{O1}}{\beta_2}\right)}{1 + KA_{\mathrm{open}}}$$
       <p>성립 조건: $R_F$를 통한 순방향 누설 전달을 무시한 2포트 귀환 모델($|A_{\mathrm{open}}|\gg R_F$ 또는 일반적인 고이득 조건), (1)에서 구한 $A_{\mathrm{open}}, R_{in,\mathrm{open}}, R_{out,\mathrm{open}}$ 적용.</p>
     </div>
   </div>
@@ -1214,7 +1214,7 @@
   <p class="sum-lead">CE+EF의 $R_F$ 귀환은 V–C(shunt–shunt) 부귀환이므로 양쪽 복제에 $R_F$를 접지로 붙이고, 폐루프 이득·입출력 저항을 모두 $(1+KA_{\mathrm{open}})$으로 나눠요.</p>
   <p class="panel-label">개루프 핵심 식</p>
   <p>$$R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$</p>
-  <p>$$R_{out,\mathrm{open}} = R_F \parallel r_{O2} \parallel \frac{r_{\pi2} + (R_C \parallel r_{O1})}{\beta_2 + 1}$$</p>
+  <p>$$R_{out,\mathrm{open}} \approx R_F \parallel r_{O2} \parallel \left(\frac{1}{g_{m2}} + \frac{R_C \parallel r_{O1}}{\beta_2}\right)$$</p>
   <p>$$A_{\mathrm{open}} = \frac{v_A}{I_{in}}\cdot\frac{v_X}{v_A}\cdot\frac{v_{out}}{v_X}\ [\Omega]$$</p>
   <p class="panel-label">귀환율과 폐루프</p>
   <p>$$K = -\frac{1}{R_F}\ [\mathrm{A/V}]$$</p>
