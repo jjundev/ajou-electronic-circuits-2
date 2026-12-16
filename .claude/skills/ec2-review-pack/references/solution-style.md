@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:cebe1e50586ec65c515fa4c2184e2349695acd8af6db88ab5fa6612a493821a7 -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:64003ef69617dfb7570b9fb605f1d0cb917635a70fdc956683d52c70e09bcf12 -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -253,6 +253,16 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
   - ✅ $A_{v0}=-\frac{R_{out}}{1/g_{m1}+R_B/\beta_1}=-\frac{r_{\pi1}}{R_B+r_{\pi1}}g_{m1}R_{out}$ ($\beta_1=g_{m1}r_{\pi1}$), 밀러 이득은 $A_{v,B1}=-g_{m1}R_{out}$
 - **검수:** 첫 식에 `-` 부호와 $1/g_m+R_B/\beta$가 보이고, $r_\pi$ 단독 원문이면 $\beta=g_mr_\pi$ 동치형을 연결했는가? 고주파 밀러 배수에 $R_B/\beta$가 섞이지 않았는가?
 
+#### gain-01-ef-block: 이미터 팔로워(CC) 전압 이득 블록
+- **조건:** 저주파 활성 영역 BJT에서 컬렉터가 AC 접지이고 베이스 입력($v_X$)→이미터 출력($v_{out}$) 전압 이득을 구하는 이미터 팔로워(CC) 단.
+- **규칙:** 이미터 쪽 분압 직관이 보이도록 $\beta\gg1$ 조건과 근사 기호 `≈`를 밝히고 $v_{out}/v_X\approx\frac{R_E}{1/g_m+R_E}$로 쓴다.
+  - $V_A<\infty$이면 컬렉터가 AC 접지이므로 $r_o$ 양단이 이미터–AC 접지에 걸려 외부 이미터 부하와 정확히 병렬이 된다. 먼저 $R_E=r_o\parallel R_{E,\mathrm{ext}}$로 묶어 대입한다.
+  - 앞단 로딩용 베이스 입력 저항은 표준형 $R_{in}=r_\pi+(\beta+1)R_E$를 유지한다. 원문이 정확식(유한 $\beta$ 보정)을 요구할 때만 $\frac{R_E}{r_\pi/(\beta+1)+R_E}=\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}$를 쓴다.
+- **패턴:**
+  - ❌ $\frac{v_{out}}{v_X}=\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}$ ($1/g_m$ 분압 구조가 숨음)
+  - ✅ $\frac{v_{out}}{v_X}\approx\frac{R_E}{1/g_m+R_E}$ ($\beta\gg1$, $R_E=r_o\parallel R_{E,\mathrm{ext}}$)
+- **검수:** $V_A<\infty$에서 $r_o$를 $R_E$에 병렬 포함했고, $\beta\gg1$ 조건·`≈`와 함께 $1/g_m$이 독립 항으로 보이는가?
+
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-26-block-chain-solving.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-27-voltage-gain-to-load-current.md)
@@ -262,6 +272,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-28-loop-return-voltage-ratios.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-26-common-base-gm-block.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-17-ce-rb-gain-block.md)
+- [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-17-ef-gain-inverse-gm.md)
 
 ### DEGEN-01: 제어 전압과 저항 합 형태
 

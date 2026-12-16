@@ -106,23 +106,23 @@
       $$A_{\mathrm{open}} = \left.\frac{v_{out}}{I_{in}}\right|_{\mathrm{open}} = \frac{v_A}{I_{in}} \cdot \frac{v_X}{v_A} \cdot \frac{v_{out}}{v_X}\ [\Omega]$$
       <p><span class="loc">㉠</span> 입력 전류 $I_{in}$은 앞에서 구한 $R_{in,\mathrm{open}}$으로 들어가 노드 $A$ 전압을 만들어요(노턴→테브난으로 $v_{\mathrm{Th}}=I_{in}R_F$ 뒤 $r_{\pi1}$과 분압한 결과와 같아요).</p>
       $$\frac{v_A}{I_{in}} = R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$
-      <p><span class="loc">㉡</span>·<span class="loc">㉢</span> 이미터 팔로워 $Q_2$의 이미터 부하는 $R_{E2} = r_{O2}\parallel R_F$이므로($I_1$ 소신호 개방), $Q_2$ 베이스로 들여다본 입력 저항 $R_{in2}$와 팔로워 전압 이득 $v_{out}/v_X$는 다음과 같아요.</p>
+      <p><span class="loc">㉡</span>·<span class="loc">㉢</span> 이미터 팔로워 $Q_2$의 이미터 부하는 $R_{E2} = r_{O2}\parallel R_F$이므로($I_1$ 소신호 개방), $Q_2$ 베이스로 들여다본 입력 저항 $R_{in2}$와 팔로워 전압 이득 $v_{out}/v_X$는 다음과 같아요($\beta_2 \gg 1$에서 $\frac{r_{\pi2}}{\beta_2+1}\approx\frac{1}{g_{m2}}$).</p>
       $$R_{E2} = r_{O2} \parallel R_F$$
       $$R_{in2} = r_{\pi2} + (\beta_2 + 1)R_{E2}$$
-      $$\frac{v_{out}}{v_X} = \frac{(\beta_2 + 1)R_{E2}}{r_{\pi2} + (\beta_2 + 1)R_{E2}}$$
+      $$\frac{v_{out}}{v_X} \approx \frac{R_{E2}}{\dfrac{1}{g_{m2}} + R_{E2}}$$
       <p><span class="loc">㉡</span> 공통 이미터 $Q_1$의 총 부하는 $R_{L1} = R_C \parallel r_{O1} \parallel R_{in2}$이므로 첫째 단 전압 이득은 아래와 같아요.</p>
       $$R_{L1} = R_C \parallel r_{O1} \parallel R_{in2}$$
       $$\frac{v_X}{v_A} = -g_{m1}R_{L1}$$
       <p>세 인자를 곱하면 개루프 트랜스임피던스 이득 $A_{\mathrm{open}}$이 나와요.</p>
-      $$\begin{aligned}A_{\mathrm{open}} &= -(R_F \parallel r_{\pi1})\cdot g_{m1}\bigl(R_C \parallel r_{O1} \parallel R_{in2}\bigr)\\ &\quad\cdot\frac{(\beta_2 + 1)(r_{O2} \parallel R_F)}{r_{\pi2} + (\beta_2 + 1)(r_{O2} \parallel R_F)}\ [\Omega]\end{aligned}$$
+      $$\begin{aligned}A_{\mathrm{open}} &\approx -(R_F \parallel r_{\pi1})\cdot g_{m1}\bigl(R_C \parallel r_{O1} \parallel R_{in2}\bigr)\\ &\quad\cdot\frac{r_{O2} \parallel R_F}{\dfrac{1}{g_{m2}} + (r_{O2} \parallel R_F)}\ [\Omega]\end{aligned}$$
     </div>
 
     <div data-answer-final="">
       <p>귀환 토폴로지 및 극성: <strong>전압–전류(V–C, shunt–shunt) 부귀환</strong> ($A_{\mathrm{open}}&lt;0$, $K&lt;0 \implies KA_{\mathrm{open}}&gt;0$).</p>
       $$R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$
       $$R_{out,\mathrm{open}} \approx R_F \parallel r_{O2} \parallel \left(\frac{1}{g_{m2}} + \frac{R_C \parallel r_{O1}}{\beta_2}\right)$$
-      $$\begin{aligned}A_{\mathrm{open}} &= -(R_F \parallel r_{\pi1})\cdot g_{m1}\Bigl(R_C \parallel r_{O1} \parallel \bigl[r_{\pi2}+(\beta_2+1)(r_{O2}\parallel R_F)\bigr]\Bigr)\\ &\quad\cdot\frac{(\beta_2 + 1)(r_{O2} \parallel R_F)}{r_{\pi2} + (\beta_2 + 1)(r_{O2} \parallel R_F)}\ [\Omega]\end{aligned}$$
-      <p>성립 조건: $V_A&lt;\infty$($r_{O1}, r_{O2}$ 유한), 유한 $\beta_1, \beta_2$($R_{out,\mathrm{open}}$ 표기는 $\beta_2 \gg 1$ 근사), 이상적 전류원 $I_1$.</p>
+      $$\begin{aligned}A_{\mathrm{open}} &\approx -(R_F \parallel r_{\pi1})\cdot g_{m1}\Bigl(R_C \parallel r_{O1} \parallel \bigl[r_{\pi2}+(\beta_2+1)(r_{O2}\parallel R_F)\bigr]\Bigr)\\ &\quad\cdot\frac{r_{O2} \parallel R_F}{\dfrac{1}{g_{m2}} + (r_{O2} \parallel R_F)}\ [\Omega]\end{aligned}$$
+      <p>성립 조건: $V_A&lt;\infty$($r_{O1}, r_{O2}$ 유한), 유한 $\beta_1, \beta_2$($R_{out,\mathrm{open}}, A_{\mathrm{open}}$의 이미터 팔로워 항은 $\beta_2 \gg 1$ 근사), 이상적 전류원 $I_1$.</p>
     </div>
   </div>
 
