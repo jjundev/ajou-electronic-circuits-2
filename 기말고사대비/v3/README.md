@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **Ch 11 주파수 응답** | 캐스코드 폭비 변형 + BJT 능동부하 차동쌍 (밀러) | CS 직접해석(RHP 영점) + 전류원 SF(LHP 영점) | **공통 게이트(CG, $C_L$ 무밀러 비교)** + **능동 인덕터 $Z_{in}(s)$ 보데 해석** |
 | **Ch 12 비이상 I/O 귀환** | BJT CE+EF **V-C** + MOS CG+PMOS **C-C** | 대칭 BJT 차동쌍 **V-V** + Op-amp+PNP **C-V** | **3저항 분압 2포트 MOS V-C ($\lambda>0$)** + **NMOS SF 오결선 양귀환 C-C (루프 절단+로딩)** |
-| **Ch 15 아날로그 필터** | Tow-Thomas **BPF** 설계 + Sallen-Key LPF 설계 | KHN 3출력 제약 설계 + 수동 RLC LPF 피킹 | **Tow-Thomas LPF 피킹 설계 + 전 소자 감도** + **SK $K=4$ 안정성 함정 & RLC 결함 진단** |
+| **Ch 15 아날로그 필터** | Tow-Thomas **BPF** 설계 + Sallen-Key LPF 설계 | KHN BPF ($R_5, R_6$ 설계·이득–$Q$ 연동) + 수동 RLC LPF 피킹 | **Tow-Thomas LPF 피킹 설계 + 전 소자 감도** + **SK $K=4$ 안정성 함정 & RLC 결함 진단** |
 | **서술·유도 10점** | $C_{GD}$ 포함 MOS $f_T$ + 능동 필터 3종·차동 TT | BJT $f_T(I_C)$ + 부귀환 4대 효과·임피던스 표 | **MOS $f_T$ 스케일링 역설($L\to 2L$) + RHP 영점·밀러 한계·$Q=1/\sqrt{2}$ 경계** |
 
 ---
