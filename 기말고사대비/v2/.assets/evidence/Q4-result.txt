@@ -1,10 +1,9 @@
-=== Q4: KHN Biquad BPF H(s) & R5, R6 Design ===
-V_out = (1 + R6/R3)*(R5*Vin + R4*VX)/(R4+R5) - (R6/R3)*VY
-Let a = 1 + R6/R3, b = R4/(R4+R5), D(s) = s^2 + [a*b/(R1*C1)]*s + (R6/R3)/(R1*R2*C1*C2)
-H_BP(s) = V_X/V_in = -a*(1-b)*[s/(R1*C1)] / D(s)
-w_n = sqrt((R6/R3)/(R1*R2*C1*C2)), Q = [1/(a*b)]*sqrt((R6/R3)*(R1*C1)/(R2*C2))
-|H_BP(j*w_n)| = (1-b)/b = R5/R4
+=== Q4: KHN Biquad BPF H(s) & R5, R6 Design (3-coeff a,b,c + V_Y=1) ===
+V_out = a*V_in + b*V_X - c*V_Y, where a=(1+R6/R3)*R5/(R4+R5), b=(1+R6/R3)*R4/(R4+R5), c=R6/R3
+V_Y = 1 => V_X = -s*R2*C2, V_out = s^2*R1*R2*C1*C2 => a*V_in = s^2*R1*R2*C1*C2 + b*s*R2*C2 + c
+H_BP(s) = a*V_X/(a*V_in) = -[a/(R1*C1)]*s / [s^2 + (b/(R1*C1))*s + c/(R1*R2*C1*C2)]
+w_n = sqrt(c/(R1*R2*C1*C2)), Q = (1/b)*sqrt(c*(R1*C1)/(R2*C2)), |H_BP(j*w_n)| = a/b = R5/R4
 Fixed: C1=C2=10 pF, R1=R2=10 kOhm, R3=2 kOhm, R4=5 kOhm (R1*C1 = R2*C2 = 100 ns)
-Solved (wn=20 Mrad/s, Q=2): R6 = 8.0 kOhm, R5 = 20.0 kOhm
+Cascade (wn=20 Mrad/s, Q=2): c = 4 => R6 = 8.0 kOhm; b = 1 => R5 = 20.0 kOhm
 Back-check: wn = 20.0 Mrad/s, Q = 2, |H_BP(j*wn)| = 4 V/V
 ALL Q4 ASSERTIONS PASSED
