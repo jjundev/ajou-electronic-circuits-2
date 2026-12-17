@@ -1321,11 +1321,12 @@
       <text x="532" y="82" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">up</tspan> (1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan>, r<tspan baseline-shift="sub" font-size="78%">O</tspan>)</text>
       <path d="M 518 152 L 518 174 M 513 168 L 518 174 L 523 168" class="fig-ink" fill="none"/>
       <text x="532" y="168" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">dn</tspan> = R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
-      <text x="532" y="114" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">out,open</tspan> = R<tspan baseline-shift="sub" font-size="78%">up</tspan> + R<tspan baseline-shift="sub" font-size="78%">dn</tspan></text>
-      <text x="532" y="134" text-anchor="start" class="fig-muted">(R<tspan baseline-shift="sub" font-size="78%">L</tspan> 제거 후 A–B 직렬 합)</text>
+      <text x="532" y="108" text-anchor="start" class="fig-text">R<tspan baseline-shift="sub" font-size="78%">out,open</tspan> = R<tspan baseline-shift="sub" font-size="78%">up</tspan> + R<tspan baseline-shift="sub" font-size="78%">dn</tspan></text>
+      <text x="532" y="126" text-anchor="start" class="fig-muted">(R<tspan baseline-shift="sub" font-size="78%">L</tspan> 제거 A–B 직렬)</text>
+      <text x="532" y="144" text-anchor="start" class="fig-muted">≠ 노드 A 병렬 R<tspan baseline-shift="sub" font-size="78%">up</tspan>‖(R<tspan baseline-shift="sub" font-size="78%">L</tspan>+R<tspan baseline-shift="sub" font-size="78%">dn</tspan>)</text>
       <text x="569" y="246" text-anchor="middle" class="fig-label-accent">R<tspan baseline-shift="sub" font-size="78%">out,CL</tspan> = (R<tspan baseline-shift="sub" font-size="78%">out,open</tspan> + R<tspan baseline-shift="sub" font-size="78%">L</tspan>)(1 + KA) − R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
     </svg>
-    <figcaption>좌: 노턴 → 테브난 변환 · 우: $R_L$ 제거 $R_{out,\mathrm{open}}$과 폐루프 $R_{out,CL}$.</figcaption>
+    <figcaption>좌: 노턴 → 테브난 변환 · 우: $R_L$ 제거 A–B 직렬 $R_{out,\mathrm{open}}$(노드 A–접지 병렬 저항과 구분) 및 폐루프 $R_{out,CL}$.</figcaption>
   </figure>
 
   <h4 class="sub">2. 비이상 귀환 5단계 루틴</h4>
@@ -1341,7 +1342,7 @@
       <ul>
         <li>① $\lambda&gt;0$ CG 소스: <span class="recall">$(1/g_m)\parallel r_O$</span> ($R_D\sim r_O$ 시 $(R_D+r_O)/(1+g_mr_O)$ 확인).</li>
         <li>② BJT 블록($\beta\gg 1$): CB <span class="recall">$1/g_m+R_B/\beta$</span>($|v_\pi|$ 이득 $\frac{r_\pi}{r_\pi+R_B}g_mR_{out}$), CE $r_\pi$($A_{v0}=-\frac{R_{out}}{1/g_m+R_B/\beta}$), EF <span class="recall">$R_{out}\approx(\frac{1}{g_m}+\frac{R_X}{\beta})\parallel r_o$</span> · <span class="recall">$A_v\approx\frac{R_E}{1/g_m+R_E}$</span>.</li>
-        <li>③ 레이저 직렬: $R_L$ 제거 후 AC 접지 직렬 합 <span class="recall">$R_{out,\mathrm{open}} = R_{\mathrm{up}} + R_{\mathrm{dn}}$</span>.</li>
+        <li>③ 레이저 직렬: 부하 $R_L$ 제거 후 A–B AC 접지 직렬 합 <span class="recall">$R_{out,\mathrm{open}} = R_{\mathrm{up}} + R_{\mathrm{dn}}$</span> (노드 A–접지 병렬 저항 $R_{\mathrm{up}}\parallel(R_L+R_{\mathrm{dn}})$과 측정 단자·경로가 다름).</li>
       </ul>
     </li>
     <li><strong>$A_{\mathrm{open}}, K$ 분리 (단위 명시)</strong>:

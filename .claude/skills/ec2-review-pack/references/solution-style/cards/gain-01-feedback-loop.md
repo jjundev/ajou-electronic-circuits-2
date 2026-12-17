@@ -4,8 +4,8 @@
   - 전류 입력은 노턴→테브난(`circuit-01-series-thevenin`)으로 $A_{\mathrm{open}}=R_F(v_X/v_{\mathrm{Th}})(v_{out}/v_X)\ [\mathrm{V/A}]$처럼 시작하고, 앞에서 구한 $R_{\mathrm{out,open}}$을 둘째 단 $-g_{m2}R_{\mathrm{out,open}}$에 그대로 쓴다. 감지 복제는 해당 단 출력에 병렬로 붙인다(1120 P5: $R_1+R_2$).
   - 시험점 루프 이득: 끊어도 로딩이 유지되고 단별로 전달되면 독립 입력을 0으로 두고 주입점 $M$·귀환점 $N$을 표시해 $-V_N/V_{\mathrm{test}}$를 노드 전압비의 곱으로 구한다. 단별 부호는 전압비 안에, 앞의 마이너스는 정의에서 한 번만. 우회·역결합이 있으면 실제 경로와 종단으로 구한다.
   - 폐루프: 분자 $A_{\mathrm{open}}$은 귀환을 끊은 상태의 실제 입력→실제 출력, 분모는 부호 있는 루프 곱을 $1+\cdots$에 그대로 넣는다. 포트 감지·합산 방식에 따라 $1+KA_{\mathrm{open}}$을 곱하거나 나눈다.
-  - 직렬 전류 감지(레이저): 레이저를 뗀 두 단자의 개루프 저항 $R_{\mathrm{out,open}}$과 레이저를 단 $A_{\mathrm{open}}$으로 $R_{\mathrm{out,closed}}=(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})-R_L$(근사 모델이면 $\approx$). 노턴 단락 전류가 필요하면 전달비 전체에 $\left.\cdots\right|_{R_L=0}$을 표시한다.
+  - 직렬 전류 감지(레이저): 레이저 $D_1(R_L)$은 구동 부하이므로 개루프 출력 저항 $R_{\mathrm{out,open}}$은 $R_L$을 뗀 두 단자 사이에서 직렬 합($R_{\mathrm{up}}+R_{\mathrm{dn}}$)으로 구하고, 앞 단 이득에 쓴 출력 노드–접지 병렬 저항($R_L$ 포함, 예: $r_{O1}\parallel(R_L+R_M)$)과 다르다는 점(측정 단자·$R_L$ 배제·병렬 대 직렬 경로)을 1~2줄과 좌·우 2패널 대비 SVG로 밝힌다. 폐루프는 레이저를 단 $A_{\mathrm{open}}$으로 $R_{\mathrm{out,closed}}=(R_{\mathrm{out,open}}+R_L)(1+KA_{\mathrm{open}})-R_L$(근사 모델이면 $\approx$)을 쓰고, 노턴 단락 전류가 필요하면 전달비 전체에 $\left.\cdots\right|_{R_L=0}$을 표시한다.
 - **패턴:**
-  - ❌ 반전 입력인데 $A_{\mathrm{closed}}=\frac{A_1}{1+g_mR_DA_1R_2/(R_1+R_2)}$
-  - ✅ 1106 P7(b)·P8(b): $-(v_{g3}/V_{\mathrm{test}})(v_{d3}/v_{g3})(V_N/v_{d3})=\frac{g_mR_DA_1R_2}{R_1+R_2}$, $A_{\mathrm{closed}}=\frac{-A_1}{1+g_mR_DA_1R_2/(R_1+R_2)}$
-- **검수:** 루프 곱 부호를 전압비와 정의의 마이너스로 한 번씩만 반영했는가? 레이저 출력저항에서 같은 직렬 부하를 넣고 마지막에 $R_L$을 뺐는가?
+  - ❌ 반전 입력인데 $A_{\mathrm{closed}}=\frac{A_1}{1+g_mR_DA_1R_2/(R_1+R_2)}$ / 레이저 $R_{\mathrm{out,open}}$과 출력 노드 병렬 저항을 구분 없이 표기
+  - ✅ 1106 P7(b)·P8(b): $-(v_{g3}/V_{\mathrm{test}})(v_{d3}/v_{g3})(V_N/v_{d3})=\frac{g_mR_DA_1R_2}{R_1+R_2}$, $A_{\mathrm{closed}}=\frac{-A_1}{1+g_mR_DA_1R_2/(R_1+R_2)}$ / C–V·C–C 레이저: 노드–접지 $r_{O1}\parallel(R_L+R_M)$($R_L$ 포함) vs $R_L$ 제거 두 단자 $R_{\mathrm{out,open}}=r_{O1}+R_M$ 대비 SVG 병기
+- **검수:** 루프 곱 부호를 전압비와 정의의 마이너스로 한 번씩만 반영했는가? 직렬 전류 감지에서 노드–접지 병렬 저항($R_L$ 포함)과 $R_L$ 제거 직렬 $R_{\mathrm{out,open}}$을 대비 SVG·설명하고 폐루프 마지막에 $R_L$을 뺐는가?

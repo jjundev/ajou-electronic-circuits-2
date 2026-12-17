@@ -232,45 +232,89 @@
       <p><span class="loc">㉠</span> 개루프 입력 저항은 $\lambda=0$인 CG $M_1$의 소스 입력 저항 $1/g_{m1}$과 입력 복제 저항 $(R_F + R_M)$의 병렬이에요.</p>
       $$R_{in,open} = \frac{1}{g_{m1}} \parallel (R_F + R_M)$$
       <figure class="figure">
-        <svg id="fig-q3-rout" viewBox="0 0 436 250" role="img" aria-label="입력 전류 I_in을 0으로 두고 레이저 저항 R_L을 제거한 개루프 출력 저항 측정 회로예요. M2 게이트가 교류 접지되어 위 단자 S2에서 M2 소스 쪽으로 1/gm2가 보이고, 아래 단자 P에서는 출력 복제 저항 R_M 병렬 R_F가 접지로 내려가요. 오른쪽 맨 끝 위 단자에 V_t(+), 점 왼쪽에 왼쪽을 향하는 시험 전류 i_t가 표시돼 있어요.">
-          <path class="fig-ink" fill="none" d="M120 18 H216"/>
-          <text class="fig-text fig-math" x="226" y="23">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
-          <!-- M2 NMOS with grounded gate V_X = 0 -->
-          <path class="fig-ink" fill="none" d="M168 18 V56 M168 84 V102 H348"/>
+        <svg id="fig-q3-rout" viewBox="0 0 656 270" role="img" aria-label="입력 전류 I_in을 0으로 둔 상태에서 출력 노드 S2의 접지 기준 병렬 저항(왼쪽)과 레이저 저항 R_L을 제거한 두 단자 S2-P 사이의 직렬 개루프 출력 저항(오른쪽)을 대비한 회로예요. 왼쪽은 R_L이 연결된 채 S2에서 위쪽 1/gm2와 아래쪽 R_L+(R_M 병렬 R_F) 두 갈래가 교류 접지로 병렬 연결돼요. 오른쪽은 레이저 R_L을 점선처럼 제거한 뒤 위 단자 S2에서 1/gm2, 아래 단자 P에서 R_M 병렬 R_F가 같은 교류 접지로 이어져 시험 전류 i_t가 직렬로 통과해요.">
+          <!-- Left panel: Node S2 to GND parallel resistance (R_L included) -->
+          <text class="fig-muted fig-text" x="156" y="20" text-anchor="middle">노드 S<tspan baseline-shift="sub" font-size="78%">2</tspan>–접지 병렬 (R<tspan baseline-shift="sub" font-size="78%">L</tspan> 포함)</text>
+          <path class="fig-ink" fill="none" d="M72 38 H144"/>
+          <text class="fig-text fig-math" x="152" y="43">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+          <path class="fig-ink" fill="none" d="M104 38 V64 M104 92 V112 H286"/>
           <g data-symbol="nmos">
-            <path class="fig-ink" fill="none" d="M156 52 V88 M150 55 V85 M150 70 H108 V86 M156 56 H168 M156 84 H168"/>
-            <path class="fig-ink" fill="none" d="M160 80.5 L166 84 L160 87.5"/>
+            <path class="fig-ink" fill="none" d="M92 60 V96 M86 63 V93 M86 78 H54 V94 M92 64 H104 M92 92 H104"/>
+            <path class="fig-ink" fill="none" d="M96 88.5 L102 92 L96 95.5"/>
           </g>
-          <text class="fig-text fig-math" x="182" y="75">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (1/g</tspan><tspan class="fig-muted" baseline-shift="sub" font-size="78%">m2</tspan><tspan class="fig-muted">)</tspan></text>
+          <text class="fig-text fig-math" x="116" y="82">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (1/g</tspan><tspan class="fig-muted" baseline-shift="sub" font-size="78%">m2</tspan><tspan class="fig-muted">)</tspan></text>
           <g data-symbol="ground">
-            <path class="fig-ink" fill="none" d="M98 86 H118 M102 91 H114 M106 96 H110"/>
+            <path class="fig-ink" fill="none" d="M44 94 H64 M48 99 H60 M52 104 H56"/>
           </g>
-          <text class="fig-text fig-math" x="92" y="74" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">X</tspan> = 0</text>
-          <!-- Upper terminal S2 -> V_t(+) at rightmost dot (348,102) -->
-          <circle class="fig-dot" cx="256" cy="102" r="3.5" data-node="S2" data-node-color="blue"/>
-          <text class="fig-text fig-math" x="256" y="84" text-anchor="middle" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
-          <circle class="fig-dot" cx="348" cy="102" r="3.5" data-node="S2" data-node-color="blue"/>
-          <text class="fig-text fig-math" x="348" y="82" text-anchor="middle" data-node="S2" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
-          <!-- Leftward test current i_t to the left of rightmost dot -->
+          <text class="fig-text fig-math" x="40" y="82" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">X</tspan>=0</text>
+          <!-- Downward load branch R_L -> P -> (R_M || R_F) -> GND -->
+          <path class="fig-ink" fill="none" d="M188 112 V124 M188 152 V186 M188 214 V228"/>
+          <circle class="fig-dot" cx="188" cy="112" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="188" y="96" text-anchor="middle" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <rect class="fig-ink" fill="none" x="160" y="124" width="56" height="28"/>
+          <text class="fig-text fig-math" x="188" y="143" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+          <circle class="fig-dot" cx="188" cy="168" r="3.5" data-node="P" data-node-color="red"/>
+          <text class="fig-text fig-math" x="204" y="173" data-node="P" data-node-color="red">P</text>
+          <rect class="fig-accent" fill="none" x="152" y="186" width="72" height="28"/>
+          <text class="fig-text fig-math" x="188" y="205" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M178 228 H198 M182 233 H194 M186 238 H190"/>
+          </g>
+          <!-- Test terminal at rightmost S2 (left panel) -->
+          <circle class="fig-dot" cx="286" cy="112" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="286" y="94" text-anchor="middle" data-node="S2" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
           <g data-symbol="arrow">
-            <path class="fig-accent" fill="none" d="M330 102 H302 M308 97 L302 102 L308 107"/>
+            <path class="fig-accent" fill="none" d="M270 112 H242 M248 107 L242 112 L248 117"/>
           </g>
-          <text class="fig-text fig-math" x="316" y="126" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
-          <!-- Lower terminal P(-) at (348,176) -> R_M || R_F -> GND -->
-          <path class="fig-ink" fill="none" d="M348 176 H256 V192 M256 220 V234"/>
-          <rect class="fig-accent" fill="none" x="220" y="192" width="72" height="28"/>
-          <text class="fig-text fig-math" x="256" y="211" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <text class="fig-text fig-math" x="256" y="135" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+          <text class="fig-muted fig-text" x="156" y="260" text-anchor="middle">(1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan>) ‖ [R<tspan baseline-shift="sub" font-size="78%">L</tspan> + (R<tspan baseline-shift="sub" font-size="78%">M</tspan>‖R<tspan baseline-shift="sub" font-size="78%">F</tspan>)]</text>
+
+          <!-- Vertical divider -->
+          <path class="fig-muted" fill="none" stroke-dasharray="4 4" d="M322 14 V258"/>
+
+          <!-- Right panel: Series R_out,open across S2-P with R_L removed -->
+          <text class="fig-muted fig-text" x="492" y="20" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan> 제거 S<tspan baseline-shift="sub" font-size="78%">2</tspan>–P 직렬 (R<tspan baseline-shift="sub" font-size="78%">out,open</tspan>)</text>
+          <path class="fig-ink" fill="none" d="M402 38 H474"/>
+          <text class="fig-text fig-math" x="482" y="43">V<tspan baseline-shift="sub" font-size="78%">DD</tspan><tspan class="fig-muted"> (0)</tspan></text>
+          <path class="fig-ink" fill="none" d="M434 38 V64 M434 92 V112 H616"/>
+          <g data-symbol="nmos">
+            <path class="fig-ink" fill="none" d="M422 60 V96 M416 63 V93 M416 78 H386 V94 M422 64 H434 M422 92 H434"/>
+            <path class="fig-ink" fill="none" d="M426 88.5 L432 92 L426 95.5"/>
+          </g>
+          <text class="fig-text fig-math" x="446" y="82">M<tspan baseline-shift="sub" font-size="78%">2</tspan><tspan class="fig-muted"> (1/g</tspan><tspan class="fig-muted" baseline-shift="sub" font-size="78%">m2</tspan><tspan class="fig-muted">)</tspan></text>
           <g data-symbol="ground">
-            <path class="fig-ink" fill="none" d="M246 234 H266 M250 239 H262 M254 244 H258"/>
+            <path class="fig-ink" fill="none" d="M376 94 H396 M380 99 H392 M384 104 H388"/>
           </g>
-          <circle class="fig-dot" cx="256" cy="176" r="3.5" data-node="P" data-node-color="red"/>
-          <text class="fig-text fig-math" x="238" y="181" text-anchor="end" data-node="P" data-node-color="red">P</text>
-          <circle class="fig-dot" cx="348" cy="176" r="3.5" data-node="P" data-node-color="red"/>
-          <text class="fig-text fig-math" x="348" y="198" text-anchor="middle" data-node="P" data-node-color="red">−</text>
+          <text class="fig-text fig-math" x="372" y="82" text-anchor="end">v<tspan baseline-shift="sub" font-size="78%">X</tspan>=0</text>
+          <!-- Upper terminal S2 -> V_t(+) at rightmost dot -->
+          <circle class="fig-dot" cx="514" cy="112" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="514" y="96" text-anchor="middle" data-node="S2" data-node-color="blue">S<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <!-- Removed R_L dashed placeholder -->
+          <rect class="fig-muted" fill="none" stroke-dasharray="4 3" opacity="0.55" x="556" y="136" width="52" height="24"/>
+          <text class="fig-muted fig-text" x="582" y="152" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan> 제거</text>
+          <circle class="fig-dot" cx="616" cy="112" r="3.5" data-node="S2" data-node-color="blue"/>
+          <text class="fig-text fig-math" x="616" y="94" text-anchor="middle" data-node="S2" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">t</tspan> (+)</text>
+          <g data-symbol="arrow">
+            <path class="fig-accent" fill="none" d="M598 112 H570 M576 107 L570 112 L576 117"/>
+          </g>
+          <text class="fig-text fig-math" x="584" y="131" text-anchor="middle">i<tspan baseline-shift="sub" font-size="78%">t</tspan></text>
+          <!-- Lower terminal P(-) -> R_M || R_F -> GND -->
+          <path class="fig-ink" fill="none" d="M616 184 H514 V198 M514 226 V238"/>
+          <rect class="fig-accent" fill="none" x="478" y="198" width="72" height="28"/>
+          <text class="fig-text fig-math" x="514" y="217" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" fill="none" d="M504 238 H524 M508 243 H520 M512 248 H516"/>
+          </g>
+          <circle class="fig-dot" cx="514" cy="184" r="3.5" data-node="P" data-node-color="red"/>
+          <text class="fig-text fig-math" x="498" y="189" text-anchor="end" data-node="P" data-node-color="red">P</text>
+          <circle class="fig-dot" cx="616" cy="184" r="3.5" data-node="P" data-node-color="red"/>
+          <text class="fig-text fig-math" x="616" y="206" text-anchor="middle" data-node="P" data-node-color="red">−</text>
+          <text class="fig-muted fig-text" x="492" y="260" text-anchor="middle">1/g<tspan baseline-shift="sub" font-size="78%">m2</tspan> + (R<tspan baseline-shift="sub" font-size="78%">M</tspan> ‖ R<tspan baseline-shift="sub" font-size="78%">F</tspan>)</text>
         </svg>
-        <figcaption class="circuit-state">$I_{in}=0$($v_X=0$)에서 레이저 $R_L$을 제거한 개루프 출력 두 단자($S_2$–$P$)예요.</figcaption>
+        <figcaption class="circuit-state">$I_{in}=0$($v_X=0$) 대비: 왼쪽은 $R_L$을 둔 노드 $S_2$–접지 병렬 저항, 오른쪽은 부하 $R_L$을 제거한 두 단자($S_2$–$P$) 직렬 개루프 출력 저항($R_{out,open}$).</figcaption>
       </figure>
-      <p><span class="loc">㉢</span> $I_{in}=0$이면 $v_X=0$($M_2$ 게이트 교류 접지)이 돼요. 레이저 $R_L$을 뗀 두 단자($S_2$–$P$)에서 위로는 $M_2$ 소스 저항 $1/g_{m2}$, 아래로는 $R_M \parallel R_F$가 같은 교류 접지로 이어지므로 직렬 합이에요.</p>
+      <p><span class="loc">㉢</span> $I_{in}=0$이면 $v_X=0$($M_2$ 게이트 교류 접지)이 돼요. 레이저 $R_L$은 증폭기가 구동하는 <strong>부하</strong>이므로, 레이저 자리 출력 저항 $R_{out,open}$은 $R_L$을 떼어낸 두 단자($S_2$–$P$) 사이에 시험원 $V_t$를 걸어 측정해요.</p>
+      <p>$R_L$이 붙은 채 <strong>노드 $S_2$–접지</strong>에서 보면 $(1/g_{m2})\parallel[R_L+(R_M\parallel R_F)]$로 병렬 갈래가 되지만, $R_{out,open}$은 $R_L$을 제거한 <strong>$S_2$–$P$ 두 단자</strong> 사이에서 시험 전류 $i_t$가 $S_2 \to (1/g_{m2}) \to \text{교류 접지} \to (R_M \parallel R_F) \to P$를 연달아 통과하므로 <strong>직렬 합</strong>이에요.</p>
       $$R_{out,open} = \frac{1}{g_{m2}} + (R_M \parallel R_F)$$
     </div>
 

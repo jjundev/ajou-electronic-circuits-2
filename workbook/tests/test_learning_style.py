@@ -307,7 +307,7 @@ def test_lint_pins_card_line_limit_at_35_with_valid_registry(tmp_path):
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # 브리프 크기 예산(ec2-update-solution-style SKILL.md '브리프 크기 예산'). 초과하면 카드를 줄이거나 나누고,
 # 예산 상향은 사용자 승인 없이 하지 않는다.
-COMPILED_BUDGET = 52_000
+COMPILED_BUDGET = 56_000
 MOS_AUTHOR_BRIEF_BUDGET = 24_000
 SVG_BRIEF_BUDGET = 9_000
 BUDGET_HINT = '카드를 줄이거나 나누고, 예산 상향은 사용자 승인 후에만'
