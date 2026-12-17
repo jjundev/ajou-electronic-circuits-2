@@ -851,7 +851,7 @@
   <h4 class="sub">3. 대표 기출 골격</h4>
   <ul>
     <li><strong><code>2021 Q1</code> (보조 $M_3$ 캐스코드)</strong>: $I_{D2}=I_{D1}-I_{D3}\downarrow \Rightarrow g_{m2}\downarrow \Rightarrow |A_{v,Y}|=g_{m1}/g_{m2}\uparrow$($C_{GD1}$ 확대) + <span class="recall">$M_3$ $C_{GD3},C_{DB3}$ 노드 $Y$ 합산</span>.</li>
-    <li><strong><code>2021 Q2</code> (pnp 부하 CE)</strong>: $R_{in}=R_S\parallel r_{\pi 1}$, $R_{out}=r_{o1}\parallel r_{o2}$, $A_v=-g_{m1}R_{out}$ → $C_{\mu 1}$ 밀러 + <span class="recall">$Q_2$ $C_{\mu 2},C_{CS2}$ 출력 합산</span>.</li>
+    <li><strong><code>2021 Q2</code> (pnp 부하 CE)</strong>: $R_{in}=R_S\parallel r_{\pi 1}$, $R_{out}=r_{o1}\parallel r_{o2}$, 내부 밀러 이득 $A_{v,BC}=-g_{m1}R_{out}$($R_S/\beta_1$ 제외) → $C_{\mu 1}$ 밀러 + <span class="recall">$Q_2$ $C_{\mu 2},C_{CS2}$ 출력 합산</span>.</li>
   </ul>
 </div>
 
@@ -945,13 +945,13 @@
 
   <h4 class="sub">① CS / CE: 밀러 vs 직접해석</h4>
   <ul>
-    <li><strong>밀러</strong>: $\omega_{p,\mathrm{in}}=[R_S\{C_{GS}+C_{GD}(1+g_mR_D)\}]^{-1}$, $\omega_{p,\mathrm{out}}=[R_D\{C_{DB}+C_{GD}(1+1/g_mR_D)\}]^{-1}$ (CE: $R_S\parallel r_\pi, C_\pi, C_\mu$).</li>
+    <li><strong>밀러</strong>: $\omega_{p,\mathrm{in}}=[R_S\{C_{GS}+C_{GD}(1+g_mR_D)\}]^{-1}$, $\omega_{p,\mathrm{out}}=[R_D\{C_{DB}+C_{GD}(1+1/g_mR_D)\}]^{-1}$ (CE: $R_S\parallel r_\pi, C_\pi, C_\mu$; $R_B\ne 0$ 저주파 이득 <span class="recall">$A_{v0}=-\frac{R_{out}}{1/g_m+R_B/\beta}$</span>, 밀러는 $R_B/\beta$ 뺀 $A_{v,BC}=-g_mR_{out}$만 사용).</li>
     <li><strong>직접</strong>: $H(s)=\frac{-g_mR_D(1-sC_{GD}/g_m)}{1+b_1s+b_2s^2}$ · <span class="recall">$\omega_z=+g_m/C_{GD}$ (RHP)</span> · <span class="recall">$\omega_{p1}\approx 1/b_1, \omega_{p2}\approx b_1/b_2$</span> ($b_1=R_SC_{GS}+[R_S(1+g_mR_D)+R_D]C_{GD}+R_DC_{DB}$, $b_2=R_SR_D(C_{GS}C_{GD}+C_{GS}C_{DB}+C_{GD}C_{DB})$). 밀러는 $\omega_z$ 누락.</li>
   </ul>
 
   <h4 class="sub">② CG / CB: 밀러 0 · 독립 극점</h4>
   <ul>
-    <li><strong>입력</strong>: MOS $1/g_m$, <span class="recall">$\lambda&gt;0\Rightarrow (1/g_m)\parallel r_O$</span> ($(R_D+r_O)/(1+g_mr_O)$). BJT CB <span class="recall">$1/g_m+R_B/\beta$</span>.</li>
+    <li><strong>입력 · CB 이득</strong>: MOS $1/g_m$, <span class="recall">$\lambda&gt;0\Rightarrow (1/g_m)\parallel r_O$</span> ($(R_D+r_O)/(1+g_mr_O)$). BJT CB <span class="recall">$1/g_m+R_B/\beta$</span> · 전압비 체인룰 <span class="recall">$\frac{v_{out}}{v_E}=\frac{r_\pi}{r_\pi+R_B}\cdot g_mR_{out}=\frac{\beta R_{out}}{r_\pi+R_B}$</span> ($|v_\pi|$ 경유, $v_B$ 혼동 금지).</li>
     <li><strong>극점</strong>: $\omega_{p,\mathrm{in}}=[(R_S\parallel R_{in})(C_{GS}+C_{SB})]^{-1}$, $\omega_{p,\mathrm{out}}=[R_{out}(C_{GD}+C_{DB})]^{-1}$.</li>
   </ul>
 
@@ -959,7 +959,7 @@
   <div class="playbook-grid">
     <div class="mini-card">
       <h4>A: 1차 ($C$ 1개)</h4>
-      <p>개방 $Z(0)$($1/g_m$ · EF $1/g_m+R_B/(\beta+1)$) · 단락 $Z(\infty)$($R_S\parallel r_o$) · 포트단락 $\tau_z=R_{C,\mathrm{short}}C$, <span class="recall">$\tau_p=\tau_z\frac{Z(0)}{Z(\infty)}$</span> → <span class="recall">$Z(s)=Z(0)\frac{1+s\tau_z}{1+s\tau_p}$</span> · 유도성 <span class="recall">$R_S&gt;1/g_m$</span>.</p>
+      <p>개방 $Z(0)$($1/g_m$ · EF <span class="recall">$\approx(1/g_m+R_B/\beta)\parallel r_o$</span>, $\beta\gg 1$) · 단락 $Z(\infty)$($R_S\parallel r_o$) · 포트단락 $\tau_z=R_{C,\mathrm{short}}C$, <span class="recall">$\tau_p=\tau_z\frac{Z(0)}{Z(\infty)}$</span> → <span class="recall">$Z(s)=Z(0)\frac{1+s\tau_z}{1+s\tau_p}$</span> · 유도성 <span class="recall">$R_S&gt;1/g_m$</span>. EF 이득 <span class="recall">$\frac{v_{out}}{v_X}\approx\frac{R_E}{1/g_m+R_E}$</span> ($R_E=r_o\parallel R_{E,\mathrm{ext}}$, 정확식 시 $1/g_m\to\frac{r_\pi}{\beta+1}$).</p>
     </div>
     <div class="mini-card">
       <h4>B: 2차 ($C_\pi, C_\mu$)</h4>
@@ -1340,7 +1340,7 @@
     <li><strong>개루프 저항 선행 ($R_{in,\mathrm{open}}, R_{out,\mathrm{open}}$)</strong>:
       <ul>
         <li>① $\lambda&gt;0$ CG 소스: <span class="recall">$(1/g_m)\parallel r_O$</span> ($R_D\sim r_O$ 시 $(R_D+r_O)/(1+g_mr_O)$ 확인).</li>
-        <li>② BJT CB <span class="recall">$1/g_m+R_B/\beta$</span>, CE $r_\pi$.</li>
+        <li>② BJT 블록($\beta\gg 1$): CB <span class="recall">$1/g_m+R_B/\beta$</span>($|v_\pi|$ 이득 $\frac{r_\pi}{r_\pi+R_B}g_mR_{out}$), CE $r_\pi$($A_{v0}=-\frac{R_{out}}{1/g_m+R_B/\beta}$), EF <span class="recall">$R_{out}\approx(\frac{1}{g_m}+\frac{R_X}{\beta})\parallel r_o$</span> · <span class="recall">$A_v\approx\frac{R_E}{1/g_m+R_E}$</span>.</li>
         <li>③ 레이저 직렬: $R_L$ 제거 후 AC 접지 직렬 합 <span class="recall">$R_{out,\mathrm{open}} = R_{\mathrm{up}} + R_{\mathrm{dn}}$</span>.</li>
       </ul>
     </li>
@@ -1993,7 +1993,7 @@
   <div class="trap-item">
     <div class="trap-head"><span class="trap-num">#06</span><span>BJT 이미터 저항 $R_B/\beta$ 누락</span></div>
     <p class="trap-row trap-bad"><span class="trap-tag">오답</span><span>$R_B \neq 0$인데 CB 입력저항을 $1/g_m$만 표기.</span></p>
-    <p class="trap-row trap-good"><span class="trap-tag good">핵심</span><span><span class="recall">$1/g_m + R_B/\beta$</span> (정확히는 $R_B/(\beta + 1)$) 두 항 병기.</span></p>
+    <p class="trap-row trap-good"><span class="trap-tag good">핵심</span><span><span class="recall">$1/g_m + R_B/\beta$</span> ($\beta\gg 1$, 정확식 $\frac{\beta}{\beta+1}(\frac{1}{g_m}+\frac{R_B}{\beta})=\frac{r_\pi+R_B}{\beta+1}$) 두 항 병기.</span></p>
   </div>
 
   <div class="trap-item">

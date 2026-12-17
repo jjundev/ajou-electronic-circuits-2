@@ -991,11 +991,11 @@
 
     <div data-answer-final="">
       $$R_{out} = r_{O1} \parallel r_{O5} \parallel r_{O3} \parallel r_{\pi3} \parallel \frac{1}{g_{m3}}$$
-      $$A_{v0} = -\frac{R_{out}}{\dfrac{1}{g_{m1}} + \dfrac{R_B}{\beta_1}}$$
+      $$A_{v0} = -\frac{R_{out}}{\dfrac{1}{g_{m1}} + \dfrac{R_B}{\beta_1}} = -\frac{r_{\pi1}}{R_B + r_{\pi1}} g_{m1} R_{out}$$
       $$|\omega_{p,in}| = \frac{1}{(R_B \parallel r_{\pi1})\bigl[C_{\pi1} + (1 + g_{m1}R_{out})C_{\mu1}\bigr]}$$
       $$|\omega_{p,out}| = \frac{1}{R_{out}\left[C_{CS1} + \left(1 + \dfrac{1}{g_{m1}R_{out}}\right)C_{\mu1} + C_{\pi3} + C_{CS3} + C_{\mu5} + C_{CS5}\right]}$$
       $$H(s) = \frac{A_{v0}}{\left(1 + \dfrac{s}{|\omega_{p,in}|}\right)\left(1 + \dfrac{s}{|\omega_{p,out}|}\right)}$$
-      <p>성립 조건: 완전 대칭($Q_1=Q_2$, $Q_3=Q_4$, $Q_5=Q_6$), $V_A&lt;\infty$, 유한 $r_{\pi1}, r_{\pi3}$, Miller's theorem 적용.</p>
+      <p>성립 조건: 완전 대칭($Q_1=Q_2$, $Q_3=Q_4$, $Q_5=Q_6$), $V_A&lt;\infty$, 유한 $r_{\pi1}, r_{\pi3}$($\beta_1 = g_{m1}r_{\pi1}$), Miller's theorem 적용.</p>
     </div>
   </div>
 </div>
@@ -1007,7 +1007,7 @@
   <p>$W_2=2W_1$은 출력 용량 $C_{DB2}+C_{GD2}$를 2배로 키워 주극점이 표준 캐스코드의 절반, 기준 CS 단의 $0.84$배로 줄어요.</p>
   <p class="panel-label">(2) BJT 능동 부하 차동쌍</p>
   <p>$$R_{out}=r_{O1}\parallel r_{O5}\parallel r_{O3}\parallel r_{\pi3}\parallel \frac{1}{g_{m3}}$$</p>
-  <p>$$A_{v0}=-\frac{R_{out}}{\dfrac{1}{g_{m1}}+\dfrac{R_B}{\beta_1}}$$</p>
+  <p>$$A_{v0}=-\frac{R_{out}}{\dfrac{1}{g_{m1}}+\dfrac{R_B}{\beta_1}}=-\frac{r_{\pi1}}{R_B+r_{\pi1}}g_{m1}R_{out}$$</p>
   <p>$C_{\mu1}$ 밀러 이득은 $R_B/\beta_1$ 항이 빠진 $A_{v,B1}=-g_{m1}R_{out}$이고, $Q_3$의 $C_{\mu3}$와 $Q_5$의 $C_{\pi5}$는 단락 소거돼요.</p>
 </div></article><article class="topic" id="p2"><h3>Q2. BJT CE+이미터 팔로워 V-C 귀환 증폭기 로딩 해석</h3><p class="panel-meta"><span class="exam-badge">20점</span><span class="exam-badge">Ch 12</span>순수 기호 · Razavi P12.50 (Fig 12.113), 유한 RF 및 VA&lt;∞ · <a href="%EA%B8%B0%EB%A7%90%EA%B3%A0%EC%82%AC%EB%8C%80%EB%B9%84_v1-%EB%AC%B8%EC%A0%9C.pdf" target="_blank" rel="noopener noreferrer">문제지 PDF 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><h4>주어진 조건</h4><div data-source-field="conditions"><ul><li>회로: NPN $Q_1$(이미터 접지, 컬렉터 $X$–$R_C$–$V_{CC}$), NPN 이미터 팔로워 $Q_2$(컬렉터 $V_{CC}$, 베이스 $X$, 이미터 $V_{out}$–이상 전류원 $I_1$–접지), 입력 전류원 $I_{in}$(접지 $\to$ 노드 $A$), 귀환 저항 $R_F$(노드 $A$–$V_{out}$).</li><li>$R_F$의 입출력 로딩 효과를 반드시 포함한다.</li><li>$V_A &lt; \infty$ ($r_{O1}, r_{O2}$ 유한), 유한 전류 이득 $\beta_1, \beta_2$ ($r_{\pi1}, r_{\pi2}$ 포함), 전류원 $I_1$은 이상적이다.</li><li>모든 소자 값은 기호로 표현한다.</li></ul></div><h4>구할 것</h4><div data-source-field="ask"><ul><li>(1) 귀환 토폴로지·극성 판정, $R_{in,\mathrm{open}}$, $R_{out,\mathrm{open}}$, $A_{\mathrm{open}} = V_{out}/I_{in}|_{\mathrm{open}}$ (10점)</li><li>(2) 귀환율 $K$, $A_{\mathrm{closed}} = V_{out}/I_{in}|_{\mathrm{closed}}$, $R_{in,\mathrm{closed}}$, $R_{out,\mathrm{closed}}$ (10점)</li></ul></div><figure class="figure"><img src=".assets/figures/fig-Q2.svg" alt="fig-Q2 회로도"></figure><p class="exam-origin"><strong>출제 근거:</strong> Razavi P12.50 (Fig 12.113), 유한 RF 및 VA&lt;∞</p></div><details class="original" data-original-problem="p2"><summary>원문 보기</summary><p>그림의 바이폴라 트랜스임피던스 증폭기는 공통 이미터 단 $Q_1$(부하 $R_C$)의 출력 노드 $X$에 이미터 팔로워 $Q_2$(이상적 전류원 $I_1$ 바이어스)를 추가하고, 출력 $V_{out}$과 입력 노드 $A$($Q_1$ 베이스) 사이에 귀환 저항 $R_F$를 연결한 회로이다. $R_F$가 매우 크지 않아 귀환 회로망의 로딩 효과를 무시할 수 없을 때 다음 질문에 답하시오. (총 20점)</p><p>(1) [10점] 이 회로의 귀환 토폴로지(감지량·반송량)와 귀환 극성(부귀환/양귀환)을 판정하시오. 이어서 귀환 회로망의 비이상 로딩을 포함하는 개루프 등가 회로를 구성하고, 개루프 입출력 저항 $R_{in,\mathrm{open}}$, $R_{out,\mathrm{open}}$과 개루프 트랜스임피던스 이득 $A_{\mathrm{open}} = (V_{out}/I_{in})|_{\mathrm{open}}$을 기호로 유도하시오.</p><p>(2) [10점] 귀환율 $K$를 구하고, 이를 이용하여 폐루프 트랜스임피던스 이득 $A_{\mathrm{closed}} = (V_{out}/I_{in})|_{\mathrm{closed}}$ 및 폐루프 입출력 저항 $R_{in,\mathrm{closed}}$, $R_{out,\mathrm{closed}}$를 기호로 구하시오.</p></details></div><div class="layer formal circuit-explanation" data-explanation="solve">
   <figure class="figure circuit" data-answer-step="귀환 로딩을 포함한 개루프 등가 회로" data-answer-subpart="1">
@@ -1107,7 +1107,7 @@
       <p>V–C(shunt–shunt) 귀환이므로 귀환망의 로딩을 반영할 때 양쪽 복제 회로의 반대 포트를 모두 교류 접지로 단락(short)해요. 그 결과 $R_F$가 입력 노드 $A$와 출력 노드 $V_{out}$에 각각 교류 접지로 병렬 연결돼요.</p>
       <p><span class="loc">㉠</span> 노드 $A$에서 들여다보면 입력 복제 $R_F$와 $Q_1$ 베이스 입력 저항 $r_{\pi1}$이 병렬이므로 개루프 입력 저항은 바로 읽혀요.</p>
       $$R_{in,\mathrm{open}} = R_F \parallel r_{\pi1}$$
-      <p><span class="loc">㉢</span> 개루프 출력 저항을 구하기 위해 $I_{in}=0$으로 두면 $v_A=0$이라 $Q_1$ 제어 전류원이 꺼지고, $Q_2$ 베이스(노드 $X$)가 보는 저항은 $R_X = R_C \parallel r_{O1}$이에요. 이상적 $I_1$은 소신호 개방이므로 $V_{out}$에서 $Q_2$ 이미터 쪽 저항, $r_{O2}$, 출력 복제 $R_F$가 병렬로 합쳐져요. 현실적인 $\beta_2 \gg 1$ 조건에서 이미터 쪽 저항 $\frac{r_{\pi2}+R_X}{\beta_2+1}$은 $\frac{1}{g_{m2}}+\frac{R_X}{\beta_2}$로 근사돼요.</p>
+      <p><span class="loc">㉢</span> 개루프 출력 저항을 구하기 위해 $I_{in}=0$으로 두면 $v_A=0$이라 $Q_1$ 제어 전류원이 꺼지고, $Q_2$ 베이스(노드 $X$)가 보는 저항은 $R_X = R_C \parallel r_{O1}$이에요. 이상적 $I_1$은 소신호 개방이므로 $V_{out}$에서 $Q_2$ 이미터 쪽 저항, $r_{O2}$, 출력 복제 $R_F$가 병렬로 합쳐져요. 현실적인 $\beta_2 \gg 1$ 조건에서 $Q_2$ 이미터 쪽 저항은 $\frac{1}{g_{m2}}+\frac{R_X}{\beta_2}$로 근사돼요.</p>
       $$R_X = R_C \parallel r_{O1}$$
       $$R_{out,\mathrm{open}} \approx R_F \parallel r_{O2} \parallel \left(\frac{1}{g_{m2}} + \frac{R_C \parallel r_{O1}}{\beta_2}\right)$$
     </div>
