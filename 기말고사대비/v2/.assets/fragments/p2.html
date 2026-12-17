@@ -161,8 +161,41 @@
     <h4>(2) 귀환율 $K$, 폐루프 이득·입출력 저항 및 근사 극한</h4>
 
     <div data-answer-step="귀환율 K와 루프 이득">
-      <p><span class="loc">㉣</span> 반송 포트(포트 2, $V_F$)를 개방($I_F = 0$)하고 감지 포트(포트 1, $V_{out}$)에 시험 전압을 인가하면 $R_1, R_2$는 단순 전압 분배기예요.</p>
-      $$K = \left.\frac{V_F}{V_{out}}\right|_{I_F=0} = \frac{R_2}{R_1 + R_2}\ [\mathrm{V/V}]$$
+      <figure class="figure">
+        <svg id="fig-q2-k" viewBox="0 0 380 220" role="img" aria-label="V-V 귀환망의 귀환율 K를 구하는 시험 회로예요. 왼쪽 감지 포트에 시험 전압 V_out을 인가하고 오른쪽 반송 단자 V_F를 개방(I_F=0)하면, 직렬 저항 R_1과 R_2에 같은 전류가 흘러 접지 기준 전압 V_F = V_out R_2/(R_1+R_2)를 만들어요.">
+          <!-- Left sensing port V_out -> R_1 -> node F -> R_2 -> GND -->
+          <circle class="fig-dot" cx="72" cy="48" r="3.5" data-node="Vout" data-node-color="red"/>
+          <text class="fig-text fig-math" x="72" y="30" text-anchor="middle" data-node="Vout" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <path class="fig-ink" d="M72 48 H172 V64"/>
+          <!-- Resistor R_1 (y=64..100) -->
+          <g data-symbol="resistor">
+            <path class="fig-ink" d="M172 64 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V114"/>
+          </g>
+          <text class="fig-text fig-math" x="150" y="88" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">1</tspan></text>
+          <!-- Downward divider current arrow -->
+          <g data-symbol="arrow">
+            <path class="fig-accent" d="M198 66 V98 M193 92 L198 98 L203 92"/>
+          </g>
+          <!-- Node F (172,114) to open returning terminal V_F (286,114) -->
+          <circle class="fig-dot" cx="172" cy="114" r="3.5" data-node="VF" data-node-color="blue"/>
+          <path class="fig-ink" d="M172 114 H282"/>
+          <circle class="fig-danger" cx="286" cy="114" r="4"/>
+          <text class="fig-text fig-math" x="286" y="92" text-anchor="middle" data-node="VF" data-node-color="blue">V<tspan baseline-shift="sub" font-size="78%">F</tspan> (+)</text>
+          <text class="fig-muted fig-math" x="286" y="140" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">F</tspan> = 0</text>
+          <!-- Resistor R_2 (y=130..166) -> GND (172,190) -->
+          <path class="fig-ink" d="M172 114 V130"/>
+          <g data-symbol="resistor">
+            <path class="fig-ink" d="M172 130 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V190"/>
+          </g>
+          <text class="fig-text fig-math" x="150" y="156" text-anchor="end">R<tspan baseline-shift="sub" font-size="78%">2</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M162 190 H182 M166 195 H178 M170 200 H174"/>
+          </g>
+        </svg>
+        <figcaption class="circuit-state">V–V 귀환망 시험 회로예요(반송 포트 $V_F$ 개방 $I_F=0$으로 $R_1, R_2$에 동일 전류가 흘러 단순 분압기가 돼요).</figcaption>
+      </figure>
+      <p><span class="loc">㉣</span> 반송 포트(포트 2, $V_F$)를 개방($I_F = 0$)하고 감지 포트(포트 1, $V_{out}$)에 시험 전압을 인가해요. $V_F$ 쪽으로 전류가 빠지지 않아 $R_1, R_2$에 같은 전류가 위에서 접지로 흐르므로, 접지 기준 전압 $V_F$는 $R_2$ 양단 분압 전압이고 부호는 양수($+$)예요.</p>
+      $$K = \left.\frac{V_F}{V_{out}}\right|_{I_F=0} = +\frac{R_2}{R_1 + R_2}\ [\mathrm{V/V}]$$
       <p>개루프 전압 이득 $A_{OL}$과 곱하면 루프 이득 $T = K A_{OL}$이 양수가 되어 부귀환이 확인돼요.</p>
       $$K A_{OL} = \frac{R_2}{R_1 + R_2} \cdot \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)} = \frac{\beta R_2}{2r_\pi + (R_1 \parallel R_2)} &gt; 0$$
     </div>

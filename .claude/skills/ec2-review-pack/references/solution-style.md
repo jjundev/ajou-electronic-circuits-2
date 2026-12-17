@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:c5c411bc2747a00253757bc4e978d777c4c49bb643c0b09b055c5e2ba7ab9d6e -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:349c6ebc8ea94e52218f815d39f8c6bed8004158c2f3b8c03a591f40f74eba82 -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -339,16 +339,17 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - **조건:** 개루프·폐루프 전달비와 귀환 계수 $K$를 쓰는 귀환 문항.
 - **규칙:** 전체 전달비는 $A_{\mathrm{open}}$, $A_{\mathrm{closed}}$로 쓰고 첫 개루프 정의식 옆에 $[\mathrm{V/V}]$, $[\mathrm{A/V}]$, $[\mathrm{V/A}]$, $[\mathrm{A/A}]$ 중 단위를 적는다.
   - $K$와 $A_{\mathrm{open}}$을 따로 구하면 부호 있는 $KA_{\mathrm{open}}$을, 시험전압으로 구하면 $-V_N/V_{\mathrm{test}}$ 곱을 폐루프 분모에 그대로 넣고 별칭 없이 부호를 유지한다. $R_{\mathrm{out,open}}$ 등 포트 저항과 단별 $G_m$은 별개의 회로량이며 원문 기호는 인용에서 유지한다.
-  - $K$ 유도는 감지·반송량을 $I_{out}$, $I_F$처럼 같은 기호로 잇고, 귀환망 시험의 종단과 반송량의 양의 방향을 먼저 보인다. 부호를 읽는 데 필요하면 그 귀환망만 간단히 그리고, 인쇄 화살표가 반대면 대응을 밝힌다.
+  - $K$ 유도는 감지·반송량을 $I_{out}$, $V_F$처럼 같은 기호로 잇고, 시험원·반송 포트 종단(개방/단락)·반송량 방향을 담은 귀환망 시험 회로 SVG를 함께 둔다. 반송 단자–접지(또는 단락 경로) 전압·전류를 결정하는 소자와 부호($\pm$) 근거, 직렬 부하 등 무관 소자 배제 이유를 1~2줄로 밝히며, 인쇄 화살표가 반대면 대응을 적는다.
 - **패턴:**
-  - ❌ 방향 없이 $\beta_F=1/R_F$
-  - ✅ 1120 P7: 반송단 단락, 그 노드에서 출력 쪽으로 $I_F$ 양의 방향 → $v_{out}=-R_FI_F$ → $K=-1/R_F$
-- **검수:** 단위·부호·양의 방향이 첫 정의에서 보이고 폐루프 식까지 같은 기호로 이어지는가?
+  - ❌ 시험 회로·방향 없이 $K=-R_L$ 또는 $\beta_F=1/R_F$만 제시
+  - ✅ C–V($I_{out}\to R_L$–$F$–$R_M$): $V_F$ 개방($I_F=0$) 시험 회로 → $I_{out}$ 전량 $R_M$ 하향($R_L$ 무관) → $K=+R_M$ / 1120 P7: 반송단 단락 → $v_{out}=-R_FI_F \implies K=-1/R_F$
+- **검수:** 시험 회로 SVG, 단위·부호·양의 방향, 무관 소자 배제 근거가 첫 $K$ 정의에서 보이고 폐루프 식까지 같은 기호로 이어지는가?
 
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-21-initial-observations-archive.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-10-22-0918-0923-handwritten.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-26-feedback-solution-order.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-27-feedback-gain-notation.md)
+- [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-18-feedback-k-test-circuit.md)
 
 ### EXPLAIN-01: 짧은 판단과 식 연결
 

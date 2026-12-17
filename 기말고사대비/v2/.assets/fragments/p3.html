@@ -186,9 +186,59 @@
     <h4>(2) 귀환율 $K$, 폐루프 이득·입출력 저항 및 $A_1 \to \infty$ 극한</h4>
 
     <div data-answer-step="귀환율 K와 루프 이득">
-      <p><span class="loc">㉣</span> 반송 포트(포트 2, 노드 $F$)를 개방($I_2 = 0$)하고 감지 포트(포트 1)에 시험 전류 $I_{out}$을 흘리면, 전류 전부가 $R_M$을 통과해 반송 전압 $V_F = I_{out} R_M$을 만들어요.</p>
-      $$K = \left.\frac{V_F}{I_{out}}\right|_{I_2=0} = R_M\ [\Omega]$$
-      <p>루프 이득 $K G_{m,OL}$은 양수가 되어 부귀환이 확인돼요.</p>
+      <figure class="figure">
+        <svg id="fig-q3-k" viewBox="0 0 430 218" role="img" aria-label="C-V 귀환망의 귀환율 K를 구하는 시험 회로예요. 오른쪽 시험 전류원 I_out이 왼쪽으로 직렬 부하 R_L(점선·흐림)을 지나 노드 F에 들어와요. 왼쪽 반송 단자 V_F는 개방(I_F=0)돼 있으므로 I_out 전량이 아래쪽 감지 저항 R_M을 통해 접지로 흘러내려가 V_F = +I_out R_M을 만들어요.">
+          <!-- Left open returning terminal V_F (port 2 open: I_F = 0) -->
+          <circle class="fig-danger" cx="62" cy="86" r="4"/>
+          <text class="fig-text fig-math" x="62" y="64" text-anchor="middle" data-node="F" data-node-color="red">V<tspan baseline-shift="sub" font-size="78%">F</tspan> (+)</text>
+          <text class="fig-muted fig-math" x="62" y="114" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">F</tspan> = 0</text>
+          <!-- Wire from V_F open terminal to node F (166,86) -->
+          <path class="fig-ink" d="M66 86 H166"/>
+          <circle class="fig-dot" cx="166" cy="86" r="3.5" data-node="F" data-node-color="red"/>
+          <text class="fig-text fig-math" x="166" y="64" text-anchor="middle" data-node="F" data-node-color="red">F</text>
+          <!-- Sensing resistor R_M from node F (166,86) down to GND (166,188) -->
+          <path class="fig-ink" d="M166 86 V108"/>
+          <g data-symbol="resistor">
+            <path class="fig-ink" d="M166 108 l7 3 -14 5 14 5 -14 5 14 5 -14 5 7 3 V188"/>
+          </g>
+          <text class="fig-text fig-math" x="188" y="138">R<tspan baseline-shift="sub" font-size="78%">M</tspan></text>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M156 188 H176 M160 193 H172 M164 198 H168"/>
+          </g>
+          <!-- Downward current arrow I_out through R_M -->
+          <g data-symbol="arrow">
+            <path class="fig-accent" d="M138 114 V152 M133 146 L138 152 L143 146"/>
+          </g>
+          <text class="fig-text fig-math" x="124" y="138" text-anchor="end">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <!-- Muted series load R_L between node F (166,86) and test current source I_out (334,86) -->
+          <path class="fig-ink" opacity="0.55" d="M166 86 H204"/>
+          <g data-symbol="resistor">
+            <path class="fig-ink" stroke-dasharray="4 3" opacity="0.55" d="M204 86 l3 -7 5 14 5 -14 5 14 5 -14 5 14 3 -7"/>
+          </g>
+          <path class="fig-ink" opacity="0.55" d="M235 86 H318"/>
+          <text class="fig-muted fig-math" x="220" y="64" text-anchor="middle">R<tspan baseline-shift="sub" font-size="78%">L</tspan></text>
+          <!-- Leftward current arrow I_out from test source -->
+          <g data-symbol="arrow">
+            <path class="fig-accent" d="M294 68 H262 M268 63 L262 68 L268 73"/>
+          </g>
+          <text class="fig-text fig-math" x="278" y="54" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <!-- Test current source I_out pointing left at (334,86) -> GND -->
+          <g data-symbol="current-source">
+            <circle class="fig-ink" cx="334" cy="86" r="16"/>
+            <path class="fig-ink" d="M344 86 H324 M330 81 L324 86 L330 91"/>
+          </g>
+          <text class="fig-text fig-math" x="334" y="56" text-anchor="middle">I<tspan baseline-shift="sub" font-size="78%">out</tspan></text>
+          <path class="fig-ink" d="M350 86 H380 V188"/>
+          <g data-symbol="ground">
+            <path class="fig-ink" d="M370 188 H390 M374 193 H386 M378 198 H382"/>
+          </g>
+        </svg>
+        <figcaption class="circuit-state">C–V 귀환망 시험 회로예요(반송 포트 $V_F$ 개방 $I_F=0$, 직렬 부하 $R_L$은 $V_F$–접지 전압에 영향 없이 $I_{out}$ 전량이 $R_M$으로 흘러내려가요).</figcaption>
+      </figure>
+      <p><span class="loc">㉣</span> 반송 포트(포트 2, 노드 $F$)를 개방($I_F = 0$)하고 감지 포트(포트 1)에서 시험 전류 $I_{out}$을 밀어 넣어요. 왼쪽 $V_F$로 전류가 빠져나갈 수 없으므로 $I_{out}$은 직렬 부하 $R_L$을 지나 <strong>전량 아래쪽 $R_M$을 통해 접지로</strong> 흘러내려가요.</p>
+      <p>이때 $V_F$는 접지($0\ \mathrm{V}$) 기준 전압이므로 $V_F$와 접지 사이에 걸린 저항은 <strong>오직 $R_M$뿐</strong>이에요($R_L$은 전류원 쪽 전압만 높일 뿐 $V_F$에 영향 없음). 또한 전류가 $V_F$(위)에서 접지(아래) 방향으로 흐르므로 $V_F$가 접지보다 높아 부호는 양수($+$)예요.</p>
+      $$K = \left.\frac{V_F}{I_{out}}\right|_{I_F=0} = +R_M\ [\Omega]$$
+      <p>루프 이득 $K G_{m,OL}$이 양수가 되어 부귀환이 확인되고, 뒤의 $A_1 \to \infty$ 극한에서도 $\dfrac{I_{out}}{V_{in}} \to \dfrac{1}{K} = \dfrac{1}{R_M}$과 정확히 일치해요.</p>
       $$K G_{m,OL} = \frac{A_1 g_{m1} r_{O1} R_M}{r_{O1} + R_L + R_M} &gt; 0$$
     </div>
 
