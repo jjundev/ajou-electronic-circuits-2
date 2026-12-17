@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:64003ef69617dfb7570b9fb605f1d0cb917635a70fdc956683d52c70e09bcf12 -->
+<!-- AUTO-GENERATED FROM .claude/skills/ec2-review-pack/references/solution-style/registry.json — DO NOT EDIT DIRECTLY — sha256:c5c411bc2747a00253757bc4e978d777c4c49bb643c0b09b055c5e2ba7ab9d6e -->
 # 전자회로2 개인 풀이 방식
 
 버전 기준일: 2026-12-01. `solution-style/cards/*.md`에서 `learning_style.py build`로 컴파일한 명세다(직접 수정 금지). 관찰·이력은 `docs/learning/solution-style-updates/`에 둔다.
@@ -232,15 +232,15 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
   - ✅ 1106 P7(b)·P8(b): $-(v_{g3}/V_{\mathrm{test}})(v_{d3}/v_{g3})(V_N/v_{d3})=\frac{g_mR_DA_1R_2}{R_1+R_2}$, $A_{\mathrm{closed}}=\frac{-A_1}{1+g_mR_DA_1R_2/(R_1+R_2)}$
 - **검수:** 루프 곱 부호를 전압비와 정의의 마이너스로 한 번씩만 반영했는가? 레이저 출력저항에서 같은 직렬 부하를 넣고 마지막에 $R_L$을 뺐는가?
 
-#### gain-01-cb-block: 공통 베이스의 알려진 저항 블록
+#### gain-01-cb-block: 공통 베이스의 알려진 저항 블록과 $|v_\pi|$ 체인룰
 - **조건:** 저주파 활성 영역, $r_o$ 생략 가능, 베이스가 $R_B$를 거쳐 교류 접지로 이어지는 이미터 입력 단.
-- **규칙:** $1/g_m+R_B/\beta$부터 읽는다($R_B$는 그 측정 조건에서 베이스가 보는 외부 저항, 큰 $\beta$에서 이미터 쪽 입력저항의 근사).
-  - 출력 단락에서 컬렉터 유입 전류를 양으로 두면 $G_m=-1/(1/g_m+R_B/\beta)$, $R_B=0$이면 $-g_m$.
-  - 첫 식에는 두 항을 직접 보이고 후속 식에는 이미 구한 $R_{\mathrm{in,open}}$·$A_{\mathrm{open}}$ 같은 회로량을 쓴다. 유한 $r_o$나 다른 입력·귀환 경로가 결과에 영향을 주면 그 모델에서 다시 판단한다.
+- **규칙:** 단락 $G_m$ 경로에서는 $1/g_m+R_B/\beta$부터 읽는다($R_B$는 그 측정 조건에서 베이스가 보는 외부 저항, 출력 단락 컬렉터 유입 양일 때 $G_m=-1/(1/g_m+R_B/\beta)$, $R_B=0$이면 $-g_m$).
+  - 전압비 연쇄 곱으로 $v_{out}/v_E$를 구할 때는 $|v_\pi|$를 중간 다리로 두어 $\frac{v_{out}}{v_E}=\frac{|v_\pi|}{v_E}\cdot\frac{v_{out}}{|v_\pi|}=\frac{r_\pi}{r_\pi+R_B}\cdot(g_m R_{out})=\frac{\beta R_{out}}{r_\pi+R_B}$로 전개한다($v_B$는 $R_B$ 양단 노드 전압, $|v_\pi|$는 $r_\pi$ 양단 전압이므로 혼동하지 않는다).
+  - 첫 식에는 두 항(또는 $|v_\pi|$ 분압비와 $g_m R_{out}$)을 직접 보이고 후속 식에는 이미 구한 $R_{\mathrm{in,open}}$·$A_{\mathrm{open}}$ 같은 회로량을 쓴다. 유한 $r_o$나 다른 입력·귀환 경로가 영향을 주면 그 모델에서 다시 판단한다.
 - **패턴:**
-  - ❌ $R_B\ne0$인데 $G_m=-g_m$
-  - ✅ $G_m=-\frac{1}{1/g_m+R_B/\beta}$
-- **검수:** 첫 식에 $1/g_m$과 $R_B/\beta$가 보이고 후속 식의 기호가 앞에서 구한 회로량인가?
+  - ❌ $R_B\ne0$인데 $G_m=-g_m$, 또는 $v_{out}/v_E=g_m R_{out}$(분압 누락) / $v_B$를 $|v_\pi|$로 혼동
+  - ✅ 단락 경로 $G_m=-\frac{1}{1/g_m+R_B/\beta}$, 전압비 경로 $\frac{v_{out}}{v_E}=\frac{r_\pi}{r_\pi+R_B}\cdot g_m R_{out}=\frac{\beta R_{out}}{r_\pi+R_B}$
+- **검수:** 단락 경로는 $1/g_m+R_B/\beta$가, 전압비 경로는 $|v_\pi|$ 분압비 $\frac{r_\pi}{r_\pi+R_B}$와 $g_m R_{out}$이 명확히 보이는가?
 
 #### gain-01-ce-rb-block: 공통 이미터 베이스 직렬저항(RB) 이득 블록
 - **조건:** 저주파 활성 영역에서 이미터가 AC 접지(차동 반회로 가상 접지 포함)이고, 베이스에 직렬 저항 $R_B$가 연결된 BJT 공통 이미터(CE) 단(유한 $r_o$ 포함).
@@ -257,7 +257,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - **조건:** 저주파 활성 영역 BJT에서 컬렉터가 AC 접지이고 베이스 입력($v_X$)→이미터 출력($v_{out}$) 전압 이득을 구하는 이미터 팔로워(CC) 단.
 - **규칙:** 이미터 쪽 분압 직관이 보이도록 $\beta\gg1$ 조건과 근사 기호 `≈`를 밝히고 $v_{out}/v_X\approx\frac{R_E}{1/g_m+R_E}$로 쓴다.
   - $V_A<\infty$이면 컬렉터가 AC 접지이므로 $r_o$ 양단이 이미터–AC 접지에 걸려 외부 이미터 부하와 정확히 병렬이 된다. 먼저 $R_E=r_o\parallel R_{E,\mathrm{ext}}$로 묶어 대입한다.
-  - 앞단 로딩용 베이스 입력 저항은 표준형 $R_{in}=r_\pi+(\beta+1)R_E$를 유지한다. 원문이 정확식(유한 $\beta$ 보정)을 요구할 때만 $\frac{R_E}{r_\pi/(\beta+1)+R_E}=\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}$를 쓴다.
+  - 앞단 로딩용 베이스 입력 저항은 표준형 $R_{in}=r_\pi+(\beta+1)R_E$를 유지한다. 유한 $\beta$ 정확식이 필요하거나 $R_E$ 분모에 $(\beta+1)$이 있어 통분이 유리할 때도 먼저 $\frac{R_E}{1/g_m+R_E}$에서 출발해 $1/g_m\to\frac{r_\pi}{\beta+1}$로 바꿔 $\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}$로 정리한다.
 - **패턴:**
   - ❌ $\frac{v_{out}}{v_X}=\frac{(\beta+1)R_E}{r_\pi+(\beta+1)R_E}$ ($1/g_m$ 분압 구조가 숨음)
   - ✅ $\frac{v_{out}}{v_X}\approx\frac{R_E}{1/g_m+R_E}$ ($\beta\gg1$, $R_E=r_o\parallel R_{E,\mathrm{ext}}$)
@@ -271,6 +271,7 @@ $g_mr_o\gg1$, $g_mR_e\gg1$이 기본이다($R_e$는 외부 축퇴 저항, 내부
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-27-feedback-gain-notation.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-28-loop-return-voltage-ratios.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-11-26-common-base-gm-block.md)
+- [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-18-cb-vpi-chain-and-ef-bridge.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-17-ce-rb-gain-block.md)
 - [근거 기록](../../../../docs/learning/solution-style-updates/2026-12-17-ef-gain-inverse-gm.md)
 

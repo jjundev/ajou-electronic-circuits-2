@@ -46,6 +46,9 @@
       <g data-symbol="ground">
         <path class="fig-ink" d="M376 282 H396 M380 287 H392 M384 292 H388"/>
       </g>
+      <!-- |v_pi2| indicator between B2 (y=142) and E (y=194) -->
+      <path class="fig-ink" d="M336 148 H342 V188 H336" stroke-dasharray="3 2"/>
+      <text class="fig-text fig-math" x="346" y="172">|v<tspan baseline-shift="sub" font-size="78%">π2</tspan>|</text>
       <!-- V_out horizontal bus (y=98, x=318..544) -->
       <path class="fig-ink" d="M318 98 H544"/>
       <!-- Output sensing duplicate R1 + R2 in series at x=486 with open tap V_F -->
@@ -84,7 +87,7 @@
       <text class="fig-loc" x="432" y="82" font-size="17" text-anchor="middle">㉢</text>
       <text class="fig-loc" x="522" y="164" font-size="17" text-anchor="middle">㉣</text>
     </svg>
-    <figcaption class="circuit-state">V–V 귀환의 복제 종단 개루프 회로예요($B_2$에는 포트 1 단락으로 $R_1\parallel R_2$, $V_{out}$에는 포트 2 개방으로 $R_1+R_2$가 붙고 $I_1, I_2$는 소신호 개방, $V_A=\infty$).</figcaption>
+    <figcaption class="circuit-state">V–V 귀환의 복제 종단 개루프 회로예요($B_2$에는 포트 1 단락으로 $R_1\parallel R_2$, $V_{out}$에는 포트 2 개방으로 $R_1+R_2$가 붙고, $V_E$는 $Q_2$의 $r_\pi$(양단 $|v_{\pi 2}|$)와 $R_1\parallel R_2$(양단 $V_{B2}$)로 직렬 분압돼요).</figcaption>
   </figure>
 
   <div data-subpart="1">
@@ -132,15 +135,17 @@
       $$R_{in,OL} = r_\pi + (\beta + 1) R_{in,E2} = r_\pi + (\beta + 1)\cdot\frac{r_\pi + (R_1 \parallel R_2)}{\beta + 1} = 2r_\pi + (R_1 \parallel R_2)$$
     </div>
 
-    <div data-answer-step="EF(Q1) + CB(Q2) 연쇄 곱으로 개루프 전압 이득 유도">
-      <p>신호가 공통 이미터 노드 $E$를 차례로 거치므로 개루프 전압 이득 $A_{OL}$을 $Q_1$(EF)과 $Q_2$(CB)의 연쇄 곱으로 분해해요.</p>
-      $$A_{OL} = \left.\frac{V_{out}}{V_{in}}\right|_{\mathrm{open}} = \frac{V_E}{V_{in}} \cdot \frac{V_{out}}{V_E}\ [\mathrm{V/V}]$$
-      <p><span class="loc">㉠</span> 이미터 팔로워 $Q_1$의 전압 이득은 이미터 부하 $R_{in,E2}$에 대한 분압식이에요.</p>
-      $$\frac{V_E}{V_{in}} = \frac{(\beta + 1) R_{in,E2}}{r_\pi + (\beta + 1) R_{in,E2}} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)}$$
-      <p><span class="loc">㉡</span>·<span class="loc">㉢</span> 공통 베이스 $Q_2$는 이미터 유입 전류 $i_{e2\uparrow} = V_E / R_{in,E2}$의 $\alpha = \beta/(\beta+1)$배가 컬렉터 전류로 출력 복제 부하 $R_{out,OL} = R_1 + R_2$에 공급되므로 비반전 전압 이득을 가져요.</p>
-      $$\frac{V_{out}}{V_E} = +\frac{\alpha (R_1 + R_2)}{R_{in,E2}} = +\frac{\beta (R_1 + R_2)}{r_\pi + (R_1 \parallel R_2)}$$
-      <p>두 인자를 곱하면 분자·분모의 $r_\pi + (R_1 \parallel R_2)$가 정확히 약분돼요.</p>
-      $$A_{OL} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)} \cdot \frac{\beta(R_1 + R_2)}{r_\pi + (R_1 \parallel R_2)} = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)}\ [\mathrm{V/V}]$$
+    <div data-answer-step="EF(Q1) + |v_π2| 분압 + CB(Q2) 3단 체인룰로 개루프 전압 이득 유도">
+      <p>신호가 공통 이미터 노드 $E$와 $Q_2$의 $r_\pi$ 양단 구동 전압 $|v_{\pi 2}|$를 차례로 거치므로, 개루프 전압 이득 $A_{OL}$을 3단 체인룰로 분해해요.</p>
+      $$A_{OL} = \left.\frac{V_{out}}{V_{in}}\right|_{\mathrm{open}} = \frac{V_E}{V_{in}} \cdot \frac{|v_{\pi 2}|}{V_E} \cdot \frac{V_{out}}{|v_{\pi 2}|}\ [\mathrm{V/V}]$$
+      <p><span class="loc">㉠</span> 이미터 팔로워 $Q_1$은 익숙한 공식 $\dfrac{R_{in,E2}}{1/g_m + R_{in,E2}}$에서 출발해, $R_{in,E2}$의 분모 $(\beta+1)$과 통분하기 위해 $1/g_m \to \dfrac{r_\pi}{\beta+1}$로 바꿔 정리해요.</p>
+      $$\frac{V_E}{V_{in}} = \frac{R_{in,E2}}{\dfrac{1}{g_m} + R_{in,E2}} \;\longrightarrow\; \frac{R_{in,E2}}{\dfrac{r_\pi}{\beta+1} + R_{in,E2}} = \frac{(\beta + 1) R_{in,E2}}{r_\pi + (\beta + 1) R_{in,E2}} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)}$$
+      <p><span class="loc">㉡</span> $Q_2$ 베이스가 접지가 아니라 $R_B = R_1 \parallel R_2$로 이어져 $V_E = |v_{\pi 2}| + V_{B2}$로 직렬 분압돼요($V_{B2}$는 $R_B$ 양단 노드 전압, $|v_{\pi 2}|$는 $r_\pi$ 양단 전압).</p>
+      $$\frac{|v_{\pi 2}|}{V_E} = \frac{r_\pi}{r_\pi + (R_1 \parallel R_2)}$$
+      <p><span class="loc">㉢</span> $|v_{\pi 2}|$를 기준으로 끊었으므로 $Q_2$ 출력 이득에는 기존 공통 베이스 공식 $+g_m R_{out,OL}$을 그대로 써요.</p>
+      $$\frac{V_{out}}{|v_{\pi 2}|} = +g_m R_{out,OL} = +g_m (R_1 + R_2)$$
+      <p>세 항을 곱하면 $r_\pi + (R_1 \parallel R_2)$가 정확히 약분되고 $g_m r_\pi = \beta$로 정리돼요.</p>
+      $$A_{OL} = \frac{r_\pi + (R_1 \parallel R_2)}{2r_\pi + (R_1 \parallel R_2)} \cdot \frac{r_\pi}{r_\pi + (R_1 \parallel R_2)} \cdot g_m(R_1 + R_2) = \frac{\beta(R_1 + R_2)}{2r_\pi + (R_1 \parallel R_2)}\ [\mathrm{V/V}]$$
     </div>
 
     <div data-answer-final="">
