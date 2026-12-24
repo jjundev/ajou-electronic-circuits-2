@@ -765,18 +765,22 @@ $$
 $$
 
 $$
-\begin{aligned}R_{out,closed}&=R_{out,open}\\&\quad\times[1+K(I_{out}/V_{in})|_{open}]\end{aligned}
+\begin{aligned}R_{out,closed}&=R_{out,open}\\&\quad\times[1+K(I_{out}/V_{in})|_{open,\,R_L=0}]\end{aligned}
 $$
 
-개루프 값과 비교하면 폐루프 이득은 $\frac{1}{1+K(I_{out}/V_{in})|_{open}}$배로 줄고, 입력과 출력 임피던스는 모두 $[1+K(I_{out}/V_{in})|_{open}]$배로 커져요. 입력 쪽에서는 귀환망이 전압을 직렬로 빼므로 입력 임피던스가 커져 더 좋은 전압 감지기(voltage sensor)가 돼요. 출력 쪽에서는 출력 전류를 감지해 조절하므로 출력 임피던스가 커져 더 좋은 전류원(current source)이 돼요. **C-V 귀환은 이득을 $1+$루프 이득으로 나누는 대신, 입력과 출력 임피던스를 모두 $1+$루프 이득 배로 키워요.** 예시 값에서는 $1+40/7=47/7$배예요.
+개루프 값과 비교하면 폐루프 이득은 $\frac{1}{1+K(I_{out}/V_{in})|_{open}}$배로 줄고, 입력 임피던스는 $[1+K(I_{out}/V_{in})|_{open}]$배로 커져요. 출력 임피던스도 $1+$루프 이득 배로 커지는데, 부하를 떼고 보는 값이라 이때의 루프 이득은 $R_L=0$으로 두고 구해요. 입력 쪽에서는 귀환망이 전압을 직렬로 빼므로 입력 임피던스가 커져 더 좋은 전압 감지기(voltage sensor)가 돼요. 출력 쪽에서는 출력 전류를 감지해 조절하므로 출력 임피던스가 커져 더 좋은 전류원(current source)이 돼요. **C-V 귀환은 이득을 $1+$루프 이득으로 나누는 대신, 입력과 출력 임피던스를 모두 $1+$루프 이득 배로 키워요.** 예시 값에서 입력 쪽 배수는 $1+40/7=47/7$이에요.
 
 $$
 R_{in,closed}=0.5\ \mathrm{k\Omega}\times\frac{47}{7}\approx3.36\ \mathrm{k\Omega}
 $$
 
+출력 쪽은 $R_L=0$이면 개루프 이득이 $10/(1.25\ \mathrm{k\Omega})=8\ \mathrm{mS}$이므로 배수가 $1+1\times8=9$예요.
+
 $$
-R_{out,closed}=1.25\ \mathrm{k\Omega}\times\frac{47}{7}\approx8.39\ \mathrm{k\Omega}
+R_{out,closed}=1.25\ \mathrm{k\Omega}\times9=11.25\ \mathrm{k\Omega}
 $$
+
+$R_L$을 포함한 개루프 이득을 그대로 쓰려면 저항에도 $R_L$을 더해 곱한 뒤 마지막에 빼요. $(1.25+0.5)\times\frac{47}{7}-0.5=11.25\ \mathrm{k\Omega}$로 같아요. **정리하면 $\frac{1}{g_{m2}}+R_M(1+g_{m1}R_D)$라서 답에 $R_L$이 남지 않아요.**
 
 #### 루프 이득이 크면 감지 저항이 전류를 정해요
 
@@ -814,32 +818,32 @@ $g_{m1}$, $R_D$, $I_D$가 바뀌면 $A_0$는 그대로 흔들리지만 폐루프
 
 $g_{m1}$을 공칭값의 −20%~+20%로 움직이고 $R_M$을 바꾸면, 개루프와 폐루프 이득의 변화율과 출력 임피던스가 함께 바뀌어요($g_{m1}=2\ \mathrm{mS}$, $R_D=5\ \mathrm{k\Omega}$, $g_{m2}=4\ \mathrm{mS}$, $R_L=0.5\ \mathrm{k\Omega}$ 기준).
 
-개루프 **5.71 mS** · 루프 이득 **5.71** · 폐루프 **0.85 mS**(1/R<sub>M</sub> = **1 mS**의 **85%**) · 출력 임피던스 **1.25 → 8.39 kΩ**
+개루프 **5.71 mS** · 루프 이득 **5.71** · 폐루프 **0.85 mS**(1/R<sub>M</sub> = **1 mS**의 **85%**) · 출력 임피던스 **1.25 → 11.25 kΩ**
 
 범례: 개루프 이득의 변화율 · 폐루프 이득의 변화율 · 막대: 출력 임피던스
 
-![g m1 0%, R M 1 kΩ: 개루프 5.71 mS(0%), 폐루프 0.85 mS(0%), 출력 임피던스 1.25 kΩ에서 8.39 kΩ](figures_1125/widget-s1-cv-closed-static-1.svg)
+![g m1 0%, R M 1 kΩ: 개루프 5.71 mS(0%), 폐루프 0.85 mS(0%), 출력 임피던스 1.25 kΩ에서 11.25 kΩ](figures_1125/widget-s1-cv-closed-static-1.svg)
 
 *대표 설정 1: g<sub>m1</sub> 0%, R<sub>M</sub> 1 kΩ*
 
-![g m1 −20%, R M 1 kΩ: 개루프 4.57 mS(−20%), 폐루프 0.82 mS(−3.6%), 출력 임피던스 1.25 kΩ에서 6.96 kΩ](figures_1125/widget-s1-cv-closed-static-2.svg)
+![g m1 −20%, R M 1 kΩ: 개루프 4.57 mS(−20%), 폐루프 0.82 mS(−3.6%), 출력 임피던스 1.25 kΩ에서 9.25 kΩ](figures_1125/widget-s1-cv-closed-static-2.svg)
 
 *대표 설정 2: g<sub>m1</sub> −20%, R<sub>M</sub> 1 kΩ*
 
-![g m1 −20%, R M 0.25 kΩ: 개루프 8 mS(−20%), 폐루프 2.67 mS(−6.7%), 출력 임피던스 0.5 kΩ에서 1.5 kΩ](figures_1125/widget-s1-cv-closed-static-3.svg)
+![g m1 −20%, R M 0.25 kΩ: 개루프 8 mS(−20%), 폐루프 2.67 mS(−6.7%), 출력 임피던스 0.5 kΩ에서 2.5 kΩ](figures_1125/widget-s1-cv-closed-static-3.svg)
 
 *대표 설정 3: g<sub>m1</sub> −20%, R<sub>M</sub> 0.25 kΩ*
 
-![g m1 −20%, R M 4 kΩ: 개루프 1.68 mS(−20%), 폐루프 0.22 mS(−2.6%), 출력 임피던스 4.25 kΩ에서 32.88 kΩ](figures_1125/widget-s1-cv-closed-static-4.svg)
+![g m1 −20%, R M 4 kΩ: 개루프 1.68 mS(−20%), 폐루프 0.22 mS(−2.6%), 출력 임피던스 4.25 kΩ에서 36.25 kΩ](figures_1125/widget-s1-cv-closed-static-4.svg)
 
 *대표 설정 4: g<sub>m1</sub> −20%, R<sub>M</sub> 4 kΩ*
 
 | 설정 | 개루프 이득 | 루프 이득 | 폐루프 이득 | 1/R<sub>M</sub> | 출력 임피던스 |
 |---|---|---|---|---|---|
-| g<sub>m1</sub> 0%, R<sub>M</sub> 1 kΩ | 5.71 mS (0%) | 5.71 | 0.85 mS (0%) | 1 mS | 1.25 → 8.39 kΩ |
-| g<sub>m1</sub> −20%, R<sub>M</sub> 1 kΩ | 4.57 mS (−20%) | 4.57 | 0.82 mS (−3.6%) | 1 mS | 1.25 → 6.96 kΩ |
-| g<sub>m1</sub> −20%, R<sub>M</sub> 0.25 kΩ | 8 mS (−20%) | 2 | 2.67 mS (−6.7%) | 4 mS | 0.5 → 1.5 kΩ |
-| g<sub>m1</sub> −20%, R<sub>M</sub> 4 kΩ | 1.68 mS (−20%) | 6.74 | 0.22 mS (−2.6%) | 0.25 mS | 4.25 → 32.88 kΩ |
+| g<sub>m1</sub> 0%, R<sub>M</sub> 1 kΩ | 5.71 mS (0%) | 5.71 | 0.85 mS (0%) | 1 mS | 1.25 → 11.25 kΩ |
+| g<sub>m1</sub> −20%, R<sub>M</sub> 1 kΩ | 4.57 mS (−20%) | 4.57 | 0.82 mS (−3.6%) | 1 mS | 1.25 → 9.25 kΩ |
+| g<sub>m1</sub> −20%, R<sub>M</sub> 0.25 kΩ | 8 mS (−20%) | 2 | 2.67 mS (−6.7%) | 4 mS | 0.5 → 2.5 kΩ |
+| g<sub>m1</sub> −20%, R<sub>M</sub> 4 kΩ | 1.68 mS (−20%) | 6.74 | 0.22 mS (−2.6%) | 0.25 mS | 4.25 → 36.25 kΩ |
 
 확인해 봐요. 개루프 이득이 $4\ \mathrm{mS}$이고 $R_M=2\ \mathrm{k\Omega}$이면 폐루프 이득은 얼마이고, $1/R_M$과 얼마나 가까운가요?
 
@@ -868,12 +872,12 @@ $g_{m1}$을 공칭값의 −20%~+20%로 움직이고 $R_M$을 바꾸면, 개루�
 - 출력 임피던스
 
   $$
-  \begin{aligned}R_{out,closed}&=R_{out,open}\\&\quad\times[1+K(I_{out}/V_{in})|_{open}]\end{aligned}
+  R_{out,closed}=\frac{1}{g_{m2}}+R_M(1+g_{m1}R_D)
   $$
 
 *판단*
 
-입력 임피던스도 같은 배수로 커져 더 좋은 전압 감지기가 되고, 출력은 더 좋은 전류원이 돼요.
+입력 임피던스는 $R_L$을 포함한 루프 이득으로 커져 더 좋은 전압 감지기가 되고, 출력 임피던스는 $R_L=0$인 루프 이득으로 커져 더 좋은 전류원이 돼요.
 
 정확도는 $R_M$의 절댓값에 달려 있어요.
 
