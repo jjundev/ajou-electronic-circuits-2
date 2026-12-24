@@ -2874,7 +2874,7 @@ const spec = {
       },
       {
         title: 'C-V 귀환에서 출력 임피던스가 줄어든다고 혼동',
-        text: '출력 전류를 직렬 감지해 조절하므로 폐루프 출력 임피던스는 $(1+KA_0)$배 커져 더 좋은 전류원이 됩니다.',
+        text: '출력 전류를 직렬 감지해 조절하므로 폐루프 출력 임피던스는 $R_L=0$으로 구한 $(1+KA_0)$배 커져 더 좋은 전류원이 됩니다.',
       },
     ],
   },
@@ -2996,7 +2996,9 @@ const spec = {
     const approxInvRmMs = 1 / rm; // 1 / kOhm = mS
     const exactClosedMs = a0Ms / (1 + loopGain);
     const errPct = ((approxInvRmMs - exactClosedMs) / exactClosedMs) * 100;
-    const rOutClosedK = (invGm2 + rm) * (fbActive ? (1 + loopGain) : 1);
+    // R_out is seen with R_L removed, so its loop gain is evaluated at R_L = 0.
+    const rOutFactor = fbActive ? 1 + (rm * gm1 * rd) / (invGm2 + rm) : 1;
+    const rOutClosedK = (invGm2 + rm) * rOutFactor;
 
     // Sweep gm1 from 0.5 to 5.0 mS
     const exactCurve = [];
@@ -3034,8 +3036,8 @@ const spec = {
         { label: '출력 임피던스', val: `${rOutClosedK.toFixed(2)} kΩ` },
       ],
       diagnosis: diag,
-      formula: '$$\\begin{aligned}G_{m,\\text{cl}} &= \\frac{A_0}{1 + R_M A_0} \\approx \\frac{1}{R_M} \\\\ R_{\\text{out,cl}} &= (1/g_{m2}+R_M)(1+KA_0)\\end{aligned}$$',
-      summary: `현재 $K = R_M = ${rm.toFixed(2)}\\text{ k}\\Omega$, $1/R_M = ${approxInvRmMs.toFixed(2)}\\text{ mS}$입니다. ${fbActive ? `$V_F = ${vFMv.toFixed(2)}\\text{ mV}$가 $M_1$ 게이트로 반송되어 출력 임피던스가 $(1+KA_0) = ${(1 + loopGain).toFixed(2)}$배 커졌습니다.` : '귀환 경로가 꺼져 있어 개루프 상태입니다.'}`,
+      formula: '$$\\begin{aligned}G_{m,\\text{cl}} &= \\frac{A_0}{1 + R_M A_0} \\approx \\frac{1}{R_M} \\\\ R_{\\text{out,cl}} &= 1/g_{m2}+R_M(1+g_{m1}R_D)\\end{aligned}$$',
+      summary: `현재 $K = R_M = ${rm.toFixed(2)}\\text{ k}\\Omega$, $1/R_M = ${approxInvRmMs.toFixed(2)}\\text{ mS}$입니다. ${fbActive ? `$V_F = ${vFMv.toFixed(2)}\\text{ mV}$가 $M_1$ 게이트로 반송되어 출력 임피던스가 $${rOutFactor.toFixed(2)}$배 커졌습니다($R_L=0$으로 구한 $1+KA_0$).` : '귀환 경로가 꺼져 있어 개루프 상태입니다.'}`,
       nodes: {
         in: { v: Number(vInMv.toFixed(1)), unit: 'mV', dir: 'up', hot: state.causalStep === 1 },
         x: { v: Number(vXMv.toFixed(1)), unit: 'mV', dir: 'up', hot: state.causalStep === 1 },
